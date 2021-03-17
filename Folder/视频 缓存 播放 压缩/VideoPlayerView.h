@@ -1,0 +1,24 @@
+//
+//  VideoPlayerView.h
+//  Folder
+//
+//  Created by chen on 2020/6/19.
+//  Copyright © 2020 CJ. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+#import "AssetAlbumModel.h"
+
+NS_ASSUME_NONNULL_BEGIN
+
+NS_ASSUME_NONNULL_END
+
+@interface VideoPlayerView : UIView
+
++(instancetype)showWithWeb:(NSDictionary *)dic animateFrame:(CGRect)animateFrame;
++(instancetype)showWithImage:(UIImage *)cover_image URL:(NSURL *)url animateFrame:(CGRect)animateFrame;
++(instancetype)showWithAsset:(AssetPhotoModel *)model animateFrame:(CGRect)animateFrame;
+  
+@end
+
+

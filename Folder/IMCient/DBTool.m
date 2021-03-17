@@ -1,0 +1,327 @@
+//
+//  DBTool.m
+//  NettyTest
+//
+//  Created by chen on 2020/2/4.
+//  Copyright © 2020 CJ. All rights reserved.
+//
+
+#import "DBTool.h"
+#import "AbstractPacket.h"
+#import "UserEntity.h"
+#import "ChatSession.h"
+#import <FMDB.h>
+#import <MJExtension.h>
+#import <objc/message.h>
+
+const NSUInteger kPageSize = 16;
+
+@interface DBTool ()
+@property (nonatomic, strong)  FMDatabase *db;
+@end
+ 
+@implementation DBTool
+
++(instancetype)sharedInstance{
+    static dispatch_once_t onceToken;
+    static DBTool *instance;
+    dispatch_once(&onceToken, ^{
+        instance = [[DBTool alloc]init];
+        [instance commonInit];
+    });
+    return instance;
+}
+
+-(void)commonInit{
+    NSString *path = [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject] stringByAppendingPathComponent:@"offline_db.sqlite"];
+    self.db = [FMDatabase databaseWithPath:path];
+    if ([self.db open]) {
+        [self createTableIfNotExists:[ChatMsgPacket class]];
+        [self createTableIfNotExists:[ChatSession class]];
+    }
+}
+
+#pragma mark - Class methods
++(void)insertMsg:(ChatMsgPacket *)msg{
+    [[self sharedInstance] insertMsg:msg];
+}
+   
++(void)insertOrUpdateSession:(ChatSession *)session{
+    [[self sharedInstance] insertOrUpdateSession:session];
+}
+ 
++(NSMutableDictionary *)allSessions{
+    return [[self sharedInstance] allSessions];
+}
+ 
++(NSArray *)msgAtPage:(int)page dui_fang_id:(NSString *)dui_fang_id{
+    return [[self sharedInstance] msgAtPage:page dui_fang_id:dui_fang_id];
+}
+ 
++(void)updateMsgStatus:(ReceiptPacket *)receipt{
+    [[self sharedInstance] updateMsgStatus:receipt];
+}
+
++(ChatSession *)latest_session:(NSString *)sender_id{
+    return [[self sharedInstance] latest_session:sender_id];
+}
+
++(int)all_unread_count{
+    return [[self sharedInstance] all_unread_count];
+}
+
++(void)mark_all_as_read:(NSString *)dui_fang_id{
+    [[self sharedInstance] mark_all_as_read:dui_fang_id];
+}
+
+#pragma mark - 实例方法
+#pragma mark - 更新该聊天对象,所有消息为已读 -> sender_id = 对方id
+
+-(int)all_unread_count{ //根据 _receiver_id 排除自己发的 && msg_status = MsgStatus_Unread
+    
+    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status = %zd and _receiver_id = %@",MsgStatus_Unread,UserEntity.sharedUser.user_id];
+     
+    FMResultSet *result_set = [self.db executeQuery:sql];
+    if (result_set.next) {
+        return [result_set intForColumnIndex:0];
+    }
+    return 0;
+}
+
+-(void)mark_all_as_read:(NSString *)dui_fang_id {
+    NSString *sql = [NSString stringWithFormat:@"update ChatMsgPacket set _msg_status = %zd where _sender_id = %@ and _msg_type != 2 and _msg_status == 3",MsgStatus_Read,dui_fang_id];
+    [self.db executeUpdate:sql];
+}
+
+-(void)insertMsg:(ChatMsgPacket *)msg {
+    [self doInsert:msg];
+}
+ 
+-(void)insertOrUpdateSession:(ChatSession *)session{
+    
+    NSString *sql = [NSString stringWithFormat:@"select _id from ChatSession where (_sender_id = %@ and _receiver_id = %@) or (_receiver_id = %@ and _sender_id = %@)",session.sender_id,session.receiver_id,session.sender_id,session.receiver_id];
+ 
+    FMResultSet *resultSet = [self.db executeQuery:sql];
+    if (resultSet.next) {
+        [self updateSession:session];
+    }else{
+        [self doInsert:session];
+    }
+    [resultSet close];
+}
+
+-(void)updateSession:(ChatSession *)session{
+    
+    NSMutableString *update = [NSMutableString stringWithFormat:@"update ChatSession set _msg_id = %d ",session.msg_id];
+    NSMutableDictionary *keyValues = session.mj_keyValues;
+    
+    for (NSString *key in keyValues.allKeys) {
+        [update appendFormat:@", _%@ = ? ",key];
+    }
+    [update appendFormat:@" where (_sender_id = %@ and _receiver_id = %@) or (_receiver_id = %@ and _sender_id = %@)",session.sender_id,session.receiver_id,session.sender_id,session.receiver_id];
+    
+    [self.db executeUpdate:update withArgumentsInArray:keyValues.allValues];
+}
+
+-(NSMutableDictionary *)allSessions{
+    
+    NSString *querySql=@"select * from ChatSession order by _create_time desc";
+    
+    FMResultSet *set = [self.db executeQuery:querySql];
+    
+    NSMutableArray *tempArray = [NSMutableArray new];
+    
+    while (set.next) {
+        NSMutableDictionary *tempDic = [NSMutableDictionary new];
+        for (int i = 0; i < [set columnCount]; i++) {
+            [tempDic setValue:[set objectForColumnIndex:i] forKey:[[set columnNameForIndex:i] stringByReplacingCharactersInRange:NSMakeRange(0, 1) withString:@""]];
+        }
+        [tempArray addObject:tempDic];
+    }
+    
+    [set close];
+    
+    NSMutableDictionary *result = [NSMutableDictionary new];
+    NSArray *sessions = [ChatSession mj_objectArrayWithKeyValuesArray:tempArray];
+    
+    for (ChatSession *session in sessions) { // session key : dui_fang_id
+        NSString *dui_fang_id;
+        if ([UserEntity.sharedUser.user_id isEqualToString:session.sender_id]) { //自己发送的 -> key = receiver_id
+            dui_fang_id = session.receiver_id;
+        }else{
+            dui_fang_id = session.sender_id;
+        }
+        if (dui_fang_id && dui_fang_id.length != 0) {
+            [result setObject:session forKey:dui_fang_id];
+        }
+        session.unread_count = [self select_unread_by_dui_fang_id:dui_fang_id];
+    }
+    return result;
+}
+
+-(int)select_unread_by_dui_fang_id:(NSString *)dui_fang_id{
+    
+    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status = %zd and _sender_id = %@",MsgStatus_Unread,dui_fang_id];
+    FMResultSet *result_set = [self.db executeQuery:sql];
+    if (result_set.next) {
+        int unread_count = [result_set intForColumnIndex:0];
+        return unread_count;
+    }
+    return 0;
+}
+  
+-(NSArray *)msgAtPage:(int)page dui_fang_id:(NSString *)dui_fang_id{ //一定要传递 对方的 id
+    
+    //where (_sender_id = %@ or _receiver_id = %@) and _id < 最上方 id ,因为存在新增数据
+    NSString *querySql=[NSString stringWithFormat:@"select * from ChatMsgPacket where _receiver_id = %@ and _id < %@ order by _id desc limit 0 , %@", dui_fang_id, @(page), @(kPageSize)]; //limit 0 , 16  _id < cursor_id 因为存在新增数据
+     
+    FMResultSet *set = [self.db executeQuery:querySql];
+    
+    NSMutableArray *tempArray = [NSMutableArray new];
+    
+    while (set.next) {
+        NSMutableDictionary *tempDic=[NSMutableDictionary new];
+        for (int i = 0; i < [set columnCount]; i++) {
+            
+            NSString *key = [[set columnNameForIndex:i] stringByReplacingCharactersInRange:NSMakeRange(0, 1) withString:@""];
+            [tempDic setValue:[set objectForColumnIndex:i] forKey:key]; //反射成实体类 , 要把 所有 '_' 前缀 替换陈 ''
+        }
+        [tempArray addObject:tempDic];
+    }
+    [set close];
+     
+    NSArray *array = [ChatMsgPacket mj_objectArrayWithKeyValuesArray:tempArray];
+    
+    if (array.count == 0) {
+        return array;
+    }
+    NSMutableArray *result = [NSMutableArray arrayWithArray:array];
+    ChatMsgPacket *top_msg = array.lastObject;
+    if (top_msg.msg_type != MsgType_Time) { //如果第一条不是time cell , 动态拼接一个
+        ChatMsgPacket *time_msg = [[ChatMsgPacket alloc]init];
+        time_msg.msg_type = MsgType_Time;
+        time_msg.create_time = top_msg.create_time;
+        [result addObject:time_msg];
+    }
+    ChatMsgPacket *last_msg = array.firstObject; //最下面一条 (reverse)
+    if (last_msg.msg_type == MsgType_Time) { //如果是time cell ,remove
+        [result removeObject:last_msg];
+    }
+    return result;
+}
+ 
+-(void)updateMsgStatus:(ReceiptPacket *)receipt{
+    
+    NSString *msgSql = [NSString stringWithFormat:@"update ChatMsgPacket set _msg_status = %d where _msg_id = %d and _sender_id = %@ and _receiver_id = %@",receipt.msg_status,receipt.msg_id,receipt.sender_id,receipt.receiver_id];
+     
+    NSString *sessionSql = [NSString stringWithFormat:@"update ChatSession set _msg_status = %d where _msg_id = %d and _sender_id = %@ and _receiver_id = %@ ",receipt.msg_status,receipt.msg_id,receipt.sender_id,receipt.receiver_id];
+      
+    [self.db executeUpdate:msgSql];
+    [self.db executeUpdate:sessionSql];
+}
+
+-(void)createTableIfNotExists:(Class)class{
+    
+    NSString *tableName=NSStringFromClass(class);
+    
+    if(![self.db tableExists:tableName]){
+        NSMutableString *createTableSql = [NSMutableString stringWithFormat:@"create table if not exists %@ (_id integer primary key autoincrement",tableName];
+        
+        Class childClass = class;
+        Class superClass = class_getSuperclass(childClass);
+        if (!(superClass == [NSObject class] || superClass == [NSManagedObject class])) { //是子类
+             [self createSql:superClass sql:createTableSql]; //是子类
+        }
+        [self createSql:childClass sql:createTableSql];
+        [createTableSql appendString:@" ) "];
+        [self.db executeUpdate:createTableSql];
+    }
+}
+
+-(void)createSql:(Class)class sql:(NSMutableString *)createTableSql{
+    
+    unsigned int outCount;
+    Ivar *ivars = class_copyIvarList(class, &outCount);
+    
+    for(int i = 0; i < outCount; i++) {
+        
+        Ivar ivar = ivars[i];
+        NSString *key = [NSString stringWithUTF8String:ivar_getName(ivar)]; //_property
+        
+        if ([key isEqualToString:@"_token"]) { //不创建字段
+            continue;
+        }else if ([key isEqualToString:@"_id"]) { //不创建字段
+            continue;
+        }else{
+            NSString *type = [NSString stringWithUTF8String:ivar_getTypeEncoding(ivar)];//数据类型
+            type = [self getSqlType:type];
+            [createTableSql appendFormat:@" , %@ %@ ",key,type];
+        }
+    }
+    free(ivars);
+}
+ 
+-(NSString *)getSqlType:(NSString *)type{
+    if([type isEqualToString:@"i"]||[type isEqualToString:@"I"]||
+             [type isEqualToString:@"s"]||[type isEqualToString:@"S"]||
+             [type isEqualToString:@"q"]||[type isEqualToString:@"Q"]||
+             [type isEqualToString:@"b"]||[type isEqualToString:@"B"]||
+             [type isEqualToString:@"c"]||[type isEqualToString:@"C"]|
+             [type isEqualToString:@"l"]||[type isEqualToString:@"L"]) {
+        return @"integer";
+    }else if([type isEqualToString:@"f"]||[type isEqualToString:@"F"]||
+             [type isEqualToString:@"d"]||[type isEqualToString:@"D"]){
+        return @"real";
+    }else{
+        return @"text";
+    }
+}
+
+-(void)doInsert:(NSObject *)msgClass{
+    
+    NSMutableString *insertSql = [NSMutableString stringWithFormat:@"replace into %@ (",NSStringFromClass(msgClass.class)];
+    
+    NSMutableDictionary *keyValues = msgClass.mj_keyValues;
+    [keyValues removeObjectForKey:@"token"];
+    [keyValues removeObjectForKey:@"id"];
+    
+    NSArray *keys = keyValues.allKeys;
+    
+    for (int i = 0; i < keys.count; i++) {
+        NSString *key = keys[i];
+        [insertSql appendFormat:@" _%@ ",key];
+        if (i == keys.count-1) {//拼接完成
+            [insertSql appendString:@") values ("];
+        }else{
+            [insertSql appendString:@","];
+        }
+    }
+    
+    for (int i = 0; i < keys.count; i++) {
+        [insertSql appendString:@" ? "];
+        if (i == keys.count - 1) {//拼接完成
+            [insertSql appendString:@")"];
+        }else{
+            [insertSql appendString:@","];
+        }
+    }
+    [self.db executeUpdate:insertSql withArgumentsInArray:keyValues.allValues];
+}
+
+-(ChatSession *)latest_session:(NSString *)sender_id {
+    
+    NSString *querySql=[NSString stringWithFormat:@"select * from ChatSession where _sender_id = %@ or _receiver_id = %@",sender_id,sender_id];
+     
+    FMResultSet *set = [self.db executeQuery:querySql];
+    NSMutableDictionary *tempDic = [NSMutableDictionary new];
+    
+    if (set.next) {
+        for (int i=0; i<[set columnCount]; i++) {
+            [tempDic setValue:[set objectForColumnIndex:i] forKey:[[set columnNameForIndex:i] stringByReplacingCharactersInRange:NSMakeRange(0, 1) withString:@""]]; //反射成实体类 , 要把 _ 去掉
+        }
+    }
+    ChatSession *session = [ChatSession mj_objectWithKeyValues:tempDic];
+    return session;
+}
+ 
+@end

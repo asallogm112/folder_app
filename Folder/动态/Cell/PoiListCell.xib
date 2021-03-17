@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16096" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="60" id="KGk-i7-Jjw" customClass="PoiListCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="60"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="60"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Yi1-0e-Jdh">
+                        <rect key="frame" x="14" y="10" width="298" height="19.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4e7-8a-EBe">
+                        <rect key="frame" x="14" y="35.5" width="296" height="17"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Phd-sc-4eD">
+                        <rect key="frame" x="14" y="59.5" width="306" height="0.5"/>
+                        <color key="backgroundColor" red="0.91764705882352937" green="0.91764705882352937" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="0.5" id="GJH-HU-f7E"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="Phd-sc-4eD" secondAttribute="trailing" id="8fH-o7-rIm"/>
+                    <constraint firstAttribute="bottom" secondItem="Phd-sc-4eD" secondAttribute="bottom" id="QaF-fU-qLF"/>
+                    <constraint firstItem="Yi1-0e-Jdh" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="Qdx-eJ-sX5"/>
+                    <constraint firstItem="Phd-sc-4eD" firstAttribute="leading" secondItem="Yi1-0e-Jdh" secondAttribute="leading" id="RDg-0V-a9b"/>
+                    <constraint firstAttribute="bottom" secondItem="4e7-8a-EBe" secondAttribute="bottom" priority="250" constant="8" id="XJw-8Y-gV0"/>
+                    <constraint firstItem="4e7-8a-EBe" firstAttribute="top" secondItem="Yi1-0e-Jdh" secondAttribute="bottom" constant="6" id="hDd-M1-gdH"/>
+                    <constraint firstItem="Yi1-0e-Jdh" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="14" id="mvI-xW-ZnF"/>
+                    <constraint firstItem="4e7-8a-EBe" firstAttribute="leading" secondItem="Yi1-0e-Jdh" secondAttribute="leading" id="oKB-Xa-pTF"/>
+                    <constraint firstAttribute="trailing" secondItem="Yi1-0e-Jdh" secondAttribute="trailing" constant="8" id="p5t-Pe-5sS"/>
+                    <constraint firstAttribute="trailing" secondItem="4e7-8a-EBe" secondAttribute="trailing" constant="10" id="wH9-XT-h4e"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>
+            <connections>
+                <outlet property="address_label" destination="4e7-8a-EBe" id="uVd-Ft-qPp"/>
+                <outlet property="title_label" destination="Yi1-0e-Jdh" id="bMj-0x-BBY"/>
+            </connections>
+            <point key="canvasLocation" x="36.231884057971016" y="119.19642857142857"/>
+        </tableViewCell>
+    </objects>
+</document>

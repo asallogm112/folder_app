@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="GoodsInfoPopView">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="628"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ij5-Ki-2dR" userLabel="top_view">
+                    <rect key="frame" x="177" y="6" width="60" height="4"/>
+                    <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="4" id="Dks-yq-Nya"/>
+                        <constraint firstAttribute="width" constant="60" id="UVh-Wc-gBN"/>
+                    </constraints>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                            <integer key="value" value="2"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </view>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="文字详情" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wh0-1x-o87">
+                    <rect key="frame" x="172.5" y="25" width="69.5" height="21"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5rR-uq-LgU">
+                    <rect key="frame" x="0.0" y="58" width="414" height="1"/>
+                    <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="1" id="BLp-7Z-3Du"/>
+                    </constraints>
+                </view>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="YTM-VT-GEw">
+                    <rect key="frame" x="0.0" y="59" width="414" height="569"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                    <connections>
+                        <outlet property="dataSource" destination="iN0-l3-epB" id="piV-Sd-Lr8"/>
+                        <outlet property="delegate" destination="iN0-l3-epB" id="86R-Rk-nUl"/>
+                    </connections>
+                </tableView>
+            </subviews>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="YTM-VT-GEw" firstAttribute="top" secondItem="5rR-uq-LgU" secondAttribute="bottom" id="0IZ-1V-8BT"/>
+                <constraint firstAttribute="trailing" secondItem="5rR-uq-LgU" secondAttribute="trailing" id="0Wd-TD-8Ig"/>
+                <constraint firstItem="wh0-1x-o87" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="3Xl-rX-f4z"/>
+                <constraint firstItem="5rR-uq-LgU" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="9NZ-6Y-Gr1"/>
+                <constraint firstItem="5rR-uq-LgU" firstAttribute="top" secondItem="wh0-1x-o87" secondAttribute="bottom" constant="12" id="FD8-dG-Uml"/>
+                <constraint firstAttribute="bottom" secondItem="YTM-VT-GEw" secondAttribute="bottom" id="HX9-UR-ZEi"/>
+                <constraint firstItem="ij5-Ki-2dR" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" constant="6" id="cI4-jT-4Kr"/>
+                <constraint firstItem="YTM-VT-GEw" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="gre-c9-Wa4"/>
+                <constraint firstItem="wh0-1x-o87" firstAttribute="top" secondItem="ij5-Ki-2dR" secondAttribute="bottom" constant="15" id="sPb-DN-d0C"/>
+                <constraint firstAttribute="trailing" secondItem="YTM-VT-GEw" secondAttribute="trailing" id="yj4-1f-AXZ"/>
+                <constraint firstItem="ij5-Ki-2dR" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="zVS-yB-onM"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <userDefinedRuntimeAttributes>
+                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                    <integer key="value" value="15"/>
+                </userDefinedRuntimeAttribute>
+            </userDefinedRuntimeAttributes>
+            <connections>
+                <outlet property="tableview" destination="YTM-VT-GEw" id="OCu-7h-FPv"/>
+            </connections>
+            <point key="canvasLocation" x="-101" y="32"/>
+        </view>
+    </objects>
+</document>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" rowHeight="66" id="q8d-rS-LKs" customClass="AvatarTableCell">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="66"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="q8d-rS-LKs" id="RkD-Bh-D7x">
+                <rect key="frame" x="0.0" y="0.0" width="383" height="66"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="oQA-0t-MZ2">
+                        <rect key="frame" x="325" y="10" width="46" height="46"/>
+                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="46" id="Aex-JD-wHR"/>
+                            <constraint firstAttribute="width" constant="46" id="QFw-Sg-EyG"/>
+                        </constraints>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZP1-VJ-P8q">
+                        <rect key="frame" x="15" y="23.5" width="40.5" height="19.5"/>
+                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="oQA-0t-MZ2" secondAttribute="bottom" priority="250" constant="8" id="Tvb-Ms-2tW"/>
+                    <constraint firstItem="oQA-0t-MZ2" firstAttribute="centerY" secondItem="RkD-Bh-D7x" secondAttribute="centerY" id="WYJ-jX-Vv2"/>
+                    <constraint firstItem="ZP1-VJ-P8q" firstAttribute="leading" secondItem="RkD-Bh-D7x" secondAttribute="leading" constant="15" id="ZiP-mf-89J"/>
+                    <constraint firstAttribute="trailing" secondItem="oQA-0t-MZ2" secondAttribute="trailing" constant="12" id="kEC-10-TY9"/>
+                    <constraint firstItem="ZP1-VJ-P8q" firstAttribute="centerY" secondItem="RkD-Bh-D7x" secondAttribute="centerY" id="wOG-ck-hNj"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="avatar_image" destination="oQA-0t-MZ2" id="jIc-mD-RZh"/>
+                <outlet property="title_label" destination="ZP1-VJ-P8q" id="Ree-Wn-LNJ"/>
+            </connections>
+            <point key="canvasLocation" x="15.942028985507248" y="105.80357142857143"/>
+        </tableViewCell>
+    </objects>
+</document>

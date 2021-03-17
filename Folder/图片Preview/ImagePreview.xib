@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16096" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="1sp-tM-3xz" customClass="ImagePreview">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" directionalLockEnabled="YES" alwaysBounceHorizontal="YES" pagingEnabled="YES" showsHorizontalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" indicatorStyle="white" bouncesZoom="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="mOf-9V-JeC">
+                    <rect key="frame" x="-8" y="0.0" width="430" height="862"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="28N-w9-lG9">
+                        <size key="itemSize" width="50" height="50"/>
+                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                    </collectionViewFlowLayout>
+                    <connections>
+                        <outlet property="dataSource" destination="1sp-tM-3xz" id="QSX-rd-0SS"/>
+                        <outlet property="delegate" destination="1sp-tM-3xz" id="MNT-Cj-9RM"/>
+                    </connections>
+                </collectionView>
+                <pageControl opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" hidesForSinglePage="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9kd-Zm-JU1">
+                    <rect key="frame" x="185" y="847" width="44" height="0.0"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="44" id="jXI-lI-PBo"/>
+                    </constraints>
+                    <color key="pageIndicatorTintColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="currentPageIndicatorTintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </pageControl>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="9kd-Zm-JU1" firstAttribute="centerX" secondItem="1sp-tM-3xz" secondAttribute="centerX" id="K9G-xK-MMV"/>
+                <constraint firstItem="Ale-TI-fyV" firstAttribute="bottom" secondItem="9kd-Zm-JU1" secondAttribute="bottom" constant="15" id="eE6-kc-hB3"/>
+                <constraint firstItem="mOf-9V-JeC" firstAttribute="leading" secondItem="Ale-TI-fyV" secondAttribute="leading" constant="-8" id="mJk-yN-idL"/>
+                <constraint firstItem="mOf-9V-JeC" firstAttribute="top" secondItem="1sp-tM-3xz" secondAttribute="top" id="ogj-UD-mSa"/>
+                <constraint firstItem="Ale-TI-fyV" firstAttribute="trailing" secondItem="mOf-9V-JeC" secondAttribute="trailing" constant="-8" id="sNX-VO-fdI"/>
+                <constraint firstItem="mOf-9V-JeC" firstAttribute="bottom" secondItem="Ale-TI-fyV" secondAttribute="bottom" id="vzb-Wx-bdW"/>
+            </constraints>
+            <viewLayoutGuide key="safeArea" id="Ale-TI-fyV"/>
+            <connections>
+                <outlet property="collectionview" destination="mOf-9V-JeC" id="Wxc-fq-DZN"/>
+                <outlet property="page_control" destination="9kd-Zm-JU1" id="Y5V-sI-Zel"/>
+            </connections>
+            <point key="canvasLocation" x="137.68115942028987" y="91.741071428571431"/>
+        </view>
+    </objects>
+</document>

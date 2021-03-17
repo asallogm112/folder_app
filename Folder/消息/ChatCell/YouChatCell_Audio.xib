@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="69" id="qiL-kX-J0y" customClass="YouChatCell_Audio">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="qiL-kX-J0y" id="shg-54-R1F">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_icon" translatesAutoresizingMaskIntoConstraints="NO" id="NXG-we-CFd">
+                        <rect key="frame" x="12" y="12" width="44" height="44"/>
+                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="44" id="2TZ-p5-m8V"/>
+                            <constraint firstAttribute="width" secondItem="NXG-we-CFd" secondAttribute="height" id="NeB-nA-FyM"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="6"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </imageView>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2AQ-nM-J9l">
+                        <rect key="frame" x="68" y="12" width="74" height="44"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NN4-BO-3Yr">
+                                <rect key="frame" x="0.0" y="0.0" width="74" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="74" id="SDr-vl-bgP"/>
+                                </constraints>
+                                <connections>
+                                    <action selector="playAudio:" destination="qiL-kX-J0y" eventType="touchUpInside" id="27f-oi-s07"/>
+                                </connections>
+                            </button>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="receiver_voice_playing_03" translatesAutoresizingMaskIntoConstraints="NO" id="CRT-SN-ElZ">
+                                <rect key="frame" x="8" y="10" width="24" height="24"/>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1''" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jsc-6R-V75">
+                                <rect key="frame" x="40" y="13.5" width="13" height="17"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="NN4-BO-3Yr" secondAttribute="bottom" id="2Dw-A5-4M7"/>
+                            <constraint firstItem="CRT-SN-ElZ" firstAttribute="centerY" secondItem="2AQ-nM-J9l" secondAttribute="centerY" id="GvV-TT-fnm"/>
+                            <constraint firstAttribute="trailing" secondItem="NN4-BO-3Yr" secondAttribute="trailing" id="SCP-qD-cRB"/>
+                            <constraint firstItem="jsc-6R-V75" firstAttribute="centerY" secondItem="2AQ-nM-J9l" secondAttribute="centerY" id="Vux-fM-Sa3"/>
+                            <constraint firstItem="NN4-BO-3Yr" firstAttribute="leading" secondItem="2AQ-nM-J9l" secondAttribute="leading" id="Xad-YV-t7J"/>
+                            <constraint firstItem="CRT-SN-ElZ" firstAttribute="leading" secondItem="2AQ-nM-J9l" secondAttribute="leading" constant="8" id="YsV-iT-ZrM"/>
+                            <constraint firstItem="NN4-BO-3Yr" firstAttribute="top" secondItem="2AQ-nM-J9l" secondAttribute="top" id="mWd-Rn-5hk"/>
+                            <constraint firstItem="jsc-6R-V75" firstAttribute="leading" secondItem="CRT-SN-ElZ" secondAttribute="trailing" constant="8" id="vRZ-oH-BkT"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="5"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jnu-Ms-iut">
+                        <rect key="frame" x="150" y="30" width="8" height="8"/>
+                        <color key="backgroundColor" systemColor="systemRedColor" red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="width" secondItem="jnu-Ms-iut" secondAttribute="height" multiplier="1:1" id="C8J-AV-6Xa"/>
+                            <constraint firstAttribute="width" constant="8" id="tyq-Mm-Sp6"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="4"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                <constraints>
+                    <constraint firstItem="NXG-we-CFd" firstAttribute="leading" secondItem="shg-54-R1F" secondAttribute="leading" constant="12" id="2ec-Mc-vMa"/>
+                    <constraint firstItem="jnu-Ms-iut" firstAttribute="leading" secondItem="2AQ-nM-J9l" secondAttribute="trailing" constant="8" id="9jJ-UF-vJZ"/>
+                    <constraint firstAttribute="bottom" secondItem="NXG-we-CFd" secondAttribute="bottom" priority="750" constant="12" id="L0r-SK-hx6"/>
+                    <constraint firstItem="2AQ-nM-J9l" firstAttribute="leading" secondItem="NXG-we-CFd" secondAttribute="trailing" constant="12" id="SJD-gk-3x4"/>
+                    <constraint firstItem="jnu-Ms-iut" firstAttribute="centerY" secondItem="NXG-we-CFd" secondAttribute="centerY" id="UMc-C5-6uy"/>
+                    <constraint firstItem="NXG-we-CFd" firstAttribute="top" secondItem="shg-54-R1F" secondAttribute="top" constant="12" id="gFw-ME-0F2"/>
+                    <constraint firstItem="2AQ-nM-J9l" firstAttribute="top" secondItem="NXG-we-CFd" secondAttribute="top" id="sIc-oe-X9R"/>
+                    <constraint firstItem="2AQ-nM-J9l" firstAttribute="bottom" secondItem="NXG-we-CFd" secondAttribute="bottom" id="sQy-Qn-veB"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="eIv-OX-hjz"/>
+            <connections>
+                <outlet property="animateImage" destination="CRT-SN-ElZ" id="m6v-Ti-YaL"/>
+                <outlet property="avatar_image" destination="NXG-we-CFd" id="Bry-c5-mW1"/>
+                <outlet property="durationLabel" destination="jsc-6R-V75" id="Csq-lv-va6"/>
+                <outlet property="redDotView" destination="jnu-Ms-iut" id="c9m-gO-07C"/>
+                <outlet property="widthConstraint" destination="SDr-vl-bgP" id="XNC-QD-9Ul"/>
+            </connections>
+            <point key="canvasLocation" x="137.68115942028987" y="106.13839285714285"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="avatar_icon" width="90" height="90"/>
+        <image name="receiver_voice_playing_03" width="24" height="24"/>
+    </resources>
+</document>

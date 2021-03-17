@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ShopViewController">
+            <connections>
+                <outlet property="back_btn" destination="qzR-MY-UQx" id="CO4-Ry-J0N"/>
+                <outlet property="collectionview" destination="dUV-PY-od0" id="f6y-8a-ubl"/>
+                <outlet property="navi_view" destination="qJB-oT-NRX" id="FYp-pT-qL6"/>
+                <outlet property="title_label" destination="KkG-mr-c9g" id="FET-Fi-8Gm"/>
+                <outlet property="view" destination="cbL-eg-MsT" id="nJt-1Q-9xH"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="cbL-eg-MsT">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="dUV-PY-od0">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="862"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="1Ei-pJ-eZk">
+                        <size key="itemSize" width="50" height="50"/>
+                        <size key="headerReferenceSize" width="50" height="50"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                    </collectionViewFlowLayout>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="zi8-tR-d74"/>
+                        <outlet property="delegate" destination="-1" id="abP-tN-rEE"/>
+                    </connections>
+                </collectionView>
+                <view alpha="0.0" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qJB-oT-NRX" userLabel="navi_view">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="主页" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KkG-mr-c9g">
+                            <rect key="frame" x="60" y="44" width="294" height="44"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="44" id="lCR-Tn-4Ou"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="17"/>
+                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="KkG-mr-c9g" firstAttribute="centerX" secondItem="qJB-oT-NRX" secondAttribute="centerX" id="7JD-gd-XVk"/>
+                        <constraint firstAttribute="trailing" secondItem="KkG-mr-c9g" secondAttribute="trailing" constant="60" id="CZt-YJ-xbo"/>
+                        <constraint firstItem="KkG-mr-c9g" firstAttribute="top" secondItem="J10-1U-p5W" secondAttribute="top" id="J4z-DC-DIN"/>
+                        <constraint firstAttribute="bottom" secondItem="KkG-mr-c9g" secondAttribute="bottom" id="uop-Tw-cQH"/>
+                    </constraints>
+                    <viewLayoutGuide key="safeArea" id="J10-1U-p5W"/>
+                </view>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qzR-MY-UQx">
+                    <rect key="frame" x="12" y="51" width="30" height="30"/>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="30" id="2we-kk-1fI"/>
+                        <constraint firstAttribute="width" secondItem="qzR-MY-UQx" secondAttribute="height" id="uAj-SK-M2L"/>
+                    </constraints>
+                    <state key="normal" image="close_black_20"/>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                            <integer key="value" value="15"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                    <connections>
+                        <action selector="popVC:" destination="-1" eventType="touchUpInside" id="DIt-Kl-IPr"/>
+                    </connections>
+                </button>
+            </subviews>
+            <color key="backgroundColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+            <constraints>
+                <constraint firstItem="qzR-MY-UQx" firstAttribute="centerY" secondItem="KkG-mr-c9g" secondAttribute="centerY" id="00I-We-Ufi"/>
+                <constraint firstItem="qzR-MY-UQx" firstAttribute="leading" secondItem="byw-0k-GF9" secondAttribute="leading" constant="12" id="134-A6-SIV"/>
+                <constraint firstItem="dUV-PY-od0" firstAttribute="bottom" secondItem="byw-0k-GF9" secondAttribute="bottom" id="DMP-zn-SsI"/>
+                <constraint firstItem="dUV-PY-od0" firstAttribute="trailing" secondItem="byw-0k-GF9" secondAttribute="trailing" id="SnG-1O-Dcw"/>
+                <constraint firstItem="qJB-oT-NRX" firstAttribute="top" secondItem="cbL-eg-MsT" secondAttribute="top" id="bnH-8d-nhz"/>
+                <constraint firstItem="qJB-oT-NRX" firstAttribute="trailing" secondItem="byw-0k-GF9" secondAttribute="trailing" id="fei-8d-3tX"/>
+                <constraint firstItem="dUV-PY-od0" firstAttribute="leading" secondItem="byw-0k-GF9" secondAttribute="leading" id="gfQ-fY-Wqg"/>
+                <constraint firstItem="dUV-PY-od0" firstAttribute="top" secondItem="cbL-eg-MsT" secondAttribute="top" id="jeF-lF-kVF"/>
+                <constraint firstItem="qJB-oT-NRX" firstAttribute="leading" secondItem="byw-0k-GF9" secondAttribute="leading" id="vs2-Jb-UAL"/>
+            </constraints>
+            <viewLayoutGuide key="safeArea" id="byw-0k-GF9"/>
+            <point key="canvasLocation" x="137.68115942028987" y="87.723214285714278"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="close_black_20" width="20" height="20"/>
+    </resources>
+</document>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16096" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina5_5" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="CommentFooterView">
+            <rect key="frame" x="0.0" y="0.0" width="418" height="45"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="btk-To-9ME" userLabel="bg_view">
+                    <rect key="frame" x="0.0" y="0.0" width="418" height="45"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5o2-1B-72Y">
+                    <rect key="frame" x="61" y="0.0" width="68" height="45"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <state key="normal" title="共1条回复">
+                        <color key="titleColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </state>
+                </button>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="arrow_right_gray" translatesAutoresizingMaskIntoConstraints="NO" id="QvO-zm-jJU">
+                    <rect key="frame" x="131" y="13.666666666666664" width="9" height="18"/>
+                    <constraints>
+                        <constraint firstAttribute="width" secondItem="QvO-zm-jJU" secondAttribute="height" multiplier="1:2" id="VTS-c1-zac"/>
+                        <constraint firstAttribute="height" constant="18" id="hJq-oH-R0b"/>
+                    </constraints>
+                </imageView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="5o2-1B-72Y" secondAttribute="bottom" id="E5P-8I-HSX"/>
+                <constraint firstItem="btk-To-9ME" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="H2B-6t-G4G"/>
+                <constraint firstItem="5o2-1B-72Y" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="I9R-3M-GIo"/>
+                <constraint firstItem="QvO-zm-jJU" firstAttribute="centerY" secondItem="5o2-1B-72Y" secondAttribute="centerY" id="LRV-Hb-hYD"/>
+                <constraint firstItem="5o2-1B-72Y" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="61" id="NOg-Jx-0X7"/>
+                <constraint firstItem="QvO-zm-jJU" firstAttribute="leading" secondItem="5o2-1B-72Y" secondAttribute="trailing" constant="2" id="W0S-Lr-gqB"/>
+                <constraint firstAttribute="bottom" secondItem="btk-To-9ME" secondAttribute="bottom" id="YYr-bu-fvP"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="btk-To-9ME" secondAttribute="trailing" id="ZI5-kz-7ev"/>
+                <constraint firstItem="btk-To-9ME" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="qgB-gz-tcY"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <connections>
+                <outlet property="replied_btn" destination="5o2-1B-72Y" id="80q-KN-PA9"/>
+            </connections>
+            <point key="canvasLocation" x="-140.57971014492756" y="-118.61413043478262"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="arrow_right_gray" width="12" height="24"/>
+    </resources>
+</document>

@@ -1,0 +1,33 @@
+//
+//  DBTool.h
+//  NettyTest
+//
+//  Created by chen on 2020/2/4.
+//  Copyright © 2020 CJ. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+ 
+FOUNDATION_EXTERN const NSUInteger kPageSize;
+
+NS_ASSUME_NONNULL_BEGIN
+@class ChatMsgPacket;
+@class ReceiptPacket;
+@class ChatSession;
+
+@interface DBTool : NSObject
+ 
++(void)insertMsg:(ChatMsgPacket *)msg; 
++(void)insertOrUpdateSession:(ChatSession *)msg;
++(void)updateMsgStatus:(ReceiptPacket *)receipt;
++(NSMutableDictionary *)allSessions;
++(NSArray *)msgAtPage:(int)page dui_fang_id:(NSString *)dui_fang_id;
++(ChatSession *)latest_session:(NSString *)sender_id;
++(int)all_unread_count;
++(void)mark_all_as_read:(NSString *)dui_fang_id;
+ 
+-(instancetype)init NS_UNAVAILABLE;
++(instancetype)new  NS_UNAVAILABLE;
+@end
+
+NS_ASSUME_NONNULL_END

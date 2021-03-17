@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="69" id="mVp-NC-2a8" customClass="MeChatCell_Text">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="mVp-NC-2a8" id="NyM-sH-VPA">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_icon" translatesAutoresizingMaskIntoConstraints="NO" id="3VP-wI-c9o">
+                        <rect key="frame" x="264" y="12" width="44" height="44"/>
+                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="44" id="BRQ-nO-lTh"/>
+                            <constraint firstAttribute="width" constant="44" id="fyT-MW-ACk"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="6"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </imageView>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fGc-mq-7vY">
+                        <rect key="frame" x="184" y="12" width="68" height="45"/>
+                        <subviews>
+                            <label opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cOw-WZ-WHL" customClass="CopyLabel">
+                                <rect key="frame" x="12" y="10" width="42" height="25"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" red="0.65490196078431373" green="0.90980392156862744" blue="0.47843137254901957" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <constraints>
+                            <constraint firstItem="cOw-WZ-WHL" firstAttribute="leading" secondItem="fGc-mq-7vY" secondAttribute="leading" constant="12" id="3kj-rf-LYB"/>
+                            <constraint firstItem="cOw-WZ-WHL" firstAttribute="top" secondItem="fGc-mq-7vY" secondAttribute="top" constant="10" id="8a4-yE-JNG"/>
+                            <constraint firstAttribute="trailing" secondItem="cOw-WZ-WHL" secondAttribute="trailing" constant="14" id="kHl-YZ-41c"/>
+                            <constraint firstAttribute="bottom" secondItem="cOw-WZ-WHL" secondAttribute="bottom" constant="10" id="sez-9A-fUo"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="5"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                    <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="y1M-lG-6fY">
+                        <rect key="frame" x="156" y="24.5" width="20" height="20"/>
+                    </activityIndicatorView>
+                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SYD-PY-Q1o">
+                        <rect key="frame" x="154" y="23.5" width="22" height="22"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <color key="tintColor" red="0.83137254900000002" green="0.14901960780000001" blue="0.1215686275" alpha="1" colorSpace="calibratedRGB"/>
+                        <state key="normal" image="msg_send_failed"/>
+                    </button>
+                </subviews>
+                <color key="backgroundColor" red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                <constraints>
+                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="3VP-wI-c9o" secondAttribute="bottom" constant="12" id="084-Ls-aJI"/>
+                    <constraint firstAttribute="trailing" secondItem="3VP-wI-c9o" secondAttribute="trailing" constant="12" id="SzI-uE-bt3"/>
+                    <constraint firstItem="3VP-wI-c9o" firstAttribute="top" secondItem="NyM-sH-VPA" secondAttribute="top" constant="12" id="ZTW-xq-Nak"/>
+                    <constraint firstItem="fGc-mq-7vY" firstAttribute="top" secondItem="NyM-sH-VPA" secondAttribute="top" constant="12" id="i8C-Rd-dcP"/>
+                    <constraint firstItem="y1M-lG-6fY" firstAttribute="centerY" secondItem="fGc-mq-7vY" secondAttribute="centerY" id="mT5-vc-t01"/>
+                    <constraint firstItem="fGc-mq-7vY" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="NyM-sH-VPA" secondAttribute="leading" constant="70" id="nXb-EA-FKY"/>
+                    <constraint firstItem="3VP-wI-c9o" firstAttribute="leading" secondItem="fGc-mq-7vY" secondAttribute="trailing" constant="12" id="tUn-HF-4n9"/>
+                    <constraint firstItem="fGc-mq-7vY" firstAttribute="leading" secondItem="y1M-lG-6fY" secondAttribute="trailing" constant="8" id="ui5-eC-M8p"/>
+                    <constraint firstAttribute="bottom" secondItem="fGc-mq-7vY" secondAttribute="bottom" constant="12" id="wB0-9Z-Ws0"/>
+                    <constraint firstItem="SYD-PY-Q1o" firstAttribute="centerY" secondItem="fGc-mq-7vY" secondAttribute="centerY" id="xnR-Xc-CJF"/>
+                    <constraint firstItem="fGc-mq-7vY" firstAttribute="leading" secondItem="SYD-PY-Q1o" secondAttribute="trailing" constant="8" id="xzD-iz-nAA"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="MCt-uP-jD4"/>
+            <connections>
+                <outlet property="avatar_image" destination="3VP-wI-c9o" id="5Wu-tg-MsH"/>
+                <outlet property="failedBtn" destination="SYD-PY-Q1o" id="Mew-WM-Wfj"/>
+                <outlet property="indicator" destination="y1M-lG-6fY" id="lwc-qI-1he"/>
+                <outlet property="msgLabel" destination="cOw-WZ-WHL" id="YOf-8C-PYG"/>
+            </connections>
+            <point key="canvasLocation" x="137.68115942028987" y="106.13839285714285"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="avatar_icon" width="90" height="90"/>
+        <image name="msg_send_failed" width="22" height="22"/>
+    </resources>
+</document>

@@ -1,0 +1,35 @@
+//
+//  ChatSession.h
+//  Nearby
+//
+//  Created by chen on 2020/3/1.
+//  Copyright © 2020 CJ. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+
+
+NS_ASSUME_NONNULL_BEGIN
+
+@interface ChatSession : NSObject
+  
+@property (nonatomic, assign) int msg_id;
+@property (nonatomic, assign) int msg_type;
+@property (nonatomic, assign) int msg_status;
+@property (nonatomic, assign) int create_time;
+
+@property (nonatomic, strong) NSString *text;
+
+@property (nonatomic, strong) NSString *sender_id;
+@property (nonatomic, strong) NSString *receiver_id;
+  
+@property (nonatomic, strong) NSString *sender_name;
+@property (nonatomic, strong) NSString *receiver_name;
+@property (nonatomic, strong) NSString *sender_avatar;
+@property (nonatomic, strong) NSString *receiver_avatar;
+  
+@property (nonatomic, assign) int unread_count;
+
+@end
+
+NS_ASSUME_NONNULL_END

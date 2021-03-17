@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="54" id="KGk-i7-Jjw" customClass="EditDescribeCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="54"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="54"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="ETX-Sa-OM2">
+                        <rect key="frame" x="103" y="8" width="169" height="40"/>
+                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="40" id="2ju-Vo-3Ci"/>
+                        </constraints>
+                        <color key="textColor" systemColor="labelColor" cocoaTouchSystemColor="darkTextColor"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                        <connections>
+                            <outlet property="delegate" destination="KGk-i7-Jjw" id="m1E-bC-QUH"/>
+                        </connections>
+                    </textView>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UdT-pJ-DcK">
+                        <rect key="frame" x="10" y="8" width="85" height="40"/>
+                        <subviews>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="标题" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="5jD-D6-Qa7">
+                                <rect key="frame" x="5" y="0.0" width="80" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="9Kp-ob-OOo"/>
+                                    <constraint firstAttribute="width" constant="80" id="IUR-22-Sag"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                        </subviews>
+                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="5jD-D6-Qa7" firstAttribute="leading" secondItem="UdT-pJ-DcK" secondAttribute="leading" constant="5" id="D0I-DZ-SjG"/>
+                            <constraint firstAttribute="bottom" secondItem="5jD-D6-Qa7" secondAttribute="bottom" id="SLa-lj-s1d"/>
+                            <constraint firstAttribute="trailing" secondItem="5jD-D6-Qa7" secondAttribute="trailing" id="vAz-De-pUH"/>
+                            <constraint firstItem="5jD-D6-Qa7" firstAttribute="top" secondItem="UdT-pJ-DcK" secondAttribute="top" id="zuR-M9-CCs"/>
+                        </constraints>
+                    </view>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="v0W-XK-crd">
+                        <rect key="frame" x="280" y="11" width="32" height="32"/>
+                        <inset key="contentEdgeInsets" minX="5" minY="5" maxX="5" maxY="5"/>
+                        <state key="normal" image="delete_red"/>
+                    </button>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="v0W-XK-crd" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="6pI-af-eXm"/>
+                    <constraint firstAttribute="bottom" secondItem="ETX-Sa-OM2" secondAttribute="bottom" priority="250" constant="8" id="8Tv-Yn-ecZ"/>
+                    <constraint firstItem="v0W-XK-crd" firstAttribute="leading" secondItem="ETX-Sa-OM2" secondAttribute="trailing" constant="8" id="FRl-3N-S2F"/>
+                    <constraint firstItem="ETX-Sa-OM2" firstAttribute="leading" secondItem="UdT-pJ-DcK" secondAttribute="trailing" constant="8" id="Mzg-si-3eu"/>
+                    <constraint firstItem="UdT-pJ-DcK" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="8" id="WbR-Xt-ALd"/>
+                    <constraint firstItem="ETX-Sa-OM2" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="8" id="cZF-rg-kAI"/>
+                    <constraint firstItem="UdT-pJ-DcK" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="rZr-59-E59"/>
+                    <constraint firstAttribute="trailing" secondItem="v0W-XK-crd" secondAttribute="trailing" constant="8" id="yyS-FI-rfO"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>
+            <connections>
+                <outlet property="delete_btn" destination="v0W-XK-crd" id="gjq-KS-eV9"/>
+                <outlet property="describe_field" destination="ETX-Sa-OM2" id="gkp-fp-7KP"/>
+                <outlet property="height_constraint" destination="2ju-Vo-3Ci" id="iGQ-JC-mZE"/>
+                <outlet property="title_field" destination="5jD-D6-Qa7" id="8WV-CK-E2f"/>
+            </connections>
+            <point key="canvasLocation" x="140.57971014492756" y="77.008928571428569"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="delete_red" width="22" height="22"/>
+    </resources>
+</document>

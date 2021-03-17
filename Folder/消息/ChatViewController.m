@@ -1,0 +1,668 @@
+//
+//  ChatViewController.m
+//  NettyTest
+//
+//  Created by chen on 2019/12/31.
+//  Copyright © 2019 CJ. All rights reserved.
+//
+
+#import "ChatViewController.h"
+#import "UserEntity.h"
+#import <MJExtension.h> 
+#import "IMClient.h"
+#import "MeChatCell_Text.h"
+#import "YouChatCell_Text.h"
+#import "ChatCell_Time.h"
+#import <SDWebImage.h>
+
+#import "MeChatCell_Audio.h"
+#import "YouChatCell_Audio.h"
+#import "AudioRecorderView.h"
+#import "DBTool.h"
+#import "HttpClient.h"
+#import "RecorderButton.h"
+#import "ChatCell_Recording.h"
+#import "Utils.h"
+#import "ChatTableView.h"
+#import "PhotoPickerController.h"
+#import "AudioTool.h"
+#import "MeChatCell_Image.h"
+#import "InteractiveNavigationController.h"
+#import "ChatSession.h"
+#import "YouChatCell_Image.h"
+#import "ChatMenuPanel.h"
+#import "AbstractPacket.h"
+#import "PoiViewController.h"
+#import "MeChatCell_Location.h"
+#import "YouChatCell_Location.h"
+#import "LocationController.h"
+#import "AssetAlbumModel.h"
+
+@interface ChatViewController ()<UITextViewDelegate,UITableViewDataSource,UITableViewDelegate,
+                            IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>
+
+@property (weak, nonatomic) IBOutlet ChatTableView *tableview;
+@property (weak, nonatomic) IBOutlet UILabel *titleLabel;
+
+@property (weak, nonatomic) IBOutlet UIButton *audioBtn;
+@property (weak, nonatomic) IBOutlet UIButton *plusBtn;
+@property (weak, nonatomic) IBOutlet UITextView *input_field;
+@property (weak, nonatomic) IBOutlet UIView *btm_panel_container;
+@property (weak, nonatomic) IBOutlet RecorderButton *recorderBtn;
+@property (weak, nonatomic) IBOutlet NSLayoutConstraint *panel_height_constraint;
+@property (weak, nonatomic) IBOutlet NSLayoutConstraint *input_height_constraint;
+
+@property (nonatomic, strong) NSMutableArray *msgArray;
+@property (nonatomic, assign) BOOL triggerScrollToBottom;
+
+@property (nonatomic, strong) NSString *inputCache; //输入缓存 -切换语音,返回之前输入内容
+@property (nonatomic, strong) NSString *userRootDir;
+
+@property (nonatomic, strong) ChatMenuPanel *menu_panel;
+ 
+@property (nonatomic, assign) BOOL hide_btm_panel_container; //键盘hide回调时,是否同时隐藏底部容器
+@end
+
+@implementation ChatViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+       
+    self.msgArray = [NSMutableArray new];
+    self.tableview.estimatedRowHeight = 0; 
+      
+    NSString *dir = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
+    self.userRootDir = [dir stringByAppendingPathComponent:[Utils md5:UserEntity.sharedUser.user_id]];
+        
+    self.recorderBtn.delegate = self;
+    self.recorderBtn.sender_id = UserEntity.sharedUser.user_id;
+    
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(hideKeyboard)];
+    [self.tableview addGestureRecognizer:tap];
+    
+    //我的cell
+    [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Text" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Text"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Image" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Image"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Audio" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Audio"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Location" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Location"];
+      
+    //对方cell
+    [self.tableview registerNib:[UINib nibWithNibName:@"YouChatCell_Text" bundle:nil] forCellReuseIdentifier:@"YouChatCell_Text"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"YouChatCell_Image" bundle:nil] forCellReuseIdentifier:@"YouChatCell_Image"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"YouChatCell_Audio" bundle:nil] forCellReuseIdentifier:@"YouChatCell_Audio"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"YouChatCell_Location" bundle:nil] forCellReuseIdentifier:@"YouChatCell_Location"];
+     
+    //时间,recording... cell
+    [self.tableview registerNib:[UINib nibWithNibName:@"ChatCell_Recording" bundle:nil] forCellReuseIdentifier:@"ChatCell_Recording"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"ChatCell_Time" bundle:nil] forCellReuseIdentifier:@"ChatCell_Time"];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillShow:) name:UIKeyboardWillShowNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillHide:) name:UIKeyboardWillHideNotification object:nil];
+    
+    __weak typeof(self) weakSelf=self;
+    self.tableview.refreshHandler = ^{
+        
+        __strong typeof(self) self = weakSelf;
+        ChatMsgPacket *msg =  self.msgArray[self.msgArray.count - 2]; //- 2 ?
+        
+        NSArray *array = [DBTool msgAtPage:msg.id dui_fang_id:self.receiver_id];
+        [self.msgArray addObjectsFromArray:array];
+         
+        CGSize beforeSize = self.tableview.contentSize;
+        [self.tableview reloadData];
+        CGSize afterSize = self.tableview.contentSize;
+        CGFloat moved = self.tableview.contentOffset.y;
+        
+        CGFloat offsetY = afterSize.height - beforeSize.height + moved + self.tableview.contentInset.top;
+        
+        [self.tableview setContentOffset:CGPointMake(0, offsetY - 44) animated:NO];
+        if (array.count < kPageSize) {
+            [self.tableview disableRefreshing];//QQ:487123578
+        }
+    };
+    
+    NSArray *history = [DBTool msgAtPage:100000000 dui_fang_id:self.receiver_id]; //100000 默认的 offset id
+    if (history.count >= kPageSize) {
+        [self.tableview enableRefreshing];
+    }
+    
+    [self.msgArray addObjectsFromArray:history];
+    self.triggerScrollToBottom = YES;
+    
+    self.titleLabel.text = self.receiver_name;
+    
+    [[IMClient sharedClient] addDelegate:self];
+    [DBTool mark_all_as_read:self.receiver_id];
+    
+    if (self.menu_panel.superview == nil) { //放后面添加, 因为用到 btm_panel_container.bounds
+        [self.btm_panel_container addSubview:self.menu_panel];
+    }
+}
+
+#pragma mark --代理 UITableView
+-(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
+    return self.msgArray.count;
+}
+
+- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    if (self.triggerScrollToBottom == YES) {
+        [self scrollToBottom]; 
+        if (indexPath.row == self.msgArray.count - 1)
+            self.triggerScrollToBottom = NO;
+    }
+}
+
+-(CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath{
+    ChatMsgPacket *msg=[[self.msgArray reverseObjectEnumerator] allObjects][indexPath.row];
+    
+    if (msg.msg_type == MsgType_Time) { //时间 cell 20 + 10 + 10 高度
+        
+        return 40;
+    }else if (msg.msg_type == MsgType_Text){ //计算文本消息高度 -动态
+        
+        return [MeChatCell_Text calculateHeight:msg];
+    }else if (msg.msg_type == MsgType_Audio){ //语音默认68 高度
+        
+        return 68;
+    }else if (msg.msg_type == MsgType_Image){ //图片高度 -动态计算
+        
+        return [MeChatCell_Image calculate_height:msg] + 12 + 12; //pad-top + pad-btm = 12 + 12
+    }else if (msg.msg_type == MsgType_Video){ //视频高度
+        
+    }else if (msg.msg_type == MsgType_Location){ //location高度
+        return 160 + 12 + 12;
+    }
+    return 68;
+}
+ 
+-(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
+     
+    ChatMsgPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][indexPath.row];
+    
+    if (msg.msg_type == MsgType_Time) { //时间cell
+        
+        ChatCell_Time *cell = [tableView dequeueReusableCellWithIdentifier:@"ChatCell_Time"];
+        [cell setTime:msg.create_time];
+        
+        return cell;
+        
+    }else if (msg.msg_type == MsgType_AudioRecording){ // 正在录音 cell...
+        
+        ChatCell_Recording *cell = [tableView dequeueReusableCellWithIdentifier:@"ChatCell_Recording"];
+          
+        [cell startAnimation];
+        
+        return cell;
+        
+    }//---end 上面为 时间cell 和 录音cell ---------------
+    
+    if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) { //我自己发送的消息
+        
+        if (msg.msg_type == MsgType_Text) { // 我 - 文本
+            MeChatCell_Text *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Text"];
+             
+            [cell fill_view:msg];
+            cell.failedBtn.tag = indexPath.row;
+            [cell.failedBtn addTarget:self action:@selector(resendMsg:) forControlEvents:(UIControlEventTouchUpInside)];
+            
+            return cell;
+        }else if (msg.msg_type == MsgType_Audio){ // 我 - 语音
+            
+            MeChatCell_Audio *cell=[tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Audio"];
+              
+            [cell fill_view:msg];
+            cell.failedBtn.tag = indexPath.row;
+            [cell.failedBtn addTarget:self action:@selector(resendMsg:) forControlEvents:(UIControlEventTouchUpInside)];
+            
+            return cell;
+            
+        }else if(msg.msg_type == MsgType_Image){ // 我 - 图片
+            MeChatCell_Image *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Image"];
+            
+            [cell.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_local_url]];
+            
+            [cell fill_view:msg];
+            
+            cell.failedBtn.tag = indexPath.row;
+            [cell.failedBtn addTarget:self action:@selector(resendMsg:) forControlEvents:(UIControlEventTouchUpInside)];
+            
+            return cell;
+        }else if(msg.msg_type == MsgType_Location){
+            MeChatCell_Location *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Location"];
+            
+            [cell fill_view:msg];
+            cell.map_btn.tag = indexPath.row;
+            [cell.map_btn addTarget:self action:@selector(location_msg_clicked:) forControlEvents:(UIControlEventTouchUpInside)];
+            
+            return cell;
+        }
+        return [UITableViewCell new];
+    }else{ //对方
+        
+        if (msg.msg_type == MsgType_Text) { // 对方 - 文本
+            
+            YouChatCell_Text *cell=[tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Text"];
+            
+            [cell fill_view:msg];
+            return cell;
+            
+        }else if (msg.msg_type==MsgType_Audio){ //对方 - 语音
+            
+            YouChatCell_Audio *cell=[tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Audio"];
+            
+            [cell fill_view:msg];
+            return cell;
+            
+        }else if (msg.msg_type==MsgType_Image){ //对方 - 图片
+            YouChatCell_Image *cell = [tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Image"];
+            
+            [cell fill_view:msg];
+            return cell;
+        }else if (msg.msg_type == MsgType_Location){
+            YouChatCell_Location *cell = [tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Location"];
+            
+            [cell fill_view:msg];
+            cell.map_btn.tag = indexPath.row;
+            [cell.map_btn addTarget:self action:@selector(location_msg_clicked:) forControlEvents:(UIControlEventTouchUpInside)];
+            return cell;
+        }
+        return [UITableViewCell new];
+    }
+}
+
+#pragma mark -- chat_menu_panel delegate
+-(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+    
+    if (indexPath.row == 0) {
+        [self select_media:PHAssetMediaTypeImage];
+    }else if (indexPath.row == 1){
+        [self select_media:PHAssetMediaTypeVideo];
+    }else if (indexPath.row == 2){
+        
+    }else if (indexPath.row == 3){
+        
+        PoiViewController *vc = [[PoiViewController alloc]init];
+        InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+        [self presentViewController:navi animated:YES completion:nil];
+        
+        vc.didSelectPOI = ^(BMKPoiInfo * _Nonnull poi) {
+            
+            ChatMsgPacket *location_msg = [[ChatMsgPacket alloc]init];
+            
+            location_msg.receiver_id = self.receiver_id;
+            location_msg.receiver_name = self.receiver_name;
+            location_msg.receiver_avatar = self.receiver_avatar;
+            
+            location_msg.msg_type = MsgType_Location;
+            location_msg.latitude = poi.pt.latitude;
+            location_msg.longitude = poi.pt.longitude;
+            location_msg.text = poi.name;
+            location_msg.extra = [NSString stringWithFormat:@"%@",poi.address];
+            
+            [IMClient.sharedClient sendMsg:location_msg];
+            [IMClient.sharedClient notifyReceivePacket:location_msg packetType:PacketType_Chat];
+        };
+    }
+}
+ 
+#pragma mark --------- location_msg_clicked ---------
+-(void)location_msg_clicked:(UIButton *)sender{
+    ChatMsgPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][sender.tag]; //倒叙
+    
+    LocationController *vc = [[LocationController alloc]init];
+    vc.latitude = msg.latitude;
+    vc.longitude = msg.longitude;
+    vc.name = msg.text;
+    vc.address = msg.extra;
+    [self.navigationController pushViewController:vc animated:YES];
+}
+ 
+#pragma mark --------- sendMsg ---------
+- (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text{
+     
+    if ([text isEqualToString:@"\n"]) { // \n 为点击了发送按钮
+        
+        NSString *text = textView.text;
+        if (text.length > 0) {
+             
+            text = [text stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]]; //去除空格和换行
+            if (text.length == 0) { //空白消息
+                textView.text = @"";
+                [self textViewDidChange:textView]; //重置为初始状态
+                UIAlertController *alertVC = [UIAlertController alertControllerWithTitle:@"不能发送空白消息" message:nil preferredStyle:(UIAlertControllerStyleAlert)];
+                [alertVC addAction:[UIAlertAction actionWithTitle:@"确定" style:(UIAlertActionStyleDefault) handler:nil]];
+                [self presentViewController:alertVC animated:YES completion:nil];
+                return NO;
+            }
+            
+            textView.text = @"";
+            [self textViewDidChange:textView]; //重置为初始状态
+            
+            ChatMsgPacket *msg = [ChatMsgPacket new];
+            
+            msg.receiver_id = self.receiver_id;
+            msg.receiver_name = self.receiver_name;
+            msg.receiver_avatar = self.receiver_avatar;
+            msg.text = text;
+            msg.msg_type = MsgType_Text;
+            
+            [IMClient.sharedClient notifyReceivePacket:msg packetType:PacketType_Chat]; //模拟接收消息,插入数组
+            [IMClient.sharedClient sendMsg:msg];
+        }
+        return NO;
+    }
+    return YES;
+}
+
+#pragma mark -- resendMsg
+-(void)resendMsg:(UIButton *)sender{
+    
+    NSInteger index = sender.tag;
+    ChatMsgPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][index]; //倒叙
+    msg.msg_status = MsgStatus_Sending;
+    [self.tableview reloadData];
+    
+    [IMClient.sharedClient sendMsg:msg];// 消息 重新发送
+}
+
+#pragma mark -- 输入回调,动态设置textfield高度
+- (void)textViewDidChange:(UITextView *)textView{
+    CGSize size = [self.input_field sizeThatFits:self.input_field.frame.size];
+    
+    CGFloat height = size.height ; //inset-top + inset-btm = 8+8 + 1
+    textView.scrollEnabled = NO;
+    
+    if (height > 100){
+        height =  100;
+        textView.scrollEnabled = YES;
+    }
+    [UIView animateWithDuration:0.2 animations:^{
+        self.input_height_constraint.constant = height;
+        [self.view layoutIfNeeded];
+    }];
+}
+ 
+#pragma mark --keyboard notification
+-(void)keyboardWillShow:(NSNotification *)noti{
+    NSDictionary *infoDic = noti.userInfo;
+    CGRect rect = [infoDic[UIKeyboardFrameEndUserInfoKey] CGRectValue];
+    CGFloat height = rect.size.height;
+    
+    double duration = [infoDic[UIKeyboardAnimationDurationUserInfoKey] doubleValue];
+    [UIView animateWithDuration:duration animations:^{
+        self.panel_height_constraint.constant = height;
+        [self.view layoutIfNeeded];
+        [self scrollToBottom];
+    }];
+}
+    
+-(void)keyboardWillHide:(NSNotification *)noti{
+    if (self.hide_btm_panel_container) {
+        NSDictionary *infoDic = noti.userInfo;
+        double duration = [infoDic[UIKeyboardAnimationDurationUserInfoKey] doubleValue];
+        [UIView animateWithDuration:duration animations:^{
+            self.panel_height_constraint.constant = 0;
+            [self.view layoutIfNeeded];
+        }];
+    }
+}
+    
+-(void)hideKeyboard{
+    self.hide_btm_panel_container = YES;
+    [self.view endEditing:YES];
+    if (self.input_field.isFirstResponder == NO) {
+        [UIView animateWithDuration:0.2 animations:^{
+            self.panel_height_constraint.constant = 0;
+            [self.view layoutIfNeeded];
+        }];
+    }
+}
+ 
+#pragma mark -- 语音
+- (IBAction)switch_audio:(id)sender {
+    
+    self.recorderBtn.hidden = !self.recorderBtn.hidden;
+    
+    if (self.recorderBtn.hidden) { //按钮隐藏, 输入状态
+        self.input_field.text = self.inputCache;
+        [self.input_field becomeFirstResponder];
+        [self.audioBtn setImage:[UIImage imageNamed:@"chat_input_audio"] forState:(UIControlStateNormal)];
+    }else{ //语音状态
+        [self hideKeyboard];
+        self.inputCache = self.input_field.text;
+        self.input_field.text = @"";
+        [self.input_field resignFirstResponder];
+        [self.audioBtn setImage:[UIImage imageNamed:@"chat_input_keyboard"] forState:(UIControlStateNormal)];
+    }
+    [self textViewDidChange:self.input_field];
+    [self scrollToBottom];
+}
+
+- (void)audioRecorderStartRecording{ //insert recording cell
+    ChatMsgPacket *msg = [ChatMsgPacket new];
+      
+    msg.receiver_id = self.receiver_id;
+    msg.msg_type = MsgType_AudioRecording;
+     
+    [self.msgArray insertObject:msg atIndex:0];
+    
+    [self.tableview insertRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:self.msgArray.count -1 inSection:0]] withRowAnimation:(UITableViewRowAnimationAutomatic)];
+    
+    self.triggerScrollToBottom = YES;
+    [self.tableview reloadData];
+}
+
+- (void)audioRecorderCancelled { //remove recording cell
+    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"self.msg_type = %d",MsgType_AudioRecording];
+    NSArray *recording =  [self.msgArray filteredArrayUsingPredicate:predicate];
+    
+    [self.msgArray removeObjectsInArray:recording];
+    
+    [self.tableview deleteRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:self.msgArray.count inSection:0]] withRowAnimation:(UITableViewRowAnimationRight)];
+    
+    self.triggerScrollToBottom = YES;
+    [self.tableview reloadData];
+}
+
+- (void)audioRecorderDidFinishRecording:(NSString *)relative_url duration:(NSUInteger)duration {
+    
+    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"self.msg_type = %d",MsgType_AudioRecording];
+    NSArray *recording_cell =  [self.msgArray filteredArrayUsingPredicate:predicate];
+    [self.msgArray removeObjectsInArray:recording_cell];
+     
+    ChatMsgPacket *audio_msg = [ChatMsgPacket new];
+     
+    audio_msg.receiver_id = self.receiver_id;
+    audio_msg.receiver_name = self.receiver_name;
+    audio_msg.receiver_avatar = self.receiver_avatar;
+    
+    audio_msg.msg_type = MsgType_Audio;
+    audio_msg.duration = duration;
+    
+    audio_msg.audio_local_url = relative_url; //发送给对方时,relative_url 为nil,存入本地再设置
+    [IMClient.sharedClient notifyReceivePacket:audio_msg packetType:PacketType_Chat];
+    
+    NSString *disk_url = [self.userRootDir stringByAppendingPathComponent:relative_url];
+    NSData *data = [NSData dataWithContentsOfFile:disk_url];
+    
+    [HttpClient uploadMedia:data file_format:@"caf" success:^(NSString * _Nonnull oss_relative_url) {
+          
+        audio_msg.audio_url = oss_relative_url;
+        [IMClient.sharedClient sendMsg:audio_msg];
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
+}
+
+-(void)select_media:(PHAssetMediaType)media_type{
+    
+    PhotoPickerController *vc = [[PhotoPickerController alloc]init];
+    vc.media_type = media_type;
+    vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
+          
+        for (AssetPhotoModel *photo in photos) {
+            
+            ChatMsgPacket *image_msg = [[ChatMsgPacket alloc]init];
+            
+            image_msg.receiver_id = self.receiver_id;
+            image_msg.receiver_name = self.receiver_name;
+            image_msg.receiver_avatar = self.receiver_avatar;
+             
+            image_msg.image_width = photo.asset.pixelWidth;
+            image_msg.image_height = photo.asset.pixelHeight;
+             
+            if (photo.asset.mediaType == PHAssetMediaTypeVideo) { //uploadMedia video
+                //todo
+                image_msg.msg_type = MsgType_Video;
+                [IMClient.sharedClient sendMsg:image_msg];
+                
+            }else if (photo.asset.mediaType == PHAssetMediaTypeImage) { //uploadMedia video
+                
+                NSData *data = UIImageJPEGRepresentation(photo.bigImage, 0.95);
+                
+                [HttpClient uploadMedia:data file_format:@"jpg" success:^(NSString * _Nonnull oss_relative_url) {
+                    
+                    image_msg.image_url = oss_relative_url;
+                     
+                    image_msg.msg_type = MsgType_Image;
+                    [IMClient.sharedClient sendMsg:image_msg];
+                    
+                    image_msg.image_local_url = photo.URL.absoluteString; //todo
+                    image_msg.duration = photo.asset.duration;
+                    image_msg.image_local_url = photo.asset.localIdentifier;//absoluteString =? localIdentifier, sendMsg发送之后,再设置
+                    
+                    [IMClient.sharedClient notifyReceivePacket:image_msg packetType:(PacketType_Chat)];
+                    
+                    [[SDImageCache sharedImageCache] storeImage:photo.bigImage forKey:photo.asset.localIdentifier completion:nil];
+                } failure:^(NSError * _Nonnull error) {
+                    
+                }];
+            }
+        }
+    };
+    InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+    [self presentViewController:navi animated:YES completion:nil];
+}
+
+#pragma mark -- 图片,视频,位置, 菜单面板
+- (IBAction)show_menu_panel:(id)sender {
+    self.hide_btm_panel_container = NO;
+    
+    if (self.recorderBtn.hidden == NO) { //隐藏按钮, 切换为输入状态
+        self.recorderBtn.hidden = YES;
+        self.input_field.text = self.inputCache;
+        [self.audioBtn setImage:[UIImage imageNamed:@"chat_input_audio"] forState:(UIControlStateNormal)];
+        [self textViewDidChange:self.input_field];
+    }
+    
+    if (self.panel_height_constraint.constant == 240) {
+        [self.input_field becomeFirstResponder];
+    }else{
+        [self.view endEditing:YES]; //constant > 240 -> editing
+        [UIView animateWithDuration:0.2 animations:^{
+            self.panel_height_constraint.constant = 240;
+            [self.view layoutIfNeeded];
+            [self scrollToBottom]; //后执行,此时 constant == 240 or == 0 is invalid
+        }];
+    }
+}
+
+-(ChatMenuPanel *)menu_panel{
+    if (_menu_panel == nil) {
+        _menu_panel = [[ChatMenuPanel alloc]initWithFrame:CGRectMake(0, 0, UIScreen.mainScreen.bounds.size.width, 240)];
+        _menu_panel.delegate = self;
+    }
+    return _menu_panel;
+}
+
+#pragma mark --Netty 回调
+-(void)didReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType{
+    
+    if (packetType == PacketType_Chat) {
+        
+        ChatMsgPacket *msg = (ChatMsgPacket *)packet;
+        
+        NSString *dui_fang_id;
+        BOOL is_from_dui_fang;
+        
+        if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) {
+            dui_fang_id = msg.receiver_id;
+            is_from_dui_fang = NO;
+        }else{
+            dui_fang_id = msg.sender_id;
+            is_from_dui_fang = YES;
+        }
+        
+        if ([self.receiver_id isEqualToString:dui_fang_id]) { //接受的消息 是当前聊天对象, 再做处理
+            
+            if (is_from_dui_fang) {
+                if (msg.msg_type != MsgType_Audio) { //如果是声音,点击之后,才设为已读
+                    ReceiptPacket *receipt = [ReceiptPacket mj_objectWithKeyValues:msg.mj_keyValues];
+                    receipt.msg_status = MsgStatus_Read;
+                    [DBTool updateMsgStatus:receipt]; //更新为已读
+                }
+            }
+            ChatMsgPacket *last_msg = self.msgArray.firstObject;
+            int interval = msg.create_time - last_msg.create_time;
+            
+            if (interval > 60 * 0.5 || last_msg == nil) { //超过 x 分钟 或者 是第一条消息 => 插入时间cell
+                ChatMsgPacket *time_msg = [[ChatMsgPacket alloc]init];
+                time_msg.msg_type = MsgType_Time;
+                time_msg.sender_id = msg.sender_id;
+                time_msg.receiver_id = msg.receiver_id;
+                [self.msgArray insertObject:time_msg atIndex:0];
+            }
+             
+            [self.msgArray insertObject:msg atIndex:0]; //要插入到第一条, 数组是倒叙的
+            self.triggerScrollToBottom = YES;
+            [self.tableview reloadData];
+            if (msg.msg_type == MsgType_Audio) { //音频发送接收 -提示音 - 滴一声
+                [AudioTool.instance audioSentAndReceived];
+            }
+        }
+    }else if (packetType == PacketType_Receipt){
+         
+        ReceiptPacket *msg = (ReceiptPacket *)packet;
+        NSPredicate *predicate = [NSPredicate predicateWithFormat:@"msg_id == %d and sender_id == %@ and receiver_id == %@",msg.msg_id,msg.sender_id,msg.receiver_id];
+        
+        NSArray *array = [self.msgArray filteredArrayUsingPredicate:predicate]; //筛选结果应该为1条
+        for (ChatMsgPacket *item in array) { //设置为 消息已发送成功
+            item.msg_status = msg.msg_status;
+        }
+        if (array.count) {
+            [self.tableview reloadData];
+        }
+    }
+}
+
+-(void)scrollToBottom{
+    if (self.msgArray.count) {
+        [self.tableview scrollToRowAtIndexPath:[NSIndexPath indexPathForRow:(self.msgArray.count - 1) inSection:0] atScrollPosition:(UITableViewScrollPositionBottom) animated:NO];
+    }
+}
+
+//解决原生滑动键盘卡顿问题 onDrag
+-(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
+    
+    if (![scrollView isKindOfClass:[UITextView class]]) {
+        self.hide_btm_panel_container = YES;
+        [self.view endEditing:YES];
+        if (self.input_field.isFirstResponder == NO) {
+            [UIView animateWithDuration:0.2 animations:^{
+                self.panel_height_constraint.constant = 0;
+                [self.view layoutIfNeeded];
+            }];
+        }
+    }
+}
+ 
+- (IBAction)popVC:(id)sender {
+    [[IMClient sharedClient] removeDelegate:self];
+    AudioTool.instance.currentUrl = nil;
+    [self.navigationController popViewControllerAnimated:YES];
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+@end

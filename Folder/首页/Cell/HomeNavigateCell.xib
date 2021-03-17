@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="HomeNavigateCell">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="75"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="375" height="75"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="mgx-Be-WPi">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="55"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="KZP-TU-bcO">
+                            <size key="itemSize" width="50" height="50"/>
+                            <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                            <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                            <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                        </collectionViewFlowLayout>
+                        <connections>
+                            <outlet property="dataSource" destination="gTV-IL-0wX" id="OhE-EX-DB9"/>
+                            <outlet property="delegate" destination="gTV-IL-0wX" id="4sB-mf-14T"/>
+                        </connections>
+                    </collectionView>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sdy-A3-Bqe" userLabel="bg_view">
+                        <rect key="frame" x="169.5" y="61" width="36" height="6"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Sw6-N6-4zW" userLabel="red_view">
+                                <rect key="frame" x="0.0" y="1" width="12" height="4"/>
+                                <color key="backgroundColor" red="0.80000000000000004" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="12" id="Xcs-XV-GZC"/>
+                                    <constraint firstAttribute="height" constant="4" id="dNq-g4-GGE"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="2"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemGray5Color" red="0.8980392157" green="0.8980392157" blue="0.91764705879999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="36" id="Cs6-d9-p5V"/>
+                            <constraint firstItem="Sw6-N6-4zW" firstAttribute="leading" secondItem="sdy-A3-Bqe" secondAttribute="leading" id="OtN-TF-Coj"/>
+                            <constraint firstAttribute="height" constant="6" id="UXI-zk-a45"/>
+                            <constraint firstItem="Sw6-N6-4zW" firstAttribute="centerY" secondItem="sdy-A3-Bqe" secondAttribute="centerY" id="l0C-KV-FOS"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="3"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                </subviews>
+            </view>
+            <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="sdy-A3-Bqe" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="4Sa-pE-1Q8"/>
+                <constraint firstItem="mgx-Be-WPi" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="FB8-YH-p7L"/>
+                <constraint firstAttribute="trailing" secondItem="mgx-Be-WPi" secondAttribute="trailing" id="XKm-ea-LOf"/>
+                <constraint firstItem="mgx-Be-WPi" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="Zhf-vY-N7W"/>
+                <constraint firstAttribute="bottom" secondItem="sdy-A3-Bqe" secondAttribute="bottom" constant="8" id="ixA-U9-lMh"/>
+                <constraint firstAttribute="bottom" secondItem="mgx-Be-WPi" secondAttribute="bottom" constant="20" id="l6b-z6-4il"/>
+            </constraints>
+            <viewLayoutGuide key="safeArea" id="SEy-5g-ep8"/>
+            <size key="customSize" width="237" height="75"/>
+            <connections>
+                <outlet property="collectionview" destination="mgx-Be-WPi" id="qTh-YU-Cee"/>
+            </connections>
+            <point key="canvasLocation" x="147.10144927536234" y="43.191964285714285"/>
+        </collectionViewCell>
+    </objects>
+</document>

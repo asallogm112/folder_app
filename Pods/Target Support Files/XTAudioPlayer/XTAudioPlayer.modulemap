@@ -1,0 +1,6 @@
+framework module XTAudioPlayer {
+  umbrella header "XTAudioPlayer-umbrella.h"
+
+  export *
+  module * { export * }
+}

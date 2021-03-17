@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="SwitchDistrictView">
+            <rect key="frame" x="0.0" y="0.0" width="390" height="512"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZNQ-39-JKp">
+                    <rect key="frame" x="0.0" y="0.0" width="390" height="256"/>
+                    <subviews>
+                        <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="GrM-oF-XWi">
+                            <rect key="frame" x="0.0" y="0.0" width="390" height="256"/>
+                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="aMQ-TX-JFv">
+                                <size key="itemSize" width="128" height="128"/>
+                                <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                            </collectionViewFlowLayout>
+                            <connections>
+                                <outlet property="dataSource" destination="iN0-l3-epB" id="Vu1-ki-9Bu"/>
+                                <outlet property="delegate" destination="iN0-l3-epB" id="gBD-8X-MRD"/>
+                            </connections>
+                        </collectionView>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                    <constraints>
+                        <constraint firstItem="GrM-oF-XWi" firstAttribute="leading" secondItem="ZNQ-39-JKp" secondAttribute="leading" id="6KG-tX-5I3"/>
+                        <constraint firstItem="GrM-oF-XWi" firstAttribute="top" secondItem="ZNQ-39-JKp" secondAttribute="top" id="HPq-br-xqb"/>
+                        <constraint firstAttribute="trailing" secondItem="GrM-oF-XWi" secondAttribute="trailing" id="UaA-7a-FlC"/>
+                        <constraint firstAttribute="bottom" secondItem="GrM-oF-XWi" secondAttribute="bottom" id="hBU-mi-4yt"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="ZNQ-39-JKp" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="9wu-RB-O8x"/>
+                <constraint firstItem="ZNQ-39-JKp" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="XO8-Nl-GcI"/>
+                <constraint firstItem="GrM-oF-XWi" firstAttribute="height" secondItem="iN0-l3-epB" secondAttribute="height" multiplier="1:2" id="jk5-OI-lPC"/>
+                <constraint firstItem="ZNQ-39-JKp" firstAttribute="trailing" secondItem="vUN-kp-3ea" secondAttribute="trailing" id="rNW-Kl-05g"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <connections>
+                <outlet property="collectionview" destination="GrM-oF-XWi" id="mzo-9D-4HD"/>
+                <outlet property="main_view" destination="ZNQ-39-JKp" id="z2X-EN-RBC"/>
+            </connections>
+            <point key="canvasLocation" x="-36.231884057971016" y="-4.0178571428571423"/>
+        </view>
+    </objects>
+</document>

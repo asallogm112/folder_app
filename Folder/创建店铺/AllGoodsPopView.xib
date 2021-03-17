@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="AllGoodsPopView">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lWY-4e-Jf0">
+                    <rect key="frame" x="0.0" y="190" width="414" height="672"/>
+                    <subviews>
+                        <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="wVw-zQ-T5X">
+                            <rect key="frame" x="0.0" y="44" width="414" height="628"/>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                            <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="V5s-q0-Sse">
+                                <size key="itemSize" width="128" height="128"/>
+                                <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                            </collectionViewFlowLayout>
+                            <connections>
+                                <outlet property="dataSource" destination="iN0-l3-epB" id="CEw-Tu-dfd"/>
+                                <outlet property="delegate" destination="iN0-l3-epB" id="6hw-5f-xqz"/>
+                            </connections>
+                        </collectionView>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JO2-O7-aAQ">
+                            <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
+                            <subviews>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TDy-Lu-boi">
+                                    <rect key="frame" x="363" y="0.0" width="51" height="44"/>
+                                    <inset key="contentEdgeInsets" minX="10" minY="0.0" maxX="10" maxY="0.0"/>
+                                    <state key="normal" title="确定">
+                                        <color key="titleColor" systemColor="systemRedColor" red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </state>
+                                    <connections>
+                                        <action selector="confirm:" destination="iN0-l3-epB" eventType="touchUpInside" id="D6I-Ek-cEM"/>
+                                    </connections>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CYp-Wd-nmJ">
+                                    <rect key="frame" x="0.0" y="0.0" width="51" height="44"/>
+                                    <inset key="contentEdgeInsets" minX="10" minY="0.0" maxX="10" maxY="0.0"/>
+                                    <state key="normal" title="取消">
+                                        <color key="titleColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </state>
+                                    <connections>
+                                        <action selector="cancel:" destination="iN0-l3-epB" eventType="touchUpInside" id="Dlv-bl-ZNd"/>
+                                    </connections>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Iy9-7i-2J7">
+                                    <rect key="frame" x="222" y="11" width="126" height="22"/>
+                                    <inset key="contentEdgeInsets" minX="12" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                    <inset key="imageEdgeInsets" minX="-8" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                    <state key="normal" title="未分类商品" image="check_circle_n">
+                                        <color key="titleColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </state>
+                                    <connections>
+                                        <action selector="filter_goods:" destination="iN0-l3-epB" eventType="touchUpInside" id="OPd-Rw-72V"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                            <constraints>
+                                <constraint firstItem="CYp-Wd-nmJ" firstAttribute="leading" secondItem="JO2-O7-aAQ" secondAttribute="leading" id="GxX-vQ-xyL"/>
+                                <constraint firstItem="Iy9-7i-2J7" firstAttribute="centerY" secondItem="JO2-O7-aAQ" secondAttribute="centerY" id="HiZ-g2-fi4"/>
+                                <constraint firstAttribute="height" constant="44" id="J78-wz-Wdd"/>
+                                <constraint firstItem="TDy-Lu-boi" firstAttribute="leading" secondItem="Iy9-7i-2J7" secondAttribute="trailing" constant="15" id="LzY-rC-Mlw"/>
+                                <constraint firstAttribute="bottom" secondItem="TDy-Lu-boi" secondAttribute="bottom" id="Ua5-bQ-Kab"/>
+                                <constraint firstItem="TDy-Lu-boi" firstAttribute="top" secondItem="JO2-O7-aAQ" secondAttribute="top" id="eB8-bV-Hxy"/>
+                                <constraint firstAttribute="trailing" secondItem="TDy-Lu-boi" secondAttribute="trailing" id="fG2-8d-Sn0"/>
+                                <constraint firstAttribute="bottom" secondItem="CYp-Wd-nmJ" secondAttribute="bottom" id="uIz-zS-eXN"/>
+                                <constraint firstItem="CYp-Wd-nmJ" firstAttribute="top" secondItem="JO2-O7-aAQ" secondAttribute="top" id="zI6-iM-DmS"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                    <constraints>
+                        <constraint firstAttribute="trailing" secondItem="JO2-O7-aAQ" secondAttribute="trailing" id="AMO-dG-xUk"/>
+                        <constraint firstItem="JO2-O7-aAQ" firstAttribute="leading" secondItem="lWY-4e-Jf0" secondAttribute="leading" id="ObZ-As-BJi"/>
+                        <constraint firstAttribute="bottom" secondItem="wVw-zQ-T5X" secondAttribute="bottom" id="RKj-Hy-90t"/>
+                        <constraint firstItem="wVw-zQ-T5X" firstAttribute="top" secondItem="JO2-O7-aAQ" secondAttribute="bottom" id="Uke-sZ-sxH"/>
+                        <constraint firstAttribute="trailing" secondItem="wVw-zQ-T5X" secondAttribute="trailing" id="bI3-JE-JeI"/>
+                        <constraint firstItem="JO2-O7-aAQ" firstAttribute="top" secondItem="lWY-4e-Jf0" secondAttribute="top" id="wvy-yu-b8e"/>
+                        <constraint firstItem="wVw-zQ-T5X" firstAttribute="leading" secondItem="lWY-4e-Jf0" secondAttribute="leading" id="zgw-V1-eN5"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="lWY-4e-Jf0" secondAttribute="trailing" id="4Ki-m0-Nl7"/>
+                <constraint firstItem="lWY-4e-Jf0" firstAttribute="height" secondItem="iN0-l3-epB" secondAttribute="height" multiplier="0.75" id="6Pv-hd-Je8"/>
+                <constraint firstItem="lWY-4e-Jf0" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="aXo-aE-Z6m"/>
+                <constraint firstItem="lWY-4e-Jf0" firstAttribute="bottom" secondItem="vUN-kp-3ea" secondAttribute="bottom" id="jQl-cl-HTT"/>
+            </constraints>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <connections>
+                <outlet property="collectionview" destination="wVw-zQ-T5X" id="wmG-4l-VMB"/>
+                <outlet property="main_view" destination="lWY-4e-Jf0" id="60E-St-YC8"/>
+            </connections>
+            <point key="canvasLocation" x="110" y="-3776"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="check_circle_n" width="22" height="22"/>
+    </resources>
+</document>

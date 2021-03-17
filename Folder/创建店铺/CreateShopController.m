@@ -1,0 +1,519 @@
+//
+//  CreateShopController.m
+//  Folder
+//
+//  Created by chen on 2021/1/7.
+//  Copyright © 2021 CJ. All rights reserved.
+//
+
+#import "CreateShopController.h"
+ 
+#import "AvatarTableCell.h"
+#import "KeyValueTableCell.h"
+#import "AlertActionSheet.h"
+#import <Photos/Photos.h>
+#import "PhotoPickerController.h"
+#import "InteractiveNavigationController.h"
+#import <Photos/Photos.h>
+#import "TextFieldController.h"
+#import "EditShopTagController.h"
+#import "Utils.h"
+#import "TextViewController.h"
+#import "HttpClient.h"
+#import "PoiViewController.h"
+#import "ShopViewController.h"
+#import <MJExtension/MJExtension.h>
+#import "ShopCategoryController.h"
+#import "PublishGoodsController.h"
+#import "PublishCycleCell.h"
+#import <SDWebImage.h> 
+
+@interface CreateShopController ()<UITableViewDataSource,UITableViewDelegate,UICollectionViewDelegate,UINavigationControllerDelegate, UIImagePickerControllerDelegate>
+
+@property (weak, nonatomic) IBOutlet UITableView *tableview;
+@property (weak, nonatomic) IBOutlet UIButton *preview_btn;
+@property (weak, nonatomic) IBOutlet UILabel *title_label;
+ 
+@property (nonatomic, strong) NSArray *field_array;
+@property (nonatomic, strong) NSMutableDictionary *shop_dic;
+
+@property (nonatomic, strong) NSMutableArray *to_upload_banner;
+@property (nonatomic, strong) AssetPhotoModel *to_upload_avatar;
+
+@end
+
+@implementation CreateShopController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    [self.tableview registerNib:[UINib nibWithNibName:@"PublishCycleCell" bundle:nil] forCellReuseIdentifier:@"PublishCycleCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"AvatarTableCell" bundle:nil] forCellReuseIdentifier:@"AvatarTableCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"KeyValueTableCell" bundle:nil] forCellReuseIdentifier:@"KeyValueTableCell"];
+    
+    self.field_array = @[
+        @{@"title":@"店铺图",@"field":@"banner_id"},
+        @{@"title":@"头像",@"field":@"brand_url"},
+        @{@"title":@"店名",@"field":@"shop_name"},
+        @{@"title":@"标签",@"field":@"shop_tag"},
+        @{@"title":@"简介",@"field":@"shop_profile"},
+        @{@"title":@"地址",@"field":@"address"},
+        @{@"title":@"电话",@"field":@"phone"},
+        @{@"title":@"品牌",@"field":@"shop_brand"},
+    ];
+    
+    [self fetch_data];
+}
+
+-(void)fetch_data{
+    
+    [HttpClient GET:@"shop/shop_info" parameters:nil success:^(id json) {
+        
+        self.shop_dic = json[@"data"];
+        
+        if (self.shop_dic[@"shop_id"]) {
+            self.title_label.text = @"编辑资料";
+        }else{
+            self.title_label.text = @"创建店铺";
+        }
+        
+        [self.tableview reloadData];
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
+}
+ 
+-(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
+    if (self.shop_dic[@"shop_id"]) {
+        return 12;
+    }
+    return 8;
+}
+
+-(CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
+    return 1;
+}
+
+-(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
+    
+    if (indexPath.row == 0) {
+        
+        PublishCycleCell *cell = [tableView dequeueReusableCellWithIdentifier:@"PublishCycleCell"];
+        
+        cell.title_label.text = @"店铺图片";
+        cell.delegate = self;
+        cell.numberOfItems = 6;
+        cell.collectionview.tag = indexPath.section;
+        cell.dataSource = self.shop_dic[@"banner_list"];
+        
+        return cell;
+    }else if (indexPath.row == 1) {
+        
+        AvatarTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"AvatarTableCell"];
+        
+        cell.title_label.text = @"头像";
+        
+        id model = self.shop_dic[@"avatar_url"];
+        
+        if ([model isKindOfClass:[AssetPhotoModel class]]) {
+            cell.avatar_image.image = ((AssetPhotoModel *)model).bigImage;
+        }else if ([model isKindOfClass:[NSString  class]]){
+            [cell.avatar_image sd_setImageWithURL:[NSURL URLWithString:model]];
+        }
+        
+        return cell;
+    }else if (indexPath.row == 2) {
+        
+        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
+        
+        cell.key_label.text = @"店名";
+        cell.value_label.text = self.shop_dic[@"shop_name"] ? : @"点击设置";
+        
+        return cell;
+    }else if (indexPath.row == 3) {
+         
+        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
+        cell.key_label.text = @"标签";
+        
+        cell.value_label.text = self.shop_dic[@"shop_tag"] ? : @"点击设置";
+        
+        return cell;
+        
+    }else if (indexPath.row == 4) {
+        
+        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
+        
+        NSString *profile = self.shop_dic[@"shop_profile"];
+        cell.key_label.text = @"简介";
+        cell.value_label.text = profile ? : @"点击设置";
+         
+        CGSize size = [profile boundingRectWithSize:CGSizeMake(CGRectGetWidth(self.view.frame), 100) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:16]} context:nil].size;
+         
+        if (size.width > CGRectGetWidth(cell.value_label.frame)) {
+            cell.value_label.textAlignment = NSTextAlignmentLeft;
+        }else{
+            cell.value_label.textAlignment = NSTextAlignmentRight;
+        }
+        
+        return cell;
+    }else if (indexPath.row == 5) {
+        
+        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
+        
+        cell.key_label.text = @"地址";
+        cell.value_label.text = self.shop_dic[@"address"] ? : @"点击设置";
+        
+        return cell;
+    }else if (indexPath.row == 6) {
+        
+        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
+        
+        cell.key_label.text = @"电话";
+        cell.value_label.text = self.shop_dic[@"phone"] ? : @"点击设置";
+        
+        return cell;
+    }else if (indexPath.row == 7) {
+        
+        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
+        
+        cell.key_label.text = @"品牌";
+        cell.value_label.text = self.shop_dic[@"shop_brand"] ? :@"点击设置";
+        
+        return cell;
+    }else if (indexPath.row == 8) {
+        
+        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
+        
+        cell.key_label.text = @"设置公告";
+        cell.value_label.text = self.shop_dic[@"shop_brand"] ? @"已设置" :@"点击设置";
+        
+        return cell;
+    }else if (indexPath.row == 9) {
+        
+        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
+        
+        cell.key_label.text = @"商品分类";
+        cell.value_label.text = @"点击设置";
+        
+        return cell;
+    }else if (indexPath.row == 10) {
+        
+        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
+        
+        cell.key_label.text = @"发布商品";
+        cell.value_label.text = @"点击设置";
+        
+        return cell;
+    }else {
+        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
+        
+        cell.key_label.text = @"店铺搜索码";
+        cell.value_label.text = self.shop_dic[@"search_code"] ? :@"点击设置";
+        
+        return cell;
+    }
+}
+
+-(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
+    
+    [tableView deselectRowAtIndexPath:indexPath animated:NO];
+    
+    if (indexPath.row == 0) { //click事件被内部collectionview 捕获, 不会走这里 (banner)
+         
+    }else if (indexPath.row == 1) { //avatar
+        
+        AlertActionSheet *view = [AlertActionSheet show];
+        [view addAction:@"照片" handler:^{
+            
+            PhotoPickerController *vc = [[PhotoPickerController alloc]init];
+            vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
+                
+                AssetPhotoModel *model = photos.firstObject;
+                self.to_upload_avatar = model;
+                
+                [self.shop_dic addEntriesFromDictionary:@{@"avatar_url":model}];
+                [self.tableview reloadData];
+            };
+            
+            vc.media_type = PHAssetMediaTypeImage;
+            InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+            [self presentViewController:navi animated:YES completion:nil];
+        }];
+        
+        [view addAction:@"相机" handler:^{
+            UIImagePickerController *vc = [[UIImagePickerController alloc]init];
+            vc.delegate = self;
+            vc.videoQuality = UIImagePickerControllerQualityTypeIFrame1280x720;
+            vc.modalPresentationStyle = UIModalPresentationFullScreen;
+            vc.sourceType = UIImagePickerControllerSourceTypeCamera;
+            vc.mediaTypes = @[(NSString *)kUTTypeImage, (NSString *)kUTTypeMovie];
+            [self presentViewController:vc animated:YES completion:nil];
+        }];
+    }else{
+        
+        KeyValueTableCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+        NSString *title = cell.key_label.text;
+          
+        if ([title containsString:@"店名"]){
+            
+            TextFieldController *vc = [[TextFieldController alloc]init];
+            vc.inputted_text = self.shop_dic[@"shop_name"];
+            vc.label_title = @"店铺名称";
+            [self.navigationController pushViewController:vc animated:YES];
+            
+            vc.callback = ^(NSString * _Nonnull text) {
+                
+                if (self.shop_dic[@"shop_id"]) {
+                    NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
+                                               @"shop_name":text};
+                    [self update_shop_info:shop_dic];
+                }
+                [self.shop_dic addEntriesFromDictionary:@{@"shop_name":text}];
+                [self.tableview reloadData];
+            };
+        }else if ([title containsString:@"电话"]){
+            
+            TextFieldController *vc = [[TextFieldController alloc]init];
+            vc.inputted_text = self.shop_dic[@"phone"];
+            vc.label_title = @"联系电话";
+            vc.keyboardType = UIKeyboardTypeNumberPad;
+            [self.navigationController pushViewController:vc animated:YES];
+            
+            vc.callback = ^(NSString * _Nonnull text) {
+                
+                if (self.shop_dic[@"shop_id"]) {
+                    NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
+                                               @"phone":text};
+                    [self update_shop_info:shop_dic];
+                }
+                [self.shop_dic addEntriesFromDictionary:@{@"phone":text}];
+                [self.tableview reloadData];
+            };
+        }else if ([title containsString:@"品牌"]){
+            
+            TextFieldController *vc = [[TextFieldController alloc]init];
+            vc.inputted_text = self.shop_dic[@"shop_brand"];
+            vc.label_title = @"店铺的品牌(可选项)";
+            [self.navigationController pushViewController:vc animated:YES];
+            
+            vc.callback = ^(NSString * _Nonnull text) {
+                
+                if (self.shop_dic[@"shop_id"]) {
+                    NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
+                                               @"shop_brand":text};
+                    [self update_shop_info:shop_dic];
+                }
+                [self.shop_dic addEntriesFromDictionary:@{@"shop_brand":text}];
+                [self.tableview reloadData];
+            };
+        }else if ([title containsString:@"标签"]){
+            
+            EditShopTagController *vc = [[EditShopTagController alloc]init];
+            vc.tag_list = [self.shop_dic[@"shop_tag"] componentsSeparatedByString:@" , "];
+            [self.navigationController pushViewController:vc animated:YES];
+            
+            vc.callback = ^(NSArray * _Nonnull tag_list) {
+                
+                if (self.shop_dic[@"shop_id"]) {
+                    NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
+                                               @"shop_tag":[tag_list componentsJoinedByString:@" , "]};
+                    [self update_shop_info:shop_dic];
+                }
+                self.shop_dic[@"shop_tag"] = [tag_list componentsJoinedByString:@" , "];
+                [self.tableview reloadData];
+            };
+        }else if ([title containsString:@"简介"]){
+            
+            TextViewController *vc = [[TextViewController alloc]init];
+            vc.inputted_text = self.shop_dic[@"shop_profile"];
+            [self.navigationController pushViewController:vc animated:YES];
+            
+            vc.callback = ^(NSString * _Nonnull text) {
+                
+                if (self.shop_dic[@"shop_id"]) {
+                    NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
+                                               @"shop_profile":text};
+                    [self update_shop_info:shop_dic];
+                }
+                self.shop_dic[@"shop_profile"] = text;
+                [self.tableview reloadData];
+            };
+        }else if ([title containsString:@"地址"]){
+            
+            PoiViewController *vc = [[PoiViewController alloc]init];
+            InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+            [self presentViewController:navi animated:YES completion:nil];
+            
+            vc.didSelectPOI = ^(BMKPoiInfo * _Nonnull poi) {
+                
+                if (self.shop_dic[@"shop_id"]) {
+                    NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
+                                               @"province":poi.province,
+                                               @"city":poi.city,
+                                               @"area":poi.area,
+                                               @"address":poi.address,
+                                               @"latitude":@(poi.pt.latitude),
+                                               @"longitude":@(poi.pt.longitude),
+                                               };
+                    [self update_shop_info:shop_dic];
+                }
+                self.shop_dic[@"province"] = poi.province;
+                self.shop_dic[@"city"] = poi.city;
+                self.shop_dic[@"area"] = poi.area;
+                self.shop_dic[@"address"] = poi.address;
+                self.shop_dic[@"latitude"] = @(poi.pt.latitude);
+                self.shop_dic[@"longitude"] = @(poi.pt.longitude);
+                [self.tableview reloadData];
+            };
+        }else if ([title containsString:@"商品分类"]){ //goods category
+            
+            ShopCategoryController *vc = [[ShopCategoryController alloc]init];
+            vc.shop_id = self.shop_dic[@"shop_id"];
+            [self.navigationController pushViewController:vc animated:YES];
+            
+        }else if ([title containsString:@"发布商品"]){ //publish goods
+            
+            PublishGoodsController *vc = [[PublishGoodsController alloc]init];
+            vc.shop_id = self.shop_dic[@"shop_id"];
+            [self.navigationController pushViewController:vc animated:YES];
+            
+        }else if ([title containsString:@"设置公告"]){
+                 
+        }else if ([title containsString:@"搜索码"]){
+            
+        }
+    }
+}
+
+-(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+
+    PhotoPickerController *vc = [[PhotoPickerController alloc]init];
+    vc.media_type = PHAssetMediaTypeImage;
+    InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+    
+    [self presentViewController:navi animated:YES completion:nil];
+    vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
+        
+        
+        if (self.shop_dic[@"shop_id"]) {
+            [self update_shop_banner:photos];
+        }
+        [self.to_upload_banner addObjectsFromArray:photos];
+        
+        NSArray *array = self.shop_dic[@"banner_list"];
+        
+        NSMutableArray *appendArray = [NSMutableArray new];
+        [appendArray addObjectsFromArray:array];
+        [appendArray addObjectsFromArray:photos];
+        self.shop_dic[@"banner_list"] = appendArray;
+        
+        [self.tableview reloadData];
+    };
+}
+
+-(void)update_shop_banner:(NSArray *)photos{
+    
+    [HttpClient uploadImages:photos directory:@"web" image_id:self.shop_dic[@"banner_id"] success:^(NSArray * _Nonnull imageDicArray) {
+        
+        [HttpClient POST:@"shop/upload_images" parameters:@{@"body":imageDicArray} success:^(id  _Nonnull json) {
+            
+            [self fetch_data];
+        } failure:^(NSError * _Nonnull error) {
+            
+        }];
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
+}
+
+-(void)update_shop_info:(NSDictionary *)shop_dic{
+    [HttpClient POST:@"shop/update_shop_info" parameters:shop_dic success:^(id  _Nonnull json) {
+        
+        [self fetch_data];
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
+}
+
+-(IBAction)apply:(id)sender{
+    
+    NSTimeInterval interval = [[NSDate date] timeIntervalSince1970] + arc4random_uniform(100 * 10000);
+    NSString *image_id = [NSString stringWithFormat:@"%f",interval];
+    image_id = [image_id stringByReplacingOccurrencesOfString:@"." withString:@"_"];
+    if (self.shop_dic[@"shop_id"]) {
+        image_id = self.shop_dic[@"banner_id"];
+    }
+    
+    self.shop_dic[@"banner_id"] = image_id;
+    
+    [HttpClient uploadImages:self.to_upload_banner directory:@"web" image_id:image_id success:^(NSArray * _Nonnull imageDicArray) {
+        
+        self.shop_dic[@"banner_list"] = imageDicArray;
+        [self create_shop];
+        
+    } failure:^(NSError * _Nonnull error) {
+        [Toast showWithText:@"图片上传失败" inView:self.view];
+    }];
+    
+    if (self.to_upload_avatar) { //avatar
+        
+        NSArray *avatar_image = @[self.to_upload_avatar];
+        [HttpClient uploadImages:avatar_image directory:@"web" image_id:image_id success:^(NSArray * _Nonnull imageDicArray) {
+            
+            NSDictionary *dic = imageDicArray.firstObject;
+            
+            self.shop_dic[@"avatar_url"] = dic[@"image_large"];
+            [self create_shop];
+            
+        } failure:^(NSError * _Nonnull error) {
+            [Toast showWithText:@"图片上传失败" inView:self.view];
+        }];
+    }
+}
+
+-(void)create_shop{
+    if (self.to_upload_banner && _shop_dic[@"banner_list"] == nil) {
+        return;
+    }
+    if (self.to_upload_avatar && self.shop_dic[@"avatar_url"] == nil) {
+        return;
+    }
+    
+    [HttpClient POST:@"shop/create_shop" parameters:self.shop_dic success:^(id  _Nonnull json) {
+        
+        [self fetch_data];
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
+}
+
+-(IBAction)preview_shop:(id)sender{
+    
+    ShopViewController *vc = [[ShopViewController alloc]init];
+    vc.shop_id = self.shop_dic[@"shop_id"];
+    
+    InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+    [self presentViewController:navi animated:YES completion:nil];
+}
+   
+-(NSMutableDictionary *)shop_dic{
+    if (_shop_dic == nil) {
+        _shop_dic = [NSMutableDictionary new];
+    }
+    return _shop_dic;
+}
+ 
+-(NSMutableArray *)to_upload_banner{
+    if (_to_upload_banner == nil) {
+        _to_upload_banner = [NSMutableArray new];
+    }
+    return _to_upload_banner;
+}
+
+-(IBAction)popVC:(id)sender{
+    [self.navigationController popViewControllerAnimated:YES];
+}
+
+@end

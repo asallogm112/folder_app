@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="EditStickerCell">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="142"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="375" height="142"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="置顶标签(最多2个字)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aye-cC-RJt">
+                        <rect key="frame" x="15" y="15" width="152" height="19.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RsY-Sr-aFi">
+                        <rect key="frame" x="15" y="49.5" width="345" height="40"/>
+                        <subviews>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="置顶标签" textAlignment="natural" minimumFontSize="17" clearButtonMode="always" translatesAutoresizingMaskIntoConstraints="NO" id="Hrr-uV-1BN">
+                                <rect key="frame" x="5" y="0.0" width="335" height="40"/>
+                                <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="bjE-JV-0rm"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                        </subviews>
+                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="Hrr-uV-1BN" secondAttribute="bottom" id="CPd-lW-Z1i"/>
+                            <constraint firstItem="Hrr-uV-1BN" firstAttribute="top" secondItem="RsY-Sr-aFi" secondAttribute="top" id="Gqh-VG-Pp0"/>
+                            <constraint firstAttribute="trailing" secondItem="Hrr-uV-1BN" secondAttribute="trailing" constant="5" id="ibJ-v5-9KL"/>
+                            <constraint firstItem="Hrr-uV-1BN" firstAttribute="leading" secondItem="RsY-Sr-aFi" secondAttribute="leading" constant="5" id="vET-Qe-kV2"/>
+                        </constraints>
+                    </view>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="常用标签" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zDi-sN-8Oi">
+                        <rect key="frame" x="15" y="109.5" width="65.5" height="19.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+            </view>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="aye-cC-RJt" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="15" id="1xy-2c-WKT"/>
+                <constraint firstItem="aye-cC-RJt" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="15" id="77b-fS-lAc"/>
+                <constraint firstAttribute="trailing" secondItem="RsY-Sr-aFi" secondAttribute="trailing" constant="15" id="7TK-xe-SMm"/>
+                <constraint firstItem="RsY-Sr-aFi" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="15" id="7ud-uw-deA"/>
+                <constraint firstItem="RsY-Sr-aFi" firstAttribute="top" secondItem="aye-cC-RJt" secondAttribute="bottom" constant="15" id="PJt-Em-X40"/>
+                <constraint firstItem="zDi-sN-8Oi" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="15" id="WuR-SB-z49"/>
+                <constraint firstItem="zDi-sN-8Oi" firstAttribute="top" secondItem="RsY-Sr-aFi" secondAttribute="bottom" constant="20" id="b51-iV-ycm"/>
+                <constraint firstAttribute="bottom" secondItem="zDi-sN-8Oi" secondAttribute="bottom" priority="250" constant="15" id="z7U-Ga-pnc"/>
+            </constraints>
+            <viewLayoutGuide key="safeArea" id="SEy-5g-ep8"/>
+            <size key="customSize" width="375" height="142"/>
+            <connections>
+                <outlet property="input_field" destination="Hrr-uV-1BN" id="EbI-hs-7CO"/>
+            </connections>
+            <point key="canvasLocation" x="138.40579710144928" y="120.53571428571428"/>
+        </collectionViewCell>
+    </objects>
+</document>

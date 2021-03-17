@@ -1,0 +1,15 @@
+${PODS_ROOT}/Target Support Files/Pods-Folder/Pods-Folder-frameworks.sh
+${BUILT_PRODUCTS_DIR}/AFNetworking/AFNetworking.framework
+${BUILT_PRODUCTS_DIR}/AliyunOSSiOS/AliyunOSSiOS.framework
+${BUILT_PRODUCTS_DIR}/CocoaAsyncSocket/CocoaAsyncSocket.framework
+${BUILT_PRODUCTS_DIR}/FMDB/FMDB.framework
+${BUILT_PRODUCTS_DIR}/GDataXML-HTML/GDataXML_HTML.framework
+${BUILT_PRODUCTS_DIR}/JJVideoManagerKit/JJVideoManagerKit.framework
+${BUILT_PRODUCTS_DIR}/JPVideoPlayer/JPVideoPlayer.framework
+${BUILT_PRODUCTS_DIR}/MJExtension/MJExtension.framework
+${BUILT_PRODUCTS_DIR}/SDWebImage/SDWebImage.framework
+${BUILT_PRODUCTS_DIR}/SDWebImageWebPCoder/SDWebImageWebPCoder.framework
+${BUILT_PRODUCTS_DIR}/SWTableViewCell/SWTableViewCell.framework
+${BUILT_PRODUCTS_DIR}/VIMediaCache/VIMediaCache.framework
+${BUILT_PRODUCTS_DIR}/XTAudioPlayer/XTAudioPlayer.framework
+${BUILT_PRODUCTS_DIR}/libwebp/libwebp.framework

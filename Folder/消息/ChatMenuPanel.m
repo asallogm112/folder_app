@@ -1,0 +1,82 @@
+//
+//  ChatMenuPanel.m
+//  Folder
+//
+//  Created by chen on 2020/6/3.
+//  Copyright © 2020 CJ. All rights reserved.
+//
+
+#import "ChatMenuPanel.h"
+#import "ChatMenuPanelCell.h"
+
+@interface ChatMenuPanel ()<UICollectionViewDataSource,UICollectionViewDelegate>
+
+@property (nonatomic, strong) NSArray *panel_array;
+
+@end
+
+@implementation ChatMenuPanel
+ 
+-(instancetype)initWithFrame:(CGRect)frame{
+    self = [super initWithFrame:frame];
+    if (self) {
+        [self initialize];
+    }
+    return self;
+}
+
+-(instancetype)init{
+    return [self initWithFrame:CGRectZero];
+}
+
+-(void)initialize{
+    
+    self.panel_array = @[@{@"title":@"照片",@"icon":@"chat_panel_photo"},
+                         @{@"title":@"视频",@"icon":@"chat_panel_video"},
+                         @{@"title":@"拍摄",@"icon":@"chat_panel_camera"},
+                         @{@"title":@"位置",@"icon":@"chat_panel_location"},
+                         @{@"title":@"红包",@"icon":@"chat_panel_photo"}
+                         ];
+    
+    UICollectionViewFlowLayout *layout = [[UICollectionViewFlowLayout alloc]init];
+    
+    layout.minimumLineSpacing = 10;
+    layout.minimumInteritemSpacing = 20;
+    layout.sectionInset = UIEdgeInsetsMake(10, 20, 0, 20);
+    CGFloat width = self.frame.size.width;
+    width = (width - 20 * 5)/4;
+    CGFloat height = width + 5 + 16 ;
+    layout.itemSize = CGSizeMake(width, height);
+    
+    UICollectionView *collectionview = [[UICollectionView alloc]initWithFrame:self.bounds collectionViewLayout:layout];
+    [collectionview registerNib:[UINib nibWithNibName:@"ChatMenuPanelCell" bundle:nil] forCellWithReuseIdentifier:@"ChatMenuPanelCell"];
+    collectionview.dataSource = self;
+    collectionview.delegate = self;
+    collectionview.scrollEnabled = NO;
+    collectionview.backgroundColor = [UIColor clearColor];
+    
+    [self addSubview:collectionview];
+}
+
+-(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
+    return self.panel_array.count;
+}
+
+-(__kindof UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
+    ChatMenuPanelCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ChatMenuPanelCell" forIndexPath:indexPath];
+    
+    NSDictionary *dic = self.panel_array[indexPath.row];
+    
+    cell.image_view.image = [UIImage imageNamed:dic[@"icon"]];
+    cell.title_label.text = dic[@"title"];
+    
+    return cell;
+}
+
+-(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+    if (self.delegate && [self.delegate respondsToSelector:@selector(collectionView:didSelectItemAtIndexPath:)]) {
+        [self.delegate collectionView:collectionView didSelectItemAtIndexPath:indexPath];
+    }
+}
+
+@end

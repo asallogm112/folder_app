@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16096" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_5" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="AudioRecorderView">
+            <rect key="frame" x="0.0" y="0.0" width="154" height="189"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <visualEffectView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="12A-KD-DLi">
+                    <rect key="frame" x="0.0" y="0.0" width="154" height="189"/>
+                    <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="Z8C-vY-3pB">
+                        <rect key="frame" x="0.0" y="0.0" width="154" height="189"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    </view>
+                    <blurEffect style="dark"/>
+                </visualEffectView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sjq-ay-rJS">
+                    <rect key="frame" x="9.6666666666666714" y="40" width="135" height="80"/>
+                    <subviews>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="recording_01" translatesAutoresizingMaskIntoConstraints="NO" id="5ye-H5-U6s">
+                            <rect key="frame" x="95" y="10" width="40" height="60"/>
+                        </imageView>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="recording_mic" translatesAutoresizingMaskIntoConstraints="NO" id="3A9-1K-4iL">
+                            <rect key="frame" x="0.0" y="0.0" width="80" height="80"/>
+                        </imageView>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="bottom" secondItem="3A9-1K-4iL" secondAttribute="bottom" id="6Ra-Ec-qPD"/>
+                        <constraint firstAttribute="trailing" secondItem="5ye-H5-U6s" secondAttribute="trailing" id="IoB-NF-UnC"/>
+                        <constraint firstItem="5ye-H5-U6s" firstAttribute="leading" secondItem="3A9-1K-4iL" secondAttribute="trailing" constant="15" id="OHm-tU-F4Y"/>
+                        <constraint firstItem="3A9-1K-4iL" firstAttribute="top" secondItem="sjq-ay-rJS" secondAttribute="top" id="eAX-ja-ASX"/>
+                        <constraint firstItem="3A9-1K-4iL" firstAttribute="leading" secondItem="sjq-ay-rJS" secondAttribute="leading" id="lzG-0p-v3h"/>
+                        <constraint firstItem="5ye-H5-U6s" firstAttribute="centerY" secondItem="sjq-ay-rJS" secondAttribute="centerY" id="oUn-aF-ZPk"/>
+                    </constraints>
+                </view>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="松手 发送" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="m8a-eG-bUG">
+                    <rect key="frame" x="10" y="153" width="134" height="21"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="m8a-eG-bUG" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="Afc-0r-HK3"/>
+                <constraint firstItem="sjq-ay-rJS" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="Llg-hG-9S7"/>
+                <constraint firstItem="12A-KD-DLi" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="MCP-kI-H2J"/>
+                <constraint firstItem="sjq-ay-rJS" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" constant="40" id="OKX-Me-htP"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="12A-KD-DLi" secondAttribute="bottom" id="Oid-ZQ-9Tp"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="m8a-eG-bUG" secondAttribute="bottom" priority="250" constant="15" id="PUK-N8-T80"/>
+                <constraint firstItem="12A-KD-DLi" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="Xgh-fp-IeL"/>
+                <constraint firstAttribute="trailing" secondItem="12A-KD-DLi" secondAttribute="trailing" id="f3t-Ol-9TG"/>
+                <constraint firstItem="m8a-eG-bUG" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="10" id="rib-37-Esh"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <userDefinedRuntimeAttributes>
+                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                    <integer key="value" value="10"/>
+                </userDefinedRuntimeAttribute>
+                <userDefinedRuntimeAttribute type="boolean" keyPath="layer.masksToBounds" value="YES"/>
+            </userDefinedRuntimeAttributes>
+            <connections>
+                <outlet property="decibelImage" destination="5ye-H5-U6s" id="cfa-cN-rYF"/>
+                <outlet property="tipLabel" destination="m8a-eG-bUG" id="zfv-u7-hcu"/>
+                <outlet property="voiceImage" destination="3A9-1K-4iL" id="Yr5-jY-d6l"/>
+            </connections>
+            <point key="canvasLocation" x="59.420289855072468" y="348.54910714285711"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="recording_01" width="40" height="60"/>
+        <image name="recording_mic" width="80" height="80"/>
+    </resources>
+</document>

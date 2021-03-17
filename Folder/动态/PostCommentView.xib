@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="PostCommentView">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zRg-Ja-A0e">
+                    <rect key="frame" x="0.0" y="609" width="375" height="58"/>
+                    <subviews>
+                        <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" bouncesZoom="NO" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="vcw-AG-Nqy">
+                            <rect key="frame" x="10" y="10" width="355" height="38"/>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="38" id="sAg-bd-b5K"/>
+                            </constraints>
+                            <color key="textColor" systemColor="labelColor" cocoaTouchSystemColor="darkTextColor"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences" returnKeyType="send"/>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                    <integer key="value" value="4"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                            <connections>
+                                <outlet property="delegate" destination="iN0-l3-epB" id="0JS-aA-AtD"/>
+                            </connections>
+                        </textView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="输入评论" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="8" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aGH-Bu-HRO">
+                            <rect key="frame" x="18" y="19.5" width="65.5" height="19.5"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" red="0.91764705882352937" green="0.91764705882352937" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="trailing" secondItem="vcw-AG-Nqy" secondAttribute="trailing" constant="10" id="5S5-du-2W5"/>
+                        <constraint firstItem="aGH-Bu-HRO" firstAttribute="leading" secondItem="zRg-Ja-A0e" secondAttribute="leading" constant="18" id="PBB-tH-vWW"/>
+                        <constraint firstItem="vcw-AG-Nqy" firstAttribute="leading" secondItem="zRg-Ja-A0e" secondAttribute="leading" constant="10" id="ZMT-jK-S94"/>
+                        <constraint firstItem="aGH-Bu-HRO" firstAttribute="centerY" secondItem="zRg-Ja-A0e" secondAttribute="centerY" id="aGR-hr-vgG"/>
+                        <constraint firstAttribute="bottom" secondItem="vcw-AG-Nqy" secondAttribute="bottom" constant="10" id="bzt-eW-zqC"/>
+                        <constraint firstItem="vcw-AG-Nqy" firstAttribute="top" secondItem="zRg-Ja-A0e" secondAttribute="top" constant="10" id="gUM-YE-vXJ"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstAttribute="bottom" secondItem="zRg-Ja-A0e" secondAttribute="bottom" id="Vbd-92-R27"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="zRg-Ja-A0e" secondAttribute="trailing" id="VeC-QE-PLm"/>
+                <constraint firstItem="zRg-Ja-A0e" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="igm-AK-RR5"/>
+            </constraints>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <connections>
+                <outlet property="btm_contraint" destination="Vbd-92-R27" id="rNF-fS-UhL"/>
+                <outlet property="height_constraint" destination="sAg-bd-b5K" id="Ggv-aN-7an"/>
+                <outlet property="placeholder_label" destination="aGH-Bu-HRO" id="q4k-HD-2zZ"/>
+                <outlet property="text_view" destination="vcw-AG-Nqy" id="MIL-FM-H2C"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="82"/>
+        </view>
+    </objects>
+</document>

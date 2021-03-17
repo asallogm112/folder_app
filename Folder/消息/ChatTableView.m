@@ -1,0 +1,118 @@
+//
+//  ChatTableView.m
+//  Nearby
+//
+//  Created by chen on 2020/3/5.
+//  Copyright © 2020 CJ. All rights reserved.
+//
+
+#import "ChatTableView.h"
+ 
+typedef NS_ENUM(NSUInteger, ChatTableViewState) {
+    ChatTableStateDisabled,
+    ChatTableStateEnable,
+    ChatTableStateWillRefreshing,
+    ChatTableStateRefreshing,
+};
+
+@interface ChatTableView()
+
+@property (nonatomic, assign) ChatTableViewState state;
+@property (nonatomic, strong) UIActivityIndicatorView *indicator;
+
+@end
+
+@implementation ChatTableView
+  
+
+-(void)setRefreshHandler:(void (^)(void))refreshHandler{
+    _refreshHandler = refreshHandler;
+    [self addObserver:self forKeyPath:@"contentOffset" options:(NSKeyValueObservingOptionNew) context:nil];
+}
+ 
+
+-(void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context{
+    [self contentOffsetDidChange];
+}
+
+-(void)contentOffsetDidChange{
+    
+    if (self.state == ChatTableStateDisabled) {
+        return;
+    }
+    
+    CGFloat offsetY = self.contentOffset.y;
+    CGFloat threshold = 0;;
+    
+    if (self.isDragging) {
+        if (offsetY > threshold) {
+            return;
+        }else{
+            if (self.state == ChatTableStateEnable) {
+                self.state = ChatTableStateWillRefreshing;
+            }
+        }
+    }else{
+        if (self.state == ChatTableStateWillRefreshing) {
+            self.state = ChatTableStateRefreshing;
+        }
+    }
+}
+ 
+
+-(void)setState:(ChatTableViewState)state{
+    if (state == self.state) {
+        return;
+    }
+    _state = state;
+    
+    if (_state == ChatTableStateRefreshing){
+        
+        if (self.refreshHandler) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.4 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                self.state = ChatTableStateEnable;
+                self.refreshHandler();
+            });
+        }
+        
+    }else if (_state == ChatTableStateDisabled){
+        [_indicator stopAnimating];
+        [_indicator removeFromSuperview];
+        [UIView animateWithDuration:0.2 animations:^{
+            [self setContentInset:UIEdgeInsetsMake(0, 0, 0, 0)];
+        }];
+    }
+}
+  
+
+-(void)enableRefreshing{
+    [self insertSubview:self.indicator atIndex:0];
+    [self setContentInset:UIEdgeInsetsMake(44, 0, 0, 0)];
+    self.state = ChatTableStateEnable;
+}
+
+-(void)disableRefreshing{
+    self.state = ChatTableStateDisabled;
+}
+
+-(UIActivityIndicatorView *)indicator{
+    if (_indicator == nil) {
+        CGFloat size = 44;
+        CGFloat width = UIScreen.mainScreen.bounds.size.width;
+        
+        _indicator = [[UIActivityIndicatorView alloc]initWithFrame:CGRectMake((width-size)/2, -size, size, size)];
+        _indicator.hidesWhenStopped=YES;
+        if (@available(iOS 13.0, *)) {
+            _indicator.activityIndicatorViewStyle=UIActivityIndicatorViewStyleMedium;
+        } else {
+            _indicator.activityIndicatorViewStyle=UIActivityIndicatorViewStyleGray;
+        }
+        [_indicator startAnimating];
+    }
+    return _indicator;
+}
+
+-(void)dealloc{
+    [self removeObserver:self forKeyPath:@"contentOffset"];
+}
+@end

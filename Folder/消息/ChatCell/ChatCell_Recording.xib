@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="69" id="Ker-h1-u9X" customClass="ChatCell_Recording">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Ker-h1-u9X" id="cI4-cH-yHu">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_icon" translatesAutoresizingMaskIntoConstraints="NO" id="SNU-cX-GD1">
+                        <rect key="frame" x="264" y="12" width="44" height="44"/>
+                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="44" id="2hj-h1-tWJ"/>
+                            <constraint firstAttribute="width" secondItem="SNU-cX-GD1" secondAttribute="height" id="oY2-nQ-A3w"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="6"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </imageView>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GLa-xP-PMw">
+                        <rect key="frame" x="164" y="12" width="88" height="44"/>
+                        <color key="backgroundColor" red="0.66666666666666663" green="0.9137254901960784" blue="0.47843137254901957" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="88" id="2bL-M6-Ae8"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="5"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                <constraints>
+                    <constraint firstItem="GLa-xP-PMw" firstAttribute="bottom" secondItem="SNU-cX-GD1" secondAttribute="bottom" id="9Fj-X8-tjR"/>
+                    <constraint firstItem="GLa-xP-PMw" firstAttribute="top" secondItem="SNU-cX-GD1" secondAttribute="top" id="Bnm-FG-o52"/>
+                    <constraint firstItem="SNU-cX-GD1" firstAttribute="leading" secondItem="GLa-xP-PMw" secondAttribute="trailing" constant="12" id="HyF-30-bL3"/>
+                    <constraint firstItem="SNU-cX-GD1" firstAttribute="top" secondItem="cI4-cH-yHu" secondAttribute="top" constant="12" id="Iub-mx-mqV"/>
+                    <constraint firstAttribute="trailing" secondItem="SNU-cX-GD1" secondAttribute="trailing" constant="12" id="Wd0-Dc-aEq"/>
+                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="SNU-cX-GD1" secondAttribute="bottom" constant="12" id="dOO-Xd-eMD"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="Iwh-V2-C6d"/>
+            <connections>
+                <outlet property="avatar_image" destination="SNU-cX-GD1" id="4z4-D5-o7W"/>
+                <outlet property="recording_bg" destination="GLa-xP-PMw" id="29H-D9-Vp1"/>
+            </connections>
+            <point key="canvasLocation" x="137.68115942028987" y="106.13839285714285"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="avatar_icon" width="90" height="90"/>
+    </resources>
+</document>

@@ -1,0 +1,267 @@
+//
+//  Utils.m
+//  NettyTest
+//
+//  Created by chen on 2020/1/4.
+//  Copyright © 2020 CJ. All rights reserved.
+//
+
+#import "Utils.h"
+#import <UIKit/UIKit.h>
+#import <CommonCrypto/CommonDigest.h>
+#import <CommonCrypto/CommonCryptor.h>
+#import <MJExtension.h>
+#import "UserEntity.h"
+
+@implementation Utils
+
+//UDID=UUID+timestamp
++(NSString *)getDeviceID{
+    
+    NSString *deviceID;
+    
+    NSMutableDictionary *query = [self getQueryDictionary];
+    [query addEntriesFromDictionary:@{(id)kSecReturnData:(id)kCFBooleanTrue}];
+    
+    CFTypeRef data = NULL;
+    int getStatus = SecItemCopyMatching((CFDictionaryRef)query, &data);
+    
+    if (getStatus == errSecSuccess) {
+        deviceID = [NSKeyedUnarchiver unarchiveObjectWithData:(__bridge NSData *) data];
+    }else{
+        
+        deviceID = [UIDevice currentDevice].identifierForVendor.UUIDString;
+        
+        NSDate *nowDate = [NSDate date];
+        int timestamp = [nowDate timeIntervalSince1970];
+        deviceID = [NSString stringWithFormat:@"%@+%i",deviceID,timestamp];
+        
+        [query removeObjectForKey:(id)kSecReturnData];
+        [query setObject:[NSKeyedArchiver archivedDataWithRootObject:deviceID] forKey:(id)kSecValueData];
+        
+        SecItemAdd((CFDictionaryRef)query, NULL);
+    }
+    return deviceID;
+}
+
++(NSMutableDictionary *)getQueryDictionary{
+    NSMutableDictionary *queryDictionary = [NSMutableDictionary dictionary];
+    [queryDictionary addEntriesFromDictionary:@{(id)kSecClass:(id)kSecClassKey}];
+    [queryDictionary addEntriesFromDictionary:@{(id)kSecAttrApplicationTag:@"UUID+TIMESTAMP"}];
+    [queryDictionary addEntriesFromDictionary:@{(id)kSecAttrAccessible:(id)kSecAttrAccessibleAfterFirstUnlock}];
+    [queryDictionary addEntriesFromDictionary:@{(id)kSecMatchLimitOne:(id)kSecMatchLimit}];
+    return queryDictionary;
+}
+
++(NSString *)encrypt:(NSString *)text{
+    NSData *dataIn = [text dataUsingEncoding:NSUTF8StringEncoding];
+    NSData *dataOut = [self doAES:kCCEncrypt dataIn:dataIn];
+    
+    NSString *encrypted = [dataOut base64EncodedStringWithOptions:(NSDataBase64EncodingEndLineWithCarriageReturn)];
+    
+    return encrypted;
+}
+
++(NSString *)decrypt:(NSString *)text{
+     
+    NSData *dataIn = [[NSData alloc]initWithBase64EncodedString:text options:NSDataBase64DecodingIgnoreUnknownCharacters];
+    
+    NSData *dataOut = [self doAES:kCCDecrypt dataIn:dataIn];
+    NSString *decrypted = [[NSString alloc]initWithData:dataOut encoding:(NSUTF8StringEncoding)];
+    return decrypted;
+}
+
+//todo
++(NSString *)decryptWithRSA:(NSString *)text{
+    return nil;
+}
+
++(NSData *)doAES:(CCOperation)operation dataIn:(NSData *)dataIn{
+    
+    NSString *cipher = @"1234567890123456";
+    
+    char keyPtr[kCCKeySizeAES128 + 1]; //key pointer
+    memset(keyPtr, 0, sizeof(keyPtr));
+    [cipher getCString:keyPtr maxLength:sizeof(keyPtr) encoding:NSUTF8StringEncoding];
+     
+    NSUInteger dataInLength = dataIn.length;
+    size_t dataInSize = dataInLength + kCCBlockSizeAES128;
+    void *dataOut = malloc(dataInSize);
+    
+    size_t dataOutMoved = 0;
+    CCCryptorStatus cryptStatus = CCCrypt(operation,
+                                          kCCAlgorithmAES128,
+                                          kCCOptionPKCS7Padding|kCCOptionECBMode,
+                                          keyPtr,
+                                          kCCBlockSizeAES128,
+                                          NULL,
+                                          dataIn.bytes,
+                                          dataIn.length,
+                                          dataOut,
+                                          dataInSize,
+                                          &dataOutMoved);
+    if (cryptStatus == kCCSuccess) {
+        NSData *resultData = [NSData dataWithBytesNoCopy:dataOut length:dataOutMoved];
+        return resultData;
+    }
+    free(dataOut);
+    return nil;
+}
+
+
++(int)dataToInt:(NSData *)data{
+    
+    int result=0;
+    Byte byte[4];
+    [data getBytes:&byte length:sizeof(int)];
+    
+    result = ((byte[0] & 0xFF)<<24)|((byte[1] & 0xFF)<<16)|((byte[2] & 0xFF)<<8)|((byte[3] & 0xFF));
+    
+    return result;
+}
+ 
+
++(NSData *)intToData:(NSUInteger)length{
+    
+    Byte byte[4] = {};
+    byte[0] =  (Byte) ((length>>24) & 0xFF);
+    byte[1] =  (Byte) ((length>>16) & 0xFF);
+    byte[2] =  (Byte) ((length>>8) & 0xFF);
+    byte[3] =  (Byte) (length & 0xFF);
+    NSData *data = [NSData dataWithBytes:byte length:4];
+    return data;
+}
+
++(NSData *)encodeToData:(AbstractPacket *)packet{
+    NSDictionary *json = [packet mj_keyValues];
+    NSData *data = [NSJSONSerialization dataWithJSONObject:[self removeNullValues:json] options:(NSJSONWritingPrettyPrinted) error:nil];
+    return data;
+}
+
++(NSDictionary *)removeNullValues:(NSDictionary *)JSONObject{
+    if ([JSONObject isKindOfClass:[NSDictionary class]]) {
+        NSMutableDictionary *mutableDictionary = [NSMutableDictionary dictionaryWithDictionary:JSONObject];
+            
+        for (id <NSCopying> key in [(NSDictionary *)JSONObject allKeys]) {
+            id value = (NSDictionary *)JSONObject[key];
+            if (!value || [value isEqual:[NSNull null]]) {
+                [mutableDictionary removeObjectForKey:key];
+            } else if ([value isKindOfClass:[NSArray class]] || [value isKindOfClass:[NSDictionary class]]) {
+                
+            }
+        }
+        return mutableDictionary;
+    }
+    return JSONObject;
+}
+
+
++(NSString *)md5:(NSString *)source{
+     
+    NSData *data = [source dataUsingEncoding:NSUTF8StringEncoding];
+    unsigned char result[CC_MD5_DIGEST_LENGTH];
+    CC_MD5(data.bytes, (CC_LONG)data.length, result);
+    return [NSString stringWithFormat:
+            @"%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x",
+            result[0], result[1], result[2], result[3],
+            result[4], result[5], result[6], result[7],
+            result[8], result[9], result[10], result[11],
+            result[12], result[13], result[14], result[15]
+            ]; 
+}
+
+//aes(timestamp)
++(NSString *)token{
+    int timestamp = [[NSDate date] timeIntervalSince1970];
+    return [Utils encrypt:[NSString stringWithFormat:@"%d",timestamp]];
+}
+
++(UIImage *)drawCloseImage:(CGSize)size{
+     
+    CGFloat scale = [UIScreen mainScreen].scale;
+    UIGraphicsBeginImageContextWithOptions(size, NO, scale);
+    UIBezierPath *path = [UIBezierPath bezierPath];
+    [path moveToPoint:CGPointMake(0, 0)];
+    [path addLineToPoint:CGPointMake(size.width, size.height)];
+    [path closePath];
+    [path moveToPoint:CGPointMake(size.width, 0)];
+    [path addLineToPoint:CGPointMake(0, size.height)];
+    [path closePath];
+    path.lineWidth = 1.5f;
+    path.lineCapStyle = kCGLineCapRound;
+ 
+    CGContextSetStrokeColorWithColor(UIGraphicsGetCurrentContext(), [UIColor blackColor].CGColor);
+    [path stroke];
+    UIImage *image = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+    return image;
+}
+
++(UIImage *)drawBackImage:(CGSize)size{
+     
+    CGFloat scale = [UIScreen mainScreen].scale;
+    UIGraphicsBeginImageContextWithOptions(size, NO, scale);
+    UIBezierPath *path = [UIBezierPath bezierPath];
+    [path moveToPoint:CGPointMake(size.width*0.75, 0)];
+    [path addLineToPoint:CGPointMake(size.width*0.2, size.height/2)];
+    [path moveToPoint:CGPointMake(size.width*0.2, size.height/2)];
+    [path addLineToPoint:CGPointMake(size.width*0.75, size.height)];
+    [path closePath];
+    path.lineWidth = 1.5f;
+    path.lineCapStyle = kCGLineCapRound;
+    path.lineJoinStyle = kCGLineCapRound;
+
+    CGContextSetStrokeColorWithColor(UIGraphicsGetCurrentContext(), [UIColor blackColor].CGColor);
+    [path stroke];
+    UIImage *image = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+    return image;
+}
+
++(UIColor *)hexColor:(NSString *)hexColor{
+    hexColor = [[hexColor stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] uppercaseString];
+
+    if (hexColor.length<6) {
+        return [UIColor blackColor];
+    }
+    
+    NSString *cString;
+    if ([hexColor hasPrefix:@"#"]) {
+        cString = [hexColor substringFromIndex:1];
+    }else if ([hexColor hasPrefix:@"0x"]){
+        cString = [hexColor substringFromIndex:2];
+    }else if ([hexColor hasPrefix:@"0X"]){
+        cString = [hexColor substringFromIndex:2];
+    }
+    if (cString.length<6) {
+        return [UIColor blackColor];
+    }
+    
+    NSRange range;
+    range.location = 0;
+    range.length = 2;
+    //R、G、B
+    NSString *rString = [cString substringWithRange:range];
+    range.location = 2;
+    NSString *gString = [cString substringWithRange:range];
+    range.location = 4;
+    NSString *bString = [cString substringWithRange:range];
+
+    unsigned int r, g, b;
+    [[NSScanner scannerWithString:rString] scanHexInt:&r];
+    [[NSScanner scannerWithString:gString] scanHexInt:&g];
+    [[NSScanner scannerWithString:bString] scanHexInt:&b];
+    
+    return [UIColor colorWithRed:(r / 255.0f) green:(g / 255.0f) blue:(b / 255.0f) alpha:1.0f];
+}
+
++(NSString *)userCacheDirectory{
+    NSString *directory= NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject;
+    
+//    directory = [directory stringByAppendingPathComponent:[Utils md5:UserEntity.sharedUser.user_id]];
+    if ([[NSFileManager defaultManager] fileExistsAtPath:directory] == NO) {
+        [[NSFileManager defaultManager] createDirectoryAtPath:directory withIntermediateDirectories:YES attributes:nil error:nil];
+    }
+    return directory;
+}
+@end

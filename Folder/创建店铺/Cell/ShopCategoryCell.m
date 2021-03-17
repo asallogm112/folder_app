@@ -1,0 +1,94 @@
+//
+//  ShopCategoryCell.m
+//  Folder
+//
+//  Created by chen on 2021/1/12.
+//  Copyright © 2021 CJ. All rights reserved.
+//
+
+#import "ShopCategoryCell.h"
+#import "ShopCategoryTextCell.h"
+#import "ShopCategoryImageCell.h"
+#import "AlignLeftFlowLayout.h"
+
+@interface ShopCategoryCell ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
+
+@property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
+@property (nonatomic, assign) NSInteger selectIndex;
+
+@end
+
+@implementation ShopCategoryCell
+
+- (void)awakeFromNib {
+    [super awakeFromNib];
+    
+    [self.collectionview registerNib:[UINib nibWithNibName:@"ShopCategoryImageCell" bundle:nil] forCellWithReuseIdentifier:@"ShopCategoryImageCell"];
+    [self.collectionview registerNib:[UINib nibWithNibName:@"ShopCategoryTextCell" bundle:nil] forCellWithReuseIdentifier:@"ShopCategoryTextCell"];
+    [self.collectionview registerNib:[UINib nibWithNibName:@"ImageCollectionCell" bundle:nil] forCellWithReuseIdentifier:@"ImageCollectionCell"];
+        
+    AlignLeftFlowLayout *layout = [[AlignLeftFlowLayout alloc]init];
+    layout.minimumLineSpacing = 10;
+    layout.minimumInteritemSpacing = 10;
+    layout.sectionInset = UIEdgeInsetsZero;
+    layout.scrollDirection = UICollectionViewScrollDirectionHorizontal;
+    self.collectionview.collectionViewLayout = layout;
+}
+
+-(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
+    return self.dataSource.count;
+}
+
+-(CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath{
+    
+    NSDictionary *dic = self.dataSource[indexPath.row];
+    NSString *text = dic[@"name"];
+    CGSize size = [text sizeWithAttributes:@{NSFontAttributeName : [UIFont systemFontOfSize:15]}];
+    return CGSizeMake(ceilf(size.width) + 10 * 2 , ceilf(size.height) + 10 * 2);
+}
+
+-(UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
+      
+    NSDictionary *dic = self.dataSource[indexPath.row];
+    ShopCategoryTextCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ShopCategoryTextCell" forIndexPath:indexPath];
+    
+    cell.title_label.text = dic[@"name"];
+    
+    if (indexPath.row == self.selectIndex) {
+        
+        cell.layer.borderWidth = 0;
+        cell.title_label.font = [UIFont boldSystemFontOfSize:15];
+        cell.contentView.backgroundColor = [UIColor colorWithRed:255/255.0 green:126/255.0 blue:33/255.0 alpha:1];
+    }else{
+        
+        cell.layer.borderWidth = 1;
+        cell.title_label.font = [UIFont systemFontOfSize:15];
+        cell.contentView.backgroundColor = [UIColor clearColor];
+    }
+    
+    return cell;
+}
+
+-(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+    self.selectIndex = indexPath.row;
+    [collectionView reloadData];
+    
+    if (self.delegate && [self.delegate respondsToSelector:@selector(collectionView:didSelectItemAtIndexPath:)]) {
+        [self.delegate collectionView:collectionView didSelectItemAtIndexPath:[NSIndexPath indexPathForRow:indexPath.row inSection:3]];
+    }
+}
+
+- (IBAction)pull_updown:(UIButton *)sender {
+    
+    AlignLeftFlowLayout *layout = (id)self.collectionview.collectionViewLayout;
+    
+    if (layout.scrollDirection == UICollectionViewScrollDirectionHorizontal) {
+        layout.scrollDirection = UICollectionViewScrollDirectionVertical;
+        [sender setImage:[UIImage imageNamed:@"droplet_up_11"] forState:(UIControlStateNormal)];
+    }else{
+        layout.scrollDirection = UICollectionViewScrollDirectionHorizontal;
+        [sender setImage:[UIImage imageNamed:@"droplet_down_11"] forState:(UIControlStateNormal)];
+    }
+}
+
+@end
