@@ -61,8 +61,7 @@
     }else{
 
         NSURLSessionDataTask *task = [self.session dataTaskWithRequest:self.request];
-        [task resume];
-        NSLog(@"   ---   :   %@ ---   ",@"222");
+        [task resume]; 
     }
 }
 

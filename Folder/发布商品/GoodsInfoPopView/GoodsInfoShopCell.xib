@@ -26,8 +26,8 @@
                         </constraints>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bCp-mW-c3U">
-                        <rect key="frame" x="79" y="13" width="152" height="18"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <rect key="frame" x="79" y="14" width="152" height="18"/>
+                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
                         <color key="textColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="calibratedRGB"/>
                         <nil key="highlightedColor"/>
                     </label>
@@ -35,8 +35,8 @@
                         <rect key="frame" x="300" y="28" width="12" height="24"/>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Fdx-QX-EIT">
-                        <rect key="frame" x="79" y="49" width="152" height="17"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <rect key="frame" x="79" y="48" width="152" height="17"/>
+                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
                         <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <nil key="highlightedColor"/>
                     </label>
@@ -57,11 +57,11 @@
                 </subviews>
                 <constraints>
                     <constraint firstItem="oYA-2R-l7d" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="12" id="1TU-6b-EXh"/>
-                    <constraint firstItem="bCp-mW-c3U" firstAttribute="top" secondItem="oYA-2R-l7d" secondAttribute="top" constant="1" id="4wV-Ra-exe"/>
+                    <constraint firstItem="bCp-mW-c3U" firstAttribute="top" secondItem="oYA-2R-l7d" secondAttribute="top" constant="2" id="4wV-Ra-exe"/>
                     <constraint firstItem="oYA-2R-l7d" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="7lv-M2-ctr"/>
                     <constraint firstItem="e2b-w2-1mG" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="8AK-34-ZfI"/>
                     <constraint firstItem="HCl-PR-Qht" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="J3p-NG-LKQ"/>
-                    <constraint firstItem="Fdx-QX-EIT" firstAttribute="bottom" secondItem="oYA-2R-l7d" secondAttribute="bottom" constant="-1" id="Lom-UE-K6m"/>
+                    <constraint firstItem="Fdx-QX-EIT" firstAttribute="bottom" secondItem="oYA-2R-l7d" secondAttribute="bottom" constant="-2" id="Lom-UE-K6m"/>
                     <constraint firstItem="e2b-w2-1mG" firstAttribute="leading" secondItem="Fdx-QX-EIT" secondAttribute="trailing" constant="4" id="PgN-Q7-9oh"/>
                     <constraint firstAttribute="bottom" secondItem="oYA-2R-l7d" secondAttribute="bottom" priority="250" constant="12" id="QOe-La-RbT"/>
                     <constraint firstItem="e2b-w2-1mG" firstAttribute="leading" secondItem="bCp-mW-c3U" secondAttribute="trailing" constant="4" id="Vdf-xH-ef2"/>

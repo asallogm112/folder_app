@@ -62,9 +62,11 @@
     [params addEntriesFromDictionary:@{@"page_size":@"20"}];
     
     [HttpClient GET:@"moment/moment_list" parameters:params success:^(id json) {
-        self.json_data = json[@"data"]; //allkeys 无规则 ,所以本地初始化 todo
+        
+        self.json_data = json[@"data"]; //allkeys 无规则 ,所以本地排序 todo
         self.data_array = json[@"data"];
         [self.tableview reloadData];
+        
     } failure:^(NSError * _Nonnull error) {
         
     }];

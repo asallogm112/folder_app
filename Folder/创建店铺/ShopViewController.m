@@ -173,8 +173,8 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
          
         NSArray *lines = [NoticeBoardTextCell getEachLineText:text width:screen_width - 25 * 2];
         
-        if (lines.count > 5 && self.renderMode == LabelRenderModeHalf) {
-            NSString *subText = lines[5];
+        if (lines.count > 4 && self.renderMode == LabelRenderModeHalf) {
+            NSString *subText = lines[3];
             NSRange range = [text rangeOfString:subText];
             subText = [text substringToIndex:range.location];
             text = [subText stringByAppendingString:@"..查看更多"];
@@ -196,9 +196,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
                 NSString *text = dic[@"name"];
                 CGSize size = [text sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:15]}];
                 
-                size = CGSizeMake(screen_width, ceilf(size.height) + 10 * 2 + 10 * 2);
-                NSLog(@"   ---   :   %@ ---   ",@"");
-                return size;
+                return CGSizeMake(screen_width, ceilf(size.height) + 10 * 2 + 10 * 2);
             }
             return CGSizeMake(screen_width, 18 + 10 * 2 + 10 * 2); // +2 : no clear
         }else{
@@ -225,9 +223,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
                 }
             }
             
-            CGSize size = CGSizeMake(screen_width, height * lines + (lines - 1) * 10 + 10 * 2);
-            NSLog(@"   ---   :   %@ ---   ",@"");
-            return size;
+            return CGSizeMake(screen_width, height * lines + (lines - 1) * 10 + 10 * 2);
         }
     }else{
         
@@ -270,7 +266,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         if (self.renderMode == LabelRenderModeFull) {
             cell.text_label.numberOfLines = 0;
         }else{
-            cell.text_label.numberOfLines = 6;
+            cell.text_label.numberOfLines = 4;
         }
         cell.text_label.text = self.shop_dic[@"notice_text"];
         

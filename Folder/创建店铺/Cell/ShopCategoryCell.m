@@ -15,6 +15,8 @@
 
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 @property (nonatomic, assign) NSInteger selectIndex;
+@property (nonatomic, assign) CGPoint offset;
+@property (nonatomic, assign) BOOL needScrollToOffset;
 
 @end
 
@@ -69,6 +71,14 @@
     return cell;
 }
 
+-(void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath{
+    
+    if (self.needScrollToOffset) {
+        self.needScrollToOffset = NO;
+        [self.collectionview setContentOffset:_offset];
+    }
+}
+
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     self.selectIndex = indexPath.row;
     [collectionView reloadData];
@@ -83,9 +93,11 @@
     AlignLeftFlowLayout *layout = (id)self.collectionview.collectionViewLayout;
     
     if (layout.scrollDirection == UICollectionViewScrollDirectionHorizontal) {
+        _offset = self.collectionview.contentOffset;
         layout.scrollDirection = UICollectionViewScrollDirectionVertical;
         [sender setImage:[UIImage imageNamed:@"droplet_up_11"] forState:(UIControlStateNormal)];
     }else{
+        self.needScrollToOffset = YES;
         layout.scrollDirection = UICollectionViewScrollDirectionHorizontal;
         [sender setImage:[UIImage imageNamed:@"droplet_down_11"] forState:(UIControlStateNormal)];
     }

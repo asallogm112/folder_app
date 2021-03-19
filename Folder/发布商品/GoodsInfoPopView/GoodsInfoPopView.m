@@ -60,6 +60,8 @@
     
     if (section == 2) {
         return 8;
+    }else if (section == 3){
+        return 3;
     }
     return 1;
 }
@@ -94,9 +96,20 @@
         
     }else if (indexPath.section == 3){
         
-        AskQuestionCell *cell = [tableView dequeueReusableCellWithIdentifier:@"AskQuestionCell"];
+        if (indexPath.row == 0) {
+            GoodsInfoBarCell *cell = [tableView dequeueReusableCellWithIdentifier:@"GoodsInfoBarCell"];
+             
+            cell.text_label.text = @"问大家(11)";
+            return cell;
+        }else{
+            AskQuestionCell *cell = [tableView dequeueReusableCellWithIdentifier:@"AskQuestionCell"];
+            
+            cell.question_label.text = @"的记录卡解放路口金额为家乐福焦恩俊";
+            cell.answer_label.text = @"的记录卡解放路口金额为家乐福焦恩俊家里看风景第三方交付该附件";
+
+            return cell;
+        }
         
-        return cell;
     }else if (indexPath.section == 4){
          
         GoodsInfoShopCell *cell = [tableView dequeueReusableCellWithIdentifier:@"GoodsInfoShopCell"];
@@ -114,6 +127,9 @@
 }
 
 -(BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)otherGestureRecognizer{
+    if ([otherGestureRecognizer.view isKindOfClass:[UICollectionView class]]) {
+        return NO;
+    }
     return YES;
 }
 
@@ -155,16 +171,14 @@
         CGRect frame = self.frame;
         
         if (fabs(translation.y) > 100 || fabs(velocity.y) > 1000) {
-            
-            NSLog(@"   ---   :   %@ ---  %.0f --- ",@"112",velocity.y);
+             
             frame.origin.y = 600;
             
             [UIView animateWithDuration:0.25 animations:^{
                 self.frame = frame;
             }];
         }else{
-                        
-            NSLog(@"   ---   :   %@ ---   ",@"222");
+                         
             frame.origin.y = _originPoint.y;
             
             [UIView animateWithDuration:0.25 animations:^{
