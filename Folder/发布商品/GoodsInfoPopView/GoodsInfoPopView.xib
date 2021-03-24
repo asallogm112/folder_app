@@ -70,6 +70,7 @@
             </userDefinedRuntimeAttributes>
             <connections>
                 <outlet property="tableview" destination="YTM-VT-GEw" id="OCu-7h-FPv"/>
+                <outlet property="top_separator" destination="5rR-uq-LgU" id="FYb-cc-E92"/>
             </connections>
             <point key="canvasLocation" x="-101" y="32"/>
         </view>

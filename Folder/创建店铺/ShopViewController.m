@@ -40,8 +40,10 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 
 @property (nonatomic, strong) NSDictionary *shop_dic;
 
-@property (nonatomic, assign) LabelRenderMode renderMode;
+@property (nonatomic, assign) LabelRenderMode labelDisplay;
 @property (nonatomic, assign) UICollectionViewScrollDirection scrollDirection;
+
+@property (nonatomic, strong) NSArray *eachLineTextArray;
 @end
 
 @implementation ShopViewController
@@ -80,6 +82,9 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         UIColor *theme_color = [Utils hexColor:self.shop_dic[@"theme_color"]];
         self.view.backgroundColor = theme_color;
         self.navi_view.backgroundColor = theme_color;
+        
+        NSString *text = self.shop_dic[@"notice_text"];
+        self.eachLineTextArray = [NoticeBoardTextCell getEachLineText:text width:UIScreen.mainScreen.bounds.size.width - 25 * 2];
         
     } failure:^(NSError * _Nonnull error) {
         
@@ -171,13 +176,13 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
             return CGSizeZero;
         }
          
-        NSArray *lines = [NoticeBoardTextCell getEachLineText:text width:screen_width - 25 * 2];
+        NSArray *lines = self.eachLineTextArray;
         
-        if (lines.count > 4 && self.renderMode == LabelRenderModeHalf) {
-            NSString *subText = lines[3];
-            NSRange range = [text rangeOfString:subText];
-            subText = [text substringToIndex:range.location];
-            text = [subText stringByAppendingString:@"..查看更多"];
+        if (lines.count > 4 && self.labelDisplay == LabelRenderModeHalf) {
+            
+            NSString *line_3 = lines[3];
+            NSRange range = [text rangeOfString:line_3];
+            text = [text substringToIndex:range.location];
         }
         
         CGSize size = [text boundingRectWithSize:CGSizeMake(screen_width - 25 * 2, MAXFLOAT) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:16]} context:nil].size;
@@ -217,7 +222,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
                 
                 height = ceilf(size.height) + 10 * 2;
                 
-                if (ceilf(width) + (index - 1) * 8 > 375 - 20 - 34) { //left-padding : 20, right : 34
+                if (ceilf(width) + (index - 1) * 10 > 375 - 20 - 34) { //left-padding : 20, right : 34
                     lines ++;
                     width = 0;
                 }
@@ -263,13 +268,42 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
         NoticeBoardTextCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"NoticeBoardTextCell" forIndexPath:indexPath];
         
-        if (self.renderMode == LabelRenderModeFull) {
-            cell.text_label.numberOfLines = 0;
-        }else{
-            cell.text_label.numberOfLines = 4;
-        }
-        cell.text_label.text = self.shop_dic[@"notice_text"];
+        NSArray *lines = self.eachLineTextArray;
         
+        NSString *notice_text = self.shop_dic[@"notice_text"];
+        
+        if (lines.count > 4) {
+            if (self.labelDisplay == LabelRenderModeFull) {
+                
+                cell.text_label.numberOfLines = 0;
+                cell.text_label.text = notice_text;
+                
+            }else{
+                cell.text_label.numberOfLines = 4;
+                
+                NSString *line_3 = lines[3];
+                
+                NSRange range = [notice_text rangeOfString:line_3];
+                notice_text = [notice_text substringToIndex:range.location + range.length];
+                
+                NSRange replcement = NSMakeRange(notice_text.length - 4, 4);
+                
+                if (line_3.length > 10) {
+                    notice_text = [notice_text stringByReplacingCharactersInRange:replcement withString:@"..全部"];
+                }else{
+                    [notice_text stringByAppendingString:@"..全部"];
+                }
+                NSMutableAttributedString *attributedText = [[NSMutableAttributedString alloc]initWithString:notice_text];
+                
+                [attributedText addAttributes:@{NSForegroundColorAttributeName:[UIColor lightGrayColor]} range:replcement];
+                
+                cell.text_label.attributedText = attributedText;
+            }
+        }else{
+            cell.text_label.numberOfLines = 0;
+            cell.text_label.text = notice_text;
+        }
+         
         return cell;
         
     }else if(section == 3){ // category 分类
@@ -306,10 +340,10 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
          
     }else if(indexPath.section == 2){ //notice text
         
-        if (self.renderMode == LabelRenderModeHalf) {
-            self.renderMode = LabelRenderModeFull;
+        if (self.labelDisplay == LabelRenderModeHalf) {
+            self.labelDisplay = LabelRenderModeFull;
         }else{
-            self.renderMode = LabelRenderModeHalf;
+            self.labelDisplay = LabelRenderModeHalf;
         }
         [self.collectionview reloadData];
         

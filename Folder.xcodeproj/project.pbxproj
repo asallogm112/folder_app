@@ -243,6 +243,8 @@
 		74D5C86D244559B70008ADDF /* ShopCategoryImageCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74D5C86B244559B70008ADDF /* ShopCategoryImageCell.xib */; };
 		74D5C87624459F910008ADDF /* ShopCategoryTextCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74D5C87424459F910008ADDF /* ShopCategoryTextCell.m */; };
 		74D5C87724459F910008ADDF /* ShopCategoryTextCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74D5C87524459F910008ADDF /* ShopCategoryTextCell.xib */; };
+		74D948722609D4CC00222941 /* GoodsCommentCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74D948702609D4CC00222941 /* GoodsCommentCell.m */; };
+		74D948732609D4CC00222941 /* GoodsCommentCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74D948712609D4CC00222941 /* GoodsCommentCell.xib */; };
 		74DCA5F725DE463D00F99071 /* VideoDetailController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74DCA5F525DE463D00F99071 /* VideoDetailController.m */; };
 		74DCA5F825DE463D00F99071 /* VideoDetailController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74DCA5F625DE463D00F99071 /* VideoDetailController.xib */; };
 		74DFE6B825ADA9AA003A1040 /* ShopCategoryCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74DFE6B625ADA9AA003A1040 /* ShopCategoryCell.m */; };
@@ -650,6 +652,9 @@
 		74D5C87324459F910008ADDF /* ShopCategoryTextCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShopCategoryTextCell.h; sourceTree = "<group>"; };
 		74D5C87424459F910008ADDF /* ShopCategoryTextCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShopCategoryTextCell.m; sourceTree = "<group>"; };
 		74D5C87524459F910008ADDF /* ShopCategoryTextCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ShopCategoryTextCell.xib; sourceTree = "<group>"; };
+		74D9486F2609D4CC00222941 /* GoodsCommentCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GoodsCommentCell.h; sourceTree = "<group>"; };
+		74D948702609D4CC00222941 /* GoodsCommentCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GoodsCommentCell.m; sourceTree = "<group>"; };
+		74D948712609D4CC00222941 /* GoodsCommentCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GoodsCommentCell.xib; sourceTree = "<group>"; };
 		74DCA5F425DE463D00F99071 /* VideoDetailController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VideoDetailController.h; sourceTree = "<group>"; };
 		74DCA5F525DE463D00F99071 /* VideoDetailController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VideoDetailController.m; sourceTree = "<group>"; };
 		74DCA5F625DE463D00F99071 /* VideoDetailController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = VideoDetailController.xib; sourceTree = "<group>"; };
@@ -1177,6 +1182,9 @@
 				74958C3025FF3BDD00A2207F /* LabelListTableCell.h */,
 				74958C3125FF3BDD00A2207F /* LabelListTableCell.m */,
 				74958C3225FF3BDD00A2207F /* LabelListTableCell.xib */,
+				74D9486F2609D4CC00222941 /* GoodsCommentCell.h */,
+				74D948702609D4CC00222941 /* GoodsCommentCell.m */,
+				74D948712609D4CC00222941 /* GoodsCommentCell.xib */,
 			);
 			path = GoodsInfoPopView;
 			sourceTree = "<group>";
@@ -1490,6 +1498,7 @@
 				74AF622725A6DF6900BACE0F /* AvatarTableCell.xib in Resources */,
 				743D01E12431AF67007A0248 /* MomentImageCell.xib in Resources */,
 				74EE650D25F1F8A6008C188B /* GoodsInfoHeaderCell.xib in Resources */,
+				74D948732609D4CC00222941 /* GoodsCommentCell.xib in Resources */,
 				74902266246D473A00908612 /* CommentListView.xib in Resources */,
 				744B6062245EE59F00F60B24 /* TextFieldArrayController.xib in Resources */,
 				743D021D2431AF74007A0248 /* ChatViewController.xib in Resources */,
@@ -1523,116 +1532,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-
-	7B9DAAAED6D07B2FDFAAC43A /* Build Assets Catalog */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Build Assets Catalog";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.
-
-\"${PROJECT_FILE_PATH}/xcuserdata/.xcassets/xcassets.folder\" false";			
-		};
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
 		7B98B17D8DAA80559D5085E3 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1649,6 +1548,24 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Folder/Pods-Folder-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		7B9DAAAED6D07B2FDFAAC43A /* Build Assets Catalog */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Assets Catalog";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.\n\n\"${PROJECT_FILE_PATH}/xcuserdata/.xcassets/xcassets.folder\" false";
 		};
 		9505A264C18550E58FB1DE99 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1796,6 +1713,7 @@
 				7415A93125F7277D00D58E3B /* GoodsInfoTagsCell.m in Sources */,
 				743D021E2431AF74007A0248 /* AudioRecorderView.m in Sources */,
 				74F1A5E124875420009B6FF4 /* ChatMenuPanel.m in Sources */,
+				74D948722609D4CC00222941 /* GoodsCommentCell.m in Sources */,
 				74AD54072480AA49001A77A9 /* YouChatCell_Image.m in Sources */,
 				743D028B2431C086007A0248 /* ShopNameCell.m in Sources */,
 				743D01DF2431AF67007A0248 /* MomentTableView.m in Sources */,
@@ -2042,44 +1960,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-		
-			/* Begin PBXBuildRule section */
-
-
-			
-	
-
-
-			
-	
-
-
-			
-	
-
-
-			
-	
-
-
-			
-	
-
-
-			
-	
-
-
-			
-	
-			
-
-			
-	
-			/* End PBXBuildRule section */
-		
-		
 	};
 	rootObject = 743D01752431A8C0007A0248 /* Project object */;
 }

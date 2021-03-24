@@ -15,6 +15,7 @@
 
 @interface ImagesDetailController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
+@property (weak, nonatomic) IBOutlet UIVisualEffectView *blur_view;
 
 @property (nonatomic, strong) NSDictionary *goods_dic;
 
@@ -41,17 +42,24 @@
     
     _pop_view = [[UINib nibWithNibName:@"GoodsInfoPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     
-    _pop_view.frame = CGRectMake(0, 64, UIScreen.mainScreen.bounds.size.width, 667-64);
-    
-    
     [self fetch_data];
 }
 
--(void)viewDidAppear:(BOOL)animated{
-    [super viewDidAppear:animated];
+-(void)viewSafeAreaInsetsDidChange{
+    [super viewSafeAreaInsetsDidChange];
+    
+    UIEdgeInsets safeAreaInsets = self.view.safeAreaInsets;
+    
+    CGFloat y = safeAreaInsets.top + 44;
+    
+    CGSize screen_size = UIScreen.mainScreen.bounds.size;
+    _pop_view.frame = CGRectMake(0, y, screen_size.width, screen_size.height - y);
+    
+    [_pop_view safeAreaInsetsDidChange:safeAreaInsets];
     
     [self.view addSubview:_pop_view];
-
+    
+    [_pop_view addObserver:self forKeyPath:@"frame" options:(NSKeyValueObservingOptionNew) context:nil];
 }
 
 -(void)fetch_data{
@@ -94,11 +102,27 @@
     preview_view.index = indexPath.row;
 }
 
+-(void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context{
+    if ([@"frame" isEqualToString:keyPath]) {
+        CGRect frame = [change[NSKeyValueChangeNewKey] CGRectValue];
+        
+        CGFloat y = frame.origin.y;
+        
+        if (y <= 100 + 64) {
+            
+            CGFloat ratio = (y - 64) / 100;
+            ratio = 1 - ratio;
+            self.blur_view.hidden = NO;
+            self.blur_view.alpha = ratio;
+        }else{
+            self.blur_view.hidden = YES;
+        }
+    }
+}
+
 -(GoodsInfoPopView *)pop_view{
     if (_pop_view == nil) {
         _pop_view = [[UINib nibWithNibName:@"GoodsInfoPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
-        
-        _pop_view.frame = CGRectMake(0, 110, UIScreen.mainScreen.bounds.size.width, 222);
     }
     return _pop_view;
 }

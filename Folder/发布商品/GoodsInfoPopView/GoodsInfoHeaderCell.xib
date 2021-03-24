@@ -18,7 +18,7 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="飞利浦（PHILIPS）空气炸锅 第三代家用无油智能多功能4.3L电炸锅数字显示双层海星底盘7倍速热HD9741/11" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TSE-gs-b81">
-                        <rect key="frame" x="15" y="47" width="290" height="91"/>
+                        <rect key="frame" x="15" y="45" width="290" height="91"/>
                         <fontDescription key="fontDescription" type="boldSystem" pointSize="19"/>
                         <color key="textColor" red="0.066666666666666666" green="0.066666666666666666" blue="0.066666666666666666" alpha="0.84705882352941175" colorSpace="calibratedRGB"/>
                         <nil key="highlightedColor"/>
@@ -43,8 +43,8 @@
                     <constraint firstAttribute="trailing" secondItem="Pwf-OZ-LJx" secondAttribute="trailing" id="TxD-J6-Yzo"/>
                     <constraint firstAttribute="bottom" secondItem="Pwf-OZ-LJx" secondAttribute="bottom" id="UnW-Xf-mq0"/>
                     <constraint firstItem="Pwf-OZ-LJx" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="YJ5-L3-eOJ"/>
-                    <constraint firstItem="TSE-gs-b81" firstAttribute="top" secondItem="xzB-qG-QUN" secondAttribute="bottom" constant="12" id="YRO-AN-0zB"/>
-                    <constraint firstItem="Pwf-OZ-LJx" firstAttribute="top" secondItem="TSE-gs-b81" secondAttribute="bottom" priority="250" constant="12" id="lgj-eT-1ib"/>
+                    <constraint firstItem="TSE-gs-b81" firstAttribute="top" secondItem="xzB-qG-QUN" secondAttribute="bottom" constant="10" id="YRO-AN-0zB"/>
+                    <constraint firstItem="Pwf-OZ-LJx" firstAttribute="top" secondItem="TSE-gs-b81" secondAttribute="bottom" priority="250" constant="10" id="lgj-eT-1ib"/>
                     <constraint firstAttribute="trailing" secondItem="TSE-gs-b81" secondAttribute="trailing" constant="15" id="rzG-uP-ERm"/>
                 </constraints>
             </tableViewCellContentView>

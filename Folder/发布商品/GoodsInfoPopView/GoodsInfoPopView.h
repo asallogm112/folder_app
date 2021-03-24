@@ -12,6 +12,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface GoodsInfoPopView : UIView
 
+-(void)safeAreaInsetsDidChange:(UIEdgeInsets)safeAreaInsets;
+
 @end
 
 NS_ASSUME_NONNULL_END

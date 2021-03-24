@@ -10,6 +10,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ImagesDetailController">
             <connections>
+                <outlet property="blur_view" destination="2Ca-m2-IKC" id="qbq-Wb-gMe"/>
                 <outlet property="collectionview" destination="ngM-Ri-wlV" id="SjI-B7-Phi"/>
                 <outlet property="view" destination="nww-Oh-mOW" id="nWb-R7-60v"/>
             </connections>
@@ -19,9 +20,16 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dak-Uy-lrt" userLabel="right_btn">
+                    <rect key="frame" x="370" y="44" width="44" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="44" id="Bs4-1S-MCG"/>
+                        <constraint firstAttribute="width" constant="44" id="hyc-Lq-eAV"/>
+                    </constraints>
+                </button>
                 <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="ngM-Ri-wlV">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="862"/>
-                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="backgroundColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="calibratedRGB"/>
                     <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="Vet-yW-o8V">
                         <size key="itemSize" width="50" height="50"/>
                         <size key="headerReferenceSize" width="0.0" height="0.0"/>
@@ -33,7 +41,15 @@
                         <outlet property="delegate" destination="-1" id="bBq-cn-kB0"/>
                     </connections>
                 </collectionView>
-                <button opaque="NO" alpha="0.84999999999999998" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0uP-yC-EeW">
+                <visualEffectView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2Ca-m2-IKC">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
+                    <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="N6u-xu-xwN">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    </view>
+                    <blurEffect style="dark"/>
+                </visualEffectView>
+                <button opaque="NO" alpha="0.84999999999999998" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0uP-yC-EeW" userLabel="back_btn">
                     <rect key="frame" x="10" y="50" width="32" height="32"/>
                     <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
@@ -54,10 +70,16 @@
             <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
             <constraints>
                 <constraint firstItem="kIw-lm-Rye" firstAttribute="trailing" secondItem="ngM-Ri-wlV" secondAttribute="trailing" id="BQI-LM-O9N"/>
+                <constraint firstItem="Dak-Uy-lrt" firstAttribute="top" secondItem="kIw-lm-Rye" secondAttribute="top" id="Bcj-5A-cI7"/>
                 <constraint firstItem="0uP-yC-EeW" firstAttribute="leading" secondItem="kIw-lm-Rye" secondAttribute="leading" constant="10" id="IZd-Es-EML"/>
+                <constraint firstItem="2Ca-m2-IKC" firstAttribute="leading" secondItem="kIw-lm-Rye" secondAttribute="leading" id="MN7-ru-Jh5"/>
+                <constraint firstItem="0uP-yC-EeW" firstAttribute="centerY" secondItem="Dak-Uy-lrt" secondAttribute="centerY" id="bKT-mp-6z6"/>
+                <constraint firstItem="2Ca-m2-IKC" firstAttribute="top" secondItem="nww-Oh-mOW" secondAttribute="top" id="ltq-ak-BDg"/>
                 <constraint firstItem="ngM-Ri-wlV" firstAttribute="top" secondItem="nww-Oh-mOW" secondAttribute="top" id="nWh-H5-weG"/>
+                <constraint firstItem="2Ca-m2-IKC" firstAttribute="trailing" secondItem="kIw-lm-Rye" secondAttribute="trailing" id="oxX-hJ-9bH"/>
                 <constraint firstItem="ngM-Ri-wlV" firstAttribute="leading" secondItem="kIw-lm-Rye" secondAttribute="leading" id="p8I-0Q-kyO"/>
-                <constraint firstItem="0uP-yC-EeW" firstAttribute="top" secondItem="kIw-lm-Rye" secondAttribute="top" constant="6" id="sQ9-VN-7S0"/>
+                <constraint firstItem="kIw-lm-Rye" firstAttribute="trailing" secondItem="Dak-Uy-lrt" secondAttribute="trailing" id="sBV-wt-sse"/>
+                <constraint firstItem="2Ca-m2-IKC" firstAttribute="bottom" secondItem="Dak-Uy-lrt" secondAttribute="bottom" id="tkX-CO-e8y"/>
                 <constraint firstItem="kIw-lm-Rye" firstAttribute="bottom" secondItem="ngM-Ri-wlV" secondAttribute="bottom" id="yyK-BX-nbX"/>
             </constraints>
             <viewLayoutGuide key="safeArea" id="kIw-lm-Rye"/>

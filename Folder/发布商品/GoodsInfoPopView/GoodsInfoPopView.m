@@ -14,13 +14,17 @@
 #import "GoodsInfoBarCell.h"
 #import "KeyValueTableCell.h"
 #import "LabelListTableCell.h"
+#import "GoodsCommentCell.h"
 
 @interface GoodsInfoPopView ()<UITableViewDataSource,UITableViewDelegate,UIGestureRecognizerDelegate>
 {
-    CGPoint _originPoint; 
+    CGPoint _topPoint;
+    CGPoint _bottomPoint;
+    CGPoint _invisiblePoint;
 }
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
-
+@property (weak, nonatomic) IBOutlet UIView *top_separator;
+@property (nonatomic, assign) BOOL scrollViewDragging;
 @end
 
 @implementation GoodsInfoPopView
@@ -41,19 +45,23 @@
     [self.tableview registerNib:[UINib nibWithNibName:@"GoodsInfoBarCell" bundle:nil] forCellReuseIdentifier:@"GoodsInfoBarCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"KeyValueTableCell" bundle:nil] forCellReuseIdentifier:@"KeyValueTableCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"LabelListTableCell" bundle:nil] forCellReuseIdentifier:@"LabelListTableCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"GoodsCommentCell" bundle:nil] forCellReuseIdentifier:@"GoodsCommentCell"];
     
 }
 
--(void)setFrame:(CGRect)frame{
-    [super setFrame:frame];
-    
-    if (CGPointEqualToPoint(_originPoint, CGPointZero)) {
-        _originPoint = self.frame.origin;
-    }
+-(void)safeAreaInsetsDidChange:(UIEdgeInsets)safeAreaInsets{
+    _topPoint = CGPointMake(0, safeAreaInsets.top + 44);
+}
+
+-(void)layoutSubviews{
+    [super layoutSubviews];
+    CGFloat y = self.top_separator.frame.origin.y;
+    y = UIScreen.mainScreen.bounds.size.height - y;
+    _bottomPoint = CGPointMake(0, y);
 }
 
 -(NSInteger)numberOfSectionsInTableView:(UITableView *)tableView{
-    return 5;
+    return 6;
 }
 
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
@@ -61,6 +69,8 @@
     if (section == 2) {
         return 8;
     }else if (section == 3){
+        return 4;
+    }else if (section == 4){
         return 3;
     }
     return 1;
@@ -85,6 +95,7 @@
         if (indexPath.row == 0) {
             GoodsInfoBarCell *cell = [tableView dequeueReusableCellWithIdentifier:@"GoodsInfoBarCell"];
              
+            cell.text_label.text = @"购买须知";
             return cell;
         }else{
             LabelListTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"LabelListTableCell"];
@@ -99,7 +110,24 @@
         if (indexPath.row == 0) {
             GoodsInfoBarCell *cell = [tableView dequeueReusableCellWithIdentifier:@"GoodsInfoBarCell"];
              
+            cell.text_label.text = @"用户评价(21)";
+            cell.arrow_image.hidden = NO;
+            return cell;
+        }else{
+            GoodsCommentCell *cell = [tableView dequeueReusableCellWithIdentifier:@"GoodsCommentCell"];
+             
+
+            return cell;
+        }
+        
+    }else if (indexPath.section == 4){
+        
+        if (indexPath.row == 0) {
+            GoodsInfoBarCell *cell = [tableView dequeueReusableCellWithIdentifier:@"GoodsInfoBarCell"];
+             
             cell.text_label.text = @"问大家(11)";
+            cell.arrow_image.hidden = NO;
+            
             return cell;
         }else{
             AskQuestionCell *cell = [tableView dequeueReusableCellWithIdentifier:@"AskQuestionCell"];
@@ -110,7 +138,7 @@
             return cell;
         }
         
-    }else if (indexPath.section == 4){
+    }else if (indexPath.section == 5){
          
         GoodsInfoShopCell *cell = [tableView dequeueReusableCellWithIdentifier:@"GoodsInfoShopCell"];
         
@@ -126,6 +154,14 @@
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
+-(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
+    self.scrollViewDragging = YES;
+}
+
+-(void)scrollViewDidEndDragging:(UIScrollView *)scrollView willDecelerate:(BOOL)decelerate{
+    self.scrollViewDragging = NO;
+}
+
 -(BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)otherGestureRecognizer{
     if ([otherGestureRecognizer.view isKindOfClass:[UICollectionView class]]) {
         return NO;
@@ -135,7 +171,7 @@
 
 -(void)handlePan:(UIPanGestureRecognizer *)gesture{
     
-    if (self.tableview.contentOffset.y > 0) {
+    if (self.tableview.contentOffset.y > 0 && self.scrollViewDragging) {
         [gesture setTranslation:CGPointZero inView:self];
         return;
     }
@@ -150,8 +186,8 @@
         
         CGFloat y = frame.origin.y + translation.y;
         
-        if (y < _originPoint.y) {
-            y = _originPoint.y;
+        if (y < _topPoint.y) {
+            y = _topPoint.y;
         }
         
         frame.origin.y = y;
@@ -164,22 +200,20 @@
          
         self.tableview.scrollEnabled = YES;
         
-        CGPoint translation = [gesture translationInView:self];
-        
         CGPoint velocity = [gesture velocityInView:self];
         
         CGRect frame = self.frame;
         
-        if (fabs(translation.y) > 100 || fabs(velocity.y) > 1000) {
+        if (frame.origin.y - _topPoint.y > 200 || velocity.y > 1000) {
              
-            frame.origin.y = 600;
+            frame.origin = _bottomPoint;
             
             [UIView animateWithDuration:0.25 animations:^{
                 self.frame = frame;
             }];
         }else{
                          
-            frame.origin.y = _originPoint.y;
+            frame.origin = _topPoint;
             
             [UIView animateWithDuration:0.25 animations:^{
                 self.frame = frame;

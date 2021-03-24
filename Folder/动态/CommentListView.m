@@ -20,7 +20,8 @@
 
 @property (weak, nonatomic) IBOutlet UIView *main_view;
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
-@property (nonatomic, assign) CGPoint startOrigin;
+@property (nonatomic, assign) CGPoint beginPoint;
+@property (nonatomic, assign) BOOL scrollViewDragging;
 
 @property (weak, nonatomic) IBOutlet UIButton *close_btn;
 @property (nonatomic, strong) NSMutableArray *data_array;
@@ -177,40 +178,53 @@
     }];
 }
     
-#pragma mark -- delegate
+-(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
+    self.scrollViewDragging = YES;
+}
 
+-(void)scrollViewDidEndDragging:(UIScrollView *)scrollView willDecelerate:(BOOL)decelerate{
+    self.scrollViewDragging = NO;
+}
+
+#pragma mark -- delegate
 -(void)handlePan:(UIPanGestureRecognizer *)gesture{
     
-    if (self.tableview.contentOffset.y > 0) {
+    if (self.tableview.contentOffset.y > 0 && self.scrollViewDragging) {
+        [gesture setTranslation:CGPointZero inView:self];
         return;
     }
     if (gesture.state == UIGestureRecognizerStateBegan) {
-          
-        self.startOrigin = self.main_view.frame.origin;
         
-    }else if (gesture.state == UIGestureRecognizerStateChanged) { 
-
+        self.beginPoint = self.main_view.frame.origin;
+        
+    }else if (gesture.state == UIGestureRecognizerStateChanged) {
         self.tableview.scrollEnabled = NO;
         
         CGPoint translation = [gesture translationInView:self];
-        if (translation.y < 0) {
-            return;
-        }
+        
         CGRect frame = self.main_view.frame;
-         
-        frame.origin.y = self.startOrigin.y + translation.y;
+        
+        CGFloat y = frame.origin.y + translation.y;
+        
+        if (y < self.beginPoint.y) {
+            y = self.beginPoint.y;
+        }
+        
+        frame.origin.y = y;
+        
         self.main_view.frame = frame;
-        
-    }else{
-        
-        NSLog(@"   ---   :   %@ ---   ",@"33");
+         
+        [gesture setTranslation:CGPointZero inView:self];
 
+    }else{
+         
         self.tableview.scrollEnabled = YES;
-        CGPoint translation = [gesture translationInView:self];
         
         CGPoint velocity = [gesture velocityInView:self];
         
-        if (velocity.y > 1000 || translation.y > 120) {
+        CGRect frame = self.main_view.frame;
+        
+        if (velocity.y > 1000 || frame.origin.y - self.beginPoint.y > 200) {
             [self gestureSuccess];
         }else{
             [self gestureFail];
@@ -284,7 +298,8 @@
 
 -(void)gestureSuccess{
     CGRect frame = self.main_view.frame;
-    frame.origin.y = self.main_view.frame.size.height + self.startOrigin.y;
+    frame.origin.y = self.main_view.frame.size.height + self.beginPoint.y;
+    
     [UIView animateWithDuration:0.15 animations:^{
         self.main_view.frame = frame;
         self.backgroundColor = [UIColor clearColor];
@@ -295,7 +310,8 @@
 
 -(void)gestureFail{
     CGRect frame = self.main_view.frame;
-    frame.origin.y = self.startOrigin.y;
+    frame.origin.y = self.beginPoint.y;
+    
     [UIView animateWithDuration:0.2 animations:^{
         self.main_view.frame = frame;
     }];

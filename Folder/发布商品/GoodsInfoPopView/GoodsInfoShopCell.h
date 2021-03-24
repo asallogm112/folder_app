@@ -18,7 +18,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (weak, nonatomic) IBOutlet UILabel *sub_label;
 
-@property (weak, nonatomic) IBOutlet UIButton *focus_btn;
 @end
 
 NS_ASSUME_NONNULL_END
