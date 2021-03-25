@@ -53,7 +53,7 @@
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *input_height_constraint;
 
 @property (nonatomic, strong) NSMutableArray *msgArray;
-@property (nonatomic, assign) BOOL triggerScrollToBottom;
+@property (nonatomic, assign) BOOL triggerScrollToBottom; //消息 置底部
 
 @property (nonatomic, strong) NSString *inputCache; //输入缓存 -切换语音,返回之前输入内容
 @property (nonatomic, strong) NSString *userRootDir;
@@ -162,12 +162,14 @@
     }else if (msg.msg_type == MsgType_Text){ //计算文本消息高度 -动态
         
         return [MeChatCell_Text calculateHeight:msg];
+        
     }else if (msg.msg_type == MsgType_Audio){ //语音默认68 高度
         
         return 68;
     }else if (msg.msg_type == MsgType_Image){ //图片高度 -动态计算
         
         return [MeChatCell_Image calculate_height:msg] + 12 + 12; //pad-top + pad-btm = 12 + 12
+        
     }else if (msg.msg_type == MsgType_Video){ //视频高度
         
     }else if (msg.msg_type == MsgType_Location){ //location高度
@@ -220,8 +222,6 @@
         }else if(msg.msg_type == MsgType_Image){ // 我 - 图片
             MeChatCell_Image *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Image"];
             
-            [cell.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_local_url]];
-            
             [cell fill_view:msg];
             
             cell.failedBtn.tag = indexPath.row;
@@ -259,6 +259,7 @@
             
             [cell fill_view:msg];
             return cell;
+            
         }else if (msg.msg_type == MsgType_Location){
             YouChatCell_Location *cell = [tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Location"];
             

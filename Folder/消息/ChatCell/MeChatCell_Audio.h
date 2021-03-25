@@ -14,9 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MeChatCell_Audio : UITableViewCell
 
-@property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
 @property (weak, nonatomic) IBOutlet UIButton *failedBtn;
-@property (nonatomic, strong) NSURL *absolute_url;
  
 -(void)fill_view:(ChatMsgPacket *)msg;
 

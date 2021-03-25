@@ -8,13 +8,19 @@
 
 #import "MeChatCell_Image.h"
 #import "ImagePreview.h"
+#import <SDWebImage.h>
 
 @interface MeChatCell_Image ()
 
+@property (nonatomic, strong) ChatMsgPacket *chat_msg;
+@property (weak, nonatomic) IBOutlet UILabel *msg_status_label;
+
+@property (weak, nonatomic) IBOutlet UIImageView *image_view;
+@property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
+
+@property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator;
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *width_constraint;
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *height_constraint;
-@property (nonatomic, strong) ChatMsgPacket *chat_msg;
-
 @end
 
 @implementation MeChatCell_Image
@@ -42,6 +48,8 @@
     
     _chat_msg = msg;
     
+    [self.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_local_url]];
+    
     float image_width = msg.image_width;
     float image_height = msg.image_height;
     float ratio =  image_width/image_height;
@@ -56,15 +64,26 @@
         self.width_constraint.constant = max_value * ratio;
     }
     
+    self.failedBtn.hidden = YES;
     self.indicator.hidden = YES;
     [self.indicator stopAnimating];
-    self.failedBtn.hidden = YES;
     
     if (msg.msg_status == MsgStatus_Sending) {
         self.indicator.hidden = NO;
         [self.indicator startAnimating];
-    }else if (msg.msg_status == MsgStatus_Failed){
+        self.msg_status_label.hidden = YES;
+    }else if (msg.msg_status == MsgStatus_Failed) {
         self.failedBtn.hidden = NO;
+        self.msg_status_label.hidden = YES;
+    }else if (msg.msg_status == MsgStatus_Sent){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已发送";
+    }else if (msg.msg_status == MsgStatus_Received){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已送达";
+    }else if (msg.msg_status == MsgStatus_Read){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已读";
     }
 }
 

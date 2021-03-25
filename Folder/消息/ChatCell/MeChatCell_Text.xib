@@ -62,10 +62,17 @@
                         <color key="tintColor" red="0.83137254900000002" green="0.14901960780000001" blue="0.1215686275" alpha="1" colorSpace="calibratedRGB"/>
                         <state key="normal" image="msg_send_failed"/>
                     </button>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="已发送" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dxX-Tc-RSM">
+                        <rect key="frame" x="145" y="43.5" width="34" height="13.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="11"/>
+                        <color key="textColor" red="0.37254901959999998" green="0.78039215689999997" blue="0.59607843140000005" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <nil key="highlightedColor"/>
+                    </label>
                 </subviews>
                 <color key="backgroundColor" red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                 <constraints>
                     <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="3VP-wI-c9o" secondAttribute="bottom" constant="12" id="084-Ls-aJI"/>
+                    <constraint firstItem="fGc-mq-7vY" firstAttribute="leading" secondItem="dxX-Tc-RSM" secondAttribute="trailing" constant="5" id="SC7-rS-wFD"/>
                     <constraint firstAttribute="trailing" secondItem="3VP-wI-c9o" secondAttribute="trailing" constant="12" id="SzI-uE-bt3"/>
                     <constraint firstItem="3VP-wI-c9o" firstAttribute="top" secondItem="NyM-sH-VPA" secondAttribute="top" constant="12" id="ZTW-xq-Nak"/>
                     <constraint firstItem="fGc-mq-7vY" firstAttribute="top" secondItem="NyM-sH-VPA" secondAttribute="top" constant="12" id="i8C-Rd-dcP"/>
@@ -76,6 +83,7 @@
                     <constraint firstAttribute="bottom" secondItem="fGc-mq-7vY" secondAttribute="bottom" constant="12" id="wB0-9Z-Ws0"/>
                     <constraint firstItem="SYD-PY-Q1o" firstAttribute="centerY" secondItem="fGc-mq-7vY" secondAttribute="centerY" id="xnR-Xc-CJF"/>
                     <constraint firstItem="fGc-mq-7vY" firstAttribute="leading" secondItem="SYD-PY-Q1o" secondAttribute="trailing" constant="8" id="xzD-iz-nAA"/>
+                    <constraint firstItem="dxX-Tc-RSM" firstAttribute="bottom" secondItem="fGc-mq-7vY" secondAttribute="bottom" id="zsc-wL-SlP"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="MCt-uP-jD4"/>
@@ -84,6 +92,7 @@
                 <outlet property="failedBtn" destination="SYD-PY-Q1o" id="Mew-WM-Wfj"/>
                 <outlet property="indicator" destination="y1M-lG-6fY" id="lwc-qI-1he"/>
                 <outlet property="msgLabel" destination="cOw-WZ-WHL" id="YOf-8C-PYG"/>
+                <outlet property="msg_status_label" destination="dxX-Tc-RSM" id="rtL-e1-8ds"/>
             </connections>
             <point key="canvasLocation" x="137.68115942028987" y="106.13839285714285"/>
         </tableViewCell>

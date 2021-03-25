@@ -50,14 +50,22 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="已发送" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6XA-QB-5wo">
+                        <rect key="frame" x="169" y="42.5" width="34" height="13.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="11"/>
+                        <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <nil key="highlightedColor"/>
+                    </label>
                 </subviews>
                 <color key="backgroundColor" red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                 <constraints>
                     <constraint firstItem="lZn-9w-wut" firstAttribute="centerY" secondItem="d3Z-hP-5LP" secondAttribute="centerY" id="0aq-le-f2t"/>
                     <constraint firstItem="d3Z-hP-5LP" firstAttribute="leading" secondItem="lZn-9w-wut" secondAttribute="trailing" constant="12" id="8iW-i7-WEd"/>
                     <constraint firstAttribute="trailing" secondItem="FNU-0z-5gX" secondAttribute="trailing" constant="12" id="IVR-wr-Sx0"/>
+                    <constraint firstItem="6XA-QB-5wo" firstAttribute="bottom" secondItem="d3Z-hP-5LP" secondAttribute="bottom" id="JNF-Xl-qAQ"/>
                     <constraint firstItem="0oE-BU-1zy" firstAttribute="centerY" secondItem="d3Z-hP-5LP" secondAttribute="centerY" id="KGx-Ho-YpU"/>
                     <constraint firstItem="FNU-0z-5gX" firstAttribute="leading" secondItem="d3Z-hP-5LP" secondAttribute="trailing" constant="12" id="iO8-mE-QxD"/>
+                    <constraint firstItem="d3Z-hP-5LP" firstAttribute="leading" secondItem="6XA-QB-5wo" secondAttribute="trailing" constant="5" id="jp4-cE-VlM"/>
                     <constraint firstItem="FNU-0z-5gX" firstAttribute="top" secondItem="OSg-GL-Fbs" secondAttribute="top" constant="12" id="m0g-Zz-0ui"/>
                     <constraint firstItem="d3Z-hP-5LP" firstAttribute="leading" secondItem="0oE-BU-1zy" secondAttribute="trailing" constant="12" id="mdJ-3p-mbF"/>
                     <constraint firstItem="d3Z-hP-5LP" firstAttribute="top" secondItem="FNU-0z-5gX" secondAttribute="top" id="nYq-FM-Fyc"/>
@@ -71,6 +79,7 @@
                 <outlet property="height_constraint" destination="VH9-Rd-Hr5" id="OBh-6K-B1B"/>
                 <outlet property="image_view" destination="d3Z-hP-5LP" id="muQ-5K-eW8"/>
                 <outlet property="indicator" destination="0oE-BU-1zy" id="m5s-NC-VbK"/>
+                <outlet property="msg_status_label" destination="6XA-QB-5wo" id="9m3-0Z-hMe"/>
                 <outlet property="width_constraint" destination="9Zb-rI-c3B" id="aip-Sq-20Q"/>
             </connections>
             <point key="canvasLocation" x="137.68115942028987" y="106.13839285714285"/>

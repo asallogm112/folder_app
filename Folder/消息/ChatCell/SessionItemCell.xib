@@ -41,8 +41,8 @@
                         <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <nil key="highlightedColor"/>
                     </label>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dxD-2v-msj" userLabel="seperator">
-                        <rect key="frame" x="71" y="68.5" width="249" height="0.5"/>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dxD-2v-msj" userLabel="line_view">
+                        <rect key="frame" x="15" y="68.5" width="305" height="0.5"/>
                         <color key="backgroundColor" red="0.91764705882352937" green="0.91764705882352937" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="0.5" id="MWw-zX-pM3"/>
@@ -76,8 +76,8 @@
                     <constraint firstAttribute="trailing" secondItem="FFE-xU-w2K" secondAttribute="trailing" constant="8" id="04I-bP-t8f"/>
                     <constraint firstAttribute="bottom" secondItem="dxD-2v-msj" secondAttribute="bottom" id="0eM-L4-XmN"/>
                     <constraint firstItem="he9-vQ-lbQ" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="1eC-QK-2kj"/>
+                    <constraint firstItem="dxD-2v-msj" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="5Cs-s4-SDb"/>
                     <constraint firstAttribute="trailing" secondItem="dxD-2v-msj" secondAttribute="trailing" id="60m-Fc-v4W"/>
-                    <constraint firstItem="dxD-2v-msj" firstAttribute="leading" secondItem="S1N-kG-ft7" secondAttribute="leading" id="7Ak-Ke-FMF"/>
                     <constraint firstItem="FFE-xU-w2K" firstAttribute="leading" secondItem="S1N-kG-ft7" secondAttribute="trailing" constant="15" id="GBk-WU-bP2"/>
                     <constraint firstItem="FFE-xU-w2K" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="8" id="H7O-aL-WpE"/>
                     <constraint firstAttribute="trailing" secondItem="Udg-5C-ntd" secondAttribute="trailing" constant="12" id="IpE-JU-ReI"/>

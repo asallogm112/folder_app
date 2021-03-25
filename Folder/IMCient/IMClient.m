@@ -152,7 +152,7 @@
             if (packetType == PacketType_Chat) {
                 packet = [ChatMsgPacket mj_objectWithKeyValues:json];
                 [self sendMsgReceivedReceipt:(ChatMsgPacket *)packet]; //发送回执,删除数据库 -缓存 (msg_id + sender_id + receiver_id)
-                packet.msg_status = MsgStatus_Unread; //然后 标记为 msg_status => unread
+                packet.msg_status = MsgStatus_Received; //然后 标记为 msg_status => unread
             }else if (packetType == PacketType_Receipt) {
                 packet = [ReceiptPacket mj_objectWithKeyValues:json]; //更新本地消息 msg_status
             }

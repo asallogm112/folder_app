@@ -14,12 +14,15 @@
 #import "GoodsInfoPopView.h"
 
 @interface ImagesDetailController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
+
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 @property (weak, nonatomic) IBOutlet UIVisualEffectView *blur_view;
 
 @property (nonatomic, strong) NSDictionary *goods_dic;
 
 @property (nonatomic, strong) GoodsInfoPopView *pop_view;
+
+@property (nonatomic, assign) CGFloat safeAreaTop;
 @end
 
 @implementation ImagesDetailController
@@ -38,9 +41,7 @@
     CGFloat item_width = (width - layout.sectionInset.left - layout.sectionInset.right - layout.minimumInteritemSpacing )/2;
     layout.itemSize = CGSizeMake(item_width, item_width);
     
-    self.collectionview.collectionViewLayout = layout;
-    
-    _pop_view = [[UINib nibWithNibName:@"GoodsInfoPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+    self.collectionview.collectionViewLayout = layout; 
     
     [self fetch_data];
 }
@@ -49,17 +50,17 @@
     [super viewSafeAreaInsetsDidChange];
     
     UIEdgeInsets safeAreaInsets = self.view.safeAreaInsets;
+    self.safeAreaTop = safeAreaInsets.top;
     
     CGFloat y = safeAreaInsets.top + 44;
     
     CGSize screen_size = UIScreen.mainScreen.bounds.size;
-    _pop_view.frame = CGRectMake(0, y, screen_size.width, screen_size.height - y);
+    self.pop_view.frame = CGRectMake(0, y, screen_size.width, screen_size.height - y); //y在导航条下面
     
-    [_pop_view safeAreaInsetsDidChange:safeAreaInsets];
+    [self.pop_view safeAreaInsetsDidChange:safeAreaInsets]; //告诉它, safeArea 是多少.
+    [self.view addSubview:self.pop_view];
     
-    [self.view addSubview:_pop_view];
-    
-    [_pop_view addObserver:self forKeyPath:@"frame" options:(NSKeyValueObservingOptionNew) context:nil];
+    [self.pop_view addObserver:self forKeyPath:@"frame" options:(NSKeyValueObservingOptionNew) context:nil];
 }
 
 -(void)fetch_data{
@@ -107,10 +108,11 @@
         CGRect frame = [change[NSKeyValueChangeNewKey] CGRectValue];
         
         CGFloat y = frame.origin.y;
+        CGFloat navi_height = self.safeAreaTop + 44;
         
-        if (y <= 100 + 64) {
+        if (y <= 100 + navi_height) { //临界点
             
-            CGFloat ratio = (y - 64) / 100;
+            CGFloat ratio = (y - navi_height) / 100;
             ratio = 1 - ratio;
             self.blur_view.hidden = NO;
             self.blur_view.alpha = ratio;

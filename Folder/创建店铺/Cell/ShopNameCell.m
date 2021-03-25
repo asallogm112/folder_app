@@ -74,4 +74,14 @@
     }
 }
 
+
+- (IBAction)follow:(id)sender {
+}
+
+- (IBAction)sendMsg:(id)sender {
+}
+
+- (IBAction)moments:(id)sender {
+}
+
 @end

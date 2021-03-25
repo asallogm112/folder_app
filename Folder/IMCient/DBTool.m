@@ -77,9 +77,9 @@ const NSUInteger kPageSize = 16;
 #pragma mark - 实例方法
 #pragma mark - 更新该聊天对象,所有消息为已读 -> sender_id = 对方id
 
--(int)all_unread_count{ //根据 _receiver_id 排除自己发的 && msg_status = MsgStatus_Unread
+-(int)all_unread_count{ //根据 _receiver_id 排除自己发的 && msg_status = MsgStatus_Received
     
-    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status = %zd and _receiver_id = %@",MsgStatus_Unread,UserEntity.sharedUser.user_id];
+    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status = %zd and _receiver_id = %@",MsgStatus_Received,UserEntity.sharedUser.user_id];
      
     FMResultSet *result_set = [self.db executeQuery:sql];
     if (result_set.next) {
@@ -161,7 +161,7 @@ const NSUInteger kPageSize = 16;
 
 -(int)select_unread_by_dui_fang_id:(NSString *)dui_fang_id{
     
-    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status = %zd and _sender_id = %@",MsgStatus_Unread,dui_fang_id];
+    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status = %zd and _sender_id = %@",MsgStatus_Received,dui_fang_id];
     FMResultSet *result_set = [self.db executeQuery:sql];
     if (result_set.next) {
         int unread_count = [result_set intForColumnIndex:0];

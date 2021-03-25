@@ -245,6 +245,8 @@
 		74D5C87724459F910008ADDF /* ShopCategoryTextCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74D5C87524459F910008ADDF /* ShopCategoryTextCell.xib */; };
 		74D948722609D4CC00222941 /* GoodsCommentCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74D948702609D4CC00222941 /* GoodsCommentCell.m */; };
 		74D948732609D4CC00222941 /* GoodsCommentCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74D948712609D4CC00222941 /* GoodsCommentCell.xib */; };
+		74D94879260C303100222941 /* MomentsPageController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74D94877260C303100222941 /* MomentsPageController.m */; };
+		74D9487A260C303100222941 /* MomentsPageController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74D94878260C303100222941 /* MomentsPageController.xib */; };
 		74DCA5F725DE463D00F99071 /* VideoDetailController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74DCA5F525DE463D00F99071 /* VideoDetailController.m */; };
 		74DCA5F825DE463D00F99071 /* VideoDetailController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74DCA5F625DE463D00F99071 /* VideoDetailController.xib */; };
 		74DFE6B825ADA9AA003A1040 /* ShopCategoryCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74DFE6B625ADA9AA003A1040 /* ShopCategoryCell.m */; };
@@ -655,6 +657,9 @@
 		74D9486F2609D4CC00222941 /* GoodsCommentCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GoodsCommentCell.h; sourceTree = "<group>"; };
 		74D948702609D4CC00222941 /* GoodsCommentCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GoodsCommentCell.m; sourceTree = "<group>"; };
 		74D948712609D4CC00222941 /* GoodsCommentCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GoodsCommentCell.xib; sourceTree = "<group>"; };
+		74D94876260C303100222941 /* MomentsPageController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MomentsPageController.h; sourceTree = "<group>"; };
+		74D94877260C303100222941 /* MomentsPageController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MomentsPageController.m; sourceTree = "<group>"; };
+		74D94878260C303100222941 /* MomentsPageController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MomentsPageController.xib; sourceTree = "<group>"; };
 		74DCA5F425DE463D00F99071 /* VideoDetailController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VideoDetailController.h; sourceTree = "<group>"; };
 		74DCA5F525DE463D00F99071 /* VideoDetailController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VideoDetailController.m; sourceTree = "<group>"; };
 		74DCA5F625DE463D00F99071 /* VideoDetailController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = VideoDetailController.xib; sourceTree = "<group>"; };
@@ -887,6 +892,9 @@
 				748589DC24F4FEFF00F7C42B /* HtmlViewController.h */,
 				748589DD24F4FEFF00F7C42B /* HtmlViewController.m */,
 				748589DE24F4FEFF00F7C42B /* HtmlViewController.xib */,
+				74D94876260C303100222941 /* MomentsPageController.h */,
+				74D94877260C303100222941 /* MomentsPageController.m */,
+				74D94878260C303100222941 /* MomentsPageController.xib */,
 			);
 			path = "动态";
 			sourceTree = "<group>";
@@ -971,6 +979,9 @@
 				743D01FC2431AF74007A0248 /* ChatCell_Time.h */,
 				743D01EC2431AF74007A0248 /* ChatCell_Time.m */,
 				743D01F12431AF74007A0248 /* ChatCell_Time.xib */,
+				743D01FE2431AF74007A0248 /* ChatCell_Recording.h */,
+				743D01EE2431AF74007A0248 /* ChatCell_Recording.m */,
+				743D01F22431AF74007A0248 /* ChatCell_Recording.xib */,
 				743D01F62431AF74007A0248 /* YouChatCell_Text.h */,
 				743D01EA2431AF74007A0248 /* YouChatCell_Text.m */,
 				743D01F82431AF74007A0248 /* YouChatCell_Text.xib */,
@@ -986,9 +997,6 @@
 				743D01FB2431AF74007A0248 /* SessionItemCell.h */,
 				743D01ED2431AF74007A0248 /* SessionItemCell.m */,
 				743D01FA2431AF74007A0248 /* SessionItemCell.xib */,
-				743D01FE2431AF74007A0248 /* ChatCell_Recording.h */,
-				743D01EE2431AF74007A0248 /* ChatCell_Recording.m */,
-				743D01F22431AF74007A0248 /* ChatCell_Recording.xib */,
 			);
 			path = ChatCell;
 			sourceTree = "<group>";
@@ -1115,6 +1123,9 @@
 		743D02842431AFF0007A0248 /* Cell */ = {
 			isa = PBXGroup;
 			children = (
+				743D02882431C086007A0248 /* ShopNameCell.h */,
+				743D02892431C086007A0248 /* ShopNameCell.m */,
+				743D028A2431C086007A0248 /* ShopNameCell.xib */,
 				743D02922431E567007A0248 /* ShopGoodsCell.h */,
 				743D02932431E567007A0248 /* ShopGoodsCell.m */,
 				743D02942431E567007A0248 /* ShopGoodsCell.xib */,
@@ -1274,9 +1285,6 @@
 				74B871A424655C8B00EE4812 /* NoticeBoardImageCell.h */,
 				74B871A524655C8B00EE4812 /* NoticeBoardImageCell.m */,
 				74B871A624655C8B00EE4812 /* NoticeBoardImageCell.xib */,
-				743D02882431C086007A0248 /* ShopNameCell.h */,
-				743D02892431C086007A0248 /* ShopNameCell.m */,
-				743D028A2431C086007A0248 /* ShopNameCell.xib */,
 				742E0713244746A500164327 /* BannersViewController.h */,
 				742E0714244746A500164327 /* BannersViewController.m */,
 				742E0715244746A500164327 /* BannersViewController.xib */,
@@ -1458,6 +1466,7 @@
 				743D01DD2431AF67007A0248 /* MomentsViewController.xib in Resources */,
 				743D021A2431AF74007A0248 /* SessionItemCell.xib in Resources */,
 				74AF622225A6CB9E00BACE0F /* KeyValueTableCell.xib in Resources */,
+				74D9487A260C303100222941 /* MomentsPageController.xib in Resources */,
 				7476930B2457DA2C00118586 /* EditDescribeCell.xib in Resources */,
 				743D02612431AFCF007A0248 /* PhotoPickerController.xib in Resources */,
 				74D5C86D244559B70008ADDF /* ShopCategoryImageCell.xib in Resources */,
@@ -1718,6 +1727,7 @@
 				743D028B2431C086007A0248 /* ShopNameCell.m in Sources */,
 				743D01DF2431AF67007A0248 /* MomentTableView.m in Sources */,
 				743D01C32431AF55007A0248 /* HomeHeaderView.m in Sources */,
+				74D94879260C303100222941 /* MomentsPageController.m in Sources */,
 				7456998A2436CC900054070B /* PoiViewController.m in Sources */,
 				744E61B824B9A7FA001CB1D6 /* VideoResourceLoader.m in Sources */,
 				74C7C176246FE94D00191CC9 /* EditStickerCell.m in Sources */,

@@ -8,9 +8,10 @@
  
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
-#import "AbstractPacket.h"
 
 NS_ASSUME_NONNULL_BEGIN
+
+@class AbstractPacket;
  
 
 @interface Utils : NSObject

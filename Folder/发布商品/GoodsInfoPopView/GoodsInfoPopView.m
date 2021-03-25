@@ -21,6 +21,7 @@
     CGPoint _topPoint;
     CGPoint _bottomPoint;
     CGPoint _invisiblePoint;
+    CGPoint _beginPoint;
 }
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (weak, nonatomic) IBOutlet UIView *top_separator;
@@ -162,6 +163,15 @@
     self.scrollViewDragging = NO;
 }
 
+-(BOOL)gestureRecognizerShouldBegin:(UIPanGestureRecognizer *)gestureRecognizer{
+    
+    CGPoint velocity = [gestureRecognizer velocityInView:self];
+    if (fabs(velocity.x) > fabs(velocity.y)) {
+        return NO;
+    }
+    return YES;
+}
+
 -(BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)otherGestureRecognizer{
     if ([otherGestureRecognizer.view isKindOfClass:[UICollectionView class]]) {
         return NO;
@@ -176,6 +186,8 @@
         return;
     }
     if (gesture.state == UIGestureRecognizerStateBegan) {
+        
+        _beginPoint = self.frame.origin;
         
     }else if (gesture.state == UIGestureRecognizerStateChanged) {
         self.tableview.scrollEnabled = NO;
@@ -204,16 +216,27 @@
         
         CGRect frame = self.frame;
         
-        if (frame.origin.y - _topPoint.y > 200 || velocity.y > 1000) {
+        CGPoint successPoint = _topPoint;
+        CGPoint failPoint = _bottomPoint;
+        
+        if (CGPointEqualToPoint(_beginPoint, _topPoint)) {
+            failPoint = _topPoint;
+            successPoint = _bottomPoint;
+        }else if (CGPointEqualToPoint(_beginPoint, _bottomPoint)){
+            failPoint = _bottomPoint;
+            successPoint = _topPoint;
+        }
+        
+        if (fabs(frame.origin.y - failPoint.y) > 100 || velocity.y > 1000) { //gesture success
              
-            frame.origin = _bottomPoint;
+            frame.origin = successPoint;
             
             [UIView animateWithDuration:0.25 animations:^{
                 self.frame = frame;
             }];
-        }else{
+        }else{ //gesture fail
                          
-            frame.origin = _topPoint;
+            frame.origin = failPoint;
             
             [UIView animateWithDuration:0.25 animations:^{
                 self.frame = frame;

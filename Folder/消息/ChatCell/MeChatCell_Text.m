@@ -8,6 +8,13 @@
 
 #import "MeChatCell_Text.h"
 
+@interface MeChatCell_Text ()
+
+@property (weak, nonatomic) IBOutlet UILabel *msgLabel;
+@property (weak, nonatomic) IBOutlet UILabel *msg_status_label;
+@property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
+@property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator;
+@end
 
 @implementation MeChatCell_Text
  
@@ -23,10 +30,20 @@
     if (msg.msg_status == MsgStatus_Sending) {
         self.indicator.hidden = NO;
         [self.indicator startAnimating];
+        self.msg_status_label.hidden = YES;
     }else if (msg.msg_status == MsgStatus_Failed) {
-        self.failedBtn.hidden = NO; 
+        self.failedBtn.hidden = NO;
+        self.msg_status_label.hidden = YES;
+    }else if (msg.msg_status == MsgStatus_Sent){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已发送";
+    }else if (msg.msg_status == MsgStatus_Received){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已送达";
+    }else if (msg.msg_status == MsgStatus_Read){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已读";
     }
-    
 }
 
 +(CGFloat)calculateHeight:(ChatMsgPacket *)msg{

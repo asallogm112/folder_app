@@ -17,12 +17,13 @@
 #import "NoticeBoardImageCell.h"
 #import "AlignLeftFlowLayout.h"
 #import "LabelCollectionCell.h"
-#import "ShopCategoryCell.h"
 #import "AddSkuPriceController.h"
 #import "ChatViewController.h"
 #import "GoodsDetailController.h"
 #import "NoticeBoardTextCell.h"
 #import "ImagesDetailController.h"
+#import "ShopCategoryCell.h"
+#import "MomentsPageController.h"
 
 typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     LabelRenderModeHalf = 0,
@@ -92,15 +93,15 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 }
  
 -(NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView{
-    if (self.shop_dic != nil) {
-        return 5;
+    if (self.shop_dic == nil) {
+        return 0;
     }
-    return 0;
+    return 5;
 }
 
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
     
-    if (section == 0) { //banner self.shop_dic[@"banner_list"]
+    if (section == 0) { //banner_list self.shop_dic[@"banner_list"]
         
         return 1;
         
@@ -254,6 +255,10 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         cell.delegate = self;
         cell.dataSource = self.shop_dic[@"banner_list"];
         
+        [cell.follow_btn addTarget:self action:@selector(follow_shop:) forControlEvents:UIControlEventTouchUpInside];
+        [cell.msg_btn addTarget:self action:@selector(send_msg:) forControlEvents:UIControlEventTouchUpInside];
+        [cell.moments_btn addTarget:self action:@selector(moments_page:) forControlEvents:UIControlEventTouchUpInside];
+        
         return cell;
         
     }else if(section == 1){ // notice image
@@ -332,11 +337,11 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     NSInteger section = indexPath.section;
     if (section == 0) { //点击banner图
         
-        BannersViewController *vc=[[BannersViewController alloc]init];
-        vc.bannerArray = self.shop_dic[@"banner_list"]; 
-        [self.navigationController pushViewController:vc animated:YES];
+//        BannersViewController *vc=[[BannersViewController alloc]init];
+//        vc.bannerArray = self.shop_dic[@"banner_list"];
+//        [self.navigationController pushViewController:vc animated:YES];
         
-    }else if(indexPath.section == 1){ //todo
+    }else if(indexPath.section == 1){ // notice image or video or h5 or pano ...
          
     }else if(indexPath.section == 2){ //notice text
         
@@ -352,8 +357,8 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         NSArray *goods_list = self.shop_dic[@"goods_list"];
         NSDictionary *model = goods_list[indexPath.row];
         
-        GoodsDetailController *vc = [[GoodsDetailController alloc]init];
-        vc = [[ImagesDetailController alloc]init];
+//        GoodsDetailController *vc = [[GoodsDetailController alloc]init];
+        ImagesDetailController *vc = [[ImagesDetailController alloc]init];
         vc.goods_id = model[@"goods_id"];
         [self.navigationController pushViewController:vc animated:YES];
         
@@ -368,6 +373,26 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         self.scrollDirection = UICollectionViewScrollDirectionHorizontal;
     }
     [self.collectionview reloadData];
+}
+
+-(void)follow_shop:(UIButton *)sender{
+    
+    [Toast showWithText:@"关注成功" inView:self.view];
+}
+
+-(void)send_msg:(UIButton *)sender{
+    
+    ChatViewController *vc = [[ChatViewController alloc]init];
+    vc.receiver_id = self.shop_dic[@"shop_id"];
+    vc.receiver_name = self.shop_dic[@"shop_name"];
+    vc.receiver_avatar = self.shop_dic[@"shop_avatar"];
+    [self.navigationController pushViewController:vc animated:YES];
+}
+
+-(void)moments_page:(UIButton *)sender{
+    MomentsPageController *vc = [[MomentsPageController alloc]init];
+    vc.user_id = self.shop_dic[@"user_id"];
+    [self.navigationController pushViewController:vc animated:YES];
 }
 
 -(void)scrollViewDidScroll:(UIScrollView *)scrollView{
@@ -392,10 +417,6 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     vc.receiver_name = self.shop_dic[@"shop_name"];
     
     [self.navigationController pushViewController:vc animated:YES];
-}
-
-- (IBAction)apply:(id)sender {
-        
 }
 
 - (IBAction)popVC:(id)sender {

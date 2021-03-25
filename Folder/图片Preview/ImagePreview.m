@@ -213,8 +213,8 @@
     if (scale > 1) {
         return NO;
     }
-    CGPoint point = [gestureRecognizer velocityInView:self];
-    if (point.y > 0 && fabs(point.y) - fabs(point.x) > 80) { //上下 滑动 ->y 必须取整
+    CGPoint velocity = [gestureRecognizer velocityInView:self];
+    if (velocity.y > 0 && fabs(velocity.y) - fabs(velocity.x) > 80) { //上下 滑动 ->y 必须取整
         return YES;
     }
     return NO;

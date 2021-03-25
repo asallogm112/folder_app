@@ -9,7 +9,6 @@
 #import "LocationController.h"
 #import <CoreLocation/CoreLocation.h>
 #import <BaiduMapAPI_Map/BMKMapComponent.h>
-
 #import <BaiduMapAPI_Base/BMKBaseComponent.h>
 #import <BaiduMapAPI_Search/BMKSearchComponent.h>
 
@@ -27,7 +26,7 @@
 @property (nonatomic, strong) BMKPolylineView *polylineView;
 
 @property (weak, nonatomic) IBOutlet UIButton *back_btn;
-@property (nonatomic, strong) BMKPointAnnotation *my_pin_annotation;
+@property (nonatomic, strong) BMKPointAnnotation *me_pin_annotation;
 
 @end
 
@@ -35,8 +34,6 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
-    self.back_btn.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.70];
     
     _locationManager = [[CLLocationManager alloc]init];
     _locationManager.delegate = self;
@@ -72,7 +69,7 @@
     }else if (status == kCLAuthorizationStatusNotDetermined){
         [self.locationManager requestWhenInUseAuthorization];
     }else{
-        UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"提示" message:@"未打开相册权限,请授权" preferredStyle:(UIAlertControllerStyleAlert)];
+        UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"提示" message:@"未打开位置权限,请授权" preferredStyle:(UIAlertControllerStyleAlert)];
         [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
             [self popVC:nil];
         }]];
@@ -123,11 +120,11 @@
         [self.map_view updateLocationData:self.user_location];
     }
      
-    [self.map_view removeAnnotation:self.my_pin_annotation];
+    [self.map_view removeAnnotation:self.me_pin_annotation];
     //我的位置pin
-    self.my_pin_annotation = [[BMKPointAnnotation alloc]init];
-    self.my_pin_annotation.coordinate = self.user_location.location.coordinate;
-    [self.map_view addAnnotation:self.my_pin_annotation];
+    self.me_pin_annotation = [[BMKPointAnnotation alloc]init];
+    self.me_pin_annotation.coordinate = self.user_location.location.coordinate;
+    [self.map_view addAnnotation:self.me_pin_annotation];
     
     [self.map_view setCenterCoordinate:self.user_location.location.coordinate animated:YES];
 }
@@ -157,7 +154,6 @@
             polylineView.lineCapType = kBMKLineCapRound;
             self.polylineView = polylineView;
         }
-        
         return self.polylineView;
     }
     return nil;
@@ -184,7 +180,6 @@
 
     BMKPolyline *polyline = [BMKPolyline polylineWithPoints:points count:pointCount];
     [self.map_view addOverlay:polyline];
-    
     [self mapViewFitPolyline:polyline];
 }
 
@@ -220,7 +215,7 @@
     rect.origin = BMKMapPointMake(leftTop_x, leftTop_y);
     rect.size = BMKMapSizeMake(rightBottom_x - leftTop_x, rightBottom_y - leftTop_y);
     
-    UIEdgeInsets padding = UIEdgeInsetsMake(30, 30, 30, 30);
+    UIEdgeInsets padding = UIEdgeInsetsMake(40, 40, 40, 40);
     [self.map_view fitVisibleMapRect:rect edgePadding:padding withAnimated:YES];
 }
 

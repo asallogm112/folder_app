@@ -15,9 +15,14 @@
 @interface MeChatCell_Audio()
  
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator;
-@property (weak, nonatomic) IBOutlet UILabel *durationLabel;
-@property (weak, nonatomic) IBOutlet UIImageView *animateImage;
 @property (nonatomic, assign) BOOL isPlaying;
+@property (nonatomic, strong) NSURL *absolute_url;
+
+@property (weak, nonatomic) IBOutlet UILabel *durationLabel;
+@property (weak, nonatomic) IBOutlet UILabel *msg_status_label;
+
+@property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
+@property (weak, nonatomic) IBOutlet UIImageView *animateImage; //语音playing动画 image
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *widthConstraint;
 
 @end
@@ -49,16 +54,28 @@
 -(void)fill_view:(ChatMsgPacket *)msg{
       
     self.durationLabel.text=[NSString stringWithFormat:@"%zd''",msg.duration];
+    
+    self.failedBtn.hidden = YES;
     self.indicator.hidden = YES;
     [self.indicator stopAnimating];
-    self.failedBtn.hidden = YES;
     
     if (msg.msg_status == MsgStatus_Sending) {
         self.indicator.hidden = NO;
         [self.indicator startAnimating];
+        self.msg_status_label.hidden = YES;
     }else if (msg.msg_status == MsgStatus_Failed) {
         self.failedBtn.hidden = NO;
-    }
+        self.msg_status_label.hidden = YES;
+    }else if (msg.msg_status == MsgStatus_Sent){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已发送";
+    }else if (msg.msg_status == MsgStatus_Received){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已送达";
+    }else if (msg.msg_status == MsgStatus_Read){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已读";
+    } 
     
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
     

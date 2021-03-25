@@ -60,9 +60,9 @@
                         <action selector="locate_to_myself:" destination="-1" eventType="touchUpInside" id="XcV-4w-lGg"/>
                     </connections>
                 </button>
-                <button opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HqR-BV-qXq" userLabel="back">
+                <button opaque="NO" clearsContextBeforeDrawing="NO" alpha="0.84999999999999998" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HqR-BV-qXq" userLabel="back">
                     <rect key="frame" x="12" y="56" width="34" height="34"/>
-                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="backgroundColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="calibratedRGB"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="34" id="NXq-Ne-GeE"/>
                         <constraint firstAttribute="width" secondItem="HqR-BV-qXq" secondAttribute="height" multiplier="1:1" id="Zcg-6y-VHS"/>

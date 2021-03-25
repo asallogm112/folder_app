@@ -18,7 +18,8 @@
    
 @property (nonatomic, strong) ChatMsgPacket *chat_msg;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator;
-@property (weak, nonatomic) IBOutlet UIButton *failed_btn;
+@property (weak, nonatomic) IBOutlet UIButton *failedBtn;
+@property (weak, nonatomic) IBOutlet UILabel *msg_status_label;
 
 @end
 
@@ -40,12 +41,26 @@
     
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:msg.sender_avatar] placeholderImage:[UIImage imageNamed:@"avatar_icon"]];
     
-    self.failed_btn.hidden = YES;
+    self.failedBtn.hidden = YES;
     self.indicator.hidden = YES;
-    if (msg.msg_status == MsgStatus_Failed) {
-        self.failed_btn.hidden = NO;
-    }else if (msg.msg_status == MsgStatus_Sending){
+    [self.indicator stopAnimating];
+    
+    if (msg.msg_status == MsgStatus_Sending) {
         self.indicator.hidden = NO;
+        [self.indicator startAnimating];
+        self.msg_status_label.hidden = YES;
+    }else if (msg.msg_status == MsgStatus_Failed) {
+        self.failedBtn.hidden = NO;
+        self.msg_status_label.hidden = YES;
+    }else if (msg.msg_status == MsgStatus_Sent){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已发送";
+    }else if (msg.msg_status == MsgStatus_Received){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已送达";
+    }else if (msg.msg_status == MsgStatus_Read){
+        self.msg_status_label.hidden = NO;
+        self.msg_status_label.text = @"已读";
     }
 }
 

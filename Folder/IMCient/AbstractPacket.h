@@ -20,9 +20,8 @@ typedef NS_ENUM(NSUInteger, MsgStatus) {
     MsgStatus_Sending = 0, //发送中..
     MsgStatus_Sent = 1, //已发送
     MsgStatus_Failed = 2, //失败
-    MsgStatus_Unread = 3, //未读
+    MsgStatus_Received = 3, //已接收,未读
     MsgStatus_Read = 4, //已读
-    MsgStatus_Received = 5, //已接收
 };
 
 typedef NS_ENUM(NSUInteger, MsgType) {
@@ -30,12 +29,14 @@ typedef NS_ENUM(NSUInteger, MsgType) {
     MsgType_Image = 1,
     MsgType_Audio = 2,
     MsgType_Video = 3,
-    MsgType_Location= 4,
-    MsgType_Product = 5, //todo
-    MsgType_RedEnvelope = 6, //todo
-    MsgType_MiniProgram,
-    MsgType_AudioRecording,
-    MsgType_Time,
+    MsgType_Product ,
+    MsgType_Location ,
+    MsgType_Video_Call ,
+    MsgType_Voice_Call ,
+    MsgType_RedEnvelope ,
+    MsgType_MiniProgram ,
+    MsgType_AudioRecording ,
+    MsgType_Time ,
 };
 
 @protocol AbstractPacket <NSObject>
@@ -80,7 +81,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSString *receiver_id;
 @property (nonatomic, strong) NSString *receiver_name;
 @property (nonatomic, strong) NSString *receiver_avatar;
-//--- all above is essential ----------------
+//--- all above is required ----------------
 
 @property (nonatomic, strong) NSString *text; //MsgType_Text
 @property (nonatomic, strong) NSString *extra; //MsgType_Text

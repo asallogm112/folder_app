@@ -76,13 +76,21 @@
                         <rect key="frame" x="148" y="23" width="22" height="22"/>
                         <state key="normal" image="msg_send_failed"/>
                     </button>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="已发送" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="l1n-fP-q1B">
+                        <rect key="frame" x="139" y="42.5" width="34" height="13.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="11"/>
+                        <color key="textColor" systemColor="systemGrayColor" red="0.5568627451" green="0.5568627451" blue="0.57647058819999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
                 </subviews>
                 <color key="backgroundColor" red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                 <constraints>
                     <constraint firstItem="7R3-jB-3lY" firstAttribute="leading" secondItem="m6Q-6p-EzN" secondAttribute="trailing" constant="12" id="6Xd-3y-l3L"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="leading" secondItem="V5Q-rw-e7W" secondAttribute="trailing" constant="8" id="9gf-iS-DuZ"/>
                     <constraint firstItem="7R3-jB-3lY" firstAttribute="top" secondItem="JNa-Ds-cJy" secondAttribute="top" constant="12" id="BRp-KN-wiD"/>
+                    <constraint firstItem="l1n-fP-q1B" firstAttribute="bottom" secondItem="ZHc-gu-Op1" secondAttribute="bottom" id="HUD-kV-6Ml"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="leading" secondItem="Z97-5h-3g7" secondAttribute="trailing" constant="8" id="I1V-pe-tNK"/>
+                    <constraint firstItem="m6Q-6p-EzN" firstAttribute="leading" secondItem="l1n-fP-q1B" secondAttribute="trailing" constant="5" id="S1x-0E-IbI"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="bottom" secondItem="7R3-jB-3lY" secondAttribute="bottom" id="Ttc-0h-tIc"/>
                     <constraint firstAttribute="trailing" secondItem="7R3-jB-3lY" secondAttribute="trailing" constant="12" id="WV9-rD-l5U"/>
                     <constraint firstAttribute="bottom" secondItem="7R3-jB-3lY" secondAttribute="bottom" constant="12" id="bnP-eq-f9P"/>
@@ -98,6 +106,7 @@
                 <outlet property="durationLabel" destination="IlW-DS-KmN" id="7EO-ws-5gC"/>
                 <outlet property="failedBtn" destination="V5Q-rw-e7W" id="zcN-eZ-STB"/>
                 <outlet property="indicator" destination="Z97-5h-3g7" id="E02-oN-8tY"/>
+                <outlet property="msg_status_label" destination="l1n-fP-q1B" id="OlW-yO-l2z"/>
                 <outlet property="widthConstraint" destination="aG8-fq-HJy" id="15D-37-16J"/>
             </connections>
             <point key="canvasLocation" x="137.68115942028987" y="106.13839285714285"/>

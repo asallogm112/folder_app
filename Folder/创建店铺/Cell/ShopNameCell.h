@@ -16,6 +16,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) NSArray *dataSource;
 @property (nonatomic, strong) id<UICollectionViewDelegate> delegate;
+
+@property (weak, nonatomic) IBOutlet UIButton *follow_btn;
+@property (weak, nonatomic) IBOutlet UIButton *msg_btn;
+@property (weak, nonatomic) IBOutlet UIButton *moments_btn;
+
 @end
 
 NS_ASSUME_NONNULL_END

@@ -12,6 +12,7 @@
 #import <CommonCrypto/CommonCryptor.h>
 #import <MJExtension.h>
 #import "UserEntity.h"
+#import "AbstractPacket.h"
 
 @implementation Utils
 
