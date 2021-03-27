@@ -14,7 +14,7 @@
             buildForArchiving = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "C380390D4BF782D6F760F0B7C7710EC2"
+               BlueprintIdentifier = "4BFF2B892C3CB86F9E37650CFB2AC1D6"
                BuildableName = "SDWebImageWebPCoder.framework"
                BlueprintName = "SDWebImageWebPCoder"
                ReferencedContainer = "container:Pods.xcodeproj">

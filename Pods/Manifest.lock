@@ -15,25 +15,39 @@ PODS:
   - AFNetworking/UIKit (4.0.1):
     - AFNetworking/NSURLSession
   - AliyunOSSiOS (2.10.8)
-  - BaiduMapKit (5.2.0)
-  - CocoaAsyncSocket (7.6.3)
+  - BaiduMapKit (6.2.0):
+    - BaiduMapKit/Base (= 6.2.0)
+    - BaiduMapKit/Cloud (= 6.2.0)
+    - BaiduMapKit/Map (= 6.2.0)
+    - BaiduMapKit/Search (= 6.2.0)
+    - BaiduMapKit/Utils (= 6.2.0)
+  - BaiduMapKit/Base (6.2.0)
+  - BaiduMapKit/Cloud (6.2.0):
+    - BaiduMapKit/Base
+  - BaiduMapKit/Map (6.2.0):
+    - BaiduMapKit/Base
+  - BaiduMapKit/Search (6.2.0):
+    - BaiduMapKit/Base
+  - BaiduMapKit/Utils (6.2.0):
+    - BaiduMapKit/Base
+  - CocoaAsyncSocket (7.6.5)
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
-  - libwebp (1.1.0):
-    - libwebp/demux (= 1.1.0)
-    - libwebp/mux (= 1.1.0)
-    - libwebp/webp (= 1.1.0)
-  - libwebp/demux (1.1.0):
+  - libwebp (1.2.0):
+    - libwebp/demux (= 1.2.0)
+    - libwebp/mux (= 1.2.0)
+    - libwebp/webp (= 1.2.0)
+  - libwebp/demux (1.2.0):
     - libwebp/webp
-  - libwebp/mux (1.1.0):
+  - libwebp/mux (1.2.0):
     - libwebp/demux
-  - libwebp/webp (1.1.0)
-  - MJExtension (3.2.1)
-  - SDWebImage/Core (5.8.0)
-  - SDWebImageWebPCoder (0.6.1):
+  - libwebp/webp (1.2.0)
+  - MJExtension (3.2.4)
+  - SDWebImage/Core (5.10.4)
+  - SDWebImageWebPCoder (0.8.3):
     - libwebp (~> 1.0)
-    - SDWebImage/Core (~> 5.7)
+    - SDWebImage/Core (~> 5.10)
   - WechatOpenSDK (1.8.5)
 
 DEPENDENCIES:
@@ -62,13 +76,13 @@ SPEC REPOS:
 SPEC CHECKSUMS:
   AFNetworking: 7864c38297c79aaca1500c33288e429c3451fdce
   AliyunOSSiOS: 8db92936545593b9e5c66d680ef2ac0738946651
-  BaiduMapKit: 0454428c2475489e3307c55eb67b5765b2cf7b05
-  CocoaAsyncSocket: eafaa68a7e0ec99ead0a7b35015e0bf25d2c8987
+  BaiduMapKit: 907c6d9b74f66c3ff4741fc4b568ae0b339917f8
+  CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
-  libwebp: 946cb3063cea9236285f7e9a8505d806d30e07f3
-  MJExtension: 635f2c663dcb1bf76fa4b715b2570a5710aec545
-  SDWebImage: 84000f962cbfa70c07f19d2234cbfcf5d779b5dc
-  SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
+  libwebp: e90b9c01d99205d03b6bb8f2c8c415e5a4ef66f0
+  MJExtension: 88e0900751b6cac8de1cf724ca9838a0b28d5acb
+  SDWebImage: c666b97e1fa9c64b4909816a903322018f0a9c84
+  SDWebImageWebPCoder: bbf46e29fb8d1980a78ad3d5e9b4123c77f10ebc
   WechatOpenSDK: 9b15110aba1d502456d8e83677357e6437f2e751
 
 PODFILE CHECKSUM: 10db91df6d29fdfae5abbb7c568a17e1bd16581c
