@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
-        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -23,7 +21,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" contentInsetAdjustmentBehavior="never" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="Hmp-h9-1bO">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="803"/>
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="837"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
                     <connections>
                         <outlet property="dataSource" destination="-1" id="ENN-SE-CjW"/>
@@ -31,17 +29,17 @@
                     </connections>
                 </tableView>
                 <view alpha="0.0" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VgA-zy-dpO">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VZ7-Ih-WMZ">
-                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
+                            <rect key="frame" x="0.0" y="43.5" width="414" height="0.5"/>
                             <color key="backgroundColor" red="0.91764705879999997" green="0.91764705879999997" blue="0.91764705879999997" alpha="1" colorSpace="calibratedRGB"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="0.5" id="ugc-Sz-o67"/>
                             </constraints>
                         </view>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="详情" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0yY-8b-kuF">
-                            <rect key="frame" x="189.5" y="44" width="35" height="44"/>
+                            <rect key="frame" x="189.5" y="0.0" width="35" height="44"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="44" id="ahs-jE-WSg"/>
                             </constraints>
@@ -62,13 +60,13 @@
                     <viewLayoutGuide key="safeArea" id="aE0-9C-oiH"/>
                 </view>
                 <button opaque="NO" alpha="0.84999999999999998" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PcP-Iz-9MW">
-                    <rect key="frame" x="10" y="51" width="30" height="30"/>
+                    <rect key="frame" x="10" y="7" width="30" height="30"/>
                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstAttribute="width" secondItem="PcP-Iz-9MW" secondAttribute="height" multiplier="1:1" id="4gI-B2-dEn"/>
                         <constraint firstAttribute="width" constant="30" id="oJy-5B-XfB"/>
                     </constraints>
-                    <state key="normal" image="back_black"/>
+                    <state key="normal" image="back_black_12_24"/>
                     <userDefinedRuntimeAttributes>
                         <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
                             <integer key="value" value="15"/>
@@ -79,7 +77,7 @@
                     </connections>
                 </button>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="4oX-2p-Eze">
-                    <rect key="frame" x="0.0" y="803" width="414" height="59"/>
+                    <rect key="frame" x="0.0" y="837" width="414" height="59"/>
                     <subviews>
                         <button opaque="NO" alpha="0.84999999999999998" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eK0-Fq-cgX">
                             <rect key="frame" x="307" y="9" width="92" height="38"/>
@@ -149,7 +147,7 @@
         </view>
     </objects>
     <resources>
-        <image name="back_black" width="12" height="24"/>
+        <image name="back_black_12_24" width="128" height="128"/>
         <image name="kefu_icon_32" width="32" height="32"/>
     </resources>
 </document>

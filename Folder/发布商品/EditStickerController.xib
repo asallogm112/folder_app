@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16096" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_1" orientation="portrait" appearance="light"/>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <dependencies>
-        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -20,10 +18,10 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fRn-ic-aFA">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="88.5"/>
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="44.5"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="编辑置顶标签" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Go1-eZ-uEe">
-                            <rect key="frame" x="158" y="44" width="98" height="44"/>
+                            <rect key="frame" x="158" y="0.0" width="98" height="44"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="44" id="y4s-rC-PoA"/>
                             </constraints>
@@ -32,19 +30,19 @@
                             <nil key="highlightedColor"/>
                         </label>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6zM-L9-ht7" userLabel="Seperator">
-                            <rect key="frame" x="0.0" y="88" width="414" height="0.5"/>
+                            <rect key="frame" x="0.0" y="44" width="414" height="0.5"/>
                             <color key="backgroundColor" red="0.90196078430000004" green="0.90196078430000004" blue="0.90196078430000004" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="0.5" id="L7L-bi-96k"/>
                             </constraints>
                         </view>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hyi-4J-FMT">
-                            <rect key="frame" x="0.0" y="44" width="44" height="44"/>
+                            <rect key="frame" x="0.0" y="0.0" width="44" height="44"/>
                             <constraints>
                                 <constraint firstAttribute="width" constant="44" id="8Nn-ms-fJu"/>
                                 <constraint firstAttribute="height" constant="44" id="dvQ-R9-kWe"/>
                             </constraints>
-                            <state key="normal" image="back_black"/>
+                            <state key="normal" image="back_black_12_24"/>
                             <connections>
                                 <action selector="popVC:" destination="-1" eventType="touchUpInside" id="yuX-5I-t8X"/>
                             </connections>
@@ -65,7 +63,7 @@
                     <viewLayoutGuide key="safeArea" id="0TP-sz-YJL"/>
                 </view>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="VwK-MH-vG5">
-                    <rect key="frame" x="8" y="810" width="398" height="44"/>
+                    <rect key="frame" x="8" y="844" width="398" height="44"/>
                     <color key="backgroundColor" red="0.83137254900000002" green="0.14901960780000001" blue="0.1215686275" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="44" id="yLQ-LU-83w"/>
@@ -78,7 +76,7 @@
                     </connections>
                 </button>
                 <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" keyboardDismissMode="onDrag" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="1JI-xz-Vdj">
-                    <rect key="frame" x="0.0" y="88.5" width="414" height="713.5"/>
+                    <rect key="frame" x="0.0" y="44.5" width="414" height="791.5"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
                     <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="ax4-yf-3d7">
                         <size key="itemSize" width="128" height="128"/>
@@ -110,6 +108,6 @@
         </view>
     </objects>
     <resources>
-        <image name="back_black" width="16.5" height="23"/>
+        <image name="back_black_12_24" width="128" height="128"/>
     </resources>
 </document>

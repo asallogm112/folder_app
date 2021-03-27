@@ -21,10 +21,10 @@
 
 @interface SeesionListController ()<IMClientDelegate,UITableViewDataSource,UITableViewDelegate>
  
-@property (nonatomic, strong) NSMutableDictionary *sessionsDic;
 @property (nonatomic, strong) NSMutableArray *idArray;
-@property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
+@property (weak, nonatomic) IBOutlet UITableView *tableview;
+@property (nonatomic, strong) NSMutableDictionary *sessionsDic;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator_view;
 
 @end

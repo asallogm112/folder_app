@@ -245,8 +245,10 @@
 		74D5C87724459F910008ADDF /* ShopCategoryTextCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74D5C87524459F910008ADDF /* ShopCategoryTextCell.xib */; };
 		74D948722609D4CC00222941 /* GoodsCommentCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74D948702609D4CC00222941 /* GoodsCommentCell.m */; };
 		74D948732609D4CC00222941 /* GoodsCommentCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74D948712609D4CC00222941 /* GoodsCommentCell.xib */; };
-		74D94879260C303100222941 /* MomentsPageController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74D94877260C303100222941 /* MomentsPageController.m */; };
-		74D9487A260C303100222941 /* MomentsPageController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74D94878260C303100222941 /* MomentsPageController.xib */; };
+		74D94879260C303100222941 /* MomentPageController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74D94877260C303100222941 /* MomentPageController.m */; };
+		74D9487A260C303100222941 /* MomentPageController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74D94878260C303100222941 /* MomentPageController.xib */; };
+		74D9487E260C7AF000222941 /* SessionSettingController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74D9487C260C7AF000222941 /* SessionSettingController.m */; };
+		74D9487F260C7AF000222941 /* SessionSettingController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74D9487D260C7AF000222941 /* SessionSettingController.xib */; };
 		74DCA5F725DE463D00F99071 /* VideoDetailController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74DCA5F525DE463D00F99071 /* VideoDetailController.m */; };
 		74DCA5F825DE463D00F99071 /* VideoDetailController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74DCA5F625DE463D00F99071 /* VideoDetailController.xib */; };
 		74DFE6B825ADA9AA003A1040 /* ShopCategoryCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74DFE6B625ADA9AA003A1040 /* ShopCategoryCell.m */; };
@@ -284,7 +286,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		2528BF6ACDFCF61F9411BCFD /* Pods-Folder.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Folder.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Folder/Pods-Folder.debug.xcconfig"; sourceTree = "<group>"; };
 		35ED5E300D86498A8029BD24 /* Pods_Folder.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Folder.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		65C5807C47956AE15D59006D /* Pods-Folder.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Folder.release.xcconfig"; path = "Pods/Target Support Files/Pods-Folder/Pods-Folder.release.xcconfig"; sourceTree = "<group>"; };
 		74006BA025B5461F00919088 /* AddSkuGridHeaderCell_3.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AddSkuGridHeaderCell_3.h; sourceTree = "<group>"; };
 		74006BA125B5461F00919088 /* AddSkuGridHeaderCell_3.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AddSkuGridHeaderCell_3.m; sourceTree = "<group>"; };
 		74006BA225B5461F00919088 /* AddSkuGridHeaderCell_3.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AddSkuGridHeaderCell_3.xib; sourceTree = "<group>"; };
@@ -657,9 +661,12 @@
 		74D9486F2609D4CC00222941 /* GoodsCommentCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GoodsCommentCell.h; sourceTree = "<group>"; };
 		74D948702609D4CC00222941 /* GoodsCommentCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GoodsCommentCell.m; sourceTree = "<group>"; };
 		74D948712609D4CC00222941 /* GoodsCommentCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GoodsCommentCell.xib; sourceTree = "<group>"; };
-		74D94876260C303100222941 /* MomentsPageController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MomentsPageController.h; sourceTree = "<group>"; };
-		74D94877260C303100222941 /* MomentsPageController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MomentsPageController.m; sourceTree = "<group>"; };
-		74D94878260C303100222941 /* MomentsPageController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MomentsPageController.xib; sourceTree = "<group>"; };
+		74D94876260C303100222941 /* MomentPageController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MomentPageController.h; sourceTree = "<group>"; };
+		74D94877260C303100222941 /* MomentPageController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MomentPageController.m; sourceTree = "<group>"; };
+		74D94878260C303100222941 /* MomentPageController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MomentPageController.xib; sourceTree = "<group>"; };
+		74D9487B260C7AF000222941 /* SessionSettingController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SessionSettingController.h; sourceTree = "<group>"; };
+		74D9487C260C7AF000222941 /* SessionSettingController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SessionSettingController.m; sourceTree = "<group>"; };
+		74D9487D260C7AF000222941 /* SessionSettingController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SessionSettingController.xib; sourceTree = "<group>"; };
 		74DCA5F425DE463D00F99071 /* VideoDetailController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VideoDetailController.h; sourceTree = "<group>"; };
 		74DCA5F525DE463D00F99071 /* VideoDetailController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VideoDetailController.m; sourceTree = "<group>"; };
 		74DCA5F625DE463D00F99071 /* VideoDetailController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = VideoDetailController.xib; sourceTree = "<group>"; };
@@ -732,6 +739,8 @@
 			children = (
 				FCEBDCBFF440249400DD36C1 /* Pods-Folder.debug.xcconfig */,
 				C4342385398DA46F58056910 /* Pods-Folder.release.xcconfig */,
+				2528BF6ACDFCF61F9411BCFD /* Pods-Folder.debug.xcconfig */,
+				65C5807C47956AE15D59006D /* Pods-Folder.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -892,9 +901,9 @@
 				748589DC24F4FEFF00F7C42B /* HtmlViewController.h */,
 				748589DD24F4FEFF00F7C42B /* HtmlViewController.m */,
 				748589DE24F4FEFF00F7C42B /* HtmlViewController.xib */,
-				74D94876260C303100222941 /* MomentsPageController.h */,
-				74D94877260C303100222941 /* MomentsPageController.m */,
-				74D94878260C303100222941 /* MomentsPageController.xib */,
+				74D94876260C303100222941 /* MomentPageController.h */,
+				74D94877260C303100222941 /* MomentPageController.m */,
+				74D94878260C303100222941 /* MomentPageController.xib */,
 			);
 			path = "动态";
 			sourceTree = "<group>";
@@ -957,6 +966,9 @@
 				74F1A5E224875B12009B6FF4 /* ChatMenuPanelCell.h */,
 				74F1A5E324875B12009B6FF4 /* ChatMenuPanelCell.m */,
 				74F1A5E424875B12009B6FF4 /* ChatMenuPanelCell.xib */,
+				74D9487B260C7AF000222941 /* SessionSettingController.h */,
+				74D9487C260C7AF000222941 /* SessionSettingController.m */,
+				74D9487D260C7AF000222941 /* SessionSettingController.xib */,
 			);
 			path = "消息";
 			sourceTree = "<group>";
@@ -1360,8 +1372,8 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 743D01962431A8C5007A0248 /* Build configuration list for PBXNativeTarget "Folder" */;
 			buildPhases = (
-				7B9DAAAED6D07B2FDFAAC43A /* Build Assets Catalog */,
 				9505A264C18550E58FB1DE99 /* [CP] Check Pods Manifest.lock */,
+				7B9DAAAED6D07B2FDFAAC43A /* Build Assets Catalog */,
 				743D01792431A8C0007A0248 /* Sources */,
 				743D017A2431A8C0007A0248 /* Frameworks */,
 				743D017B2431A8C0007A0248 /* Resources */,
@@ -1466,7 +1478,7 @@
 				743D01DD2431AF67007A0248 /* MomentsViewController.xib in Resources */,
 				743D021A2431AF74007A0248 /* SessionItemCell.xib in Resources */,
 				74AF622225A6CB9E00BACE0F /* KeyValueTableCell.xib in Resources */,
-				74D9487A260C303100222941 /* MomentsPageController.xib in Resources */,
+				74D9487A260C303100222941 /* MomentPageController.xib in Resources */,
 				7476930B2457DA2C00118586 /* EditDescribeCell.xib in Resources */,
 				743D02612431AFCF007A0248 /* PhotoPickerController.xib in Resources */,
 				74D5C86D244559B70008ADDF /* ShopCategoryImageCell.xib in Resources */,
@@ -1518,6 +1530,7 @@
 				74567DD6246681E300C56BBD /* LabelCollectionCell.xib in Resources */,
 				743D018D2431A8C5007A0248 /* Assets.xcassets in Resources */,
 				743D028C2431C086007A0248 /* ShopNameCell.xib in Resources */,
+				74D9487F260C7AF000222941 /* SessionSettingController.xib in Resources */,
 				748589E024F4FEFF00F7C42B /* HtmlViewController.xib in Resources */,
 				74953A4425A82DCE00AC0A28 /* TextFieldController.xib in Resources */,
 				743D01CE2431AF55007A0248 /* HomeNavigateSubCell.xib in Resources */,
@@ -1549,13 +1562,34 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Folder/Pods-Folder-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+				"${SRCROOT}/Pods/Target Support Files/Pods-Folder/Pods-Folder-frameworks.sh",
+				"${BUILT_PRODUCTS_DIR}/AFNetworking/AFNetworking.framework",
+				"${BUILT_PRODUCTS_DIR}/AliyunOSSiOS/AliyunOSSiOS.framework",
+				"${BUILT_PRODUCTS_DIR}/CocoaAsyncSocket/CocoaAsyncSocket.framework",
+				"${BUILT_PRODUCTS_DIR}/FMDB/FMDB.framework",
+				"${BUILT_PRODUCTS_DIR}/MJExtension/MJExtension.framework",
+				"${BUILT_PRODUCTS_DIR}/SDWebImage/SDWebImage.framework",
+				"${BUILT_PRODUCTS_DIR}/SDWebImageWebPCoder/SDWebImageWebPCoder.framework",
+				"${BUILT_PRODUCTS_DIR}/libwebp/libwebp.framework",
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Folder/Pods-Folder-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/AFNetworking.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/AliyunOSSiOS.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CocoaAsyncSocket.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FMDB.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MJExtension.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SDWebImage.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SDWebImageWebPCoder.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/libwebp.framework",
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Folder/Pods-Folder-frameworks.sh\"\n";
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-Folder/Pods-Folder-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		7B9DAAAED6D07B2FDFAAC43A /* Build Assets Catalog */ = {
@@ -1606,13 +1640,20 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Folder/Pods-Folder-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+				"${SRCROOT}/Pods/Target Support Files/Pods-Folder/Pods-Folder-resources.sh",
+				"${PODS_ROOT}/BaiduMapKit/BaiduMapKit/BaiduMapAPI_Map.framework/mapapi.bundle",
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Folder/Pods-Folder-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/mapapi.bundle",
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Folder/Pods-Folder-resources.sh\"\n";
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-Folder/Pods-Folder-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -1727,9 +1768,10 @@
 				743D028B2431C086007A0248 /* ShopNameCell.m in Sources */,
 				743D01DF2431AF67007A0248 /* MomentTableView.m in Sources */,
 				743D01C32431AF55007A0248 /* HomeHeaderView.m in Sources */,
-				74D94879260C303100222941 /* MomentsPageController.m in Sources */,
+				74D94879260C303100222941 /* MomentPageController.m in Sources */,
 				7456998A2436CC900054070B /* PoiViewController.m in Sources */,
 				744E61B824B9A7FA001CB1D6 /* VideoResourceLoader.m in Sources */,
+				74D9487E260C7AF000222941 /* SessionSettingController.m in Sources */,
 				74C7C176246FE94D00191CC9 /* EditStickerCell.m in Sources */,
 				748FCF75244EE9FA000F2833 /* NewCategoryPopView.m in Sources */,
 				74241BF724B1972D00BCA25A /* SDAVAssetExportSession.m in Sources */,
@@ -1910,7 +1952,7 @@
 		};
 		743D01972431A8C5007A0248 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = FCEBDCBFF440249400DD36C1 /* Pods-Folder.debug.xcconfig */;
+			baseConfigurationReference = 2528BF6ACDFCF61F9411BCFD /* Pods-Folder.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
@@ -1930,7 +1972,7 @@
 		};
 		743D01982431A8C5007A0248 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C4342385398DA46F58056910 /* Pods-Folder.release.xcconfig */;
+			baseConfigurationReference = 65C5807C47956AE15D59006D /* Pods-Folder.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;

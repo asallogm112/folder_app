@@ -27,6 +27,9 @@
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Vez-N7-diN" userLabel="container">
                         <rect key="frame" x="68" y="12" width="182" height="160"/>
                         <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FLX-oK-Pyr">
+                                <rect key="frame" x="0.0" y="0.0" width="182" height="160"/>
+                            </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="z7W-7E-2iK">
                                 <rect key="frame" x="8" y="12" width="166" height="19.5"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="16"/>
@@ -40,30 +43,27 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8ED-zI-fNY" customClass="BMKMapView">
-                                <rect key="frame" x="0.0" y="55.5" width="182" height="104.5"/>
+                                <rect key="frame" x="3" y="55.5" width="176" height="101.5"/>
                                 <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
                             </view>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="location_pin" translatesAutoresizingMaskIntoConstraints="NO" id="ZTG-u9-lwh">
-                                <rect key="frame" x="82" y="89" width="18" height="38"/>
+                                <rect key="frame" x="82" y="87.5" width="18" height="38"/>
                             </imageView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FLX-oK-Pyr">
-                                <rect key="frame" x="0.0" y="0.0" width="182" height="160"/>
-                            </button>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
                         <constraints>
                             <constraint firstItem="ZTG-u9-lwh" firstAttribute="centerY" secondItem="8ED-zI-fNY" secondAttribute="centerY" id="47n-kw-3cQ"/>
-                            <constraint firstAttribute="trailing" secondItem="8ED-zI-fNY" secondAttribute="trailing" id="ENt-Bj-loQ"/>
+                            <constraint firstAttribute="trailing" secondItem="8ED-zI-fNY" secondAttribute="trailing" constant="3" id="ENt-Bj-loQ"/>
                             <constraint firstItem="Kbw-uS-hpn" firstAttribute="leading" secondItem="Vez-N7-diN" secondAttribute="leading" constant="8" id="HFB-7E-UWX"/>
                             <constraint firstAttribute="trailing" secondItem="FLX-oK-Pyr" secondAttribute="trailing" id="IrX-FZ-f2k"/>
                             <constraint firstItem="z7W-7E-2iK" firstAttribute="centerX" secondItem="Vez-N7-diN" secondAttribute="centerX" id="KD4-uf-xdU"/>
                             <constraint firstItem="8ED-zI-fNY" firstAttribute="top" secondItem="Kbw-uS-hpn" secondAttribute="bottom" constant="4" id="Lza-Ds-9T1"/>
                             <constraint firstItem="Kbw-uS-hpn" firstAttribute="top" secondItem="z7W-7E-2iK" secondAttribute="bottom" constant="4" id="Ogb-bw-1II"/>
-                            <constraint firstItem="8ED-zI-fNY" firstAttribute="leading" secondItem="Vez-N7-diN" secondAttribute="leading" id="Wr7-6Y-WrC"/>
+                            <constraint firstItem="8ED-zI-fNY" firstAttribute="leading" secondItem="Vez-N7-diN" secondAttribute="leading" constant="3" id="Wr7-6Y-WrC"/>
                             <constraint firstItem="FLX-oK-Pyr" firstAttribute="top" secondItem="Vez-N7-diN" secondAttribute="top" id="dib-Hs-JVQ"/>
                             <constraint firstItem="z7W-7E-2iK" firstAttribute="top" secondItem="Vez-N7-diN" secondAttribute="top" constant="12" id="g2x-NO-yCP"/>
                             <constraint firstItem="z7W-7E-2iK" firstAttribute="leading" secondItem="Vez-N7-diN" secondAttribute="leading" constant="8" id="itk-TD-2V5"/>
-                            <constraint firstAttribute="bottom" secondItem="8ED-zI-fNY" secondAttribute="bottom" id="j9B-b4-nFM"/>
+                            <constraint firstAttribute="bottom" secondItem="8ED-zI-fNY" secondAttribute="bottom" constant="3" id="j9B-b4-nFM"/>
                             <constraint firstAttribute="bottom" secondItem="FLX-oK-Pyr" secondAttribute="bottom" id="mgG-6s-L7N"/>
                             <constraint firstAttribute="height" constant="160" id="pZt-KG-rZ2"/>
                             <constraint firstItem="ZTG-u9-lwh" firstAttribute="centerX" secondItem="8ED-zI-fNY" secondAttribute="centerX" id="tKO-Nr-UYW"/>

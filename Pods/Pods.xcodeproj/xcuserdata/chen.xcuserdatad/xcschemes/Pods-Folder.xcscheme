@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "774759C877DDB6710FA2A5C480AE669E"
+               BlueprintIdentifier = "49C22658D50141E257A6AF80182E1285"
                BuildableName = "Pods_Folder.framework"
                BlueprintName = "Pods-Folder"
                ReferencedContainer = "container:Pods.xcodeproj">

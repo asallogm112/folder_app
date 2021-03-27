@@ -37,6 +37,8 @@
 #import "YouChatCell_Location.h"
 #import "LocationController.h"
 #import "AssetAlbumModel.h"
+#import "SessionSettingController.h"
+
 
 @interface ChatViewController ()<UITextViewDelegate,UITableViewDataSource,UITableViewDelegate,
                             IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>
@@ -420,7 +422,7 @@
     }
 }
  
-#pragma mark -- 语音
+#pragma mark --- 语音 ---
 - (IBAction)switch_audio:(id)sender {
     
     self.recorderBtn.hidden = !self.recorderBtn.hidden;
@@ -446,11 +448,11 @@
     msg.receiver_id = self.receiver_id;
     msg.msg_type = MsgType_AudioRecording;
      
-    [self.msgArray insertObject:msg atIndex:0];
+    [self.msgArray insertObject:msg atIndex:0]; //放在第一个,因为 msgArray 会倒序
     
     [self.tableview insertRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:self.msgArray.count -1 inSection:0]] withRowAnimation:(UITableViewRowAnimationAutomatic)];
     
-    self.triggerScrollToBottom = YES;
+    self.triggerScrollToBottom = YES; //触发消息置底部 flag
     [self.tableview reloadData];
 }
 
@@ -546,6 +548,13 @@
     InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
     [self presentViewController:navi animated:YES completion:nil];
 }
+
+- (IBAction)session_setting:(id)sender {
+    SessionSettingController *vc = [[SessionSettingController alloc]init];
+    
+    [self.navigationController pushViewController:vc animated:YES];
+}
+
 
 #pragma mark -- 图片,视频,位置, 菜单面板
 - (IBAction)show_menu_panel:(id)sender {

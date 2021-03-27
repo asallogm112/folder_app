@@ -18,17 +18,17 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <button opaque="NO" alpha="0.85000002384185791" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5hl-MB-Z1Q">
-                    <rect key="frame" x="8" y="58" width="30" height="30"/>
+                <button opaque="NO" alpha="0.84999999999999998" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5hl-MB-Z1Q" userLabel="back_btn">
+                    <rect key="frame" x="0.0" y="56" width="32" height="24"/>
                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
-                        <constraint firstAttribute="width" secondItem="5hl-MB-Z1Q" secondAttribute="height" multiplier="1:1" id="2a9-aP-EvV"/>
-                        <constraint firstAttribute="width" constant="30" id="s0f-MA-2iz"/>
+                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="32" id="4fb-4z-d4E"/>
+                        <constraint firstAttribute="width" constant="32" id="s0f-MA-2iz"/>
                     </constraints>
-                    <state key="normal" image="back_black"/>
+                    <state key="normal" image="back_black_12_24"/>
                     <userDefinedRuntimeAttributes>
                         <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                            <integer key="value" value="15"/>
+                            <integer key="value" value="16"/>
                         </userDefinedRuntimeAttribute>
                     </userDefinedRuntimeAttributes>
                     <connections>
@@ -38,14 +38,14 @@
             </subviews>
             <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
             <constraints>
-                <constraint firstItem="5hl-MB-Z1Q" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" constant="14" id="NFm-bM-Qgx"/>
-                <constraint firstItem="5hl-MB-Z1Q" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" constant="8" id="kpB-i0-Lsp"/>
+                <constraint firstItem="5hl-MB-Z1Q" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" constant="12" id="NFm-bM-Qgx"/>
+                <constraint firstItem="5hl-MB-Z1Q" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="kpB-i0-Lsp"/>
             </constraints>
             <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
             <point key="canvasLocation" x="139" y="95"/>
         </view>
     </objects>
     <resources>
-        <image name="back_black" width="12" height="24"/>
+        <image name="back_black_12_24" width="12" height="24"/>
     </resources>
 </document>

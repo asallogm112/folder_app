@@ -123,9 +123,25 @@ const NSUInteger kPageSize = 16;
     [self.db executeUpdate:update withArgumentsInArray:keyValues.allValues];
 }
 
+-(ChatSession *)latest_session:(NSString *)sender_id { //最后一个会话
+    
+    NSString *querySql=[NSString stringWithFormat:@"select * from ChatSession where _sender_id = %@ or _receiver_id = %@",sender_id,sender_id];
+     
+    FMResultSet *set = [self.db executeQuery:querySql];
+    NSMutableDictionary *tempDic = [NSMutableDictionary new];
+    
+    if (set.next) {
+        for (int i=0; i<[set columnCount]; i++) {
+            [tempDic setValue:[set objectForColumnIndex:i] forKey:[[set columnNameForIndex:i] stringByReplacingCharactersInRange:NSMakeRange(0, 1) withString:@""]]; //反射成实体类 , 要把 _ 去掉 (eg:_msg_id : msg_id)
+        }
+    }
+    ChatSession *session = [ChatSession mj_objectWithKeyValues:tempDic];
+    return session;
+}
+
 -(NSMutableDictionary *)allSessions{
     
-    NSString *querySql=@"select * from ChatSession order by _create_time desc";
+    NSString *querySql=@"select * from ChatSession order by _sort_weight desc , _create_time desc";
     
     FMResultSet *set = [self.db executeQuery:querySql];
     
@@ -145,6 +161,7 @@ const NSUInteger kPageSize = 16;
     NSArray *sessions = [ChatSession mj_objectArrayWithKeyValuesArray:tempArray];
     
     for (ChatSession *session in sessions) { // session key : dui_fang_id
+        
         NSString *dui_fang_id;
         if ([UserEntity.sharedUser.user_id isEqualToString:session.sender_id]) { //自己发送的 -> key = receiver_id
             dui_fang_id = session.receiver_id;
@@ -161,7 +178,7 @@ const NSUInteger kPageSize = 16;
 
 -(int)select_unread_by_dui_fang_id:(NSString *)dui_fang_id{
     
-    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status = %zd and _sender_id = %@",MsgStatus_Received,dui_fang_id];
+    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status = %zd and _sender_id = %@", MsgStatus_Received , dui_fang_id];
     FMResultSet *result_set = [self.db executeQuery:sql];
     if (result_set.next) {
         int unread_count = [result_set intForColumnIndex:0];
@@ -306,22 +323,6 @@ const NSUInteger kPageSize = 16;
         }
     }
     [self.db executeUpdate:insertSql withArgumentsInArray:keyValues.allValues];
-}
-
--(ChatSession *)latest_session:(NSString *)sender_id {
-    
-    NSString *querySql=[NSString stringWithFormat:@"select * from ChatSession where _sender_id = %@ or _receiver_id = %@",sender_id,sender_id];
-     
-    FMResultSet *set = [self.db executeQuery:querySql];
-    NSMutableDictionary *tempDic = [NSMutableDictionary new];
-    
-    if (set.next) {
-        for (int i=0; i<[set columnCount]; i++) {
-            [tempDic setValue:[set objectForColumnIndex:i] forKey:[[set columnNameForIndex:i] stringByReplacingCharactersInRange:NSMakeRange(0, 1) withString:@""]]; //反射成实体类 , 要把 _ 去掉
-        }
-    }
-    ChatSession *session = [ChatSession mj_objectWithKeyValues:tempDic];
-    return session;
 }
  
 @end

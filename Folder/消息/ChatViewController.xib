@@ -30,7 +30,7 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bf6-3g-h4W">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
                     <subviews>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cgf-OV-Ogf" userLabel="seperator">
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cgf-OV-Ogf" userLabel="line_view">
                             <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
                             <color key="backgroundColor" red="0.83137254901960778" green="0.83137254901960778" blue="0.83137254901960778" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             <constraints>
@@ -43,9 +43,22 @@
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
                         </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lhd-OB-WqV">
+                            <rect key="frame" x="374" y="44" width="40" height="44"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="40" id="0TG-Ry-zPv"/>
+                                <constraint firstAttribute="height" constant="44" id="iIf-VY-JHF"/>
+                            </constraints>
+                            <state key="normal" image="setting_black_24"/>
+                            <connections>
+                                <action selector="session_setting:" destination="-1" eventType="touchUpInside" id="nGg-yL-Plb"/>
+                            </connections>
+                        </button>
                     </subviews>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
+                        <constraint firstAttribute="bottom" secondItem="lhd-OB-WqV" secondAttribute="bottom" id="3MO-om-SJF"/>
+                        <constraint firstAttribute="trailing" secondItem="lhd-OB-WqV" secondAttribute="trailing" id="4Ze-IN-qhl"/>
                         <constraint firstItem="R9N-27-zaA" firstAttribute="leading" secondItem="bf6-3g-h4W" secondAttribute="leading" constant="70" id="ChZ-G0-2FM"/>
                         <constraint firstAttribute="trailing" secondItem="Cgf-OV-Ogf" secondAttribute="trailing" id="RYn-5Q-Zo6"/>
                         <constraint firstItem="R9N-27-zaA" firstAttribute="centerX" secondItem="bf6-3g-h4W" secondAttribute="centerX" id="U5S-up-dhr"/>
@@ -59,7 +72,7 @@
                         <constraint firstAttribute="width" constant="40" id="QsL-hN-Tk9"/>
                         <constraint firstAttribute="height" constant="44" id="ash-NV-lMs"/>
                     </constraints>
-                    <state key="normal" image="back_black"/>
+                    <state key="normal" image="back_black_12_24"/>
                     <connections>
                         <action selector="popVC:" destination="-1" eventType="touchUpInside" id="4Ay-eM-U3u"/>
                     </connections>
@@ -206,8 +219,9 @@
         </view>
     </objects>
     <resources>
-        <image name="back_black" width="24" height="24"/>
+        <image name="back_black_12_24" width="12" height="24"/>
         <image name="chat_input_audio" width="32" height="32"/>
         <image name="chat_input_menu" width="32" height="32"/>
+        <image name="setting_black_24" width="24" height="24"/>
     </resources>
 </document>

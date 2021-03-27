@@ -23,7 +23,7 @@
 #import "NoticeBoardTextCell.h"
 #import "ImagesDetailController.h"
 #import "ShopCategoryCell.h"
-#import "MomentsPageController.h"
+#import "MomentPageController.h"
 
 typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     LabelRenderModeHalf = 0,
@@ -390,7 +390,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 }
 
 -(void)moments_page:(UIButton *)sender{
-    MomentsPageController *vc = [[MomentsPageController alloc]init];
+    MomentPageController *vc = [[MomentPageController alloc]init];
     vc.user_id = self.shop_dic[@"user_id"];
     [self.navigationController pushViewController:vc animated:YES];
 }

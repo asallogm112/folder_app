@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
-        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -20,34 +18,34 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Es9-UZ-uEb">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="编辑资料" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Q2M-zo-Re8">
-                            <rect key="frame" x="172.5" y="56" width="69.5" height="20.5"/>
+                            <rect key="frame" x="172.5" y="12" width="69.5" height="20.5"/>
                             <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
                         </label>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9GD-0K-3Qc" userLabel="Seperator">
-                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
+                            <rect key="frame" x="0.0" y="43.5" width="414" height="0.5"/>
                             <color key="backgroundColor" red="0.90196078430000004" green="0.90196078430000004" blue="0.90196078430000004" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="0.5" id="PG2-PS-lQa"/>
                             </constraints>
                         </view>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4si-tN-h3C">
-                            <rect key="frame" x="0.0" y="44" width="44" height="44"/>
+                            <rect key="frame" x="0.0" y="0.0" width="44" height="44"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="44" id="J3v-A3-sYc"/>
                                 <constraint firstAttribute="width" constant="44" id="k7u-TW-1mc"/>
                             </constraints>
-                            <state key="normal" image="back_black"/>
+                            <state key="normal" image="back_black_12_24"/>
                             <connections>
                                 <action selector="popVC:" destination="-1" eventType="touchUpInside" id="DW9-nh-C4b"/>
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6dT-4O-wCU">
-                            <rect key="frame" x="359" y="44" width="55" height="44"/>
+                            <rect key="frame" x="359" y="0.0" width="55" height="44"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="44" id="QlB-vn-g8Z"/>
                             </constraints>
@@ -76,7 +74,7 @@
                     <viewLayoutGuide key="safeArea" id="fd6-ic-KJR"/>
                 </view>
                 <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="dPo-rC-nbv">
-                    <rect key="frame" x="0.0" y="88" width="414" height="774"/>
+                    <rect key="frame" x="0.0" y="44" width="414" height="852"/>
                     <connections>
                         <outlet property="dataSource" destination="-1" id="4vI-7x-9a7"/>
                         <outlet property="delegate" destination="-1" id="FDc-iE-bAS"/>
@@ -98,6 +96,6 @@
         </view>
     </objects>
     <resources>
-        <image name="back_black" width="24" height="24"/>
+        <image name="back_black_12_24" width="128" height="128"/>
     </resources>
 </document>

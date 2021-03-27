@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
-        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -24,30 +22,30 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8Z7-kl-EXw">
-                    <rect key="frame" x="0.0" y="44" width="44" height="44"/>
+                    <rect key="frame" x="0.0" y="0.0" width="44" height="44"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="44" id="8Jj-zq-HLM"/>
                         <constraint firstAttribute="height" constant="44" id="WnH-MM-Qio"/>
                     </constraints>
-                    <state key="normal" image="back_black"/>
+                    <state key="normal" image="back_black_12_24"/>
                     <connections>
                         <action selector="popVC:" destination="-1" eventType="touchUpInside" id="VyZ-5o-zbi"/>
                     </connections>
                 </button>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="手机动态码登录" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PAH-RK-eOp">
-                    <rect key="frame" x="30" y="108" width="170.5" height="29"/>
+                    <rect key="frame" x="30" y="64" width="170.5" height="29"/>
                     <fontDescription key="fontDescription" type="system" weight="medium" pointSize="24"/>
                     <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="未注册的手机号验证后将自动注册" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nEo-Ha-YG6">
-                    <rect key="frame" x="30" y="152" width="230" height="18"/>
+                    <rect key="frame" x="30" y="108" width="230" height="18"/>
                     <fontDescription key="fontDescription" type="system" pointSize="15"/>
                     <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="I31-kn-Ccv">
-                    <rect key="frame" x="30" y="195" width="354" height="50"/>
+                    <rect key="frame" x="30" y="151" width="354" height="50"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nqN-sW-Us2">
                             <rect key="frame" x="15" y="9" width="30" height="32"/>
@@ -92,7 +90,7 @@
                     </userDefinedRuntimeAttributes>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hXL-Cu-BHN">
-                    <rect key="frame" x="30" y="247" width="354" height="50"/>
+                    <rect key="frame" x="30" y="203" width="354" height="50"/>
                     <subviews>
                         <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="1111 11" placeholder="请输入验证码" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="qtv-bK-SZI">
                             <rect key="frame" x="12" y="2" width="241" height="46"/>
@@ -130,7 +128,7 @@
                     </userDefinedRuntimeAttributes>
                 </view>
                 <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FWl-Oq-sv8">
-                    <rect key="frame" x="30" y="327" width="354" height="44"/>
+                    <rect key="frame" x="30" y="283" width="354" height="44"/>
                     <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="44" id="V0F-4U-PnP"/>
@@ -149,13 +147,13 @@
                     </connections>
                 </button>
                 <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="--" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gbL-R6-9dI">
-                    <rect key="frame" x="200.5" y="418" width="13" height="17"/>
+                    <rect key="frame" x="200.5" y="374" width="13" height="17"/>
                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                     <color key="textColor" systemColor="systemRedColor" red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FIC-xg-yYR">
-                    <rect key="frame" x="74" y="386" width="266" height="20"/>
+                    <rect key="frame" x="74" y="342" width="266" height="20"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="登录既表明您同意" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YiX-M4-hjG">
                             <rect key="frame" x="0.0" y="1.5" width="114.5" height="17"/>
@@ -205,7 +203,7 @@
                     </constraints>
                 </view>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="u2j-8j-DSf">
-                    <rect key="frame" x="185" y="798" width="44" height="44"/>
+                    <rect key="frame" x="185" y="832" width="44" height="44"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="44" id="mio-Er-mbC"/>
                     </constraints>
@@ -247,7 +245,7 @@
         </view>
     </objects>
     <resources>
-        <image name="back_black" width="24" height="24"/>
+        <image name="back_black_12_24" width="128" height="128"/>
         <image name="wx_icon" width="46" height="46"/>
     </resources>
 </document>

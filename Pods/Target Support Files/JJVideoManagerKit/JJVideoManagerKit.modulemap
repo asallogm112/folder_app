@@ -1,6 +1,0 @@
-framework module JJVideoManagerKit {
-  umbrella header "JJVideoManagerKit-umbrella.h"
-
-  export *
-  module * { export * }
-}

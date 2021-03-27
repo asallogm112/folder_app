@@ -29,6 +29,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSString *receiver_avatar;
   
 @property (nonatomic, assign) int unread_count;
+@property (nonatomic, assign) int sort_weight; //是否置顶 2021 03 25 1411
 
 @end
 

@@ -1,18 +1,18 @@
 PODS:
-  - AFNetworking (3.2.1):
-    - AFNetworking/NSURLSession (= 3.2.1)
-    - AFNetworking/Reachability (= 3.2.1)
-    - AFNetworking/Security (= 3.2.1)
-    - AFNetworking/Serialization (= 3.2.1)
-    - AFNetworking/UIKit (= 3.2.1)
-  - AFNetworking/NSURLSession (3.2.1):
+  - AFNetworking (4.0.1):
+    - AFNetworking/NSURLSession (= 4.0.1)
+    - AFNetworking/Reachability (= 4.0.1)
+    - AFNetworking/Security (= 4.0.1)
+    - AFNetworking/Serialization (= 4.0.1)
+    - AFNetworking/UIKit (= 4.0.1)
+  - AFNetworking/NSURLSession (4.0.1):
     - AFNetworking/Reachability
     - AFNetworking/Security
     - AFNetworking/Serialization
-  - AFNetworking/Reachability (3.2.1)
-  - AFNetworking/Security (3.2.1)
-  - AFNetworking/Serialization (3.2.1)
-  - AFNetworking/UIKit (3.2.1):
+  - AFNetworking/Reachability (4.0.1)
+  - AFNetworking/Security (4.0.1)
+  - AFNetworking/Serialization (4.0.1)
+  - AFNetworking/UIKit (4.0.1):
     - AFNetworking/NSURLSession
   - AliyunOSSiOS (2.10.8)
   - BaiduMapKit (5.2.0)
@@ -20,9 +20,6 @@ PODS:
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
-  - GDataXML-HTML (1.4.1)
-  - JJVideoManagerKit (1.0.3)
-  - JPVideoPlayer (3.1.1)
   - libwebp (1.1.0):
     - libwebp/demux (= 1.1.0)
     - libwebp/mux (= 1.1.0)
@@ -37,64 +34,43 @@ PODS:
   - SDWebImageWebPCoder (0.6.1):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.7)
-  - SWTableViewCell (0.3.7)
-  - VIMediaCache (0.4)
   - WechatOpenSDK (1.8.5)
-  - XTAudioPlayer (0.0.2)
 
 DEPENDENCIES:
-  - AFNetworking
+  - AFNetworking (~> 4.0)
   - AliyunOSSiOS
   - BaiduMapKit
   - CocoaAsyncSocket
   - FMDB
-  - GDataXML-HTML
-  - JJVideoManagerKit
-  - JPVideoPlayer
   - MJExtension
   - SDWebImageWebPCoder
-  - SWTableViewCell
-  - VIMediaCache
   - WechatOpenSDK (< 1.8.6)
-  - XTAudioPlayer
 
 SPEC REPOS:
-  https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git:
+  https://github.com/cocoapods/specs.git:
     - AFNetworking
     - AliyunOSSiOS
     - BaiduMapKit
     - CocoaAsyncSocket
     - FMDB
-    - GDataXML-HTML
-    - JJVideoManagerKit
-    - JPVideoPlayer
     - libwebp
     - MJExtension
     - SDWebImage
     - SDWebImageWebPCoder
-    - SWTableViewCell
-    - VIMediaCache
     - WechatOpenSDK
-    - XTAudioPlayer
 
 SPEC CHECKSUMS:
-  AFNetworking: b6f891fdfaed196b46c7a83cf209e09697b94057
+  AFNetworking: 7864c38297c79aaca1500c33288e429c3451fdce
   AliyunOSSiOS: 8db92936545593b9e5c66d680ef2ac0738946651
-  BaiduMapKit: 075465cf7134d0ebf81796b93a59d504c350d9a4
+  BaiduMapKit: 0454428c2475489e3307c55eb67b5765b2cf7b05
   CocoaAsyncSocket: eafaa68a7e0ec99ead0a7b35015e0bf25d2c8987
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
-  GDataXML-HTML: a4f11079b48d9fe96ff1fe478943a317185227e2
-  JJVideoManagerKit: fc7680742e71423fff11f1ab80e5c134aeb6de81
-  JPVideoPlayer: 234c2fc5c9dfd67b969a5dd8233815eb872472c6
-  libwebp: 04242ef451672185c1fe41b285a034d2fbda483c
+  libwebp: 946cb3063cea9236285f7e9a8505d806d30e07f3
   MJExtension: 635f2c663dcb1bf76fa4b715b2570a5710aec545
   SDWebImage: 84000f962cbfa70c07f19d2234cbfcf5d779b5dc
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
-  SWTableViewCell: 2a94aadc9d47b2b611fa064566bf57948b95b579
-  VIMediaCache: aa650f82cb114c68a343beb4e67416cf5eb2f3a2
   WechatOpenSDK: 9b15110aba1d502456d8e83677357e6437f2e751
-  XTAudioPlayer: 731626c37e8cb4f6d7ce1d24ae765584f0595994
 
-PODFILE CHECKSUM: fc54cd552c4ac4d4357ba046c66a0e86cf770b09
+PODFILE CHECKSUM: 10db91df6d29fdfae5abbb7c568a17e1bd16581c
 
-COCOAPODS: 1.8.4
+COCOAPODS: 1.5.3
