@@ -14,7 +14,7 @@
             buildForArchiving = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "327838E598F2D011D2CBD0DE14D33514"
+               BlueprintIdentifier = "C1FD11F5F7EBFF63F845CDF963F73E1A"
                BuildableName = "AliyunOSSiOS.framework"
                BlueprintName = "AliyunOSSiOS"
                ReferencedContainer = "container:Pods.xcodeproj">

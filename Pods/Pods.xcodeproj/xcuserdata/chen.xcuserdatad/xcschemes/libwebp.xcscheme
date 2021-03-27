@@ -14,7 +14,7 @@
             buildForArchiving = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "5253DB6DEA64917DB1C126FA560C4F1C"
+               BlueprintIdentifier = "47D2E85A78C25869BB13521D8561A638"
                BuildableName = "libwebp.framework"
                BlueprintName = "libwebp"
                ReferencedContainer = "container:Pods.xcodeproj">

@@ -61,7 +61,7 @@ DEPENDENCIES:
   - WechatOpenSDK (< 1.8.6)
 
 SPEC REPOS:
-  https://github.com/cocoapods/specs.git:
+  trunk:
     - AFNetworking
     - AliyunOSSiOS
     - BaiduMapKit
@@ -85,6 +85,6 @@ SPEC CHECKSUMS:
   SDWebImageWebPCoder: bbf46e29fb8d1980a78ad3d5e9b4123c77f10ebc
   WechatOpenSDK: 9b15110aba1d502456d8e83677357e6437f2e751
 
-PODFILE CHECKSUM: 10db91df6d29fdfae5abbb7c568a17e1bd16581c
+PODFILE CHECKSUM: b2baeff2702682a6f2c0e90e129ea25e0904ac5b
 
-COCOAPODS: 1.5.3
+COCOAPODS: 1.10.1

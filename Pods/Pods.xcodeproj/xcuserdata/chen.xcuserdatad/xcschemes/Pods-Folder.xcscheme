@@ -14,7 +14,7 @@
             buildForArchiving = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "49C22658D50141E257A6AF80182E1285"
+               BlueprintIdentifier = "774759C877DDB6710FA2A5C480AE669E"
                BuildableName = "Pods-Folder.framework"
                BlueprintName = "Pods-Folder"
                ReferencedContainer = "container:Pods.xcodeproj">
