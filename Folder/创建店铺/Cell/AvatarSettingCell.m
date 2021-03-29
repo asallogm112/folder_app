@@ -1,14 +1,14 @@
 //
-//  AvatarTableCell.m
+//  AvatarSettingCell.m
 //  Folder
 //
 //  Created by chen on 2021/1/7.
 //  Copyright © 2021 CJ. All rights reserved.
 //
 
-#import "AvatarTableCell.h"
+#import "AvatarSettingCell.h"
 
-@implementation AvatarTableCell
+@implementation AvatarSettingCell
 
 - (void)awakeFromNib {
     [super awakeFromNib];

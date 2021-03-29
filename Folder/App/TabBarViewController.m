@@ -20,7 +20,7 @@
 @interface TabBarViewController ()<UITabBarControllerDelegate,IMClientDelegate>
 
 @property (nonatomic, strong) UIView *underline; //底部下划线
-@property (nonatomic, strong) UILabel *badge_label;
+@property (nonatomic, strong) UILabel *badge_label; //msg badge
 
 @end
 
@@ -29,15 +29,24 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.tabBar.tintColor=[UIColor redColor];
+    self.tabBar.tintColor = [UIColor redColor];
     self.delegate = self;
     
     [[UITabBarItem appearance] setTitleTextAttributes:@{NSFontAttributeName:[UIFont boldSystemFontOfSize:17]} forState:(UIControlStateNormal)];
     
-    UIImage *img = [UIImage new];
-    [[UITabBar appearance] setShadowImage:img];
-    [[UITabBar appearance] setBackgroundImage:img];
-    [[UITabBar appearance] setClipsToBounds:YES];
+    if (@available(iOS 13.0, *)) {
+        UIImage *img = [UIImage new];
+        UITabBarAppearance *tabBarAppearance = self.tabBar.standardAppearance;
+        tabBarAppearance.shadowImage = img;
+        tabBarAppearance.backgroundImage = img;
+        tabBarAppearance.backgroundColor = [UIColor whiteColor];
+    } else {
+        UIImage *img = [UIImage new];
+        [[UITabBar appearance] setShadowImage:img];
+        [[UITabBar appearance] setBackgroundColor:[UIColor whiteColor]];
+        [[UITabBar appearance] setSelectionIndicatorImage:img];
+        [[UITabBar appearance] setBackgroundImage:img];
+    }
      
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
     UIView *top_seperator = [[UIView alloc]initWithFrame:CGRectMake(0, 0, width, 0.5f)]; //tabbar顶部黑线
@@ -46,6 +55,7 @@
     [self.tabBar addSubview:top_seperator];
        
     [self initControllers];
+
     [self.tabBar addSubview:self.underline];
     
     [self.tabBar addSubview:self.badge_label];

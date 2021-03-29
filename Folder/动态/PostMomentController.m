@@ -21,6 +21,7 @@
 #import "AssetAlbumModel.h"
 #import "AlignLeftFlowLayout.h"
 #import "VideoExport.h"
+#import <CoreServices/CoreServices.h>
 
 @interface PostMomentController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 

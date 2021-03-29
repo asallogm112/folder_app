@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097.3" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
@@ -19,7 +19,7 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KI0-k4-IHv">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KI0-k4-IHv" userLabel="navi_view">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="聊天设置" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ze6-EK-6sa">
@@ -28,20 +28,20 @@
                             <color key="textColor" red="0.1333333333" green="0.1333333333" blue="0.1333333333" alpha="1" colorSpace="calibratedRGB"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pmq-1b-ZP0" userLabel="line_view">
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Aqh-O5-Gam" userLabel="line_view">
                             <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
-                            <color key="backgroundColor" red="0.83137254901960778" green="0.83137254901960778" blue="0.83137254901960778" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            <color key="backgroundColor" red="0.93333333333333335" green="0.93333333333333335" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="0.5" id="xce-dg-eJd"/>
+                                <constraint firstAttribute="height" constant="0.5" id="mpO-vS-C7b"/>
                             </constraints>
                         </view>
                     </subviews>
                     <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
                     <constraints>
-                        <constraint firstItem="pmq-1b-ZP0" firstAttribute="leading" secondItem="KI0-k4-IHv" secondAttribute="leading" id="LLr-xA-1On"/>
-                        <constraint firstAttribute="trailing" secondItem="pmq-1b-ZP0" secondAttribute="trailing" id="MVP-nv-QuD"/>
+                        <constraint firstItem="Aqh-O5-Gam" firstAttribute="leading" secondItem="KI0-k4-IHv" secondAttribute="leading" id="4Gb-Kd-5XO"/>
+                        <constraint firstAttribute="bottom" secondItem="Aqh-O5-Gam" secondAttribute="bottom" id="NvT-Iv-GZQ"/>
                         <constraint firstItem="Ze6-EK-6sa" firstAttribute="centerX" secondItem="KI0-k4-IHv" secondAttribute="centerX" id="WYO-1I-fii"/>
-                        <constraint firstAttribute="bottom" secondItem="pmq-1b-ZP0" secondAttribute="bottom" id="pJr-nM-PDc"/>
+                        <constraint firstAttribute="trailing" secondItem="Aqh-O5-Gam" secondAttribute="trailing" id="xba-zB-LXq"/>
                     </constraints>
                 </view>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1cF-CC-ew3" userLabel="back_btn">
@@ -55,9 +55,9 @@
                         <action selector="popVC:" destination="-1" eventType="touchUpInside" id="hff-0Y-O1h"/>
                     </connections>
                 </button>
-                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="G07-Lu-8Fe">
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="G07-Lu-8Fe">
                     <rect key="frame" x="0.0" y="88" width="414" height="774"/>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                    <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
                     <connections>
                         <outlet property="dataSource" destination="-1" id="puI-Zk-tYh"/>
                         <outlet property="delegate" destination="-1" id="n4h-hb-cat"/>

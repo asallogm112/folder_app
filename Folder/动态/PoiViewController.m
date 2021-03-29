@@ -47,7 +47,7 @@
     self.map_view.delegate = self;
     self.map_view.showsUserLocation = YES;
     self.map_view.rotateEnabled = NO;
-    self.map_view.zoomLevel = 17;
+    self.map_view.zoomLevel = 17; //TODO
     
     [self.tableview registerNib:[UINib nibWithNibName:@"PoiListCell" bundle:nil] forCellReuseIdentifier:@"PoiListCell"];
      

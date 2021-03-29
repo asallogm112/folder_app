@@ -8,7 +8,7 @@
 
 #import "CreateShopController.h"
  
-#import "AvatarTableCell.h"
+#import "AvatarSettingCell.h"
 #import "KeyValueTableCell.h"
 #import "AlertActionSheet.h"
 #import <Photos/Photos.h>
@@ -26,7 +26,8 @@
 #import "ShopCategoryController.h"
 #import "PublishGoodsController.h"
 #import "PublishCycleCell.h"
-#import <SDWebImage.h> 
+#import <SDWebImage.h>
+#import <CoreServices/CoreServices.h>
 
 @interface CreateShopController ()<UITableViewDataSource,UITableViewDelegate,UICollectionViewDelegate,UINavigationControllerDelegate, UIImagePickerControllerDelegate>
 
@@ -48,7 +49,7 @@
     [super viewDidLoad];
     
     [self.tableview registerNib:[UINib nibWithNibName:@"PublishCycleCell" bundle:nil] forCellReuseIdentifier:@"PublishCycleCell"];
-    [self.tableview registerNib:[UINib nibWithNibName:@"AvatarTableCell" bundle:nil] forCellReuseIdentifier:@"AvatarTableCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"AvatarSettingCell" bundle:nil] forCellReuseIdentifier:@"AvatarSettingCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"KeyValueTableCell" bundle:nil] forCellReuseIdentifier:@"KeyValueTableCell"];
     
     self.field_array = @[
@@ -110,7 +111,7 @@
         return cell;
     }else if (indexPath.row == 1) {
         
-        AvatarTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"AvatarTableCell"];
+        AvatarSettingCell *cell = [tableView dequeueReusableCellWithIdentifier:@"AvatarSettingCell"];
         
         cell.title_label.text = @"头像";
         

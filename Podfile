@@ -16,6 +16,13 @@ target 'Folder' do
  pod 'WechatOpenSDK','< 1.8.6'
  
  pod 'BaiduMapKit' #百度地图SDK
+ 
+ # 可选组件
+ # pod 'BaiduMapKit/Map', '6.0.0'    # 集成地图Map包
+ # pod 'BaiduMapKit/Search', '6.0.0' # 集成地图Search包
+ # pod 'BaiduMapKit/Cloud', '6.0.0'  # 集成地图Cloud包
+ # pod 'BaiduMapKit/Utils', '6.0.0'  # 集成地图Utils包
+ 
  pod 'AliyunOSSiOS' #阿里云OSS
   
  pod 'SDWebImageWebPCoder'

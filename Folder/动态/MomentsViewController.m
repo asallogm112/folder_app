@@ -11,7 +11,6 @@
 #import "MomentVideoCell.h"
 #import "ImageCollectionCell.h"
 #import "HttpClient.h"
-#import <SDWebImage.h>
 #import "InteractiveNavigationController.h"
 #import "PostMomentController.h"
 #import "SwitchDistrictView.h"
@@ -23,11 +22,12 @@
 #import "HtmlViewController.h"
 
 @interface MomentsViewController ()<UITableViewDataSource,UITableViewDelegate>
-   
-@property (nonatomic, strong) NSDictionary *json_data;
+
 @property (nonatomic, strong) SwitchDistrictView *switch_view;
-@property (weak, nonatomic) IBOutlet UITableView *tableview;
+
+@property (nonatomic, strong) NSDictionary *json_data; //for sorting
 @property (nonatomic, strong) NSMutableArray *data_array;
+@property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (nonatomic, strong) CommentListView *comment_list_view;
 
 @end
@@ -46,7 +46,7 @@
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
     
-    if (self.data_array.count <= 0) {
+    if (self.data_array.count == 0) {
         [self fetch_data];
     } 
 }
@@ -59,11 +59,10 @@
 -(void)fetch_data{
     NSMutableDictionary *params = @{}.mutableCopy;
     [params addEntriesFromDictionary:@{@"id":@"0"}];
-    [params addEntriesFromDictionary:@{@"page_size":@"20"}];
     
     [HttpClient GET:@"moment/moment_list" parameters:params success:^(id json) {
         
-        self.json_data = json[@"data"]; //allkeys 无规则 ,所以本地排序 todo
+        self.json_data = json[@"data"]; //allkeys 无规则 ,所以本地重新排序 todo
         self.data_array = json[@"data"];
         [self.tableview reloadData];
         
