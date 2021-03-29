@@ -14,7 +14,6 @@
 #import "YouChatCell_Text.h"
 #import "ChatCell_Time.h"
 #import <SDWebImage.h>
-
 #import "MeChatCell_Audio.h"
 #import "YouChatCell_Audio.h"
 #import "AudioRecorderView.h"
@@ -79,7 +78,7 @@
     self.recorderBtn.delegate = self;
     self.recorderBtn.sender_id = UserEntity.sharedUser.user_id;
     
-    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(hideKeyboard)];
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(triggerKeyboardWillHide)];
     [self.tableview addGestureRecognizer:tap];
     
     //我的cell
@@ -118,13 +117,13 @@
         CGFloat offsetY = afterSize.height - beforeSize.height + moved + self.tableview.contentInset.top;
         
         [self.tableview setContentOffset:CGPointMake(0, offsetY - 44) animated:NO];
-        if (array.count < kPageSize) {
+        if (array.count < kChatPageSize) {
             [self.tableview disableRefreshing];//QQ:487123578
         }
     };
     
     NSArray *history = [DBTool msgAtPage:100000000 dui_fang_id:self.receiver_id]; //100000 默认的 offset id
-    if (history.count >= kPageSize) {
+    if (history.count >= kChatPageSize) {
         [self.tableview enableRefreshing];
     }
     
@@ -141,7 +140,6 @@
     }
 }
 
-#pragma mark --代理 UITableView
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
     return self.msgArray.count;
 }
@@ -274,7 +272,7 @@
     }
 }
 
-#pragma mark -- chat_menu_panel delegate
+#pragma mark -- 聊天 菜单面板 delegate
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     
     if (indexPath.row == 0) {
@@ -321,7 +319,7 @@
     [self.navigationController pushViewController:vc animated:YES];
 }
  
-#pragma mark --------- sendMsg ---------
+#pragma mark --------- 发送消息 (在 UITextView delegate 中触发) ---------
 - (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text{
      
     if ([text isEqualToString:@"\n"]) { // \n 为点击了发送按钮
@@ -339,7 +337,7 @@
                 return NO;
             }
             
-            textView.text = @"";
+            textView.text = @""; //text 置位 ""
             [self textViewDidChange:textView]; //重置为初始状态
             
             ChatMsgPacket *msg = [ChatMsgPacket new];
@@ -373,7 +371,7 @@
 - (void)textViewDidChange:(UITextView *)textView{
     CGSize size = [self.input_field sizeThatFits:self.input_field.frame.size];
     
-    CGFloat height = size.height ; //inset-top + inset-btm = 8+8 + 1
+    CGFloat height = size.height ; //inset-top + inset-btm = 8+8
     textView.scrollEnabled = NO;
     
     if (height > 100){
@@ -388,6 +386,7 @@
  
 #pragma mark --keyboard notification
 -(void)keyboardWillShow:(NSNotification *)noti{
+    NSLog(@"   ---   :   %@ ---   ",@"keyboardWillShow");
     NSDictionary *infoDic = noti.userInfo;
     CGRect rect = [infoDic[UIKeyboardFrameEndUserInfoKey] CGRectValue];
     CGFloat height = rect.size.height;
@@ -401,6 +400,7 @@
 }
     
 -(void)keyboardWillHide:(NSNotification *)noti{
+    NSLog(@"   ---   :   %@ ---   ",@"keyboardWillHide");
     if (self.hide_btm_panel_container) {
         NSDictionary *infoDic = noti.userInfo;
         double duration = [infoDic[UIKeyboardAnimationDurationUserInfoKey] doubleValue];
@@ -411,11 +411,11 @@
     }
 }
     
--(void)hideKeyboard{
+-(void)triggerKeyboardWillHide{ //触发 keyboardWillHide notification, 把 panel_height_constraint = 0
     self.hide_btm_panel_container = YES;
     [self.view endEditing:YES];
     if (self.input_field.isFirstResponder == NO) {
-        [UIView animateWithDuration:0.2 animations:^{
+        [UIView animateWithDuration:0.25 animations:^{
             self.panel_height_constraint.constant = 0;
             [self.view layoutIfNeeded];
         }];
@@ -427,12 +427,12 @@
     
     self.recorderBtn.hidden = !self.recorderBtn.hidden;
     
-    if (self.recorderBtn.hidden) { //按钮隐藏, 输入状态
+    if (self.recorderBtn.hidden) { //按钮已经隐藏, 说明现在是 输入状态
         self.input_field.text = self.inputCache;
         [self.input_field becomeFirstResponder];
         [self.audioBtn setImage:[UIImage imageNamed:@"chat_input_audio"] forState:(UIControlStateNormal)];
     }else{ //语音状态
-        [self hideKeyboard];
+        [self triggerKeyboardWillHide];
         self.inputCache = self.input_field.text;
         self.input_field.text = @"";
         [self.input_field resignFirstResponder];

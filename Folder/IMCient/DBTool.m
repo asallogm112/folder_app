@@ -14,7 +14,7 @@
 #import <MJExtension.h>
 #import <objc/message.h>
 
-const NSUInteger kPageSize = 16;
+const NSUInteger kChatPageSize = 16;
 
 @interface DBTool ()
 @property (nonatomic, strong)  FMDatabase *db;
@@ -190,7 +190,7 @@ const NSUInteger kPageSize = 16;
 -(NSArray *)msgAtPage:(int)page dui_fang_id:(NSString *)dui_fang_id{ //一定要传递 对方的 id
     
     //where (_sender_id = %@ or _receiver_id = %@) and _id < 最上方 id ,因为存在新增数据
-    NSString *querySql=[NSString stringWithFormat:@"select * from ChatMsgPacket where _receiver_id = %@ and _id < %@ order by _id desc limit 0 , %@", dui_fang_id, @(page), @(kPageSize)]; //limit 0 , 16  _id < cursor_id 因为存在新增数据
+    NSString *querySql=[NSString stringWithFormat:@"select * from ChatMsgPacket where _receiver_id = %@ and _id < %@ order by _id desc limit 0 , %@", dui_fang_id, @(page), @(kChatPageSize)]; //limit 0 , 16  _id < cursor_id 因为存在新增数据
      
     FMResultSet *set = [self.db executeQuery:querySql];
     

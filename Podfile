@@ -1,7 +1,7 @@
 
  platform :ios, '11.0'
 
- source 'https://github.com/CocoaPods/Specs.git'
+# source 'https://github.com/CocoaPods/Specs.git'
 
  inhibit_all_warnings!
 
@@ -11,7 +11,7 @@ target 'Folder' do
   
  pod 'CocoaAsyncSocket' #socket
  pod 'MJExtension'      #json
- pod 'AFNetworking', '~> 4.0'
+ pod 'AFNetworking'     #, '~> 4.0'
  pod 'FMDB'             #数据库
  pod 'WechatOpenSDK','< 1.8.6'
  
@@ -27,7 +27,7 @@ target 'Folder' do
   
  pod 'SDWebImageWebPCoder'
   
-# deprecated
+# ------- deprecated -------
 # pod 'SWTableViewCell'
 # pod 'XTAudioPlayer'
 # pod 'VIMediaCache'
@@ -35,8 +35,8 @@ target 'Folder' do
 # pod 'JPVideoPlayer'
 # pod 'GDataXML-HTML'
 # pod 'YYKit'
- # pod 'YYImage/WebP' # webp support - sdwebimage
- # pod 'YYWebImage'
-# end
+# pod 'YYImage/WebP' # webp support - sdwebimage
+# pod 'YYWebImage'
+# ------- end -------
  
 end

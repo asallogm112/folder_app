@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
  
-FOUNDATION_EXTERN const NSUInteger kPageSize;
+FOUNDATION_EXTERN const NSUInteger kChatPageSize;
 
 NS_ASSUME_NONNULL_BEGIN
 @class ChatMsgPacket;
