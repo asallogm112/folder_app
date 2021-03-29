@@ -61,7 +61,7 @@ DEPENDENCIES:
   - WechatOpenSDK (< 1.8.6)
 
 SPEC REPOS:
-  trunk:
+  https://github.com/CocoaPods/Specs.git:
     - AFNetworking
     - AliyunOSSiOS
     - BaiduMapKit
