@@ -9,6 +9,7 @@
 #import "ShopNameCell.h"
 #import "ImageCollectionCell.h"
 #import <SDWebImage.h>
+#import "Utils.h"
 
 
 @interface ShopNameCell()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
@@ -65,6 +66,7 @@
     }
     [cell.image_view sd_setImageWithURL:[NSURL URLWithString:url]];
      
+    cell.image_view.backgroundColor = [Utils hexColor:@"0x222222"];
     return cell;
 }
 

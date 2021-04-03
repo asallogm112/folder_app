@@ -54,8 +54,8 @@ const NSUInteger kChatPageSize = 16;
     return [[self sharedInstance] allSessions];
 }
  
-+(NSArray *)msgAtPage:(int)page dui_fang_id:(NSString *)dui_fang_id{
-    return [[self sharedInstance] msgAtPage:page dui_fang_id:dui_fang_id];
++(NSArray *)msgFrom_id:(int)page dui_fang_id:(NSString *)dui_fang_id{
+    return [[self sharedInstance] msgFrom_id:page dui_fang_id:dui_fang_id];
 }
  
 +(void)updateMsgStatus:(ReceiptPacket *)receipt{
@@ -72,6 +72,10 @@ const NSUInteger kChatPageSize = 16;
 
 +(void)mark_all_as_read:(NSString *)dui_fang_id{
     [[self sharedInstance] mark_all_as_read:dui_fang_id];
+}
+
++(void)clearHistory:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
+    [[self sharedInstance] clearHistory:sender_id receiver_id:receiver_id];
 }
 
 #pragma mark - 实例方法
@@ -187,10 +191,10 @@ const NSUInteger kChatPageSize = 16;
     return 0;
 }
   
--(NSArray *)msgAtPage:(int)page dui_fang_id:(NSString *)dui_fang_id{ //一定要传递 对方的 id
+-(NSArray *)msgFrom_id:(int)_id dui_fang_id:(NSString *)dui_fang_id{ //一定要传递 对方的 id
     
     //where (_sender_id = %@ or _receiver_id = %@) and _id < 最上方 id ,因为存在新增数据
-    NSString *querySql=[NSString stringWithFormat:@"select * from ChatMsgPacket where _receiver_id = %@ and _id < %@ order by _id desc limit 0 , %@", dui_fang_id, @(page), @(kChatPageSize)]; //limit 0 , 16  _id < cursor_id 因为存在新增数据
+    NSString *querySql = [NSString stringWithFormat:@"select * from ChatMsgPacket where _receiver_id = %@ and _id < %@ order by _id desc limit 0 , %@", dui_fang_id, @(_id), @(kChatPageSize)]; //limit 0 , 16 ; _id < cursor_id 因为存在新增数据
      
     FMResultSet *set = [self.db executeQuery:querySql];
     
@@ -237,11 +241,21 @@ const NSUInteger kChatPageSize = 16;
     [self.db executeUpdate:sessionSql];
 }
 
+-(void)clearHistory:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
+    
+    NSString *chat_sql = [NSString stringWithFormat:@"delete from ChatMsgPacket where (_sender_id = %@ and _receiver_id = %@ ) or (_sender_id = %@ and _receiver_id = %@ )", sender_id, receiver_id, receiver_id, sender_id];
+    [self.db executeUpdate:chat_sql];
+    
+    NSString *session_sql = [NSString stringWithFormat:@"update ChatSession set _text = '' , _msg_type = %zd where (_sender_id = %@ and _receiver_id = %@ ) or (_sender_id = %@ and _receiver_id = %@ )", MsgType_Text, sender_id, receiver_id, receiver_id, sender_id];
+    [self.db executeUpdate:session_sql];
+}
+
+#pragma mark ===== table =====
 -(void)createTableIfNotExists:(Class)class{
     
-    NSString *tableName=NSStringFromClass(class);
+    NSString *tableName = NSStringFromClass(class);
     
-    if(![self.db tableExists:tableName]){
+    if([self.db tableExists:tableName] == NO){
         NSMutableString *createTableSql = [NSMutableString stringWithFormat:@"create table if not exists %@ (_id integer primary key autoincrement",tableName];
         
         Class childClass = class;
@@ -307,7 +321,7 @@ const NSUInteger kChatPageSize = 16;
     for (int i = 0; i < keys.count; i++) {
         NSString *key = keys[i];
         [insertSql appendFormat:@" _%@ ",key];
-        if (i == keys.count-1) {//拼接完成
+        if (i == keys.count-1) { //拼接完成
             [insertSql appendString:@") values ("];
         }else{
             [insertSql appendString:@","];

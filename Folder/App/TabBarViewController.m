@@ -19,7 +19,7 @@
 
 @interface TabBarViewController ()<UITabBarControllerDelegate,IMClientDelegate>
 
-@property (nonatomic, strong) UIView *underline; //底部下划线
+@property (nonatomic, strong) UIView *selected_indicator; //底部下划线
 @property (nonatomic, strong) UILabel *badge_label; //msg badge
 
 @end
@@ -30,33 +30,24 @@
     [super viewDidLoad];
     
     self.tabBar.tintColor = [UIColor redColor];
+    self.tabBar.translucent = NO;
     self.delegate = self;
     
     [[UITabBarItem appearance] setTitleTextAttributes:@{NSFontAttributeName:[UIFont boldSystemFontOfSize:17]} forState:(UIControlStateNormal)];
     
-    if (@available(iOS 13.0, *)) {
-        UIImage *img = [UIImage new];
-        UITabBarAppearance *tabBarAppearance = self.tabBar.standardAppearance;
-        tabBarAppearance.shadowImage = img;
-        tabBarAppearance.backgroundImage = img;
-        tabBarAppearance.backgroundColor = [UIColor whiteColor];
-    } else {
-        UIImage *img = [UIImage new];
-        [[UITabBar appearance] setShadowImage:img];
-        [[UITabBar appearance] setBackgroundColor:[UIColor whiteColor]];
-        [[UITabBar appearance] setSelectionIndicatorImage:img];
-        [[UITabBar appearance] setBackgroundImage:img];
-    }
-     
-    CGFloat width = UIScreen.mainScreen.bounds.size.width;
-    UIView *top_seperator = [[UIView alloc]initWithFrame:CGRectMake(0, 0, width, 0.5f)]; //tabbar顶部黑线
+    UIImage *img = [UIImage new];
+    [[UITabBar appearance] setShadowImage:img];
+    [[UITabBar appearance] setBackgroundColor:[UIColor whiteColor]];
+    [[UITabBar appearance] setBackgroundImage:img];
+    
+    UIView *top_seperator = [[UIView alloc]initWithFrame:CGRectMake(0, 0, UIScreen.mainScreen.bounds.size.width, 0.5f)]; //tabbar顶部黑线
     CGFloat rgb = 234/255.0f;
     top_seperator.backgroundColor = [UIColor colorWithRed:rgb green:rgb blue:rgb alpha:1];
     [self.tabBar addSubview:top_seperator];
        
     [self initControllers];
 
-    [self.tabBar addSubview:self.underline];
+    [self.tabBar addSubview:self.selected_indicator];
     
     [self.tabBar addSubview:self.badge_label];
     
@@ -93,16 +84,16 @@
 - (BOOL)tabBarController:(UITabBarController *)tabBarController shouldSelectViewController:(UIViewController *)viewController{
       
     if ([viewController isKindOfClass:[SeesionListController class]]) {
-        if (!UserEntity.isLogin) {
+        if (UserEntity.isLogin == NO) {
             
-            [self toLogin];
+            [self gotoLogin];
             
             return NO;
         }
     }else if ([viewController isKindOfClass:[MeViewController class]]) {
-        if (!UserEntity.isLogin) {
+        if (UserEntity.isLogin == NO) {
             
-            [self toLogin];
+            [self gotoLogin];
             
             return NO;
         }
@@ -115,8 +106,8 @@
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
     CGFloat average = width / self.viewControllers.count;
     CGFloat x = index * average + average / 2;
-    CGFloat y = 49 - self.underline.frame.size.height ;
-    self.underline.center = CGPointMake(x, y);
+    CGFloat y = 49 - self.selected_indicator.frame.size.height ;
+    self.selected_indicator.center = CGPointMake(x, y);
 }
 
 -(void)didReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType{
@@ -125,7 +116,7 @@
     }
 }
 
--(void)toLogin{
+-(void)gotoLogin{
     AuthLoginViewController *vc = [[AuthLoginViewController alloc]init];
     InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
     
@@ -142,18 +133,18 @@
     }
 }
 
--(UIView *)underline{
-    if (_underline == nil) {
+-(UIView *)selected_indicator{
+    if (_selected_indicator == nil) {
         CGFloat height = 4;
-        _underline = [[UIView alloc]initWithFrame:CGRectMake(0, 0, 44, height)];
+        _selected_indicator = [[UIView alloc]initWithFrame:CGRectMake(0, 0, 44, height)];
         CGFloat width = UIScreen.mainScreen.bounds.size.width;
         CGFloat average = width / self.viewControllers.count;
         CGFloat x = average / 2;
         CGFloat y = 49 - height;
-        _underline.center = CGPointMake(x, y);
-        _underline.backgroundColor = [UIColor redColor];
+        _selected_indicator.center = CGPointMake(x, y);
+        _selected_indicator.backgroundColor = [UIColor redColor];
     }
-    return _underline;
+    return _selected_indicator;
 }
 
 -(UILabel *)badge_label{

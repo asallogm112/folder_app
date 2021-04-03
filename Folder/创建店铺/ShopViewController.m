@@ -211,8 +211,8 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
             
             CGFloat width = 0;
             CGFloat height = 0;
-            NSInteger lines = 1;
             NSInteger index = 0;
+            NSInteger lines = 1;
             
             for (NSDictionary *dic in category_list) {
                 index ++;
@@ -223,7 +223,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
                 
                 height = ceilf(size.height) + 10 * 2;
                 
-                if (ceilf(width) + (index - 1) * 10 > 375 - 20 - 34) { //left-padding : 20, right : 34
+                if (ceilf(width) + (index - 1) * 10 > screen_width - 20 - 34) { //left-padding : 20, right : 34
                     lines ++;
                     width = 0;
                 }
@@ -356,7 +356,6 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
         NSArray *goods_list = self.shop_dic[@"goods_list"];
         NSDictionary *model = goods_list[indexPath.row];
-        
 //        GoodsDetailController *vc = [[GoodsDetailController alloc]init];
         ImagesDetailController *vc = [[ImagesDetailController alloc]init];
         vc.goods_id = model[@"goods_id"];

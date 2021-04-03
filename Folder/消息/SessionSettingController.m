@@ -11,6 +11,9 @@
 #import "GoodsInfoShopCell.h"
 #import "KeyValueTableCell.h"
 #import "KeySwitchTableCell.h"
+#import "DBTool.h"
+#import "UserEntity.h"
+#import "ReportViewController.h"
 
 @interface SessionSettingController ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -120,6 +123,29 @@
 
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    
+    if (indexPath.section == 2) {
+        if (indexPath.row == 0) { //alias
+            
+            
+        }else if (indexPath.row == 1){ //report
+            
+            ReportViewController *vc = [[ReportViewController alloc]init];
+            
+            [self.navigationController pushViewController:vc animated:YES];
+            
+        }else if (indexPath.row == 2){ //clear history
+            
+            UIAlertController *vc = [UIAlertController alertControllerWithTitle:nil message:nil preferredStyle:(UIAlertControllerStyleActionSheet)];
+            
+            [vc addAction:[UIAlertAction actionWithTitle:@"清空聊天记录" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
+                [[NSNotificationCenter defaultCenter] postNotificationName:@"ClearCurrentHistory" object:nil];
+                [DBTool clearHistory:UserEntity.sharedUser.user_id receiver_id:self.receiver_id];
+            }]];
+            [vc addAction:[UIAlertAction actionWithTitle:@"取消" style:(UIAlertActionStyleCancel) handler:nil]];
+            [self presentViewController:vc animated:YES completion:nil];
+        }
+    }
 }
 
 - (IBAction)popVC:(id)sender {

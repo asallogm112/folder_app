@@ -60,8 +60,8 @@
 @property (nonatomic, strong) NSString *userRootDir;
 
 @property (nonatomic, strong) ChatMenuPanel *menu_panel;
- 
-@property (nonatomic, assign) BOOL hide_btm_panel_container; //键盘hide回调时,是否同时隐藏底部容器
+
+
 @end
 
 @implementation ChatViewController
@@ -78,9 +78,6 @@
     self.recorderBtn.delegate = self;
     self.recorderBtn.sender_id = UserEntity.sharedUser.user_id;
     
-    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(triggerKeyboardWillHide)];
-    [self.tableview addGestureRecognizer:tap];
-    
     //我的cell
     [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Text" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Text"];
     [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Image" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Image"];
@@ -93,22 +90,24 @@
     [self.tableview registerNib:[UINib nibWithNibName:@"YouChatCell_Audio" bundle:nil] forCellReuseIdentifier:@"YouChatCell_Audio"];
     [self.tableview registerNib:[UINib nibWithNibName:@"YouChatCell_Location" bundle:nil] forCellReuseIdentifier:@"YouChatCell_Location"];
      
-    //时间,recording... cell
+    //时间 && recording... cell
     [self.tableview registerNib:[UINib nibWithNibName:@"ChatCell_Recording" bundle:nil] forCellReuseIdentifier:@"ChatCell_Recording"];
     [self.tableview registerNib:[UINib nibWithNibName:@"ChatCell_Time" bundle:nil] forCellReuseIdentifier:@"ChatCell_Time"];
     
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillShow:) name:UIKeyboardWillShowNotification object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillHide:) name:UIKeyboardWillHideNotification object:nil];
     
     __weak typeof(self) weakSelf=self;
     self.tableview.refreshHandler = ^{
         
         __strong typeof(self) self = weakSelf;
-        ChatMsgPacket *msg =  self.msgArray[self.msgArray.count - 2]; //- 2 ?
+        if (self.msgArray.count < 2) {
+            return;
+        }
         
-        NSArray *array = [DBTool msgAtPage:msg.id dui_fang_id:self.receiver_id];
+        ChatMsgPacket *msg = self.msgArray[self.msgArray.count - 2]; //-2 : 第一条为 time cell, 第二条, 才是最后一条信息
+        
+        NSArray *array = [DBTool msgFrom_id:msg.id dui_fang_id:self.receiver_id];
         [self.msgArray addObjectsFromArray:array];
-         
+        
         CGSize beforeSize = self.tableview.contentSize;
         [self.tableview reloadData];
         CGSize afterSize = self.tableview.contentSize;
@@ -122,7 +121,7 @@
         }
     };
     
-    NSArray *history = [DBTool msgAtPage:100000000 dui_fang_id:self.receiver_id]; //100000 默认的 offset id
+    NSArray *history = [DBTool msgFrom_id:100000000 dui_fang_id:self.receiver_id]; //100000 默认的 offset id
     if (history.count >= kChatPageSize) {
         [self.tableview enableRefreshing];
     }
@@ -140,21 +139,42 @@
     }
 }
 
+-(void)viewDidAppear:(BOOL)animated{
+    [super viewDidAppear:animated];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillShow:) name:UIKeyboardWillShowNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillHide:) name:UIKeyboardWillHideNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(clearHistory:) name:@"ClearCurrentHistory" object:nil];
+}
+
+-(void)viewWillDisappear:(BOOL)animated{
+    [super viewWillDisappear:animated];
+    
+    [[NSNotificationCenter defaultCenter] removeObserver:self name:UIKeyboardWillShowNotification object:nil];
+    [[NSNotificationCenter defaultCenter] removeObserver:self name:UIKeyboardWillHideNotification object:nil];
+}
+
+-(void)clearHistory:(id)sender{
+    [self.msgArray removeAllObjects];
+    [self.tableview reloadData];
+}
+
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
     return self.msgArray.count;
 }
 
-- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath
-{
+//didEndDisplayingCell  willDisplayCell
+-(void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath{
     if (self.triggerScrollToBottom == YES) {
-        [self scrollToBottom]; 
-        if (indexPath.row == self.msgArray.count - 1)
+        [self scrollToBottom];
+        if (indexPath.row == self.msgArray.count - 1){ //if 最后一个cell
             self.triggerScrollToBottom = NO;
+        }
     }
 }
 
 -(CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath{
-    ChatMsgPacket *msg=[[self.msgArray reverseObjectEnumerator] allObjects][indexPath.row];
+    ChatMsgPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][indexPath.row];
     
     if (msg.msg_type == MsgType_Time) { //时间 cell 20 + 10 + 10 高度
         
@@ -196,8 +216,8 @@
         [cell startAnimation];
         
         return cell;
-        
-    }//---end 上面为 时间cell 和 录音cell ---------------
+    }
+    //---end 上面为 时间cell 和 录音cell ---------------
     
     if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) { //我自己发送的消息
         
@@ -272,13 +292,13 @@
     }
 }
 
-#pragma mark -- 聊天 菜单面板 delegate
+#pragma mark -- 聊天 菜单面板 delegate --
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     
     if (indexPath.row == 0) {
-        [self select_media:PHAssetMediaTypeImage];
+        [self didSelectMenu:PHAssetMediaTypeImage];
     }else if (indexPath.row == 1){
-        [self select_media:PHAssetMediaTypeVideo];
+        [self didSelectMenu:PHAssetMediaTypeVideo];
     }else if (indexPath.row == 2){
         
     }else if (indexPath.row == 3){
@@ -348,7 +368,7 @@
             msg.text = text;
             msg.msg_type = MsgType_Text;
             
-            [IMClient.sharedClient notifyReceivePacket:msg packetType:PacketType_Chat]; //模拟接收消息,插入数组
+            [IMClient.sharedClient notifyReceivePacket:msg packetType:PacketType_Chat]; // 因为要插入sqlite, 模拟接收消息,插入数组
             [IMClient.sharedClient sendMsg:msg];
         }
         return NO;
@@ -386,7 +406,7 @@
  
 #pragma mark --keyboard notification
 -(void)keyboardWillShow:(NSNotification *)noti{
-    NSLog(@"   ---   :   %@ ---   ",@"keyboardWillShow");
+    
     NSDictionary *infoDic = noti.userInfo;
     CGRect rect = [infoDic[UIKeyboardFrameEndUserInfoKey] CGRectValue];
     CGFloat height = rect.size.height;
@@ -395,33 +415,18 @@
     [UIView animateWithDuration:duration animations:^{
         self.panel_height_constraint.constant = height;
         [self.view layoutIfNeeded];
-        [self scrollToBottom];
+        [self scrollToBottom]; //scrollToBottom 必须放在下面执行
     }];
 }
     
 -(void)keyboardWillHide:(NSNotification *)noti{
-    NSLog(@"   ---   :   %@ ---   ",@"keyboardWillHide");
-    if (self.hide_btm_panel_container) {
-        NSDictionary *infoDic = noti.userInfo;
-        double duration = [infoDic[UIKeyboardAnimationDurationUserInfoKey] doubleValue];
-        [UIView animateWithDuration:duration animations:^{
-            self.panel_height_constraint.constant = 0;
-            [self.view layoutIfNeeded];
-        }];
-    }
-}
     
--(void)triggerKeyboardWillHide{ //触发 keyboardWillHide notification, 把 panel_height_constraint = 0
-    self.hide_btm_panel_container = YES;
-    [self.view endEditing:YES];
-    if (self.input_field.isFirstResponder == NO) {
-        [UIView animateWithDuration:0.25 animations:^{
-            self.panel_height_constraint.constant = 0;
-            [self.view layoutIfNeeded];
-        }];
-    }
+    [UIView animateWithDuration:0.25 animations:^{
+        self.panel_height_constraint.constant = 0;
+        [self.view layoutIfNeeded];
+    }];
 }
- 
+
 #pragma mark --- 语音 ---
 - (IBAction)switch_audio:(id)sender {
     
@@ -432,7 +437,6 @@
         [self.input_field becomeFirstResponder];
         [self.audioBtn setImage:[UIImage imageNamed:@"chat_input_audio"] forState:(UIControlStateNormal)];
     }else{ //语音状态
-        [self triggerKeyboardWillHide];
         self.inputCache = self.input_field.text;
         self.input_field.text = @"";
         [self.input_field resignFirstResponder];
@@ -444,16 +448,15 @@
 
 - (void)audioRecorderStartRecording{ //insert recording cell
     ChatMsgPacket *msg = [ChatMsgPacket new];
-      
-    msg.receiver_id = self.receiver_id;
+    
     msg.msg_type = MsgType_AudioRecording;
-     
+    
     [self.msgArray insertObject:msg atIndex:0]; //放在第一个,因为 msgArray 会倒序
     
-    [self.tableview insertRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:self.msgArray.count -1 inSection:0]] withRowAnimation:(UITableViewRowAnimationAutomatic)];
-    
-    self.triggerScrollToBottom = YES; //触发消息置底部 flag
-    [self.tableview reloadData];
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.20 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        self.triggerScrollToBottom = YES; //触发消息置底部 flag
+        [self.tableview reloadData];
+    });
 }
 
 - (void)audioRecorderCancelled { //remove recording cell
@@ -499,7 +502,7 @@
     }];
 }
 
--(void)select_media:(PHAssetMediaType)media_type{
+-(void)didSelectMenu:(PHAssetMediaType)media_type{
     
     PhotoPickerController *vc = [[PhotoPickerController alloc]init];
     vc.media_type = media_type;
@@ -551,14 +554,13 @@
 
 - (IBAction)session_setting:(id)sender {
     SessionSettingController *vc = [[SessionSettingController alloc]init];
-    
+    vc.receiver_id = self.receiver_id;
     [self.navigationController pushViewController:vc animated:YES];
 }
 
 
 #pragma mark -- 图片,视频,位置, 菜单面板
 - (IBAction)show_menu_panel:(id)sender {
-    self.hide_btm_panel_container = NO;
     
     if (self.recorderBtn.hidden == NO) { //隐藏按钮, 切换为输入状态
         self.recorderBtn.hidden = YES;
@@ -588,58 +590,60 @@
 }
 
 #pragma mark --Netty 回调
--(void)didReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType{
+-(void)didReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType{ //todo, 录音时,有新消息过来.
     
     if (packetType == PacketType_Chat) {
         
-        ChatMsgPacket *msg = (ChatMsgPacket *)packet;
+        ChatMsgPacket *chat_msg = (ChatMsgPacket *)packet;
         
         NSString *dui_fang_id;
         BOOL is_from_dui_fang;
         
-        if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) {
-            dui_fang_id = msg.receiver_id;
+        if ([chat_msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) {
+            dui_fang_id = chat_msg.receiver_id;
             is_from_dui_fang = NO;
         }else{
-            dui_fang_id = msg.sender_id;
+            dui_fang_id = chat_msg.sender_id;
             is_from_dui_fang = YES;
         }
         
         if ([self.receiver_id isEqualToString:dui_fang_id]) { //接受的消息 是当前聊天对象, 再做处理
             
             if (is_from_dui_fang) {
-                if (msg.msg_type != MsgType_Audio) { //如果是声音,点击之后,才设为已读
-                    ReceiptPacket *receipt = [ReceiptPacket mj_objectWithKeyValues:msg.mj_keyValues];
+                if (chat_msg.msg_type != MsgType_Audio) { //如果是声音,点击之后,才设为已读
+                    ReceiptPacket *receipt = [ReceiptPacket mj_objectWithKeyValues:chat_msg.mj_keyValues];
                     receipt.msg_status = MsgStatus_Read;
                     [DBTool updateMsgStatus:receipt]; //更新为已读
                 }
             }
             ChatMsgPacket *last_msg = self.msgArray.firstObject;
-            int interval = msg.create_time - last_msg.create_time;
-            
-            if (interval > 60 * 0.5 || last_msg == nil) { //超过 x 分钟 或者 是第一条消息 => 插入时间cell
+            int interval = chat_msg.create_time - last_msg.create_time;
+             
+            if (interval > 60 * 5 || last_msg == nil) { //超过 x 分钟 或者 是第一条消息 => 插入时间cell
                 ChatMsgPacket *time_msg = [[ChatMsgPacket alloc]init];
                 time_msg.msg_type = MsgType_Time;
-                time_msg.sender_id = msg.sender_id;
-                time_msg.receiver_id = msg.receiver_id;
+                time_msg.sender_id = chat_msg.sender_id;
+                time_msg.receiver_id = chat_msg.receiver_id;
                 [self.msgArray insertObject:time_msg atIndex:0];
             }
-             
-            [self.msgArray insertObject:msg atIndex:0]; //要插入到第一条, 数组是倒叙的
+            
+            [self.msgArray insertObject:chat_msg atIndex:0]; //要插入到第一条, 数组是倒叙的
+            
             self.triggerScrollToBottom = YES;
             [self.tableview reloadData];
-            if (msg.msg_type == MsgType_Audio) { //音频发送接收 -提示音 - 滴一声
+            
+            if (chat_msg.msg_type == MsgType_Audio) { //音频发送接收 -提示音 - 滴一声
                 [AudioTool.instance audioSentAndReceived];
             }
         }
     }else if (packetType == PacketType_Receipt){
          
-        ReceiptPacket *msg = (ReceiptPacket *)packet;
-        NSPredicate *predicate = [NSPredicate predicateWithFormat:@"msg_id == %d and sender_id == %@ and receiver_id == %@",msg.msg_id,msg.sender_id,msg.receiver_id];
+        ReceiptPacket *receipt_msg = (ReceiptPacket *)packet;
+        NSPredicate *predicate = [NSPredicate predicateWithFormat:@"msg_id == %d and sender_id == %@ and receiver_id == %@",receipt_msg.msg_id,receipt_msg.sender_id,receipt_msg.receiver_id];
         
         NSArray *array = [self.msgArray filteredArrayUsingPredicate:predicate]; //筛选结果应该为1条
         for (ChatMsgPacket *item in array) { //设置为 消息已发送成功
-            item.msg_status = msg.msg_status;
+            item.msg_status = receipt_msg.msg_status;
         }
         if (array.count) {
             [self.tableview reloadData];
@@ -649,22 +653,23 @@
 
 -(void)scrollToBottom{
     if (self.msgArray.count) {
-        [self.tableview scrollToRowAtIndexPath:[NSIndexPath indexPathForRow:(self.msgArray.count - 1) inSection:0] atScrollPosition:(UITableViewScrollPositionBottom) animated:NO];
+        CGFloat contentSize = self.tableview.contentSize.height - self.tableview.frame.size.height;
+        CGFloat offset = self.tableview.contentOffset.y;
+        
+        BOOL animated = fabs(contentSize - offset) < 200;
+        
+        if (animated) {
+//            NSLog(@"   ---   :   %@ ---   ",@"animated");
+        }
+        [self.tableview scrollToRowAtIndexPath:[NSIndexPath indexPathForRow:(self.msgArray.count - 1) inSection:0] atScrollPosition:(UITableViewScrollPositionBottom) animated:animated]; //NO: 触发多次, animated: 很难看
     }
 }
 
 //解决原生滑动键盘卡顿问题 onDrag
 -(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
     
-    if (![scrollView isKindOfClass:[UITextView class]]) {
-        self.hide_btm_panel_container = YES;
+    if ([scrollView isKindOfClass:[UITextView class]] == NO) { //有可能是 输入框 滑动
         [self.view endEditing:YES];
-        if (self.input_field.isFirstResponder == NO) {
-            [UIView animateWithDuration:0.2 animations:^{
-                self.panel_height_constraint.constant = 0;
-                [self.view layoutIfNeeded];
-            }];
-        }
     }
 }
  
@@ -672,7 +677,6 @@
     [[IMClient sharedClient] removeDelegate:self];
     AudioTool.instance.currentUrl = nil;
     [self.navigationController popViewControllerAnimated:YES];
-    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 @end

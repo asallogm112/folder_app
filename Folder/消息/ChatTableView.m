@@ -15,7 +15,7 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
     ChatTableStateRefreshing,
 };
 
-@interface ChatTableView()
+@interface ChatTableView()<UIScrollViewDelegate>
 
 @property (nonatomic, assign) ChatTableViewState state;
 @property (nonatomic, strong) UIActivityIndicatorView *indicator;
@@ -23,14 +23,23 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
 @end
 
 @implementation ChatTableView
-  
+
+-(void)awakeFromNib{
+    [super awakeFromNib];
+    
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(didTap:)];
+    [self addGestureRecognizer:tap];
+}
+
+-(void)didTap:(id)sender{
+    [self.superview endEditing:YES];
+}
 
 -(void)setRefreshHandler:(void (^)(void))refreshHandler{
     _refreshHandler = refreshHandler;
     [self addObserver:self forKeyPath:@"contentOffset" options:(NSKeyValueObservingOptionNew) context:nil];
 }
  
-
 -(void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context{
     [self contentOffsetDidChange];
 }
@@ -42,19 +51,19 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
     }
     
     CGFloat offsetY = self.contentOffset.y;
-    CGFloat threshold = 0;;
     
-    if (self.isDragging) {
-        if (offsetY > threshold) {
-            return;
-        }else{
-            if (self.state == ChatTableStateEnable) {
-                self.state = ChatTableStateWillRefreshing;
-            }
-        }
-    }else{
-        if (self.state == ChatTableStateWillRefreshing) {
+    if (offsetY > 0) {
+        return;
+    }
+    NSLog(@"   --- offsetY    :   %.0f ---   ",offsetY);
+    
+    if (offsetY < 0) {
+        if (self.state == ChatTableStateEnable) {
+            self.state = ChatTableStateWillRefreshing;
+            NSLog(@"   ---   :   %@ ---   ",@"121");
+        }else if (self.state == ChatTableStateWillRefreshing) {
             self.state = ChatTableStateRefreshing;
+            NSLog(@"   ---   :   %@ ---   ",@"   2222222");
         }
     }
 }
@@ -69,7 +78,7 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
     if (_state == ChatTableStateRefreshing){
         
         if (self.refreshHandler) {
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.4 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.25 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 self.state = ChatTableStateEnable;
                 self.refreshHandler();
             });

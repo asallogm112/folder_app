@@ -33,10 +33,10 @@
 -(CABasicAnimation *)animation{
     if (_animation == nil) {
         _animation = [CABasicAnimation animationWithKeyPath:@"backgroundColor"];
-        _animation.repeatCount=MAXFLOAT;
-        _animation.autoreverses=YES;
-        _animation.duration=1;
-        _animation.fromValue=(__bridge id)([UIColor colorWithRed:169/255.f green:232/255.f blue:121/255.f alpha:1].CGColor);
+        _animation.repeatCount = MAXFLOAT;
+        _animation.autoreverses = YES;
+        _animation.duration = 1;
+        _animation.fromValue = (__bridge id)([UIColor colorWithRed:169/255.f green:232/255.f blue:121/255.f alpha:1].CGColor);
         _animation.toValue = (__bridge id)([UIColor colorWithRed:169/255.f green:232/255.f blue:121/255.f alpha:.2].CGColor);
     }
     return _animation;
