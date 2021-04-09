@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_1" orientation="portrait" appearance="light"/>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097.3" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <dependencies>
-        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -47,7 +45,7 @@
                             <constraint firstAttribute="width" secondItem="4bl-pg-rRd" secondAttribute="height" multiplier="1:1" id="U1b-Dv-3S7"/>
                             <constraint firstAttribute="width" constant="44" id="taH-k2-276"/>
                         </constraints>
-                        <state key="normal" image="avatar_icon"/>
+                        <state key="normal" image="avatar_square_90"/>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
                                 <integer key="value" value="3"/>
@@ -151,7 +149,7 @@
         </tableViewCell>
     </objects>
     <resources>
-        <image name="avatar_icon" width="90" height="90"/>
+        <image name="avatar_square_90" width="128" height="128"/>
         <image name="comment_icon" width="20" height="20"/>
         <image name="like_icon" width="20" height="20"/>
     </resources>

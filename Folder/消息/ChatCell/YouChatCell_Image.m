@@ -45,7 +45,7 @@
     }else{
         avatar_url = msg.sender_avatar;
     }
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_icon"]];
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
     [self.image_view sd_setImageWithURL:[NSURL URLWithString:[NSString stringWithFormat:@"%@/large",msg.image_url]]];
     

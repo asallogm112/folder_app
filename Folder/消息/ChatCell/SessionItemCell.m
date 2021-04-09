@@ -29,7 +29,7 @@
         self.badge_label.hidden = YES;
     }
     
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_icon"]];
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     [self setTime:session.create_time];
     
     switch (session.msg_type) {

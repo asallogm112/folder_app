@@ -32,7 +32,7 @@
 -(void)fill_view:(NSDictionary *)model{
      
     self.name_label.text = model[@"name"];
-    [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:model[@"avatar_large"]] forState:(UIControlStateNormal) placeholderImage:[UIImage imageNamed:@"avatar_icon"]];
+    [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:model[@"avatar_large"]] forState:(UIControlStateNormal) placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
     self.title_label.text = [NSString stringWithFormat:@"%@",model[@"title"]];
     

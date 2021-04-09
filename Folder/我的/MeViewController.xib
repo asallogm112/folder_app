@@ -10,6 +10,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="MeViewController">
             <connections>
+                <outlet property="collectionview" destination="jV3-mO-EpF" id="qOU-wv-Byq"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -18,10 +19,10 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="jV3-mO-EpF">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="862"/>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
-                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="5m0-QO-pOB">
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="jV3-mO-EpF">
+                    <rect key="frame" x="0.0" y="88" width="414" height="774"/>
+                    <color key="backgroundColor" red="0.92946451900000004" green="0.93326193089999998" blue="0.93725603820000003" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="NJX-rc-kIa">
                         <size key="itemSize" width="128" height="128"/>
                         <size key="headerReferenceSize" width="0.0" height="0.0"/>
                         <size key="footerReferenceSize" width="0.0" height="0.0"/>
@@ -32,16 +33,64 @@
                         <outlet property="delegate" destination="-1" id="Jxo-NY-wZt"/>
                     </connections>
                 </collectionView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3WV-xk-iBy">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dZ4-iR-YMH" userLabel="line_view">
+                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
+                            <color key="backgroundColor" red="0.87058823529411766" green="0.87058823529411766" blue="0.87058823529411766" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="0.5" id="UrY-Ed-uvV"/>
+                            </constraints>
+                        </view>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="我" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lL6-cx-EHr">
+                            <rect key="frame" x="174" y="44" width="66" height="43.5"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="66" id="l8q-x7-gNY"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
+                            <color key="textColor" red="0.1333333333" green="0.1333333333" blue="0.1333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                    <constraints>
+                        <constraint firstItem="dZ4-iR-YMH" firstAttribute="leading" secondItem="3WV-xk-iBy" secondAttribute="leading" id="0Fk-SX-IHz"/>
+                        <constraint firstItem="lL6-cx-EHr" firstAttribute="centerX" secondItem="3WV-xk-iBy" secondAttribute="centerX" id="4Yl-gL-6hC"/>
+                        <constraint firstAttribute="bottom" secondItem="dZ4-iR-YMH" secondAttribute="bottom" id="6jZ-Th-ATK"/>
+                        <constraint firstItem="dZ4-iR-YMH" firstAttribute="top" secondItem="lL6-cx-EHr" secondAttribute="bottom" id="9fU-It-qM2"/>
+                        <constraint firstItem="lL6-cx-EHr" firstAttribute="top" secondItem="WBA-Ju-QyY" secondAttribute="top" id="G1s-b3-CBJ"/>
+                        <constraint firstAttribute="trailing" secondItem="dZ4-iR-YMH" secondAttribute="trailing" id="suq-sm-Pzp"/>
+                    </constraints>
+                    <viewLayoutGuide key="safeArea" id="WBA-Ju-QyY"/>
+                </view>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1aG-nr-wsO" userLabel="setting_btn">
+                    <rect key="frame" x="366" y="44" width="48" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="44" id="Zog-Fh-27C"/>
+                        <constraint firstAttribute="width" constant="48" id="hFR-xh-Too"/>
+                    </constraints>
+                    <state key="normal" image="setting_icon_44"/>
+                </button>
             </subviews>
             <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
             <constraints>
-                <constraint firstItem="jV3-mO-EpF" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="ZtG-uE-gUK"/>
+                <constraint firstItem="1aG-nr-wsO" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" id="0z3-hD-74S"/>
+                <constraint firstItem="3WV-xk-iBy" firstAttribute="bottom" secondItem="1aG-nr-wsO" secondAttribute="bottom" id="HJz-Z8-CBv"/>
+                <constraint firstItem="3WV-xk-iBy" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="h7i-Fy-38O"/>
+                <constraint firstItem="3WV-xk-iBy" firstAttribute="trailing" secondItem="Q5M-cg-NOt" secondAttribute="trailing" id="jMT-4s-vOt"/>
                 <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="jV3-mO-EpF" secondAttribute="trailing" id="khq-g4-N0x"/>
                 <constraint firstItem="jV3-mO-EpF" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="m9s-aW-J4J"/>
+                <constraint firstItem="jV3-mO-EpF" firstAttribute="top" secondItem="3WV-xk-iBy" secondAttribute="bottom" id="nWY-RP-4Iw"/>
+                <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="1aG-nr-wsO" secondAttribute="trailing" id="piw-hk-lpM"/>
                 <constraint firstItem="Q5M-cg-NOt" firstAttribute="bottom" secondItem="jV3-mO-EpF" secondAttribute="bottom" id="sj2-4e-8jV"/>
+                <constraint firstItem="3WV-xk-iBy" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="y2x-ml-oWs"/>
             </constraints>
             <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
-            <point key="canvasLocation" x="139" y="94"/>
+            <point key="canvasLocation" x="137.68115942028987" y="93.75"/>
         </view>
     </objects>
+    <resources>
+        <image name="setting_icon_44" width="44" height="44"/>
+    </resources>
 </document>

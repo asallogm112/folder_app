@@ -10,7 +10,7 @@
  
 typedef NS_ENUM(NSUInteger, ChatTableViewState) {
     ChatTableStateDisabled,
-    ChatTableStateEnable,
+    ChatTableStateIdle,
     ChatTableStateWillRefreshing,
     ChatTableStateRefreshing,
 };
@@ -46,24 +46,30 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
 
 -(void)contentOffsetDidChange{
     
-    if (self.state == ChatTableStateDisabled) {
-        return;
+//    if (self.state == ChatTableStateDisabled) {
+//        return;
+//    }
+    
+    if (self.isDragging) {
+        
     }
     
     CGFloat offsetY = self.contentOffset.y;
     
-    if (offsetY > 0) {
-        return;
-    }
     NSLog(@"   --- offsetY    :   %.0f ---   ",offsetY);
     
+//    if (offsetY > 0) {
+//        return;
+//    }
+    
+    
     if (offsetY < 0) {
-        if (self.state == ChatTableStateEnable) {
+        if (self.state == ChatTableStateIdle) {
             self.state = ChatTableStateWillRefreshing;
-            NSLog(@"   ---   :   %@ ---   ",@"121");
+            NSLog(@"   ---   :   %@ ---   ",@"WillRefreshing");
         }else if (self.state == ChatTableStateWillRefreshing) {
             self.state = ChatTableStateRefreshing;
-            NSLog(@"   ---   :   %@ ---   ",@"   2222222");
+            NSLog(@"   ---   :   %@ ---   ",@"   Refreshing");
         }
     }
 }
@@ -78,8 +84,8 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
     if (_state == ChatTableStateRefreshing){
         
         if (self.refreshHandler) {
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.25 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-                self.state = ChatTableStateEnable;
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(02.25 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                self.state = ChatTableStateIdle;
                 self.refreshHandler();
             });
         }
@@ -92,12 +98,11 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
         }];
     }
 }
-  
 
 -(void)enableRefreshing{
     [self insertSubview:self.indicator atIndex:0];
     [self setContentInset:UIEdgeInsetsMake(44, 0, 0, 0)];
-    self.state = ChatTableStateEnable;
+    self.state = ChatTableStateIdle;
 }
 
 -(void)disableRefreshing{

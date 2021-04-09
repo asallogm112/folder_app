@@ -231,7 +231,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
             
             return CGSizeMake(screen_width, height * lines + (lines - 1) * 10 + 10 * 2);
         }
-    }else{
+    }else{ //goods item
         
         UICollectionViewFlowLayout *layout = (id)self.collectionview.collectionViewLayout;
         UIEdgeInsets sectionInset = [self collectionView:self.collectionview layout:layout insetForSectionAtIndex:indexPath.section];
@@ -247,7 +247,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     NSInteger section = indexPath.section;
     if (section == 0) { //shop name
         
-        //七天无理由退换货 假一赔十 免运费 退货包运费
+        //七天无理由退换货 假一赔十 免运费 退货包运费 粉丝数
         ShopNameCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ShopNameCell" forIndexPath:indexPath];
         
         cell.title_label.text = self.shop_dic[@"shop_name"];
@@ -255,8 +255,8 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         cell.delegate = self;
         cell.dataSource = self.shop_dic[@"banner_list"];
         
-        [cell.follow_btn addTarget:self action:@selector(follow_shop:) forControlEvents:UIControlEventTouchUpInside];
         [cell.msg_btn addTarget:self action:@selector(send_msg:) forControlEvents:UIControlEventTouchUpInside];
+        [cell.follow_btn addTarget:self action:@selector(follow_shop:) forControlEvents:UIControlEventTouchUpInside];
         [cell.moments_btn addTarget:self action:@selector(moments_page:) forControlEvents:UIControlEventTouchUpInside];
         
         return cell;

@@ -70,7 +70,7 @@
     [super viewDidLoad];
        
     self.msgArray = [NSMutableArray new];
-    self.tableview.estimatedRowHeight = 0; 
+    self.tableview.estimatedRowHeight = 0; //required
       
     NSString *dir = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
     self.userRootDir = [dir stringByAppendingPathComponent:[Utils md5:UserEntity.sharedUser.user_id]];
@@ -95,39 +95,42 @@
     [self.tableview registerNib:[UINib nibWithNibName:@"ChatCell_Time" bundle:nil] forCellReuseIdentifier:@"ChatCell_Time"];
     
     
-    __weak typeof(self) weakSelf=self;
+    __weak typeof(self) weakSelf = self;
     self.tableview.refreshHandler = ^{
         
-        __strong typeof(self) self = weakSelf;
-        if (self.msgArray.count < 2) {
+        __strong typeof(self) strongSelf = weakSelf;
+        if (strongSelf.msgArray.count < 2) {
             return;
         }
         
-        ChatMsgPacket *msg = self.msgArray[self.msgArray.count - 2]; //-2 : 第一条为 time cell, 第二条, 才是最后一条信息
+        ChatMsgPacket *msg = strongSelf.msgArray[strongSelf.msgArray.count - 2]; //-2 : 第一条为 time cell, 第二条, 才是最后一条信息
         
-        NSArray *array = [DBTool msgFrom_id:msg.id dui_fang_id:self.receiver_id];
-        [self.msgArray addObjectsFromArray:array];
+        NSArray *array = [DBTool msgFrom_id:msg.id dui_fang_id:strongSelf.receiver_id];
+        [strongSelf.msgArray addObjectsFromArray:array];
         
-        CGSize beforeSize = self.tableview.contentSize;
-        [self.tableview reloadData];
-        CGSize afterSize = self.tableview.contentSize;
-        CGFloat moved = self.tableview.contentOffset.y;
+        CGSize beforeSize = strongSelf.tableview.contentSize;
+        [strongSelf.tableview reloadData];
+        CGSize afterSize = strongSelf.tableview.contentSize;
+        CGFloat currentOffset = strongSelf.tableview.contentOffset.y;
         
-        CGFloat offsetY = afterSize.height - beforeSize.height + moved + self.tableview.contentInset.top;
+        CGFloat offsetY = afterSize.height - beforeSize.height + currentOffset + strongSelf.tableview.contentInset.top;
         
-        [self.tableview setContentOffset:CGPointMake(0, offsetY - 44) animated:NO];
+        [strongSelf.tableview setContentOffset:CGPointMake(0, offsetY - 44) animated:NO]; //加载更多后, 锚点在 之前offset
         if (array.count < kChatPageSize) {
-            [self.tableview disableRefreshing];//QQ:487123578
+            [strongSelf.tableview disableRefreshing];
         }
     };
     
-    NSArray *history = [DBTool msgFrom_id:100000000 dui_fang_id:self.receiver_id]; //100000 默认的 offset id
+    NSArray *history = [DBTool msgFrom_id:10000 * 10000 dui_fang_id:self.receiver_id]; //100000 默认的 offset id
     if (history.count >= kChatPageSize) {
         [self.tableview enableRefreshing];
+    }else{
+        [self.tableview disableRefreshing];
     }
     
     [self.msgArray addObjectsFromArray:history];
     self.triggerScrollToBottom = YES;
+    [self.tableview reloadData];
     
     self.titleLabel.text = self.receiver_name;
     
@@ -412,6 +415,7 @@
     CGFloat height = rect.size.height;
     
     double duration = [infoDic[UIKeyboardAnimationDurationUserInfoKey] doubleValue];
+    
     [UIView animateWithDuration:duration animations:^{
         self.panel_height_constraint.constant = height;
         [self.view layoutIfNeeded];
@@ -453,7 +457,7 @@
     
     [self.msgArray insertObject:msg atIndex:0]; //放在第一个,因为 msgArray 会倒序
     
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.20 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.15 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         self.triggerScrollToBottom = YES; //触发消息置底部 flag
         [self.tableview reloadData];
     });
@@ -463,17 +467,22 @@
     NSPredicate *predicate = [NSPredicate predicateWithFormat:@"self.msg_type = %d",MsgType_AudioRecording];
     NSArray *recording =  [self.msgArray filteredArrayUsingPredicate:predicate];
     
-    [self.msgArray removeObjectsInArray:recording];
-    
-    [self.tableview deleteRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:self.msgArray.count inSection:0]] withRowAnimation:(UITableViewRowAnimationRight)];
-    
-    self.triggerScrollToBottom = YES;
-    [self.tableview reloadData];
+    if (recording.count > 0) {
+        
+        NSUInteger index = [[[_msgArray reverseObjectEnumerator] allObjects] indexOfObject:recording.firstObject];
+
+        UITableViewCell *cell = [self.tableview cellForRowAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0]];
+        
+        [self.msgArray removeObjectsInArray:recording];
+        if (cell != nil) { //存在 recording cell
+            [self.tableview deleteRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:index inSection:0]] withRowAnimation:(UITableViewRowAnimationRight)];
+        }
+    }
 }
 
 - (void)audioRecorderDidFinishRecording:(NSString *)relative_url duration:(NSUInteger)duration {
     
-    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"self.msg_type = %d",MsgType_AudioRecording];
+    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"self.msg_type = %d", MsgType_AudioRecording];
     NSArray *recording_cell =  [self.msgArray filteredArrayUsingPredicate:predicate];
     [self.msgArray removeObjectsInArray:recording_cell];
      
@@ -653,15 +662,11 @@
 
 -(void)scrollToBottom{
     if (self.msgArray.count) {
-        CGFloat contentSize = self.tableview.contentSize.height - self.tableview.frame.size.height;
-        CGFloat offset = self.tableview.contentOffset.y;
+//        CGFloat contentSize = self.tableview.contentSize.height - self.tableview.frame.size.height;
+//        CGFloat offset_y = self.tableview.contentOffset.y;
+//        BOOL animated = fabs(contentSize - offset_y) < 100;
         
-        BOOL animated = fabs(contentSize - offset) < 200;
-        
-        if (animated) {
-//            NSLog(@"   ---   :   %@ ---   ",@"animated");
-        }
-        [self.tableview scrollToRowAtIndexPath:[NSIndexPath indexPathForRow:(self.msgArray.count - 1) inSection:0] atScrollPosition:(UITableViewScrollPositionBottom) animated:animated]; //NO: 触发多次, animated: 很难看
+        [self.tableview scrollToRowAtIndexPath:[NSIndexPath indexPathForRow:(self.msgArray.count - 1) inSection:0] atScrollPosition:(UITableViewScrollPositionBottom) animated:NO]; //NO: 触发多次,if animated: 很难看
     }
 }
 

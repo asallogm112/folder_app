@@ -21,7 +21,7 @@
 -(void)fill_view:(ChatMsgPacket *)msg{
     
     self.msgLabel.text = msg.text;
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:msg.sender_avatar] placeholderImage:[UIImage imageNamed:@"avatar_icon"]];
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:msg.sender_avatar] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
     self.failedBtn.hidden = YES;
     self.indicator.hidden = YES;

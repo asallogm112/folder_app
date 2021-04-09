@@ -39,7 +39,7 @@
     self.name_label.text = _model[@"shop_name"];
     self.title_label.text = _model[@"title"];
     
-    [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:model[@"avatar_large"]] forState:(UIControlStateNormal) placeholderImage:[UIImage imageNamed:@"avatar_icon"]];
+    [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:model[@"avatar_large"]] forState:(UIControlStateNormal) placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
     if ([_model[@"comment_count"] intValue] > 0) {
         

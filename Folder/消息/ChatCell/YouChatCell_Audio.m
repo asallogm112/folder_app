@@ -88,7 +88,7 @@
     }else{
         avatar_url = msg.sender_avatar;
     }
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_icon"]];
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
     //设置 音频=>播放绝对路径 -> URL
     if (msg.audio_local_url) { // 自己发送的 , 本地有缓存
