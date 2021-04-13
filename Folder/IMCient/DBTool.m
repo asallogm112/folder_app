@@ -74,8 +74,25 @@ const NSUInteger kChatPageSize = 16;
     [[self sharedInstance] mark_all_as_read:dui_fang_id];
 }
 
-+(void)clearHistory:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
-    [[self sharedInstance] clearHistory:sender_id receiver_id:receiver_id];
++(void)clearHistoryWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
+    [[self sharedInstance] clearHistoryWithSender_id:sender_id receiver_id:receiver_id];
+}
+
++(void)clearAllHistory{
+    NSString *sql_msgs = @"delete from ChatMsgPacket";
+    NSString *sql_sessions = @"delete from ChatSession";
+    
+    DBTool *tool = [self sharedInstance];
+    [tool.db executeStatements:sql_msgs];
+    [tool.db executeStatements:sql_sessions];
+}
+
++(void)deleteSessionWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
+    
+}
+
++(void)deleteAllSessions{
+    
 }
 
 #pragma mark - 实例方法
@@ -241,7 +258,7 @@ const NSUInteger kChatPageSize = 16;
     [self.db executeUpdate:sessionSql];
 }
 
--(void)clearHistory:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
+-(void)clearHistoryWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
     
     NSString *chat_sql = [NSString stringWithFormat:@"delete from ChatMsgPacket where (_sender_id = %@ and _receiver_id = %@ ) or (_sender_id = %@ and _receiver_id = %@ )", sender_id, receiver_id, receiver_id, sender_id];
     [self.db executeUpdate:chat_sql];

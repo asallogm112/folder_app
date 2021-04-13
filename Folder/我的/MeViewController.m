@@ -47,16 +47,20 @@
     }else if (indexPath.section == 1) {
         
         return CGSizeMake(screen_width / 4, 10 + 34 + 5 + 18 + 10);
+        
+    }else if (indexPath.section == 2) {
+        
+        return CGSizeMake(screen_width / 4, 10 + 34 + 5 + 18 + 10);
     }
     return CGSizeZero;
 }
 
 -(NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView{
-    return 2;
+    return 3;
 }
 
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
-    if (section == 0) {
+    if (section == 0) { //header
         return 1;
     }
     return 8;
@@ -70,6 +74,19 @@
         
         return cell;
     }else if (indexPath.section == 1){
+        
+        MeImageTextCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"MeImageTextCell" forIndexPath:indexPath];
+        
+        if (indexPath.row % 2 == 0) {
+            cell.image_icon.image = [UIImage imageNamed:@"me_img_txt_photo"];
+            cell.label_text.text = @"我的相册";
+        }else{
+            cell.image_icon.image = [UIImage imageNamed:@"me_img_txt_praise"];
+            cell.label_text.text = @"我的点赞";
+        }
+        
+        return cell;
+    }else if (indexPath.section == 2){
         
         MeImageTextCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"MeImageTextCell" forIndexPath:indexPath];
         

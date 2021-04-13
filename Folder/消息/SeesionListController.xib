@@ -71,6 +71,9 @@
                     <state key="normal" image="setting_icon_44">
                         <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </state>
+                    <connections>
+                        <action selector="setting:" destination="-1" eventType="touchUpInside" id="qKj-P2-yjq"/>
+                    </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HBx-ng-ja8">
                     <rect key="frame" x="0.0" y="44" width="83" height="44"/>
@@ -82,6 +85,9 @@
                     <state key="normal" title="全部已读">
                         <color key="titleColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                     </state>
+                    <connections>
+                        <action selector="mark_all_read:" destination="-1" eventType="touchUpInside" id="ezm-kc-xBN"/>
+                    </connections>
                 </button>
             </subviews>
             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

@@ -18,6 +18,9 @@
 #import "DBTool.h"
 #import "ChatSession.h"
 #import <UserNotifications/UserNotifications.h>
+#import "GlobalSettingController.h"
+#import "MsgPushCell.h"
+
 
 @interface SeesionListController ()<IMClientDelegate,UITableViewDataSource,UITableViewDelegate>
  
@@ -37,7 +40,8 @@
     [self requestRemoteNotification];
     
     [self.tableview registerNib:[UINib nibWithNibName:@"SessionItemCell" bundle:nil] forCellReuseIdentifier:@"SessionItemCell"];
-       
+    [self.tableview registerNib:[UINib nibWithNibName:@"MsgPushCell" bundle:nil] forCellReuseIdentifier:@"MsgPushCell"];
+
     [IMClient.sharedClient addObserver:self forKeyPath:@"connectionState" options:(NSKeyValueObservingOptionNew) context:nil];
     [self im_connection_state];
     [[IMClient sharedClient] addDelegate:self];
@@ -50,25 +54,44 @@
     [self.tableview reloadData];
 }
  
+-(NSInteger)numberOfSectionsInTableView:(UITableView *)tableView{
+    return 2;
+}
+
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
+    if (section == 0) {
+        return 1;
+    }
     return self.sessionsDic.allKeys.count;
 }
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
-    SessionItemCell *cell=[tableView dequeueReusableCellWithIdentifier:@"SessionItemCell"];
     
-    NSString *key = self.sessionsDic.allKeys[indexPath.row];
-    ChatSession * session = self.sessionsDic[key];
-    
-    [cell fill_view:session];
-    
-    return cell;
+    if (indexPath.section == 0) {
+        MsgPushCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MsgPushCell"];
+        
+        return cell;
+    }else{
+        SessionItemCell *cell = [tableView dequeueReusableCellWithIdentifier:@"SessionItemCell"];
+        
+        NSString *key = self.sessionsDic.allKeys[indexPath.row];
+        ChatSession * session = self.sessionsDic[key];
+        
+        [cell fill_view:session];
+        
+        return cell;
+    }
 }
 
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
+    
+    if (indexPath.section == 0) {
+        return;
+    }
+    
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
      
-    ChatViewController *vc=[[ChatViewController alloc]init];
+    ChatViewController *vc = [[ChatViewController alloc]init];
     NSString *key = self.sessionsDic.allKeys[indexPath.row];
     ChatMsgPacket *msg = self.sessionsDic[key];
     
@@ -82,14 +105,6 @@
         vc.receiver_avatar = msg.sender_avatar;
     }
     [self.navigationController pushViewController:vc animated:YES];
-}
-
--(BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath{
-    return YES;
-}
-
-- (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath{
-    return UITableViewCellEditingStyleDelete;
 }
 
 #pragma mark IMClientDelegate
@@ -136,4 +151,13 @@
     }
     [UIApplication.sharedApplication registerForRemoteNotifications];
 }
+
+- (IBAction)mark_all_read:(id)sender {
+}
+
+- (IBAction)setting:(id)sender {
+    GlobalSettingController *vc = [[GlobalSettingController alloc]init];
+    [self.navigationController pushViewController:vc animated:YES];
+}
+
 @end

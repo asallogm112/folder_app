@@ -17,25 +17,35 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="O9c-dB-Tri">
-                        <rect key="frame" x="15" y="12" width="40.5" height="24"/>
+                        <rect key="frame" x="15" y="14" width="40.5" height="19.5"/>
                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
                         <color key="textColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <nil key="highlightedColor"/>
                     </label>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Label" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="U2h-YU-vB4">
-                        <rect key="frame" x="67.5" y="12" width="307.5" height="24"/>
+                        <rect key="frame" x="67.5" y="13" width="307.5" height="22"/>
                         <fontDescription key="fontDescription" type="system" pointSize="15"/>
                         <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <nil key="highlightedColor"/>
                     </label>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="EEK-kB-osZ" userLabel="line_view">
+                        <rect key="frame" x="15" y="47.5" width="368" height="0.5"/>
+                        <color key="backgroundColor" red="0.91764705879999997" green="0.91764705879999997" blue="0.91764705879999997" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="0.5" id="AYY-sV-OF8"/>
+                        </constraints>
+                    </view>
                 </subviews>
                 <constraints>
-                    <constraint firstAttribute="bottom" secondItem="O9c-dB-Tri" secondAttribute="bottom" priority="750" constant="12" id="0sE-LD-bvi"/>
+                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="O9c-dB-Tri" secondAttribute="bottom" constant="14" id="0sE-LD-bvi"/>
                     <constraint firstItem="O9c-dB-Tri" firstAttribute="leading" secondItem="atU-JW-wpU" secondAttribute="leading" constant="15" id="1S3-LG-YDx"/>
-                    <constraint firstAttribute="bottom" secondItem="U2h-YU-vB4" secondAttribute="bottom" constant="12" id="Bba-wW-k5D"/>
+                    <constraint firstAttribute="trailing" secondItem="EEK-kB-osZ" secondAttribute="trailing" id="2bK-sO-7Sb"/>
                     <constraint firstItem="U2h-YU-vB4" firstAttribute="leading" secondItem="O9c-dB-Tri" secondAttribute="trailing" constant="12" id="D5y-Y7-eH5"/>
-                    <constraint firstItem="U2h-YU-vB4" firstAttribute="top" secondItem="atU-JW-wpU" secondAttribute="top" constant="12" id="cgg-Cd-ouS"/>
-                    <constraint firstItem="O9c-dB-Tri" firstAttribute="top" secondItem="atU-JW-wpU" secondAttribute="top" constant="12" id="rey-ol-LgG"/>
+                    <constraint firstAttribute="bottom" secondItem="EEK-kB-osZ" secondAttribute="bottom" id="HeW-pP-1s7"/>
+                    <constraint firstItem="U2h-YU-vB4" firstAttribute="centerY" secondItem="atU-JW-wpU" secondAttribute="centerY" id="IGa-ei-CgF"/>
+                    <constraint firstItem="EEK-kB-osZ" firstAttribute="leading" secondItem="O9c-dB-Tri" secondAttribute="leading" id="OhW-3o-fBU"/>
+                    <constraint firstItem="U2h-YU-vB4" firstAttribute="top" secondItem="atU-JW-wpU" secondAttribute="top" constant="13" id="cgg-Cd-ouS"/>
+                    <constraint firstItem="O9c-dB-Tri" firstAttribute="top" secondItem="atU-JW-wpU" secondAttribute="top" constant="14" id="rey-ol-LgG"/>
                     <constraint firstAttribute="trailing" secondItem="U2h-YU-vB4" secondAttribute="trailing" constant="8" id="yxx-gx-hi4"/>
                 </constraints>
             </tableViewCellContentView>

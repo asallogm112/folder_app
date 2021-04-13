@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097.3" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="110" id="KGk-i7-Jjw" customClass="MsgPushCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="110"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="110"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="msg_icon_at" translatesAutoresizingMaskIntoConstraints="NO" id="Naz-K3-8HH">
+                        <rect key="frame" x="25" y="15" width="48" height="48"/>
+                    </imageView>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="msg_icon_horn" translatesAutoresizingMaskIntoConstraints="NO" id="quf-pT-Rpc">
+                        <rect key="frame" x="136" y="15" width="48" height="48"/>
+                    </imageView>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="msg_icon_praise" translatesAutoresizingMaskIntoConstraints="NO" id="sV1-x3-qWJ">
+                        <rect key="frame" x="247" y="15" width="48" height="48"/>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="评论和@" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SSc-o4-2UV">
+                        <rect key="frame" x="128.5" y="73" width="63.5" height="19.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                        <color key="textColor" red="0.1333333333" green="0.1333333333" blue="0.1333333333" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="收藏" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WI6-Eb-j98">
+                        <rect key="frame" x="254.5" y="73" width="33" height="19"/>
+                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="16"/>
+                        <color key="textColor" red="0.1333333333" green="0.1333333333" blue="0.1333333333" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="粉丝" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uYo-o9-OOA">
+                        <rect key="frame" x="32.5" y="73" width="33" height="22"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                        <color key="textColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="e3E-zs-dXN" userLabel="line_view">
+                        <rect key="frame" x="0.0" y="109.5" width="320" height="0.5"/>
+                        <color key="backgroundColor" red="0.91764705882352937" green="0.91764705882352937" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="0.5" id="Xhq-xf-FVc"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="SSc-o4-2UV" firstAttribute="top" secondItem="uYo-o9-OOA" secondAttribute="top" id="5wk-ic-7CO"/>
+                    <constraint firstItem="e3E-zs-dXN" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="930-ba-HRh"/>
+                    <constraint firstItem="WI6-Eb-j98" firstAttribute="centerX" secondItem="sV1-x3-qWJ" secondAttribute="centerX" id="9Ov-Nx-z1D"/>
+                    <constraint firstItem="quf-pT-Rpc" firstAttribute="top" secondItem="Naz-K3-8HH" secondAttribute="top" id="A0I-S1-Jes"/>
+                    <constraint firstAttribute="trailing" secondItem="sV1-x3-qWJ" secondAttribute="trailing" constant="25" id="DeV-kE-vIj"/>
+                    <constraint firstItem="SSc-o4-2UV" firstAttribute="centerX" secondItem="quf-pT-Rpc" secondAttribute="centerX" id="PFk-hq-qke"/>
+                    <constraint firstAttribute="trailing" secondItem="e3E-zs-dXN" secondAttribute="trailing" id="PIa-Ph-7Bp"/>
+                    <constraint firstItem="Naz-K3-8HH" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="15" id="SiJ-8d-ari"/>
+                    <constraint firstAttribute="bottom" secondItem="uYo-o9-OOA" secondAttribute="bottom" constant="15" id="b3u-EK-Wcc"/>
+                    <constraint firstItem="Naz-K3-8HH" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="25" id="bLb-lD-7fr"/>
+                    <constraint firstAttribute="bottom" secondItem="e3E-zs-dXN" secondAttribute="bottom" id="e7N-Kf-oDN"/>
+                    <constraint firstItem="uYo-o9-OOA" firstAttribute="top" secondItem="Naz-K3-8HH" secondAttribute="bottom" constant="10" id="g8M-UB-cnX"/>
+                    <constraint firstItem="sV1-x3-qWJ" firstAttribute="top" secondItem="Naz-K3-8HH" secondAttribute="top" id="o5h-zS-Fts"/>
+                    <constraint firstItem="quf-pT-Rpc" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="rtR-bG-DI0"/>
+                    <constraint firstItem="uYo-o9-OOA" firstAttribute="centerX" secondItem="Naz-K3-8HH" secondAttribute="centerX" id="t5H-OZ-goe"/>
+                    <constraint firstItem="WI6-Eb-j98" firstAttribute="top" secondItem="uYo-o9-OOA" secondAttribute="top" id="xfA-TV-wGk"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>
+            <point key="canvasLocation" x="136.23188405797103" y="127.90178571428571"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="msg_icon_at" width="48" height="48"/>
+        <image name="msg_icon_horn" width="48" height="48"/>
+        <image name="msg_icon_praise" width="48" height="48"/>
+    </resources>
+</document>

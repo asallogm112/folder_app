@@ -147,7 +147,7 @@
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillShow:) name:UIKeyboardWillShowNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillHide:) name:UIKeyboardWillHideNotification object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(clearHistory:) name:@"ClearCurrentHistory" object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(clearHistoryWithSender_id:) name:@"ClearCurrentHistory" object:nil];
 }
 
 -(void)viewWillDisappear:(BOOL)animated{
@@ -157,7 +157,7 @@
     [[NSNotificationCenter defaultCenter] removeObserver:self name:UIKeyboardWillHideNotification object:nil];
 }
 
--(void)clearHistory:(id)sender{
+-(void)clearHistoryWithSender_id:(id)sender{
     [self.msgArray removeAllObjects];
     [self.tableview reloadData];
 }

@@ -259,6 +259,10 @@
 		74DCA5F825DE463D00F99071 /* VideoDetailController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74DCA5F625DE463D00F99071 /* VideoDetailController.xib */; };
 		74DFE6B825ADA9AA003A1040 /* ShopCategoryCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74DFE6B625ADA9AA003A1040 /* ShopCategoryCell.m */; };
 		74DFE6B925ADA9AA003A1040 /* ShopCategoryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74DFE6B725ADA9AA003A1040 /* ShopCategoryCell.xib */; };
+		74E34FFD262017C100038DAD /* GlobalSettingController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E34FFB262017C100038DAD /* GlobalSettingController.m */; };
+		74E34FFE262017C100038DAD /* GlobalSettingController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74E34FFC262017C100038DAD /* GlobalSettingController.xib */; };
+		74E3500C2622266700038DAD /* MsgPushCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E3500A2622266700038DAD /* MsgPushCell.m */; };
+		74E3500D2622266700038DAD /* MsgPushCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74E3500B2622266700038DAD /* MsgPushCell.xib */; };
 		74E3D66525B82172001075BA /* PublishGoodsController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E3D66325B82172001075BA /* PublishGoodsController.m */; };
 		74E3D66625B82172001075BA /* PublishGoodsController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74E3D66425B82172001075BA /* PublishGoodsController.xib */; };
 		74E3D66B25B9363A001075BA /* PublishCycleCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E3D66925B9363A001075BA /* PublishCycleCell.m */; };
@@ -688,6 +692,12 @@
 		74DFE6B525ADA9AA003A1040 /* ShopCategoryCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShopCategoryCell.h; sourceTree = "<group>"; };
 		74DFE6B625ADA9AA003A1040 /* ShopCategoryCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShopCategoryCell.m; sourceTree = "<group>"; };
 		74DFE6B725ADA9AA003A1040 /* ShopCategoryCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ShopCategoryCell.xib; sourceTree = "<group>"; };
+		74E34FFA262017C100038DAD /* GlobalSettingController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlobalSettingController.h; sourceTree = "<group>"; };
+		74E34FFB262017C100038DAD /* GlobalSettingController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GlobalSettingController.m; sourceTree = "<group>"; };
+		74E34FFC262017C100038DAD /* GlobalSettingController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GlobalSettingController.xib; sourceTree = "<group>"; };
+		74E350092622266700038DAD /* MsgPushCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MsgPushCell.h; sourceTree = "<group>"; };
+		74E3500A2622266700038DAD /* MsgPushCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MsgPushCell.m; sourceTree = "<group>"; };
+		74E3500B2622266700038DAD /* MsgPushCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MsgPushCell.xib; sourceTree = "<group>"; };
 		74E3D66225B82172001075BA /* PublishGoodsController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PublishGoodsController.h; sourceTree = "<group>"; };
 		74E3D66325B82172001075BA /* PublishGoodsController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PublishGoodsController.m; sourceTree = "<group>"; };
 		74E3D66425B82172001075BA /* PublishGoodsController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PublishGoodsController.xib; sourceTree = "<group>"; };
@@ -963,9 +973,15 @@
 				743D02052431AF74007A0248 /* SeesionListController.h */,
 				743D01E62431AF74007A0248 /* SeesionListController.m */,
 				743D02092431AF74007A0248 /* SeesionListController.xib */,
+				74E34FFA262017C100038DAD /* GlobalSettingController.h */,
+				74E34FFB262017C100038DAD /* GlobalSettingController.m */,
+				74E34FFC262017C100038DAD /* GlobalSettingController.xib */,
 				743D020A2431AF74007A0248 /* ChatViewController.h */,
 				743D02022431AF74007A0248 /* ChatViewController.m */,
 				743D02002431AF74007A0248 /* ChatViewController.xib */,
+				74D9487B260C7AF000222941 /* SessionSettingController.h */,
+				74D9487C260C7AF000222941 /* SessionSettingController.m */,
+				74D9487D260C7AF000222941 /* SessionSettingController.xib */,
 				743D02032431AF74007A0248 /* ChatTableView.h */,
 				743D02082431AF74007A0248 /* ChatTableView.m */,
 				743D02072431AF74007A0248 /* AudioRecorderView.h */,
@@ -975,15 +991,6 @@
 				743D01E52431AF74007A0248 /* RecorderButton.m */,
 				74F1A5DF2487541F009B6FF4 /* ChatMenuPanel.h */,
 				74F1A5E02487541F009B6FF4 /* ChatMenuPanel.m */,
-				74F1A5E224875B12009B6FF4 /* ChatMenuPanelCell.h */,
-				74F1A5E324875B12009B6FF4 /* ChatMenuPanelCell.m */,
-				74F1A5E424875B12009B6FF4 /* ChatMenuPanelCell.xib */,
-				74D9487B260C7AF000222941 /* SessionSettingController.h */,
-				74D9487C260C7AF000222941 /* SessionSettingController.m */,
-				74D9487D260C7AF000222941 /* SessionSettingController.xib */,
-				74B9CC282611C073000C2C91 /* KeySwitchTableCell.h */,
-				74B9CC292611C073000C2C91 /* KeySwitchTableCell.m */,
-				74B9CC2A2611C073000C2C91 /* KeySwitchTableCell.xib */,
 			);
 			path = "消息";
 			sourceTree = "<group>";
@@ -1024,6 +1031,15 @@
 				743D01FB2431AF74007A0248 /* SessionItemCell.h */,
 				743D01ED2431AF74007A0248 /* SessionItemCell.m */,
 				743D01FA2431AF74007A0248 /* SessionItemCell.xib */,
+				74B9CC282611C073000C2C91 /* KeySwitchTableCell.h */,
+				74B9CC292611C073000C2C91 /* KeySwitchTableCell.m */,
+				74B9CC2A2611C073000C2C91 /* KeySwitchTableCell.xib */,
+				74F1A5E224875B12009B6FF4 /* ChatMenuPanelCell.h */,
+				74F1A5E324875B12009B6FF4 /* ChatMenuPanelCell.m */,
+				74F1A5E424875B12009B6FF4 /* ChatMenuPanelCell.xib */,
+				74E350092622266700038DAD /* MsgPushCell.h */,
+				74E3500A2622266700038DAD /* MsgPushCell.m */,
+				74E3500B2622266700038DAD /* MsgPushCell.xib */,
 			);
 			path = ChatCell;
 			sourceTree = "<group>";
@@ -1396,8 +1412,8 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 743D01962431A8C5007A0248 /* Build configuration list for PBXNativeTarget "Folder" */;
 			buildPhases = (
+				E6B59FECB0DCF40031AAC43A /* Build Assets Catalog */,
 				9505A264C18550E58FB1DE99 /* [CP] Check Pods Manifest.lock */,
-				FB61754CBAB6EEEC51AAC43A /* Build Project Frameworks */,
 				743D01792431A8C0007A0248 /* Sources */,
 				743D017A2431A8C0007A0248 /* Frameworks */,
 				743D017B2431A8C0007A0248 /* Resources */,
@@ -1458,6 +1474,7 @@
 				74B5688A25E345AE000FF38B /* NoticeBoardTextCell.xib in Resources */,
 				742E0717244746A500164327 /* BannersViewController.xib in Resources */,
 				74F1A5EB2487CF2B009B6FF4 /* MeChatCell_Location.xib in Resources */,
+				74E3500D2622266700038DAD /* MsgPushCell.xib in Resources */,
 				743D02152431AF74007A0248 /* ChatCell_Recording.xib in Resources */,
 				74C7C177246FE94D00191CC9 /* EditStickerCell.xib in Resources */,
 				743D01C82431AF55007A0248 /* ImageCollectionCell.xib in Resources */,
@@ -1502,6 +1519,7 @@
 				742079E2245294C000FC714F /* DetailNamePriceCell.xib in Resources */,
 				74006BA925B5469F00919088 /* AddSkuGridCell_3.xib in Resources */,
 				743D01DD2431AF67007A0248 /* MomentsViewController.xib in Resources */,
+				74E34FFE262017C100038DAD /* GlobalSettingController.xib in Resources */,
 				743D021A2431AF74007A0248 /* SessionItemCell.xib in Resources */,
 				74AF622225A6CB9E00BACE0F /* KeyValueTableCell.xib in Resources */,
 				74D9487A260C303100222941 /* MomentPageController.xib in Resources */,
@@ -1581,6 +1599,124 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+
+	E6B59FECB0DCF40031AAC43A /* Build Assets Catalog */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Assets Catalog";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.
+
+\"${PROJECT_FILE_PATH}/xcuserdata/.xcassets/build.file\" false";			
+		};
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
 		3C76DFFE71F020F97342A2BF /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1636,24 +1772,6 @@
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
-		};
-		FB61754CBAB6EEEC51AAC43A /* Build Project Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Build Project Frameworks";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.\n\n\"${PROJECT_FILE_PATH}/xcuserdata/.xcassets/Assets.xcassets\" false";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -1744,6 +1862,7 @@
 				743D02112431AF74007A0248 /* SessionItemCell.m in Sources */,
 				743D02392431AFB8007A0248 /* ChatSession.m in Sources */,
 				743D01A32431AF1D007A0248 /* InteractiveNavigationController.m in Sources */,
+				74E3500C2622266700038DAD /* MsgPushCell.m in Sources */,
 				744E61B524B70093001CB1D6 /* VideoExport.m in Sources */,
 				74F5A6A225A9D70C00A50925 /* TextViewController.m in Sources */,
 				743D02652431AFCF007A0248 /* AlbumListView.m in Sources */,
@@ -1808,6 +1927,7 @@
 				743D02462431AFC3007A0248 /* SMSViewController.m in Sources */,
 				744B6066245F02C300F60B24 /* EditPromotionCell.m in Sources */,
 				744C805325FB3E35002C3CFE /* GoodsInfoBarCell.m in Sources */,
+				74E34FFD262017C100038DAD /* GlobalSettingController.m in Sources */,
 				743D023E2431AFB8007A0248 /* DBTool.m in Sources */,
 				748B572524C9C7F60065AF64 /* CacheRangeModel.m in Sources */,
 				743D02212431AF74007A0248 /* ChatTableView.m in Sources */,
@@ -2014,6 +2134,68 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+		
+			/* Begin PBXBuildRule section */
+
+
+			
+	
+
+
+			
+	
+
+
+			
+	
+
+
+			
+	
+
+
+			
+	
+
+
+			
+	
+
+
+			
+	
+
+
+			
+	
+
+
+			
+	
+
+
+			
+	
+
+
+			
+	
+
+
+			
+	
+
+
+			
+	
+			
+
+			
+	
+			/* End PBXBuildRule section */
+		
+		
 	};
 	rootObject = 743D01752431A8C0007A0248 /* Project object */;
 }
