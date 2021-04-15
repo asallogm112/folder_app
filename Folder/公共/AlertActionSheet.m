@@ -7,7 +7,7 @@
 //
 
 #import "AlertActionSheet.h"
-#import "AlertActionSheetCell.h"
+#import "LabelCenterTableCell.h"
 
  
 @interface AlertActionSheet ()<UITableViewDataSource,UITableViewDelegate>
@@ -29,7 +29,7 @@
     self.main_view.layer.cornerRadius = 8;
     
     [UIApplication.sharedApplication.keyWindow addSubview:self];
-    [self.tableview registerNib:[UINib nibWithNibName:@"AlertActionSheetCell" bundle:nil] forCellReuseIdentifier:@"AlertActionSheetCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"LabelCenterTableCell" bundle:nil] forCellReuseIdentifier:@"LabelCenterTableCell"];
 }
 
 +(instancetype)show{
@@ -56,7 +56,7 @@
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
     
     NSString *title = self.title_array[indexPath.row];
-    AlertActionSheetCell *cell = [tableView dequeueReusableCellWithIdentifier:@"AlertActionSheetCell"];
+    LabelCenterTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"LabelCenterTableCell"];
     cell.title_label.text = title;
     
     return cell;

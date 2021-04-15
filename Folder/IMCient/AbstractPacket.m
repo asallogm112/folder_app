@@ -72,4 +72,5 @@
 - (int)getPacketType{
     return PacketType_HeartBeat;
 }
+
 @end

@@ -147,7 +147,7 @@
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillShow:) name:UIKeyboardWillShowNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillHide:) name:UIKeyboardWillHideNotification object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(clearHistoryWithSender_id:) name:@"ClearCurrentHistory" object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(ClearCurrentSession:) name:@"ClearCurrentSession" object:nil];
 }
 
 -(void)viewWillDisappear:(BOOL)animated{
@@ -157,7 +157,7 @@
     [[NSNotificationCenter defaultCenter] removeObserver:self name:UIKeyboardWillHideNotification object:nil];
 }
 
--(void)clearHistoryWithSender_id:(id)sender{
+-(void)ClearCurrentSession:(id)sender{
     [self.msgArray removeAllObjects];
     [self.tableview reloadData];
 }
@@ -564,9 +564,10 @@
 - (IBAction)session_setting:(id)sender {
     SessionSettingController *vc = [[SessionSettingController alloc]init];
     vc.receiver_id = self.receiver_id;
+    vc.receiver_name = self.receiver_name;
+    vc.receiver_avatar = self.receiver_avatar;
     [self.navigationController pushViewController:vc animated:YES];
 }
-
 
 #pragma mark -- 图片,视频,位置, 菜单面板
 - (IBAction)show_menu_panel:(id)sender {
@@ -581,7 +582,7 @@
     if (self.panel_height_constraint.constant == 240) {
         [self.input_field becomeFirstResponder];
     }else{
-        [self.view endEditing:YES]; //constant > 240 -> editing
+        [self.view endEditing:YES]; //constant > 240 == editing
         [UIView animateWithDuration:0.2 animations:^{
             self.panel_height_constraint.constant = 240;
             [self.view layoutIfNeeded];

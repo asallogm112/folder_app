@@ -2,7 +2,7 @@
 //  MeHeaderCell.h
 //  Folder
 //
-//  Created by chen on 2021/4/6.
+//  Created by chen on 2021/4/15.
 //  Copyright © 2021 CJ. All rights reserved.
 //
 
@@ -10,7 +10,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MeHeaderCell : UICollectionViewCell
+@interface MeHeaderCell : UITableViewCell
 
 @end
 

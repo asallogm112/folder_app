@@ -26,7 +26,7 @@ NS_ASSUME_NONNULL_BEGIN
 +(int)all_unread_count;
 +(void)mark_all_as_read:(NSString *)dui_fang_id;
 
-+(void)clearHistoryWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id;
++(void)clearSessionHistoryWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id;
 +(void)clearAllHistory;
 
 +(void)deleteSessionWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id;

@@ -10,7 +10,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="MeViewController">
             <connections>
-                <outlet property="collectionview" destination="jV3-mO-EpF" id="qOU-wv-Byq"/>
+                <outlet property="tableview" destination="vG4-Kj-V8e" id="Ca6-tR-s13"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -19,20 +19,6 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="jV3-mO-EpF">
-                    <rect key="frame" x="0.0" y="88" width="414" height="774"/>
-                    <color key="backgroundColor" red="0.92946451900000004" green="0.93326193089999998" blue="0.93725603820000003" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="NJX-rc-kIa">
-                        <size key="itemSize" width="128" height="128"/>
-                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
-                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
-                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
-                    </collectionViewFlowLayout>
-                    <connections>
-                        <outlet property="dataSource" destination="-1" id="hGV-Me-rWl"/>
-                        <outlet property="delegate" destination="-1" id="Jxo-NY-wZt"/>
-                    </connections>
-                </collectionView>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3WV-xk-iBy">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
                     <subviews>
@@ -72,18 +58,26 @@
                     </constraints>
                     <state key="normal" image="setting_icon_44"/>
                 </button>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="vG4-Kj-V8e">
+                    <rect key="frame" x="0.0" y="88" width="414" height="808"/>
+                    <color key="backgroundColor" red="0.94117647058823528" green="0.94117647058823528" blue="0.94117647058823528" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="Aw9-EA-ApP"/>
+                        <outlet property="delegate" destination="-1" id="dO8-MJ-uLv"/>
+                    </connections>
+                </tableView>
             </subviews>
             <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
             <constraints>
                 <constraint firstItem="1aG-nr-wsO" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" id="0z3-hD-74S"/>
+                <constraint firstItem="vG4-Kj-V8e" firstAttribute="top" secondItem="3WV-xk-iBy" secondAttribute="bottom" id="3yP-A9-q4F"/>
+                <constraint firstAttribute="bottom" secondItem="vG4-Kj-V8e" secondAttribute="bottom" id="FbA-kH-mRy"/>
                 <constraint firstItem="3WV-xk-iBy" firstAttribute="bottom" secondItem="1aG-nr-wsO" secondAttribute="bottom" id="HJz-Z8-CBv"/>
+                <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="vG4-Kj-V8e" secondAttribute="trailing" id="SWH-1h-cfe"/>
+                <constraint firstItem="vG4-Kj-V8e" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="eel-Rh-add"/>
                 <constraint firstItem="3WV-xk-iBy" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="h7i-Fy-38O"/>
                 <constraint firstItem="3WV-xk-iBy" firstAttribute="trailing" secondItem="Q5M-cg-NOt" secondAttribute="trailing" id="jMT-4s-vOt"/>
-                <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="jV3-mO-EpF" secondAttribute="trailing" id="khq-g4-N0x"/>
-                <constraint firstItem="jV3-mO-EpF" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="m9s-aW-J4J"/>
-                <constraint firstItem="jV3-mO-EpF" firstAttribute="top" secondItem="3WV-xk-iBy" secondAttribute="bottom" id="nWY-RP-4Iw"/>
                 <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="1aG-nr-wsO" secondAttribute="trailing" id="piw-hk-lpM"/>
-                <constraint firstItem="Q5M-cg-NOt" firstAttribute="bottom" secondItem="jV3-mO-EpF" secondAttribute="bottom" id="sj2-4e-8jV"/>
                 <constraint firstItem="3WV-xk-iBy" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="y2x-ml-oWs"/>
             </constraints>
             <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>

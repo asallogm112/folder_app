@@ -11,6 +11,7 @@
 #import "KeySwitchTableCell.h"
 #import "HttpClient.h"
 #import "DBTool.h"
+#import "LabelCenterTableCell.h"
 
 
 @interface GlobalSettingController ()<UITableViewDataSource,UITableViewDelegate>
@@ -29,6 +30,7 @@
     //section_title controls:[title,img_url,is_on,]
     [self.tableview registerNib:[UINib nibWithNibName:@"KeyValueTableCell" bundle:nil] forCellReuseIdentifier:@"KeyValueTableCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"KeySwitchTableCell" bundle:nil] forCellReuseIdentifier:@"KeySwitchTableCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"LabelCenterTableCell" bundle:nil] forCellReuseIdentifier:@"LabelCenterTableCell"];
     
 }
 
@@ -106,10 +108,9 @@
         NSArray *section_list = self.dataArray[indexPath.section];
         NSDictionary *dic = section_list[indexPath.row];
         
-        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
-        
-        cell.key_label.text = dic[@"key"];
-        cell.value_label.text = [NSString stringWithFormat:@"%@",dic[@"value"]];
+        LabelCenterTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"LabelCenterTableCell"];
+        cell.title_label.text = dic[@"key"];
+        cell.title_label.textColor = [UIColor redColor];
         
         return cell;
     }
@@ -154,7 +155,7 @@
     NSArray *section_list = self.dataArray[section];
     NSDictionary *dic = section_list[row];
     
-    BOOL enable = ! [dic[@"value"] boolValue]; //取反
+    BOOL enable = sender.on;
     
     NSString *field = [NSString stringWithFormat:@"%@", dic[@"field"]];
     

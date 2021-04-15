@@ -8,7 +8,7 @@
 
 #import "ReportViewController.h"
 
-@interface ReportViewController ()
+@interface ReportViewController ()<UITableViewDataSource,UITableViewDelegate>
 
 @end
 
@@ -16,6 +16,10 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad]; 
+}
+
+-(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
+    return 1;
 }
  
 - (IBAction)popVC:(id)sender {

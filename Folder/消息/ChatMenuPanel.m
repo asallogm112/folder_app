@@ -8,6 +8,7 @@
 
 #import "ChatMenuPanel.h"
 #import "ChatMenuPanelCell.h"
+#import "AlignLeftFlowLayout.h"
 
 @interface ChatMenuPanel ()<UICollectionViewDataSource,UICollectionViewDelegate>
 
@@ -35,18 +36,18 @@
                          @{@"title":@"视频",@"icon":@"chat_panel_video"},
                          @{@"title":@"拍摄",@"icon":@"chat_panel_camera"},
                          @{@"title":@"位置",@"icon":@"chat_panel_location"},
-                         @{@"title":@"红包",@"icon":@"chat_panel_photo"}
+                         @{@"title":@"红包",@"icon":@"chat_panel_photo"},
                          ];
     
-    UICollectionViewFlowLayout *layout = [[UICollectionViewFlowLayout alloc]init];
+    AlignLeftFlowLayout *layout = [[AlignLeftFlowLayout alloc]init];
     
     layout.minimumLineSpacing = 10;
     layout.minimumInteritemSpacing = 20;
-    layout.sectionInset = UIEdgeInsetsMake(10, 20, 0, 20);
+    layout.sectionInset = UIEdgeInsetsMake(15, 20, 0, 20);
     CGFloat width = self.frame.size.width;
-    width = (width - 20 * 5)/4;
-    CGFloat height = width + 5 + 16 ;
-    layout.itemSize = CGSizeMake(width, height);
+    CGFloat item_width = (width - 20 * 5)/4;
+    CGFloat item_height = item_width + 10 + 16 ;
+    layout.itemSize = CGSizeMake(item_width, item_height);
     
     UICollectionView *collectionview = [[UICollectionView alloc]initWithFrame:self.bounds collectionViewLayout:layout];
     [collectionview registerNib:[UINib nibWithNibName:@"ChatMenuPanelCell" bundle:nil] forCellWithReuseIdentifier:@"ChatMenuPanelCell"];

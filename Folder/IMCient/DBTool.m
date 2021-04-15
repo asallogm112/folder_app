@@ -74,8 +74,8 @@ const NSUInteger kChatPageSize = 16;
     [[self sharedInstance] mark_all_as_read:dui_fang_id];
 }
 
-+(void)clearHistoryWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
-    [[self sharedInstance] clearHistoryWithSender_id:sender_id receiver_id:receiver_id];
++(void)clearSessionHistoryWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
+    [[self sharedInstance] clearSessionHistoryWithSender_id:sender_id receiver_id:receiver_id];
 }
 
 +(void)clearAllHistory{
@@ -258,7 +258,7 @@ const NSUInteger kChatPageSize = 16;
     [self.db executeUpdate:sessionSql];
 }
 
--(void)clearHistoryWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
+-(void)clearSessionHistoryWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
     
     NSString *chat_sql = [NSString stringWithFormat:@"delete from ChatMsgPacket where (_sender_id = %@ and _receiver_id = %@ ) or (_sender_id = %@ and _receiver_id = %@ )", sender_id, receiver_id, receiver_id, sender_id];
     [self.db executeUpdate:chat_sql];

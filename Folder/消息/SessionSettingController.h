@@ -13,6 +13,8 @@ NS_ASSUME_NONNULL_BEGIN
 @interface SessionSettingController : UIViewController
 
 @property (nonatomic, strong) NSString *receiver_id; //对方id
+@property (nonatomic, strong) NSString *receiver_name; //对方name
+@property (nonatomic, strong) NSString *receiver_avatar; //对方avatar
 
 @end
 

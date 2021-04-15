@@ -46,9 +46,9 @@
                             </state>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7in-sx-FBJ" userLabel="left_btn">
-                            <rect key="frame" x="0.0" y="0.0" width="50" height="43.5"/>
+                            <rect key="frame" x="0.0" y="0.0" width="49" height="43.5"/>
                             <inset key="contentEdgeInsets" minX="12" minY="5" maxX="12" maxY="5"/>
-                            <state key="normal" image="menu_list">
+                            <state key="normal" image="moment_menu">
                                 <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </state>
                             <connections>
@@ -97,6 +97,6 @@
     </objects>
     <resources>
         <image name="add_plus" width="25" height="25"/>
-        <image name="menu_list" width="26" height="26"/>
+        <image name="moment_menu" width="25" height="25"/>
     </resources>
 </document>

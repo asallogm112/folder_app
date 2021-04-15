@@ -11,7 +11,7 @@
 #import <MJExtension.h>
 #import "IMClient.h"
 #import "ChatViewController.h"
-#import "SessionItemCell.h"
+#import "SessionListCell_Item.h"
 #import "UserEntity.h"
 #import <AVKit/AVKit.h>
 #import "Utils.h"
@@ -19,7 +19,7 @@
 #import "ChatSession.h"
 #import <UserNotifications/UserNotifications.h>
 #import "GlobalSettingController.h"
-#import "MsgPushCell.h"
+#import "SessionListCell_Push.h"
 
 
 @interface SeesionListController ()<IMClientDelegate,UITableViewDataSource,UITableViewDelegate>
@@ -39,8 +39,8 @@
         
     [self requestRemoteNotification];
     
-    [self.tableview registerNib:[UINib nibWithNibName:@"SessionItemCell" bundle:nil] forCellReuseIdentifier:@"SessionItemCell"];
-    [self.tableview registerNib:[UINib nibWithNibName:@"MsgPushCell" bundle:nil] forCellReuseIdentifier:@"MsgPushCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"SessionListCell_Item" bundle:nil] forCellReuseIdentifier:@"SessionListCell_Item"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"SessionListCell_Push" bundle:nil] forCellReuseIdentifier:@"SessionListCell_Push"];
 
     [IMClient.sharedClient addObserver:self forKeyPath:@"connectionState" options:(NSKeyValueObservingOptionNew) context:nil];
     [self im_connection_state];
@@ -68,11 +68,11 @@
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
     
     if (indexPath.section == 0) {
-        MsgPushCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MsgPushCell"];
+        SessionListCell_Push *cell = [tableView dequeueReusableCellWithIdentifier:@"SessionListCell_Push"];
         
         return cell;
     }else{
-        SessionItemCell *cell = [tableView dequeueReusableCellWithIdentifier:@"SessionItemCell"];
+        SessionListCell_Item *cell = [tableView dequeueReusableCellWithIdentifier:@"SessionListCell_Item"];
         
         NSString *key = self.sessionsDic.allKeys[indexPath.row];
         ChatSession * session = self.sessionsDic[key];
