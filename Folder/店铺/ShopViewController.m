@@ -161,9 +161,9 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
     }else if (section == 1){ //notice board image
         
-        NSString *text = self.shop_dic[@"notice_image"];
+        NSString *notice_image_url = self.shop_dic[@"notice_image"];
         
-        if (text.length == 0) {
+        if (notice_image_url.length == 0) {
             return CGSizeZero;
         }
         
@@ -257,7 +257,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
         [cell.msg_btn addTarget:self action:@selector(send_msg:) forControlEvents:UIControlEventTouchUpInside];
         [cell.follow_btn addTarget:self action:@selector(follow_shop:) forControlEvents:UIControlEventTouchUpInside];
-        [cell.moments_btn addTarget:self action:@selector(moments_page:) forControlEvents:UIControlEventTouchUpInside];
+        [cell.moments_btn addTarget:self action:@selector(pushToMomentsVC:) forControlEvents:UIControlEventTouchUpInside];
         
         return cell;
         
@@ -376,7 +376,13 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 
 -(void)follow_shop:(UIButton *)sender{
     
-    [Toast showWithText:@"关注成功" inView:self.view];
+    [HttpClient POST:@"shop/follow_shop" parameters:self.shop_dic success:^(id  _Nonnull json) {
+        
+        NSLog(@"   ---   :   %@ ---   ",json);
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
 }
 
 -(void)send_msg:(UIButton *)sender{
@@ -388,7 +394,8 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     [self.navigationController pushViewController:vc animated:YES];
 }
 
--(void)moments_page:(UIButton *)sender{
+-(void)pushToMomentsVC:(UIButton *)sender{
+    
     MomentPageController *vc = [[MomentPageController alloc]init];
     vc.user_id = self.shop_dic[@"user_id"];
     [self.navigationController pushViewController:vc animated:YES];
@@ -419,6 +426,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 }
 
 - (IBAction)popVC:(id)sender {
+    [self.navigationController popViewControllerAnimated:YES];
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 

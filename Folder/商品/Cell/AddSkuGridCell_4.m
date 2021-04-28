@@ -7,7 +7,7 @@
 //
 
 #import "AddSkuGridCell_4.h"
-#import "SkuItemModel.h"
+#import "SkuSpecModel.h"
 
 @interface AddSkuGridCell_4 ()<UITextFieldDelegate>
 

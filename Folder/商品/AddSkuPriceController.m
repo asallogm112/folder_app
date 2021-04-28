@@ -15,7 +15,7 @@
 #import "AddSkuGridCell_3.h"
 #import "AddSkuGridHeaderCell_4.h"
 #import "AddSkuGridHeaderCell_3.h"
-#import "SkuItemModel.h"
+#import "SkuSpecModel.h"
 #import "Toast.h"
 
 @interface AddSkuPriceController ()<UITableViewDataSource,UITableViewDelegate>

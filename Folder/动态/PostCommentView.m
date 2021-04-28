@@ -117,28 +117,28 @@
     }
     
     NSMutableDictionary *params = [NSMutableDictionary new];
-    [params setObject:comment forKey:@"comment"];
-    [params setObject:self.moment_id forKey:@"moment_id"];
+    [params setValue:comment forKey:@"comment"];
+    [params setValue:self.moment_id forKey:@"moment_id"];
     
     //回复 某个评论
     if (self.reply_to_cid) {
-        [params setObject:self.reply_to_cid forKey:@"reply_to_cid"];
+        [params setValue:self.reply_to_cid forKey:@"reply_to_cid"];
     }
     
     //回复下 评论 ->评论
     if (self.reply_to_userid) {
-        [params setObject:self.reply_to_userid forKey:@"reply_to_userid"];
+        [params setValue:self.reply_to_userid forKey:@"reply_to_userid"];
     }
     if (self.reply_to_nickname) {
-        [params setObject:self.reply_to_nickname forKey:@"reply_to_nickname"];
+        [params setValue:self.reply_to_nickname forKey:@"reply_to_nickname"];
     }
     
-    [params setObject:UserEntity.sharedUser.user_id forKey:@"user_id"];
-    [params setObject:UserEntity.sharedUser.nickname forKey:@"nickname"];
-    [params setObject:UserEntity.sharedUser.avatar_small forKey:@"user_avatar"];
+    [params setValue:UserEntity.sharedUser.user_id forKey:@"user_id"];
+    [params setValue:UserEntity.sharedUser.nickname forKey:@"nickname"];
+    [params setValue:UserEntity.sharedUser.avatar_small forKey:@"user_avatar"];
     
     int timestamp = [[NSDate date]timeIntervalSince1970];
-    [params setObject:@(timestamp) forKey:@"create_timestamp"];
+    [params setValue:@(timestamp) forKey:@"create_timestamp"];
     
     [HttpClient POST:@"moment/post_comment" parameters:params success:^(id  _Nonnull json) {
         

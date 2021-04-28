@@ -12,6 +12,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface GoodsInfoPopView : UIView
 
+@property(nonatomic, strong) NSDictionary *goods_dic;
+
 -(void)safeAreaInsetsDidChange:(UIEdgeInsets)safeAreaInsets;
 
 @end

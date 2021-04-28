@@ -32,7 +32,9 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
 }
 
 -(void)didTap:(id)sender{
+            
     [self.superview endEditing:YES];
+    [[NSNotificationCenter defaultCenter] postNotificationName:UIKeyboardWillHideNotification object:nil];
 }
 
 -(void)setRefreshHandler:(void (^)(void))refreshHandler{
@@ -61,7 +63,6 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
 //    if (offsetY > 0) {
 //        return;
 //    }
-    
     
     if (offsetY < 0) {
         if (self.state == ChatTableStateIdle) {

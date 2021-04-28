@@ -425,6 +425,7 @@
     
 -(void)keyboardWillHide:(NSNotification *)noti{
     
+    NSLog(@"   ---   :   %@ ---   ",@"keyboardWillHide");
     [UIView animateWithDuration:0.25 animations:^{
         self.panel_height_constraint.constant = 0;
         [self.view layoutIfNeeded];

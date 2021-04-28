@@ -190,7 +190,7 @@ const NSUInteger kChatPageSize = 16;
             dui_fang_id = session.sender_id;
         }
         if (dui_fang_id && dui_fang_id.length != 0) {
-            [result setObject:session forKey:dui_fang_id];
+            [result setValue:session forKey:dui_fang_id];
         }
         session.unread_count = [self select_unread_by_dui_fang_id:dui_fang_id];
     }

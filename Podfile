@@ -14,7 +14,6 @@ target 'Folder' do
  pod 'AFNetworking'     #, '~> 4.0'
  pod 'FMDB'             #数据库
  pod 'WechatOpenSDK','< 1.8.6'
- 
  pod 'BaiduMapKit' #百度地图SDK
  
  # 可选组件

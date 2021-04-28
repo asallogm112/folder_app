@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097.3" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097.2" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
@@ -51,9 +51,15 @@
                             <constraint firstAttribute="height" constant="0.5" id="Xhq-xf-FVc"/>
                         </constraints>
                     </view>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9v6-k0-Osb">
+                        <rect key="frame" x="296" y="0.0" width="24" height="26"/>
+                        <inset key="contentEdgeInsets" minX="2" minY="2" maxX="2" maxY="2"/>
+                        <state key="normal" image="close_black_20"/>
+                    </button>
                 </subviews>
                 <constraints>
                     <constraint firstItem="SSc-o4-2UV" firstAttribute="top" secondItem="uYo-o9-OOA" secondAttribute="top" id="5wk-ic-7CO"/>
+                    <constraint firstItem="9v6-k0-Osb" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="8pL-Es-hUY"/>
                     <constraint firstItem="e3E-zs-dXN" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="930-ba-HRh"/>
                     <constraint firstItem="WI6-Eb-j98" firstAttribute="centerX" secondItem="sV1-x3-qWJ" secondAttribute="centerX" id="9Ov-Nx-z1D"/>
                     <constraint firstItem="quf-pT-Rpc" firstAttribute="top" secondItem="Naz-K3-8HH" secondAttribute="top" id="A0I-S1-Jes"/>
@@ -65,6 +71,7 @@
                     <constraint firstItem="Naz-K3-8HH" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="25" id="bLb-lD-7fr"/>
                     <constraint firstAttribute="bottom" secondItem="e3E-zs-dXN" secondAttribute="bottom" id="e7N-Kf-oDN"/>
                     <constraint firstItem="uYo-o9-OOA" firstAttribute="top" secondItem="Naz-K3-8HH" secondAttribute="bottom" constant="10" id="g8M-UB-cnX"/>
+                    <constraint firstAttribute="trailing" secondItem="9v6-k0-Osb" secondAttribute="trailing" id="gwK-yG-S8e"/>
                     <constraint firstItem="sV1-x3-qWJ" firstAttribute="top" secondItem="Naz-K3-8HH" secondAttribute="top" id="o5h-zS-Fts"/>
                     <constraint firstItem="quf-pT-Rpc" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="rtR-bG-DI0"/>
                     <constraint firstItem="uYo-o9-OOA" firstAttribute="centerX" secondItem="Naz-K3-8HH" secondAttribute="centerX" id="t5H-OZ-goe"/>
@@ -76,6 +83,7 @@
         </tableViewCell>
     </objects>
     <resources>
+        <image name="close_black_20" width="20" height="20"/>
         <image name="msg_icon_at" width="48" height="48"/>
         <image name="msg_icon_horn" width="48" height="48"/>
         <image name="msg_icon_praise" width="48" height="48"/>

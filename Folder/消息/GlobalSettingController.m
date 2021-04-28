@@ -172,18 +172,22 @@
         
         [self push_setting:@{@"who_can_chat_me":@"0"}];
     }]];
-    [vc addAction:[UIAlertAction actionWithTitle:@"我关注点人" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
+    
+    [vc addAction:[UIAlertAction actionWithTitle:@"我关注的人" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
         
         [self push_setting:@{@"who_can_chat_me":@"1"}];
     }]];
+    
     [vc addAction:[UIAlertAction actionWithTitle:@"关注我的人" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
         
         [self push_setting:@{@"who_can_chat_me":@"2"}];
     }]];
+    
     [vc addAction:[UIAlertAction actionWithTitle:@"互相关注的人" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
         
         [self push_setting:@{@"who_can_chat_me":@"3"}];
     }]];
+    
     [vc addAction:[UIAlertAction actionWithTitle:@"拒绝所有消息" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
         
         [self push_setting:@{@"who_can_chat_me":@"4"}];

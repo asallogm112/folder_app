@@ -51,7 +51,7 @@ PODS:
   - WechatOpenSDK (1.8.5)
 
 DEPENDENCIES:
-  - AFNetworking (~> 4.0)
+  - AFNetworking
   - AliyunOSSiOS
   - BaiduMapKit
   - CocoaAsyncSocket
@@ -85,6 +85,6 @@ SPEC CHECKSUMS:
   SDWebImageWebPCoder: bbf46e29fb8d1980a78ad3d5e9b4123c77f10ebc
   WechatOpenSDK: 9b15110aba1d502456d8e83677357e6437f2e751
 
-PODFILE CHECKSUM: f34038c64e594aa8a711c5b8280ab27f0d5f21db
+PODFILE CHECKSUM: 5ed9fb8a32594146d2e38c15f42d633cf8841e70
 
 COCOAPODS: 1.10.1

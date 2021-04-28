@@ -19,7 +19,7 @@
 #import "PhotoPickerController.h"
 #import "HttpClient.h"
 #import <MJExtension.h>
-#import "SkuItemModel.h"
+#import "SkuSpecModel.h"
 
 @interface PublishGoodsController ()<UITableViewDataSource,UITableViewDelegate,UICollectionViewDelegate>
 
@@ -361,10 +361,10 @@
         NSString *color = self.sku_spec_array[0];
         NSArray *color_array = self.sku_item_array_dic[color];
         
-        SkuItemModel *sku_item = [[SkuItemModel alloc]init];
+        SkuSpecModel *sku_item = [[SkuSpecModel alloc]init];
         sku_item.title = color;
-        sku_item.is_sku_spec = @"1";
-        sku_item.sort = 0;
+        sku_item.is_sku_section = @"1";
+        sku_item.sort_weight = 0;
         [sku_item_array addObject:sku_item.mj_keyValues];
         
         
@@ -372,26 +372,26 @@
         NSArray *size_array = self.sku_item_array_dic[size];
         
         
-        SkuItemModel *sku_item_2 = [[SkuItemModel alloc]init];
+        SkuSpecModel *sku_item_2 = [[SkuSpecModel alloc]init];
         sku_item_2.title = size;
-        sku_item_2.is_sku_spec = @"1";
-        sku_item_2.sort = 1;
+        sku_item_2.is_sku_section = @"1";
+        sku_item_2.sort_weight = 1;
         [sku_item_array addObject:sku_item_2.mj_keyValues];
         
         for (NSString *sku in color_array) {
              
-            SkuItemModel *sku_item = [[SkuItemModel alloc]init];
+            SkuSpecModel *sku_item = [[SkuSpecModel alloc]init];
             sku_item.title = sku;
-            sku_item.is_sku_spec = @"0";
+            sku_item.is_sku_section = @"0";
             sku_item.belong_to = color;
             [sku_item_array addObject:sku_item.mj_keyValues];
         }
         
         for (NSString *sku in size_array) {
              
-            SkuItemModel *sku_item = [[SkuItemModel alloc]init];
+            SkuSpecModel *sku_item = [[SkuSpecModel alloc]init];
             sku_item.title = sku;
-            sku_item.is_sku_spec = @"0";
+            sku_item.is_sku_section = @"0";
             sku_item.belong_to = size;
             [sku_item_array addObject:sku_item.mj_keyValues];
         }

@@ -131,12 +131,12 @@
     NSMutableDictionary *settings = [NSMutableDictionary new];
        
     NSMutableDictionary *compress = [NSMutableDictionary new];
-    [compress setObject:@(1500 * 1024) forKey:AVVideoAverageBitRateKey]; //bps
-    [compress setObject:@(25) forKey:AVVideoExpectedSourceFrameRateKey]; //fps
-    [compress setObject:(id)kVTProfileLevel_HEVC_Main_AutoLevel forKey:AVVideoProfileLevelKey]; //profile level
+    [compress setValue:@(1500 * 1024) forKey:AVVideoAverageBitRateKey]; //bps
+    [compress setValue:@(25) forKey:AVVideoExpectedSourceFrameRateKey]; //fps
+    [compress setValue:(id)kVTProfileLevel_HEVC_Main_AutoLevel forKey:AVVideoProfileLevelKey]; //profile level
     
-    [settings setObject:AVVideoCodecTypeHEVC forKey:AVVideoCodecKey];
-    [settings setObject:compress forKey:AVVideoCompressionPropertiesKey];
+    [settings setValue:AVVideoCodecTypeHEVC forKey:AVVideoCodecKey];
+    [settings setValue:compress forKey:AVVideoCompressionPropertiesKey];
     
     AVAssetTrack *videoTrack = [self.asset tracksWithMediaType:AVMediaTypeVideo].firstObject;
     CGSize size = videoTrack.naturalSize;

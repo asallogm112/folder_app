@@ -13,8 +13,11 @@
 #import "AskQuestionCell.h"
 #import "GoodsInfoBarCell.h"
 #import "KeyValueTableCell.h"
-#import "LabelListTableCell.h"
+#import "DotLabelTableCell.h"
 #import "GoodsCommentCell.h"
+#import "SkuListPopView.h"
+#import "HttpClient.h"
+
 
 @interface GoodsInfoPopView ()<UITableViewDataSource,UITableViewDelegate,UIGestureRecognizerDelegate>
 {
@@ -24,8 +27,11 @@
     CGPoint _beginPoint;
 }
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
-@property (weak, nonatomic) IBOutlet UIView *top_separator;
+@property (weak, nonatomic) IBOutlet UIView *top_separator; //用于获取 tableview origin
 @property (nonatomic, assign) BOOL scrollViewDragging;
+
+@property (nonatomic, strong) SkuListPopView *sku_pop_view;
+
 @end
 
 @implementation GoodsInfoPopView
@@ -42,16 +48,16 @@
     [self.tableview registerNib:[UINib nibWithNibName:@"GoodsInfoTagsCell" bundle:nil] forCellReuseIdentifier:@"GoodsInfoTagsCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"GoodsInfoShopCell" bundle:nil] forCellReuseIdentifier:@"GoodsInfoShopCell"];
 
-    [self.tableview registerNib:[UINib nibWithNibName:@"AskQuestionCell" bundle:nil] forCellReuseIdentifier:@"AskQuestionCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"GoodsInfoBarCell" bundle:nil] forCellReuseIdentifier:@"GoodsInfoBarCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"KeyValueTableCell" bundle:nil] forCellReuseIdentifier:@"KeyValueTableCell"];
-    [self.tableview registerNib:[UINib nibWithNibName:@"LabelListTableCell" bundle:nil] forCellReuseIdentifier:@"LabelListTableCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"DotLabelTableCell" bundle:nil] forCellReuseIdentifier:@"DotLabelTableCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"GoodsCommentCell" bundle:nil] forCellReuseIdentifier:@"GoodsCommentCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"AskQuestionCell" bundle:nil] forCellReuseIdentifier:@"AskQuestionCell"];
     
 }
 
 -(void)safeAreaInsetsDidChange:(UIEdgeInsets)safeAreaInsets{
-    _topPoint = CGPointMake(0, safeAreaInsets.top + 44);
+    _topPoint = CGPointMake(0, safeAreaInsets.top + 44); //44 : navi_height
 }
 
 -(void)layoutSubviews{
@@ -99,7 +105,7 @@
             cell.text_label.text = @"购买须知";
             return cell;
         }else{
-            LabelListTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"LabelListTableCell"];
+            DotLabelTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"DotLabelTableCell"];
             
             cell.value_label.text = @"激烈的就是垃圾卡了发货了都是废话的萨克两极分化第三方简单来说将封禁开了房绝对撒链接发多少口服的数据库房管局发快递";
              
@@ -243,5 +249,85 @@
             }];
         }
     }
+}
+
+- (IBAction)buyNow:(id)sender {
+    
+    NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
+    
+    if (sku_spec_list.count > 0) {
+        self.sku_pop_view.goods_dic = self.goods_dic;
+        [self.sku_pop_view showAnimated];
+        
+        __weak typeof(self) ws = self;
+        self.sku_pop_view.confirmBlock = ^(NSDictionary * _Nonnull params) {
+            
+            __strong typeof(self) ss = ws;
+            [ss buy_now:params];
+        };
+    }else{
+        
+        NSMutableDictionary *params = @{}.mutableCopy;
+        
+        [params setValue:@"1" forKey:@"count"];
+        [params setValue:self.goods_dic[@"price"] forKey:@"add_price"];
+        [params setValue:self.goods_dic[@"goods_id"] forKey:@"goods_id"];
+        [params setValue:self.goods_dic[@"shop_id"] forKey:@"shop_id"];
+        
+        [self buy_now:params];
+    }
+}
+
+-(void)buy_now:(NSDictionary *)params{
+    
+    [HttpClient POST:@"order/create_order" parameters:params success:^(id  _Nonnull json) {
+        
+    } failure:^(NSError * _Nonnull error) {
+            
+    }];
+}
+
+- (IBAction)addToCart:(id)sender {
+    
+    NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
+    
+    if (sku_spec_list.count > 0) {
+        
+        self.sku_pop_view.goods_dic = self.goods_dic;
+        [self.sku_pop_view showAnimated];
+        
+        __weak typeof(self) ws = self;
+        self.sku_pop_view.confirmBlock = ^(NSDictionary * _Nonnull params) {
+            
+            __strong typeof(self) ss = ws;
+            [ss add_to_cart:params];
+        };
+    }else{
+        
+        NSMutableDictionary *params = @{}.mutableCopy;
+        
+        [params setValue:@"1" forKey:@"count"];
+        [params setValue:self.goods_dic[@"price"] forKey:@"add_price"];
+        [params setValue:self.goods_dic[@"goods_id"] forKey:@"goods_id"];
+        [params setValue:self.goods_dic[@"shop_id"] forKey:@"shop_id"];
+        
+        [self add_to_cart:params];
+    }
+}
+
+-(void)add_to_cart:(NSDictionary *)params{
+    
+    [HttpClient POST:@"cart/add_to_cart" parameters:params success:^(id  _Nonnull json) {
+        
+    } failure:^(NSError * _Nonnull error) {
+            
+    }];
+}
+
+-(SkuListPopView *)sku_pop_view{
+    if (_sku_pop_view == nil) {
+        _sku_pop_view = [[UINib nibWithNibName:@"SkuListPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+    }
+    return _sku_pop_view;
 }
 @end

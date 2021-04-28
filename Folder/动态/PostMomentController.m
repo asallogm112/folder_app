@@ -288,7 +288,7 @@
         [params addEntriesFromDictionary:@{@"longitude":@(self.poi.pt.longitude)}];
     }
       
-    [params setObject:[NSString stringWithFormat:@"%d",self.sticky_on_top] forKey:@"sticky_on_top"]; //是否置顶
+    [params setValue:[NSString stringWithFormat:@"%d",self.sticky_on_top] forKey:@"sticky_on_top"]; //是否置顶
     
     int timestamp = [[NSDate date] timeIntervalSince1970] + arc4random_uniform(100 * 10000);
     NSString *image_id = [NSString stringWithFormat:@"%d",timestamp];

@@ -59,9 +59,9 @@
 -(void)fetch_data{
     
     NSMutableDictionary *params = [NSMutableDictionary new];
-    [params setObject:self.moment_id forKey:@"moment_id"];
+    [params setValue:self.moment_id forKey:@"moment_id"];
     if (self.reply_to_cid) {
-        [params setObject:self.reply_to_cid forKey:@"reply_to_cid"];
+        [params setValue:self.reply_to_cid forKey:@"reply_to_cid"];
     }
     
     [HttpClient GET:@"moment/comment_list" parameters:params success:^(id  _Nonnull json) {

@@ -43,7 +43,7 @@
 }
 
 -(void)fetch_data{
-    [HttpClient GET:@"shop/goods_detail" parameters:@{@"goods_id":self.goods_id} success:^(id  _Nonnull json) {
+    [HttpClient GET:@"goods/goods_detail" parameters:@{@"goods_id":self.goods_id} success:^(id  _Nonnull json) {
         
         self.goods_dic = json[@"data"];
          
@@ -180,18 +180,22 @@
     }
 }
 
-- (IBAction)addToCart:(id)sender {
+- (IBAction)addToCart:(UIButton *)sender {
     
     NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
     if (sku_spec_list.count > 0) {
         self.sku_pop_view.goods_dic = self.goods_dic;
         [self.sku_pop_view showAnimated];
     }else{
-        [self buyNow:nil];
+        [HttpClient POST:@"cart/add_to_cart" parameters:@{} success:^(id  _Nonnull json) {
+            
+        } failure:^(NSError * _Nonnull error) {
+                
+        }];
     }
 }
 
-- (IBAction)sendMsg:(id)sender {
+- (IBAction)sendMsg:(UIButton *)sender {
     ChatViewController *vc = [[ChatViewController alloc]init];
     
     vc.receiver_id = self.goods_dic[@"shop_id"];

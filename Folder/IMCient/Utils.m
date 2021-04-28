@@ -38,7 +38,7 @@
         deviceID = [NSString stringWithFormat:@"%@+%i",deviceID,timestamp];
         
         [query removeObjectForKey:(id)kSecReturnData];
-        [query setObject:[NSKeyedArchiver archivedDataWithRootObject:deviceID] forKey:(id)kSecValueData];
+        [query setValue:[NSKeyedArchiver archivedDataWithRootObject:deviceID] forKey:(id)kSecValueData];
         
         SecItemAdd((CFDictionaryRef)query, NULL);
     }

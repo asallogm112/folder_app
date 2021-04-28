@@ -64,9 +64,14 @@
 }
 
 -(void)fetch_data{
-    [HttpClient GET:@"shop/goods_detail" parameters:@{@"goods_id":self.goods_id} success:^(id  _Nonnull json) {
+    
+    NSMutableDictionary *params = @{}.mutableCopy;
+    [params setValue:self.goods_id forKey:@"goods_id"];
+    
+    [HttpClient GET:@"goods/goods_detail" parameters:params success:^(id  _Nonnull json) {
         
         self.goods_dic = json[@"data"];
+        self.pop_view.goods_dic = self.goods_dic;
          
         [self.collectionview reloadData];
         
@@ -88,7 +93,6 @@
     
     ImageCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImageCollectionCell" forIndexPath:indexPath];
     
-//    cell.image_view
     [cell.image_view sd_setImageWithURL:[NSURL URLWithString:dic[@"image_large"]]];
     
     return cell;

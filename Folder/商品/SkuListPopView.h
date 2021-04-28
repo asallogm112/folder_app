@@ -12,8 +12,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface SkuListPopView : UIView
 
-
 @property (nonatomic, strong) NSDictionary *goods_dic;
+@property (nonatomic, strong) NSString *selected_sku_combine;
+
+@property (nonatomic, copy) void(^confirmBlock)(NSDictionary *params);
 
 -(void)showAnimated;
 

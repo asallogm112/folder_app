@@ -39,7 +39,7 @@
     
     NSString *URLString = @"http://124.71.159.95:1111/"; //ecs
     URLString = @"http://192.168.1.100/";
-    URLString = @"http://192.168.0.101/";
+//    URLString = @"http://192.168.0.101/";
     
     if (TARGET_IPHONE_SIMULATOR) {
         URLString = @"http://127.0.0.1/";
@@ -48,13 +48,13 @@
     AFHTTPSessionManager *manager = [[AFHTTPSessionManager alloc]initWithBaseURL:[NSURL URLWithString:URLString]];
     
     AFJSONRequestSerializer *jsonRequest = [AFJSONRequestSerializer serializer];
-    jsonRequest.timeoutInterval = 15;
     jsonRequest.writingOptions = NSJSONWritingPrettyPrinted;
+    jsonRequest.timeoutInterval = 15;
     manager.requestSerializer = jsonRequest;
      
     AFJSONResponseSerializer *jsonResponse = [[AFJSONResponseSerializer alloc]init];
-    jsonResponse.removesKeysWithNullValues = YES;
     jsonResponse.readingOptions = NSJSONReadingMutableContainers;
+    jsonResponse.removesKeysWithNullValues = YES;
     manager.responseSerializer = jsonResponse;
     
     self.manager = manager;
@@ -84,19 +84,22 @@
     NSMutableDictionary *request_params = [NSMutableDictionary dictionaryWithDictionary:parameters];
     
     NSMutableDictionary *base_params = [NSMutableDictionary dictionary];
-    [base_params setObject:[Utils token] forKey:@"token"];
-    [base_params setObject:[Utils getDeviceID] forKey:@"device_id"];
-    [base_params setObject:[UIDevice currentDevice].systemName forKey:@"os"];
-    [base_params setObject:[UIDevice currentDevice].name forKey:@"phone_name"];
-    [base_params setObject:[UIDevice currentDevice].model forKey:@"phone_model"];
-    [base_params setObject:[UIDevice currentDevice].systemVersion forKey:@"os_version"];
-    [base_params setObject:[NSBundle.mainBundle.infoDictionary objectForKey:@"CFBundleShortVersionString"]  forKey:@"app_version"];
+    [base_params setValue:[Utils token] forKey:@"token"];
+    [base_params setValue:[Utils getDeviceID] forKey:@"device_id"];
+    [base_params setValue:[UIDevice currentDevice].systemName forKey:@"os"];
+    [base_params setValue:[UIDevice currentDevice].name forKey:@"phone_name"];
+    [base_params setValue:[UIDevice currentDevice].model forKey:@"phone_model"];
+    [base_params setValue:[UIDevice currentDevice].systemVersion forKey:@"os_version"];
+    [base_params setValue:[NSBundle.mainBundle.infoDictionary objectForKey:@"CFBundleShortVersionString"]  forKey:@"app_version"];
+    
+    [base_params setValue:@([[NSDate date] timeIntervalSince1970]) forKey:@"update_timestamp"];
+    [request_params setValue:@([[NSDate date] timeIntervalSince1970]) forKey:@"update_timestamp"];
     
     [request_params addEntriesFromDictionary:@{@"base_params":base_params}];
     
     if (UserEntity.sharedUser.user_id.length > 0) {
-        [base_params setObject:UserEntity.sharedUser.user_id forKey:@"user_id"];
-        [request_params setObject:UserEntity.sharedUser.user_id forKey:@"user_id"];
+        [base_params setValue:UserEntity.sharedUser.user_id forKey:@"user_id"];
+        [request_params setValue:UserEntity.sharedUser.user_id forKey:@"user_id"];
     }
      
     NSError *serializationError = nil;

@@ -21,7 +21,7 @@
 @property (weak, nonatomic) IBOutlet UIView *main_view;
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 
-@property (weak, nonatomic) IBOutlet UIImageView *spec_image;
+@property (weak, nonatomic) IBOutlet UIImageView *cover_image;
 @property (weak, nonatomic) IBOutlet UILabel *price_label;
 @property (weak, nonatomic) IBOutlet UILabel *spec_label;
 @property (nonatomic, strong) UITextField *quantity_field;
@@ -51,13 +51,40 @@
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillShowNotification:) name:UIKeyboardWillShowNotification object:nil];
 }
 
+-(void)fetch_data{
+    NSMutableDictionary *params = @{}.mutableCopy;
+    [params setValue:_goods_dic[@"goods_id"] forKey:@"goods_id"];
+    
+    [HttpClient GET:@"goods/sku_list" parameters:params success:^(id  _Nonnull json) {
+        
+        self.goods_dic = json[@"data"];
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
+}
+
+-(void)setSelected_sku_combine:(NSString *)selected_sku_combine{
+    NSArray *sku_array = [selected_sku_combine componentsSeparatedByString:@","];
+    
+    for (NSString *title in sku_array) {
+        NSString *key = [NSString stringWithFormat:@"%@",@([sku_array indexOfObject:title])];
+        [self.selectedSpecDic setValue:title forKey:key];
+    }
+    [self.collectionview reloadData];
+}
+
 -(void)setGoods_dic:(NSDictionary *)goods_dic{
     if (_goods_dic == goods_dic) {
         return;
     }
     _goods_dic = goods_dic;
     
-    [self.spec_image sd_setImageWithURL:[NSURL URLWithString:_goods_dic[@"cover_url"]]];
+    if (_goods_dic[@"sku_spec_list"] == nil) {
+        [self fetch_data];
+    }
+    
+    [self.cover_image sd_setImageWithURL:[NSURL URLWithString:_goods_dic[@"cover_url"]]];
     self.price_label.text = [NSString stringWithFormat:@"¥%@",_goods_dic[@"price"]];
     
     [self.collectionview reloadData];
@@ -66,6 +93,10 @@
 -(NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView{
     
     NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
+    
+    if (sku_spec_list.count == 0) {
+        return 0;
+    }
     return sku_spec_list.count + 1;
 }
 
@@ -73,7 +104,7 @@
     
     NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
     
-    if (section == sku_spec_list.count) {
+    if (section == sku_spec_list.count) { //最后一个 count cell
         return 1;
     }
     
@@ -132,7 +163,8 @@
     
     NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
     
-    if (indexPath.section == sku_spec_list.count) {
+    if (indexPath.section == sku_spec_list.count) { //购买数量 cell
+        
         BuyQuantityCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"BuyQuantityCell" forIndexPath:indexPath];
          
         self.quantity_field = cell.quantity_field;
@@ -148,7 +180,8 @@
      
     cell.text_label.text = item_dic[@"title"];
     
-    NSString *sku = self.selectedSpecDic[@(indexPath.section)];
+    NSString *key = [NSString stringWithFormat:@"%@",@(indexPath.section)];
+    NSString *sku = self.selectedSpecDic[key];
     
     if ([item_dic[@"title"] isEqualToString:sku]) {
         
@@ -174,13 +207,16 @@
     
     NSDictionary *spec_item_dic = sku_spec_item_list[indexPath.row];
     
-    NSString *exsit = self.selectedSpecDic[@(indexPath.section)];
+    NSString *key = [NSString stringWithFormat:@"%@",@(indexPath.section)];
+    NSString *exsit = self.selectedSpecDic[key];
+    
     if ([exsit isEqualToString:spec_item_dic[@"title"]]) {
-        [self.selectedSpecDic removeObjectForKey:@(indexPath.section)];
+        [self.selectedSpecDic removeObjectForKey:key];
     }else{
-        [self.selectedSpecDic addEntriesFromDictionary:@{@(indexPath.section):spec_item_dic[@"title"]}];
+        [self.selectedSpecDic setValue:spec_item_dic[@"title"] forKey:key];
     }
     
+    //update view
     NSString *sku_combine = [self.selectedSpecDic.allValues componentsJoinedByString:@","];
     self.spec_label.text = [NSString stringWithFormat:@"已选规格: %@",sku_combine];
     
@@ -238,10 +274,13 @@
 }
 
 - (IBAction)apply:(id)sender {
+    
     NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
     
     for (int i = 0; i < sku_spec_list.count; i ++) {
-        NSString *title = self.selectedSpecDic[@(i)];
+        
+        NSString *key = [NSString stringWithFormat:@"%d",i];
+        NSString *title = self.selectedSpecDic[key];
         if (title.length == 0) {
             NSDictionary *dic = sku_spec_list[i];
             NSString *text = [NSString stringWithFormat:@"请选择 %@",dic[@"title"]];
@@ -251,33 +290,44 @@
         }
     }
     
-    NSString *sku_combine = [self.selectedSpecDic.allValues componentsJoinedByString:@","];
+    NSString *sku_combine = [_selectedSpecDic.allValues componentsJoinedByString:@","];
     NSArray *sku_price_list = self.goods_dic[@"sku_price_list"];
     
     NSString *sku_price_id;
+    NSString *sku_price;
     for (NSDictionary *dic in sku_price_list) {
         if ([dic[@"sku_combine"] containsString:sku_combine]) {
-            sku_price_id = dic[@"id"];
+            sku_price_id = dic[@"sku_price_id"];
+            sku_price = dic[@"price"];
             break;
         }
     }
-    NSDictionary *body = @{@"goods_id":self.goods_dic[@"goods_id"],@"sku_price_id":sku_price_id};
     
-    [HttpClient POST:@"order/create_order" parameters:@{@"body":body} success:^(id  _Nonnull json) {
-        
-        [self hideAnimated:nil];
-
-    } failure:^(NSError * _Nonnull error) {
-        
-    }];
+    NSMutableDictionary *params = @{}.mutableCopy;
+    
+    [params setValue:sku_price forKey:@"add_price"];
+    [params setValue:sku_combine forKey:@"sku_combine"];
+    [params setValue:sku_price_id forKey:@"sku_price_id"];
+    [params setValue:self.quantity_field.text forKey:@"count"];
+    [params setValue:self.goods_dic[@"goods_id"] forKey:@"goods_id"];
+    [params setValue:self.goods_dic[@"shop_id"] forKey:@"shop_id"];
+    
+    if (self.confirmBlock) {
+        self.confirmBlock(params);
+    }
+    [self hideAnimated:nil];
 }
 
-- (IBAction)previewImage:(UIButton *)sender {
+- (IBAction)previewCoverImage:(UIButton *)sender {
     
     CGRect animateFrame = [self convertRect:sender.frame fromView:self.main_view];
     
     NSString *cover_url = self.goods_dic[@"cover_url"];
-    [ImagePreview show_with_array:@[@{@"image_large":cover_url}] animateFrame:animateFrame];
+    
+    NSMutableDictionary *image = @{}.mutableCopy;
+    [image setValue:cover_url forKey:@"image_large"];
+    
+    [ImagePreview show_with_array:@[image] animateFrame:animateFrame];
 }
 
 -(NSMutableDictionary *)selectedSpecDic{

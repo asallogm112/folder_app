@@ -7,7 +7,7 @@
 //
 
 #import "AddSkuGridCell_3.h"
-#import "SkuItemModel.h"
+#import "SkuSpecModel.h"
 
 @implementation AddSkuGridCell_3
 
