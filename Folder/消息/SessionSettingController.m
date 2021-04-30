@@ -88,7 +88,12 @@
         [cell.avatar_image sd_setImageWithURL:[NSURL URLWithString:self.receiver_avatar] placeholderImage:nil];
         
         cell.name_label.text = self.receiver_name;
-        cell.sub_label.text = @"TA的主页";
+        
+        if ([self.data_dic[@"is_shop"] boolValue] == YES) {
+            cell.sub_label.text = @"TA的店铺";
+        }else{
+            cell.sub_label.text = @"TA的主页";
+        }
         
         return cell;
         
@@ -161,9 +166,13 @@
     
     if (indexPath.section == 0) {
         
-        ShopViewController *vc = [[ShopViewController alloc]init];
-        vc.shop_id = self.receiver_id;
-        [self.navigationController pushViewController:vc animated:YES];
+        if ([self.data_dic[@"is_shop"] boolValue] == YES) {
+            ShopViewController *vc = [[ShopViewController alloc]init];
+            vc.shop_id = self.receiver_id;
+            [self.navigationController pushViewController:vc animated:YES];
+        }else{
+            //user page
+        }
         
     }else if (indexPath.section == 2) {
         if (indexPath.row == 0) { //alias

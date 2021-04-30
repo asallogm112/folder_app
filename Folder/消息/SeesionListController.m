@@ -19,7 +19,7 @@
 #import "ChatSession.h"
 #import <UserNotifications/UserNotifications.h>
 #import "GlobalSettingController.h"
-#import "SessionListCell_Push.h"
+#import "SessionListCell_System.h"
 
 
 @interface SeesionListController ()<IMClientDelegate,UITableViewDataSource,UITableViewDelegate>
@@ -40,7 +40,7 @@
     [self requestRemoteNotification];
     
     [self.tableview registerNib:[UINib nibWithNibName:@"SessionListCell_Item" bundle:nil] forCellReuseIdentifier:@"SessionListCell_Item"];
-    [self.tableview registerNib:[UINib nibWithNibName:@"SessionListCell_Push" bundle:nil] forCellReuseIdentifier:@"SessionListCell_Push"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"SessionListCell_System" bundle:nil] forCellReuseIdentifier:@"SessionListCell_System"];
 
     [IMClient.sharedClient addObserver:self forKeyPath:@"connectionState" options:(NSKeyValueObservingOptionNew) context:nil];
     [self im_connection_state];
@@ -68,7 +68,11 @@
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
     
     if (indexPath.section == 0) {
-        SessionListCell_Push *cell = [tableView dequeueReusableCellWithIdentifier:@"SessionListCell_Push"];
+        SessionListCell_System *cell = [tableView dequeueReusableCellWithIdentifier:@"SessionListCell_System"];
+        
+        [cell.btn_1 addTarget:self action:@selector(system_notify_clicked:) forControlEvents:(UIControlEventTouchUpInside)];
+        [cell.btn_2 addTarget:self action:@selector(system_notify_clicked:) forControlEvents:(UIControlEventTouchUpInside)];
+        [cell.btn_3 addTarget:self action:@selector(system_notify_clicked:) forControlEvents:(UIControlEventTouchUpInside)];
         
         return cell;
     }else{
@@ -105,6 +109,12 @@
         vc.receiver_avatar = msg.sender_avatar;
     }
     [self.navigationController pushViewController:vc animated:YES];
+}
+
+-(void)system_notify_clicked:(UIButton *)sender{
+    
+    NSInteger tag = sender.tag;
+    
 }
 
 #pragma mark IMClientDelegate

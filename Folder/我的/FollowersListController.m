@@ -31,7 +31,10 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"user/followers_list" parameters:@{@"whose_id":self.whose_id} success:^(id  _Nonnull json) {
+    NSMutableDictionary *params = @{}.mutableCopy;
+    [params setValue:self.following_id forKey:@"following_id"];
+    
+    [HttpClient GET:@"user/followers_list" parameters:params success:^(id  _Nonnull json) {
          
         NSArray *data = json[@"data"];
         [self.dataArray addObjectsFromArray:data];
@@ -54,6 +57,7 @@
     FollowingListCell *cell = [tableView dequeueReusableCellWithIdentifier:@"FollowingListCell"];
     
     [cell fill_view:dic];
+    
     return cell;
 }
 
@@ -61,7 +65,12 @@
     
     NSDictionary *dic = _dataArray[indexPath.row];
     
-    
+    if ([dic[@"gender"] intValue] >= 2) {
+        ShopViewController *vc = [[ShopViewController alloc]init];
+        
+        vc.shop_id = dic[@"following_id"];
+        [self.navigationController pushViewController:vc animated:YES];
+    }
 }
 
 -(NSMutableArray *)dataArray{

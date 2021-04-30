@@ -48,7 +48,7 @@
 }
 
 -(void)fetch_data{
-    [HttpClient GET:@"user/user_center" parameters:@{} success:^(id  _Nonnull json) {
+    [HttpClient GET:@"me/me_center" parameters:@{} success:^(id  _Nonnull json) {
         
         self.data_dic = json[@"data"];
         [self.tableview reloadData];
@@ -162,13 +162,13 @@
 
 -(void)pushToFollowingVC:(UIButton *)sender{
     FollowingListController *vc = [[FollowingListController alloc]init];
-    vc.whose_id = UserEntity.sharedUser.user_id;
+    vc.following_id = UserEntity.sharedUser.user_id;
     [self.navigationController pushViewController:vc animated:YES];
 }
 
 -(void)pushToFollowersVC:(UIButton *)sender{
     FollowersListController *vc = [[FollowersListController alloc]init];
-    vc.whose_id = UserEntity.sharedUser.user_id;
+    vc.following_id = UserEntity.sharedUser.user_id;
     [self.navigationController pushViewController:vc animated:YES];
 }
 
@@ -205,12 +205,13 @@
         
     }if ([title containsString:@"客服"]) {
         
-        ChatViewController *vc = [[ChatViewController alloc]init];
-        vc.receiver_id = @"10086";
-        vc.receiver_name = @"官方客服";
-        vc.receiver_avatar = @"https://folder-app.oss-cn-shanghai.aliyuncs.com/web/ff707f801f2199cc9a51db16f1096bb6/1612515178_1613407136.jpg/small";
-        [self.navigationController pushViewController:vc animated:YES];
+        NSDictionary *action_info = dic[@"action_info"];
         
+        ChatViewController *vc = [[ChatViewController alloc]init];
+        vc.receiver_id = action_info[@"receiver_id"];
+        vc.receiver_name = action_info[@"receiver_name"];
+        vc.receiver_avatar = action_info[@"receiver_avatar"];
+        [self.navigationController pushViewController:vc animated:YES];
     }
 }
 

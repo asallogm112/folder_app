@@ -45,6 +45,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 +(NSString *)userCacheDirectory;
 
++ (NSArray *)getEachLineText:(NSString *)text width:(CGFloat)width;
 @end
 
 NS_ASSUME_NONNULL_END

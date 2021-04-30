@@ -1,8 +1,8 @@
 //
-//  SessionListCell_Push.h
+//  SystemNotifyController.h
 //  Folder
 //
-//  Created by chen on 2021/4/11.
+//  Created by chen on 2021/4/30.
 //  Copyright © 2021 CJ. All rights reserved.
 //
 
@@ -10,7 +10,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface SessionListCell_Push : UITableViewCell
+@interface SystemNotifyController : UIViewController
 
 @end
 

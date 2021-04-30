@@ -74,7 +74,10 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"shop/shop_info" parameters:@{@"shop_id":self.shop_id ? : @""} success:^(id json) {
+    NSMutableDictionary *params = @{}.mutableCopy;
+    [params setValue:_shop_id forKey:@"shop_id"];
+    
+    [HttpClient GET:@"shop/shop_info" parameters:params success:^(id json) {
         
         self.shop_dic = json[@"data"];
         self.title_label.text = self.shop_dic[@"shop_name"];
@@ -85,7 +88,8 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         self.navi_view.backgroundColor = theme_color;
         
         NSString *text = self.shop_dic[@"notice_text"];
-        self.eachLineTextArray = [NoticeBoardTextCell getEachLineText:text width:UIScreen.mainScreen.bounds.size.width - 25 * 2];
+        
+        self.eachLineTextArray = [Utils getEachLineText:text width:UIScreen.mainScreen.bounds.size.width - 25 * 2];
         
     } failure:^(NSError * _Nonnull error) {
         

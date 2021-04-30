@@ -27,7 +27,7 @@
     
     self.name_label.text = dic[@"name"];
     
-    NSString *address = [NSString stringWithFormat:@"%@%@%@%@%@",dic[@"province"],dic[@"city"],dic[@"area"],dic[@"street"],dic[@"detail"]];
+    NSString *address = [NSString stringWithFormat:@"%@ %@ %@ %@ %@",dic[@"province"],dic[@"city"],dic[@"area"],dic[@"street"],dic[@"detail"]];
     
     self.address_label.text = address;
     self.phone_label.text = dic[@"phone"];

@@ -11,9 +11,9 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface NoticeBoardTextCell : UICollectionViewCell
+
 @property (weak, nonatomic) IBOutlet UILabel *text_label;
 
-+ (NSArray *)getEachLineText:(NSString *)text width:(CGFloat)width;
 @end
 
 NS_ASSUME_NONNULL_END

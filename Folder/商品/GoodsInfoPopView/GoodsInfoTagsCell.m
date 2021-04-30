@@ -11,7 +11,10 @@
 #import "AlignLeftFlowLayout.h"
 
 @interface GoodsInfoTagsCell ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
+
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
+
+@property (weak, nonatomic) IBOutlet NSLayoutConstraint *height_const;
 
 @end
 
@@ -33,8 +36,8 @@
 
 -(CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath{
     
-    CGSize size = [@"满4400减250" sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:11]}];
-    return CGSizeMake(size.width + 8 * 2, size.height + 5 * 2);
+    CGSize size = [@"满400减250" sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:11]}];
+    return CGSizeMake(ceilf(size.width) + 8 * 2, ceilf(size.height) + 5 * 2);
 }
 
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
@@ -46,7 +49,7 @@
     
     LabelCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"LabelCollectionCell" forIndexPath:indexPath];
      
-    cell.text_label.text = @"满4400减250";
+    cell.text_label.text = @"满400减250";
     cell.text_label.font = [UIFont systemFontOfSize:11];
     
     cell.bg_view.layer.borderColor = [UIColor redColor].CGColor;

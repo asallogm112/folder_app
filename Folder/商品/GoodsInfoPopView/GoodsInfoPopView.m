@@ -122,8 +122,7 @@
             return cell;
         }else{
             GoodsCommentCell *cell = [tableView dequeueReusableCellWithIdentifier:@"GoodsCommentCell"];
-             
-
+            
             return cell;
         }
         
@@ -300,7 +299,7 @@
         self.sku_pop_view.confirmBlock = ^(NSDictionary * _Nonnull params) {
             
             __strong typeof(self) ss = ws;
-            [ss add_to_cart:params];
+            [ss _add_to_cart:params];
         };
     }else{
         
@@ -311,13 +310,13 @@
         [params setValue:self.goods_dic[@"goods_id"] forKey:@"goods_id"];
         [params setValue:self.goods_dic[@"shop_id"] forKey:@"shop_id"];
         
-        [self add_to_cart:params];
+        [self _add_to_cart:params];
     }
 }
 
--(void)add_to_cart:(NSDictionary *)params{
+-(void)_add_to_cart:(NSDictionary *)params{
     
-    [HttpClient POST:@"cart/add_to_cart" parameters:params success:^(id  _Nonnull json) {
+    [HttpClient POST:@"cart/_add_to_cart" parameters:params success:^(id  _Nonnull json) {
         
     } failure:^(NSError * _Nonnull error) {
             

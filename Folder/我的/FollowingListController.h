@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface FollowingListController : UIViewController
 
-@property (nonatomic, strong) NSString *whose_id;
+@property (nonatomic, strong) NSString *following_id;
 
 @end
 

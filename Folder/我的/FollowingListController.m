@@ -31,7 +31,10 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"user/following_list" parameters:@{@"whose_id":self.whose_id} success:^(id  _Nonnull json) {
+    NSMutableDictionary *params = @{}.mutableCopy;
+    [params setValue:self.following_id forKey:@"following_id"];
+    
+    [HttpClient GET:@"user/following_list" parameters:params success:^(id  _Nonnull json) {
          
         NSArray *data = json[@"data"];
         [self.dataArray addObjectsFromArray:data];
@@ -54,6 +57,10 @@
     FollowingListCell *cell = [tableView dequeueReusableCellWithIdentifier:@"FollowingListCell"];
     
     [cell fill_view:dic];
+    
+    cell.follow_btn.tag = indexPath.row;
+    [cell.follow_btn addTarget:self action:@selector(follow_user:) forControlEvents:(UIControlEventTouchUpInside)];
+    
     return cell;
 }
 
@@ -61,7 +68,34 @@
     
     NSDictionary *dic = _dataArray[indexPath.row];
     
+    if ([dic[@"gender"] intValue] >= 2) {
+        ShopViewController *vc = [[ShopViewController alloc]init];
+        
+        vc.shop_id = dic[@"following_id"];
+        [self.navigationController pushViewController:vc animated:YES];
+    }
+}
+
+-(void)follow_user:(UIButton *)sender{
     
+    NSDictionary *dic = _dataArray[sender.tag];
+    
+    sender.enabled = NO;
+    [HttpClient POST:@"user/follow_or_unfollow" parameters:dic success:^(id  _Nonnull json) {
+        
+        sender.enabled = YES;
+        
+        NSMutableDictionary *mdic = dic.mutableCopy;
+        mdic[@"is_following"] = [NSString stringWithFormat:@"%@",json[@"data"]];
+        
+        [self.dataArray replaceObjectAtIndex:sender.tag withObject:mdic];
+        
+        [self.tableview reloadData];
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+        sender.enabled = YES;
+    }];
 }
 
 -(NSMutableArray *)dataArray{

@@ -39,6 +39,15 @@
     }else if ([dic[@"gender"] intValue] == 1) {
         self.icon_image.image = [UIImage imageNamed:@"gender_female"];
     }
+    
+    if ([dic[@"is_following"] intValue] > 0) {
+        
+        [self.follow_btn setBackgroundColor:[UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1]];
+        [self.follow_btn setTitle:@"已关注" forState:(UIControlStateNormal)];
+    }else{
+        [self.follow_btn setBackgroundColor:[UIColor redColor]];
+        [self.follow_btn setTitle:@"关注" forState:(UIControlStateNormal)];
+    }
 }
 
 @end
