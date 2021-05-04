@@ -1,29 +1,29 @@
 //
-//  ExpressAddressController.m
+//  AddressListController.m
 //  Folder
 //
 //  Created by chen on 2021/4/22.
 //  Copyright © 2021 CJ. All rights reserved.
 //
 
-#import "ExpressAddressController.h"
+#import "AddressListController.h"
 #import "HttpClient.h"
-#import "ExpressAddressCell.h"
+#import "AddressListCell.h"
 #import "NewAddressController.h"
 
-@interface ExpressAddressController ()<UITableViewDataSource>
+@interface AddressListController ()<UITableViewDataSource,UITableViewDelegate>
 
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 
 @property (nonatomic, strong) NSArray *dataArray;
 @end
 
-@implementation ExpressAddressController
+@implementation AddressListController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    [self.tableview registerNib:[UINib nibWithNibName:@"ExpressAddressCell" bundle:nil] forCellReuseIdentifier:@"ExpressAddressCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"AddressListCell" bundle:nil] forCellReuseIdentifier:@"AddressListCell"];
 }
 
 -(void)viewWillAppear:(BOOL)animated{
@@ -51,7 +51,7 @@
     
     NSDictionary *dic = _dataArray[indexPath.row];
     
-    ExpressAddressCell *cell = [tableView dequeueReusableCellWithIdentifier:@"ExpressAddressCell"];
+    AddressListCell *cell = [tableView dequeueReusableCellWithIdentifier:@"AddressListCell"];
     
     [cell fill_view:dic];
     
@@ -59,6 +59,14 @@
     [cell.edit_btn addTarget:self action:@selector(edit_address:) forControlEvents:(UIControlEventTouchUpInside)];
     
     return cell;
+}
+
+-(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
+    if (self.selectBlock) {
+        NSDictionary *dic = _dataArray[indexPath.row];
+        self.selectBlock(dic);
+        [self.navigationController popViewControllerAnimated:YES];
+    }
 }
 
 - (void)edit_address:(UIButton *)sender {

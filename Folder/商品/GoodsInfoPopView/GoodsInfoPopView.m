@@ -262,7 +262,7 @@
         self.sku_pop_view.confirmBlock = ^(NSDictionary * _Nonnull params) {
             
             __strong typeof(self) ss = ws;
-            [ss buy_now:params];
+            [ss _buy_now:params];
         };
     }else{
         
@@ -273,13 +273,14 @@
         [params setValue:self.goods_dic[@"goods_id"] forKey:@"goods_id"];
         [params setValue:self.goods_dic[@"shop_id"] forKey:@"shop_id"];
         
-        [self buy_now:params];
+        [self _buy_now:params];
     }
 }
 
--(void)buy_now:(NSDictionary *)params{
+-(void)_buy_now:(NSDictionary *)params{
     
-    [HttpClient POST:@"order/create_order" parameters:params success:^(id  _Nonnull json) {
+    [HttpClient POST:@"order/buy_now" parameters:params success:^(id  _Nonnull json) {
+        
         
     } failure:^(NSError * _Nonnull error) {
             
@@ -316,7 +317,7 @@
 
 -(void)_add_to_cart:(NSDictionary *)params{
     
-    [HttpClient POST:@"cart/_add_to_cart" parameters:params success:^(id  _Nonnull json) {
+    [HttpClient POST:@"cart/add_to_cart" parameters:params success:^(id  _Nonnull json) {
         
     } failure:^(NSError * _Nonnull error) {
             

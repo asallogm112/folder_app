@@ -58,6 +58,9 @@
     
     [cell fill_view:dic];
     
+    cell.follow_btn.tag = indexPath.row;
+    [cell.follow_btn addTarget:self action:@selector(follow_user:) forControlEvents:(UIControlEventTouchUpInside)];
+    
     return cell;
 }
 
@@ -71,6 +74,28 @@
         vc.shop_id = dic[@"following_id"];
         [self.navigationController pushViewController:vc animated:YES];
     }
+}
+
+-(void)follow_user:(UIButton *)sender{
+    
+    NSDictionary *dic = _dataArray[sender.tag];
+    
+    sender.enabled = NO;
+    [HttpClient POST:@"user/follow_or_unfollow" parameters:dic success:^(id  _Nonnull json) {
+        
+        sender.enabled = YES;
+        
+        NSMutableDictionary *mdic = dic.mutableCopy;
+        mdic[@"following_status"] = [NSString stringWithFormat:@"%@",json[@"data"]];
+        
+        [self.dataArray replaceObjectAtIndex:sender.tag withObject:mdic];
+        
+        [self.tableview reloadData];
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+        sender.enabled = YES;
+    }];
 }
 
 -(NSMutableArray *)dataArray{

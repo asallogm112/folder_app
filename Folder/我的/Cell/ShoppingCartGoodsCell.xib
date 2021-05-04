@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097.2" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -17,44 +17,40 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <button opaque="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="753" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Va9-21-QVg" userLabel="check_btn">
-                        <rect key="frame" x="0.0" y="25.5" width="47" height="80"/>
+                        <rect key="frame" x="0.0" y="25.5" width="49" height="80"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="80" id="o9a-7B-CwC"/>
                         </constraints>
-                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
                         <inset key="contentEdgeInsets" minX="13" minY="0.0" maxX="12" maxY="0.0"/>
-                        <state key="normal" image="check_circle_n"/>
+                        <state key="normal" image="checkbox_unselected_24"/>
                     </button>
-                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2UV-Tt-R1t" userLabel="preview_btn">
-                        <rect key="frame" x="47" y="15" width="90" height="90"/>
-                        <constraints>
-                            <constraint firstAttribute="width" constant="90" id="Edr-Pb-om9"/>
-                            <constraint firstAttribute="height" constant="90" id="rql-c1-egj"/>
-                        </constraints>
+                    <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2UV-Tt-R1t" userLabel="preview_btn">
+                        <rect key="frame" x="49" y="15" width="90" height="90"/>
                         <connections>
                             <action selector="previewCoverImage:" destination="5vG-zo-86C" eventType="touchUpInside" id="YuL-lu-amQ"/>
                         </connections>
                     </button>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="iJL-Fh-Htz" userLabel="cover_image">
-                        <rect key="frame" x="47" y="15" width="90" height="90"/>
-                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <rect key="frame" x="49" y="15" width="90" height="90"/>
+                        <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="90" id="4Ts-zi-MlQ"/>
                             <constraint firstAttribute="height" constant="90" id="vK6-3W-R5m"/>
                         </constraints>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="r1v-jq-yIW" userLabel="name_label">
-                        <rect key="frame" x="149" y="15" width="257" height="17"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <rect key="frame" x="151" y="15" width="255" height="17"/>
+                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
                     </label>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="43B-4A-sTj" userLabel="sku_view">
-                        <rect key="frame" x="149" y="44" width="67" height="22"/>
+                        <rect key="frame" x="151" y="40" width="67" height="22"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" lineBreakMode="clip" translatesAutoresizingMaskIntoConstraints="NO" id="7cQ-Io-l9p" userLabel="sku_btn">
                                 <rect key="frame" x="0.0" y="0.0" width="67" height="22"/>
-                                <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="22" id="dey-pV-VAB"/>
                                 </constraints>
@@ -90,14 +86,14 @@
                         </constraints>
                     </view>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="249" text="¥0.0" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9HZ-r0-lev" userLabel="price_label">
-                        <rect key="frame" x="149" y="81" width="31" height="38"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                        <color key="textColor" red="0.80000000000000004" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <rect key="frame" x="151" y="70" width="32.5" height="19.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                        <color key="textColor" red="0.91372549020000005" green="0.27058823529999998" blue="0.35294117650000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <nil key="highlightedColor"/>
                     </label>
-                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="QEp-SO-2TQ" userLabel="plus_btn">
-                        <rect key="frame" x="378" y="88" width="24" height="24"/>
-                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="QEp-SO-2TQ" userLabel="plus_btn">
+                        <rect key="frame" x="378" y="68" width="24" height="24"/>
+                        <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
                             <constraint firstAttribute="width" secondItem="QEp-SO-2TQ" secondAttribute="height" multiplier="1:1" id="8Pw-0X-vBM"/>
                             <constraint firstAttribute="width" constant="24" id="lV9-tJ-eE9"/>
@@ -116,7 +112,7 @@
                         </connections>
                     </button>
                     <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="1" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Er1-SL-eB2" userLabel="count_field">
-                        <rect key="frame" x="346" y="89" width="32" height="22"/>
+                        <rect key="frame" x="346" y="69" width="32" height="22"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="22" id="IJK-OU-4Sa"/>
@@ -130,9 +126,9 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </textField>
-                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ggE-K8-s1R" userLabel="minus_btn">
-                        <rect key="frame" x="322" y="88" width="24" height="24"/>
-                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ggE-K8-s1R" userLabel="minus_btn">
+                        <rect key="frame" x="322" y="68" width="24" height="24"/>
+                        <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
                             <constraint firstAttribute="width" secondItem="ggE-K8-s1R" secondAttribute="height" multiplier="1:1" id="Qau-YJ-FwX"/>
                             <constraint firstAttribute="width" constant="24" id="sXA-jp-vsU"/>
@@ -163,27 +159,29 @@
                     <constraint firstItem="r1v-jq-yIW" firstAttribute="top" secondItem="uqn-2V-1CC" secondAttribute="top" constant="15" id="3f9-Pb-afL"/>
                     <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="43B-4A-sTj" secondAttribute="trailing" constant="12" id="62s-1s-Fle"/>
                     <constraint firstItem="Er1-SL-eB2" firstAttribute="leading" secondItem="ggE-K8-s1R" secondAttribute="trailing" id="82V-m9-lEi"/>
-                    <constraint firstItem="2UV-Tt-R1t" firstAttribute="leading" secondItem="Va9-21-QVg" secondAttribute="trailing" id="9XK-gC-miJ"/>
                     <constraint firstAttribute="trailing" secondItem="QEp-SO-2TQ" secondAttribute="trailing" constant="12" id="BHx-iM-Xp9"/>
                     <constraint firstAttribute="trailing" secondItem="r1v-jq-yIW" secondAttribute="trailing" constant="8" id="Ham-Qn-ORc"/>
                     <constraint firstItem="43B-4A-sTj" firstAttribute="leading" secondItem="iJL-Fh-Htz" secondAttribute="trailing" constant="12" id="MPC-Wc-yx5"/>
                     <constraint firstItem="9HZ-r0-lev" firstAttribute="leading" secondItem="iJL-Fh-Htz" secondAttribute="trailing" constant="12" id="RLZ-6u-BEu"/>
+                    <constraint firstItem="2UV-Tt-R1t" firstAttribute="bottom" secondItem="iJL-Fh-Htz" secondAttribute="bottom" id="Sj2-6R-Ydy"/>
                     <constraint firstItem="QEp-SO-2TQ" firstAttribute="centerY" secondItem="9HZ-r0-lev" secondAttribute="centerY" id="Svn-br-Bpm"/>
                     <constraint firstItem="Er1-SL-eB2" firstAttribute="centerY" secondItem="QEp-SO-2TQ" secondAttribute="centerY" id="UeJ-sC-Hrp"/>
+                    <constraint firstItem="2UV-Tt-R1t" firstAttribute="leading" secondItem="iJL-Fh-Htz" secondAttribute="leading" id="Un7-0c-rbF"/>
                     <constraint firstItem="KvD-fk-OeN" firstAttribute="leading" secondItem="uqn-2V-1CC" secondAttribute="leading" id="VPI-10-4FI"/>
                     <constraint firstAttribute="trailing" secondItem="KvD-fk-OeN" secondAttribute="trailing" id="YbU-T8-igv"/>
                     <constraint firstItem="iJL-Fh-Htz" firstAttribute="leading" secondItem="Va9-21-QVg" secondAttribute="trailing" id="aDB-p5-Qgb"/>
-                    <constraint firstAttribute="bottom" secondItem="9HZ-r0-lev" secondAttribute="bottom" constant="12" id="f6w-5b-FiO"/>
+                    <constraint firstItem="2UV-Tt-R1t" firstAttribute="trailing" secondItem="iJL-Fh-Htz" secondAttribute="trailing" id="cWU-2E-g0n"/>
+                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="9HZ-r0-lev" secondAttribute="bottom" constant="12" id="f6w-5b-FiO"/>
                     <constraint firstItem="ggE-K8-s1R" firstAttribute="centerY" secondItem="Er1-SL-eB2" secondAttribute="centerY" id="gvt-j7-PLT"/>
                     <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="iJL-Fh-Htz" secondAttribute="bottom" constant="12" id="hQ0-je-JTj"/>
                     <constraint firstItem="QEp-SO-2TQ" firstAttribute="leading" secondItem="Er1-SL-eB2" secondAttribute="trailing" id="iBQ-5a-eIk"/>
                     <constraint firstItem="Va9-21-QVg" firstAttribute="centerY" secondItem="uqn-2V-1CC" secondAttribute="centerY" id="jbU-gY-zcO"/>
-                    <constraint firstItem="2UV-Tt-R1t" firstAttribute="top" secondItem="uqn-2V-1CC" secondAttribute="top" constant="15" id="krh-Pt-kgG"/>
                     <constraint firstItem="r1v-jq-yIW" firstAttribute="leading" secondItem="iJL-Fh-Htz" secondAttribute="trailing" constant="12" id="qIy-IC-KIo"/>
                     <constraint firstItem="iJL-Fh-Htz" firstAttribute="top" secondItem="uqn-2V-1CC" secondAttribute="top" constant="15" id="rwn-hl-TXo"/>
-                    <constraint firstItem="43B-4A-sTj" firstAttribute="top" secondItem="r1v-jq-yIW" secondAttribute="bottom" constant="12" id="sUB-zf-hC4"/>
+                    <constraint firstItem="43B-4A-sTj" firstAttribute="top" secondItem="r1v-jq-yIW" secondAttribute="bottom" constant="8" id="sUB-zf-hC4"/>
                     <constraint firstAttribute="bottom" secondItem="KvD-fk-OeN" secondAttribute="bottom" id="wci-WU-wis"/>
-                    <constraint firstItem="9HZ-r0-lev" firstAttribute="top" secondItem="43B-4A-sTj" secondAttribute="bottom" constant="15" id="yEa-2P-AYF"/>
+                    <constraint firstItem="9HZ-r0-lev" firstAttribute="top" secondItem="43B-4A-sTj" secondAttribute="bottom" constant="8" id="yEa-2P-AYF"/>
+                    <constraint firstItem="2UV-Tt-R1t" firstAttribute="top" secondItem="iJL-Fh-Htz" secondAttribute="top" id="yXP-BD-0at"/>
                 </constraints>
             </tableViewCellContentView>
             <connections>
@@ -201,7 +199,10 @@
         </tableViewCell>
     </objects>
     <resources>
-        <image name="check_circle_n" width="22" height="22"/>
+        <image name="checkbox_unselected_24" width="24" height="24"/>
         <image name="droplot_gray_12_24" width="24" height="12"/>
+        <systemColor name="groupTableViewBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
     </resources>
 </document>

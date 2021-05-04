@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097.2" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -20,7 +20,7 @@
                 </view>
                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="pNx-ec-bw0">
                     <rect key="frame" x="12" y="26" width="26" height="26"/>
-                    <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                    <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                     <constraints>
                         <constraint firstAttribute="width" secondItem="pNx-ec-bw0" secondAttribute="height" id="DTa-wX-ade"/>
                         <constraint firstAttribute="height" constant="26" id="yhe-1s-fbB"/>
@@ -40,9 +40,8 @@
                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="arrow_right_gray" translatesAutoresizingMaskIntoConstraints="NO" id="imI-7G-ZHf">
                     <rect key="frame" x="93.5" y="27" width="12" height="24"/>
                 </imageView>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lvi-sf-dmK">
-                    <rect key="frame" x="12" y="0.0" width="93.5" height="78"/>
-                    <inset key="contentEdgeInsets" minX="12" minY="0.0" maxX="15" maxY="0.0"/>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lvi-sf-dmK">
+                    <rect key="frame" x="12" y="0.0" width="137.5" height="78"/>
                 </button>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SMC-kT-27S" userLabel="line_view">
                     <rect key="frame" x="0.0" y="77.5" width="556" height="0.5"/>
@@ -52,7 +51,7 @@
                     </constraints>
                 </view>
             </subviews>
-            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <constraints>
                 <constraint firstItem="IBj-ch-0ie" firstAttribute="leading" secondItem="pNx-ec-bw0" secondAttribute="trailing" constant="12" id="0bk-1d-lIu"/>
                 <constraint firstItem="pNx-ec-bw0" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="12" id="49e-Cr-9EU"/>
@@ -67,15 +66,14 @@
                 <constraint firstItem="imI-7G-ZHf" firstAttribute="leading" secondItem="IBj-ch-0ie" secondAttribute="trailing" constant="5" id="gd0-YF-Ifd"/>
                 <constraint firstItem="pNx-ec-bw0" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="hm4-nn-MKw"/>
                 <constraint firstItem="YaG-GL-i0a" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="kDZ-Zj-eYI"/>
-                <constraint firstItem="lvi-sf-dmK" firstAttribute="trailing" secondItem="imI-7G-ZHf" secondAttribute="trailing" id="ln4-qW-qmj"/>
                 <constraint firstItem="lvi-sf-dmK" firstAttribute="leading" secondItem="pNx-ec-bw0" secondAttribute="leading" id="s7k-zb-4u5"/>
                 <constraint firstItem="pNx-ec-bw0" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" priority="250" constant="6" id="sC8-Fp-tUN"/>
                 <constraint firstItem="lvi-sf-dmK" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="wZ9-C1-XfF"/>
+                <constraint firstItem="lvi-sf-dmK" firstAttribute="trailing" secondItem="imI-7G-ZHf" secondAttribute="trailing" constant="44" id="wd2-zJ-CWL"/>
                 <constraint firstItem="SMC-kT-27S" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="yz2-ng-Xsl"/>
                 <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="imI-7G-ZHf" secondAttribute="trailing" constant="12" id="ztv-tm-jVO"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
-            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <connections>
                 <outlet property="cover_image" destination="pNx-ec-bw0" id="1OL-CR-rWO"/>
                 <outlet property="name_label" destination="IBj-ch-0ie" id="Dhs-4u-Nlb"/>
@@ -86,5 +84,8 @@
     </objects>
     <resources>
         <image name="arrow_right_gray" width="12" height="24"/>
+        <systemColor name="groupTableViewBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
     </resources>
 </document>

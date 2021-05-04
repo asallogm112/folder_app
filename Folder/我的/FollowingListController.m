@@ -86,7 +86,7 @@
         sender.enabled = YES;
         
         NSMutableDictionary *mdic = dic.mutableCopy;
-        mdic[@"is_following"] = [NSString stringWithFormat:@"%@",json[@"data"]];
+        mdic[@"following_status"] = [NSString stringWithFormat:@"%@",json[@"data"]];
         
         [self.dataArray replaceObjectAtIndex:sender.tag withObject:mdic];
         

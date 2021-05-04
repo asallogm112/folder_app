@@ -15,7 +15,7 @@
 #import "FollowersListController.h"
 #import "UserEntity.h"
 #import "ShoppingCartController.h"
-#import "ExpressAddressController.h"
+#import "AddressListController.h"
 #import "ShoppingCartController.h"
 #import "MyOrderListController.h"
 #import "ChatViewController.h"
@@ -199,7 +199,7 @@
         
     }else if ([title containsString:@"地址"]) {
         
-        ExpressAddressController *vc = [[ExpressAddressController alloc]init];
+        AddressListController *vc = [[AddressListController alloc]init];
         
         [self.navigationController pushViewController:vc animated:YES];
         

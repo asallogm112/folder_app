@@ -61,7 +61,7 @@
 
 @property (nonatomic, strong) ChatMenuPanel *menu_panel;
 
-
+@property (nonatomic, assign) BOOL showingMenuPanel; //消息 置底部
 @end
 
 @implementation ChatViewController
@@ -330,7 +330,7 @@
     }
 }
  
-#pragma mark --------- location_msg_clicked ---------
+#pragma mark --------- 位置 msg ---------
 -(void)location_msg_clicked:(UIButton *)sender{
     ChatMsgPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][sender.tag]; //倒叙
     
@@ -425,11 +425,12 @@
     
 -(void)keyboardWillHide:(NSNotification *)noti{
     
-    NSLog(@"   ---   :   %@ ---   ",@"keyboardWillHide");
-    [UIView animateWithDuration:0.25 animations:^{
-        self.panel_height_constraint.constant = 0;
-        [self.view layoutIfNeeded];
-    }];
+    if (self.showingMenuPanel == NO) {
+        [UIView animateWithDuration:0.25 animations:^{
+            self.panel_height_constraint.constant = 0;
+            [self.view layoutIfNeeded];
+        }];
+    }
 }
 
 #pragma mark --- 语音 ---
@@ -444,8 +445,9 @@
     }else{ //语音状态
         self.inputCache = self.input_field.text;
         self.input_field.text = @"";
-        [self.input_field resignFirstResponder];
         [self.audioBtn setImage:[UIImage imageNamed:@"chat_input_keyboard"] forState:(UIControlStateNormal)];
+        [self.view endEditing:YES];
+        [self keyboardWillHide:nil];
     }
     [self textViewDidChange:self.input_field];
     [self scrollToBottom];
@@ -580,14 +582,17 @@
         [self textViewDidChange:self.input_field];
     }
     
-    if (self.panel_height_constraint.constant == 240) {
+    if (self.panel_height_constraint.constant == 240) { //panel showing ... , 点击 切换到输入状态
         [self.input_field becomeFirstResponder];
     }else{
+        self.showingMenuPanel = YES;
         [self.view endEditing:YES]; //constant > 240 == editing
-        [UIView animateWithDuration:0.2 animations:^{
+        [UIView animateWithDuration:0.25 animations:^{
             self.panel_height_constraint.constant = 240;
             [self.view layoutIfNeeded];
-            [self scrollToBottom]; //后执行,此时 constant == 240 or == 0 is invalid
+            [self scrollToBottom]; //后执行,此时  while constant == 240 or == 0, 执行无效
+        } completion:^(BOOL finished) {
+            self.showingMenuPanel = NO;
         }];
     }
 }

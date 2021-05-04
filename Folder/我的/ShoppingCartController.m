@@ -19,7 +19,7 @@
 
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 
-@property (nonatomic, strong) NSMutableArray *section_data_array;
+@property (nonatomic, strong) NSArray *section_data_array;
 
 @property (nonatomic, strong) NSMutableArray *cart_id_array;
 
@@ -42,7 +42,6 @@
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
     
-    [self.section_data_array removeAllObjects];
     [self fetch_data];
 }
 
@@ -51,7 +50,7 @@
     [HttpClient GET:@"user/shopping_cart" parameters:@{} success:^(id  _Nonnull json) {
          
         NSArray *data = json[@"data"];
-        [self.section_data_array addObjectsFromArray:data];
+        self.section_data_array = data;
         [self.tableview reloadData];
         
         [self update_check_all_btn];
@@ -233,6 +232,10 @@
 
 - (IBAction)go_confirm:(id)sender {
     
+    if (_cart_id_array.count == 0) {
+        return;
+    }
+    
     ConfirmOrderController *vc = [[ConfirmOrderController alloc]init];
     
     vc.cart_id_array = _cart_id_array;
@@ -244,12 +247,12 @@
     [self.view endEditing:YES];
 }
 
--(NSMutableArray *)section_data_array{
-    if (_section_data_array == nil) {
-        _section_data_array = [NSMutableArray new];
-    }
-    return _section_data_array;
-}
+//-(NSMutableArray *)section_data_array{
+//    if (_section_data_array == nil) {
+//        _section_data_array = [NSMutableArray new];
+//    }
+//    return _section_data_array;
+//}
 
 -(NSMutableArray *)cart_id_array{
     if (_cart_id_array == nil) {

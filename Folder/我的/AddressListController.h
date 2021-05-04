@@ -1,5 +1,5 @@
 //
-//  ExpressAddressCell.h
+//  AddressListController.h
 //  Folder
 //
 //  Created by chen on 2021/4/22.
@@ -10,11 +10,9 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface ExpressAddressCell : UITableViewCell
+@interface AddressListController : UIViewController
 
-@property (weak, nonatomic) IBOutlet UIButton *edit_btn;
-
--(void)fill_view:(NSDictionary *)dic;
+@property(copy, nonatomic) void (^selectBlock)(NSDictionary *addressDic);
 
 @end
 

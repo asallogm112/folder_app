@@ -1,14 +1,14 @@
 //
-//  ExpressAddressCell.m
+//  AddressListCell.m
 //  Folder
 //
 //  Created by chen on 2021/4/22.
 //  Copyright © 2021 CJ. All rights reserved.
 //
 
-#import "ExpressAddressCell.h"
+#import "AddressListCell.h"
 
-@interface ExpressAddressCell()
+@interface AddressListCell()
 @property (weak, nonatomic) IBOutlet UILabel *name_label;
 @property (weak, nonatomic) IBOutlet UILabel *address_label;
 @property (weak, nonatomic) IBOutlet UILabel *phone_label;
@@ -16,7 +16,7 @@
 @property (weak, nonatomic) IBOutlet UIButton *tag_btn;
 @end
 
-@implementation ExpressAddressCell
+@implementation AddressListCell
 
 - (void)awakeFromNib {
     [super awakeFromNib];
