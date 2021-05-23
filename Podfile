@@ -9,24 +9,39 @@ target 'Folder' do
   # Comment the next line if you don't want to use dynamic frameworks
    use_frameworks!
   
+  
+ pod 'WechatOpenSDK','< 1.8.6'
  pod 'CocoaAsyncSocket' #socket
  pod 'MJExtension'      #json
  pod 'AFNetworking'     #, '~> 4.0'
  pod 'FMDB'             #数据库
- pod 'WechatOpenSDK','< 1.8.6'
  pod 'BaiduMapKit' #百度地图SDK
- 
- # 可选组件
- # pod 'BaiduMapKit/Map', '6.0.0'    # 集成地图Map包
- # pod 'BaiduMapKit/Search', '6.0.0' # 集成地图Search包
- # pod 'BaiduMapKit/Cloud', '6.0.0'  # 集成地图Cloud包
- # pod 'BaiduMapKit/Utils', '6.0.0'  # 集成地图Utils包
- 
+ pod 'BMKLocationKit' #baidu map 定位
  pod 'AliyunOSSiOS' #阿里云OSS
+ pod 'SDWebImageWebPCoder' #webp
+ pod 'AlipaySDK-iOS' #alipay
+ 
+ #marquee -----
+ pod 'MarqueeLabel' #swift
+ pod 'AutoScrollLabel' #star: 502
+ pod 'TXScrollLabelView' #star: 717
+ pod 'JhtMarquee' #star: 394
+ pod 'SWTableViewCell'
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+#  可选组件
+# pod 'BaiduMapKit/Map', '6.0.0'    # 集成地图Map包
+# pod 'BaiduMapKit/Search', '6.0.0' # 集成地图Search包
+# pod 'BaiduMapKit/Cloud', '6.0.0'  # 集成地图Cloud包
+# pod 'BaiduMapKit/Utils', '6.0.0'  # 集成地图Utils包
   
- pod 'SDWebImageWebPCoder'
-  
-# ------- deprecated -------
+# ------- for source code  deprecated -------
 # pod 'SWTableViewCell'
 # pod 'XTAudioPlayer'
 # pod 'VIMediaCache'

@@ -23,7 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) NSMutableDictionary *sku_item_price_dic; //used in cell for row
 
--(void)fill_view:(NSArray *)sku_spec_array sku_spec_item_array:(NSDictionary *)sku_spec_item_array;
+-(void)fill_view:(NSArray *)sku_spec_list sku_spec_item_dic:(NSDictionary *)sku_spec_item_dic;
 
 @end
 

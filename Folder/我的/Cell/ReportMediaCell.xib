@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="219" id="KGk-i7-Jjw" customClass="ReportMediaCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="219"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="219"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ErP-uv-u4o">
+                        <rect key="frame" x="15" y="12" width="290" height="36"/>
+                        <color key="backgroundColor" red="0.9137254901960784" green="0.27058823529411763" blue="0.3529411764705882" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="36" id="J9g-Mf-eFK"/>
+                        </constraints>
+                        <state key="normal" title="按住录制语音">
+                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </state>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="8"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </button>
+                    <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="cpu-K2-kda">
+                        <rect key="frame" x="15" y="60" width="290" height="72.5"/>
+                        <color key="backgroundColor" name="bg_fff_111"/>
+                        <constraints>
+                            <constraint firstAttribute="width" secondItem="cpu-K2-kda" secondAttribute="height" multiplier="4:1" id="1aT-NV-IKF"/>
+                        </constraints>
+                        <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="cgN-CV-rPH">
+                            <size key="itemSize" width="128" height="128"/>
+                            <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                            <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                            <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                        </collectionViewFlowLayout>
+                    </collectionView>
+                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="请填写联系方式(可选项)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="3y3-n2-8aM">
+                        <rect key="frame" x="15" y="144.5" width="290" height="34"/>
+                        <color key="backgroundColor" name="bg_234_44"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="34" id="omH-2b-1hl"/>
+                        </constraints>
+                        <color key="textColor" name="font_222_fff"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <textInputTraits key="textInputTraits"/>
+                    </textField>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="ErP-uv-u4o" secondAttribute="trailing" constant="15" id="3bM-nq-yVY"/>
+                    <constraint firstItem="3y3-n2-8aM" firstAttribute="top" secondItem="cpu-K2-kda" secondAttribute="bottom" constant="12" id="7cV-lI-8xv"/>
+                    <constraint firstAttribute="trailing" secondItem="3y3-n2-8aM" secondAttribute="trailing" constant="15" id="Kr9-oo-TWG"/>
+                    <constraint firstItem="cpu-K2-kda" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="YSs-qG-kZh"/>
+                    <constraint firstItem="cpu-K2-kda" firstAttribute="top" secondItem="ErP-uv-u4o" secondAttribute="bottom" constant="12" id="ZLn-9x-29a"/>
+                    <constraint firstItem="ErP-uv-u4o" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="imt-Ka-O9V"/>
+                    <constraint firstAttribute="trailing" secondItem="cpu-K2-kda" secondAttribute="trailing" constant="15" id="iuu-Kc-aA3"/>
+                    <constraint firstItem="3y3-n2-8aM" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="sqM-vd-6dE"/>
+                    <constraint firstItem="ErP-uv-u4o" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="zC4-EY-2J1"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>
+            <point key="canvasLocation" x="85.507246376811594" y="147.65625"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <namedColor name="bg_234_44">
+            <color red="0.94900000095367432" green="0.94900000095367432" blue="0.96899998188018799" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="bg_fff_111">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="font_222_fff">
+            <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

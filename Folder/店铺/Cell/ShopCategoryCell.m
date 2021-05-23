@@ -60,7 +60,7 @@
         
         cell.layer.borderWidth = 0;
         cell.title_label.font = [UIFont boldSystemFontOfSize:15];
-        cell.contentView.backgroundColor = [UIColor colorWithRed:255/255.0 green:126/255.0 blue:33/255.0 alpha:1];
+        cell.contentView.backgroundColor = [UIColor colorWithRed:255/255.0 green:126/255.0 blue:33/255.0 alpha:1]; //yellow color
     }else{
         
         cell.layer.borderWidth = 1;
@@ -73,7 +73,7 @@
 
 -(void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath{
     
-    if (self.needScrollToOffset) {
+    if (self.needScrollToOffset) { //回到上个 点击 offset
         self.needScrollToOffset = NO;
         [self.collectionview setContentOffset:_offset];
     }

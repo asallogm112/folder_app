@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -20,12 +21,11 @@
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oLW-Hw-xVu">
                         <rect key="frame" x="55" y="44" width="36" height="17"/>
                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
-                        <color key="textColor" red="0.25098039215686274" green="0.25098039215686274" blue="0.25098039215686274" alpha="1" colorSpace="calibratedRGB"/>
+                        <color key="textColor" name="font_222_fff"/>
                         <nil key="highlightedColor"/>
                     </label>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="yu4-Mf-hmK">
                         <rect key="frame" x="61" y="10" width="24" height="24"/>
-                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstAttribute="width" secondItem="yu4-Mf-hmK" secondAttribute="height" multiplier="1:1" id="1aF-nd-kQY"/>
                             <constraint firstAttribute="width" constant="24" id="Lg7-Ya-0Zc"/>
@@ -33,6 +33,7 @@
                     </imageView>
                 </subviews>
             </view>
+            <viewLayoutGuide key="safeArea" id="SEy-5g-ep8"/>
             <constraints>
                 <constraint firstItem="oLW-Hw-xVu" firstAttribute="top" secondItem="yu4-Mf-hmK" secondAttribute="bottom" constant="10" id="TF3-NQ-r3u"/>
                 <constraint firstItem="yu4-Mf-hmK" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="gWA-VT-dzK"/>
@@ -40,7 +41,6 @@
                 <constraint firstItem="yu4-Mf-hmK" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="vYM-Y9-TQm"/>
                 <constraint firstAttribute="bottom" secondItem="oLW-Hw-xVu" secondAttribute="bottom" priority="250" constant="10" id="x92-0T-Yqf"/>
             </constraints>
-            <viewLayoutGuide key="safeArea" id="SEy-5g-ep8"/>
             <size key="customSize" width="146" height="72"/>
             <connections>
                 <outlet property="image_view" destination="yu4-Mf-hmK" id="tlv-B8-vS7"/>
@@ -49,4 +49,9 @@
             <point key="canvasLocation" x="205.79710144927537" y="103.79464285714285"/>
         </collectionViewCell>
     </objects>
+    <resources>
+        <namedColor name="font_222_fff">
+            <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
 </document>

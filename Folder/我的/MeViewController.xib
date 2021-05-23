@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097.3" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -19,27 +20,27 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3WV-xk-iBy">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3WV-xk-iBy" userLabel="navi_view">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
                     <subviews>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dZ4-iR-YMH" userLabel="line_view">
-                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
-                            <color key="backgroundColor" red="0.87058823529411766" green="0.87058823529411766" blue="0.87058823529411766" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-                            <constraints>
-                                <constraint firstAttribute="height" constant="0.5" id="UrY-Ed-uvV"/>
-                            </constraints>
-                        </view>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="我" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lL6-cx-EHr">
                             <rect key="frame" x="174" y="44" width="66" height="43.5"/>
                             <constraints>
                                 <constraint firstAttribute="width" constant="66" id="l8q-x7-gNY"/>
                             </constraints>
                             <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
-                            <color key="textColor" red="0.1333333333" green="0.1333333333" blue="0.1333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            <color key="textColor" name="font_222_fff"/>
                             <nil key="highlightedColor"/>
                         </label>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dZ4-iR-YMH" userLabel="line_view">
+                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
+                            <color key="backgroundColor" name="line_234_222"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="0.5" id="UrY-Ed-uvV"/>
+                            </constraints>
+                        </view>
                     </subviews>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                    <viewLayoutGuide key="safeArea" id="WBA-Ju-QyY"/>
                     <constraints>
                         <constraint firstItem="dZ4-iR-YMH" firstAttribute="leading" secondItem="3WV-xk-iBy" secondAttribute="leading" id="0Fk-SX-IHz"/>
                         <constraint firstItem="lL6-cx-EHr" firstAttribute="centerX" secondItem="3WV-xk-iBy" secondAttribute="centerX" id="4Yl-gL-6hC"/>
@@ -48,7 +49,6 @@
                         <constraint firstItem="lL6-cx-EHr" firstAttribute="top" secondItem="WBA-Ju-QyY" secondAttribute="top" id="G1s-b3-CBJ"/>
                         <constraint firstAttribute="trailing" secondItem="dZ4-iR-YMH" secondAttribute="trailing" id="suq-sm-Pzp"/>
                     </constraints>
-                    <viewLayoutGuide key="safeArea" id="WBA-Ju-QyY"/>
                 </view>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1aG-nr-wsO" userLabel="setting_btn">
                     <rect key="frame" x="366" y="44" width="48" height="44"/>
@@ -60,14 +60,15 @@
                 </button>
                 <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="vG4-Kj-V8e">
                     <rect key="frame" x="0.0" y="88" width="414" height="808"/>
-                    <color key="backgroundColor" red="0.94117647058823528" green="0.94117647058823528" blue="0.94117647058823528" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <color key="backgroundColor" red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <connections>
                         <outlet property="dataSource" destination="-1" id="Aw9-EA-ApP"/>
                         <outlet property="delegate" destination="-1" id="dO8-MJ-uLv"/>
                     </connections>
                 </tableView>
             </subviews>
-            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
+            <color key="backgroundColor" name="bg_fff_111"/>
             <constraints>
                 <constraint firstItem="1aG-nr-wsO" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" id="0z3-hD-74S"/>
                 <constraint firstItem="vG4-Kj-V8e" firstAttribute="top" secondItem="3WV-xk-iBy" secondAttribute="bottom" id="3yP-A9-q4F"/>
@@ -80,11 +81,19 @@
                 <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="1aG-nr-wsO" secondAttribute="trailing" id="piw-hk-lpM"/>
                 <constraint firstItem="3WV-xk-iBy" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="y2x-ml-oWs"/>
             </constraints>
-            <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
             <point key="canvasLocation" x="137.68115942028987" y="93.75"/>
         </view>
     </objects>
     <resources>
         <image name="setting_icon_44" width="44" height="44"/>
+        <namedColor name="bg_fff_111">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="font_222_fff">
+            <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="line_234_222">
+            <color red="0.9179999828338623" green="0.9179999828338623" blue="0.9179999828338623" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
     </resources>
 </document>

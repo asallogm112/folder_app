@@ -22,6 +22,8 @@
 - (void)awakeFromNib {
     [super awakeFromNib];
     
+    self.layer.borderWidth = 0.7;
+    self.layer.borderColor = [UIColor groupTableViewBackgroundColor].CGColor;
 }
 
 -(void)fill_view:(NSDictionary *)model{

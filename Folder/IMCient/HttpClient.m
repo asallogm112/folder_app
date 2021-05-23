@@ -12,6 +12,8 @@
 #import "Utils.h"
 #import <AliyunOSSiOS.h>
 #import "AssetAlbumModel.h"
+#import <SDWebImageWebPCoder/SDImageWebPCoder.h>
+
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
@@ -92,10 +94,11 @@
     [base_params setValue:[UIDevice currentDevice].systemVersion forKey:@"os_version"];
     [base_params setValue:[NSBundle.mainBundle.infoDictionary objectForKey:@"CFBundleShortVersionString"]  forKey:@"app_version"];
     
+    //timestamp
     [base_params setValue:@([[NSDate date] timeIntervalSince1970]) forKey:@"update_timestamp"];
     [request_params setValue:@([[NSDate date] timeIntervalSince1970]) forKey:@"update_timestamp"];
     
-    [request_params addEntriesFromDictionary:@{@"base_params":base_params}];
+    [request_params addEntriesFromDictionary:base_params];
     
     if (UserEntity.sharedUser.user_id.length > 0) {
         [base_params setValue:UserEntity.sharedUser.user_id forKey:@"user_id"];
@@ -180,9 +183,13 @@
         imageJson[@"image_height"] = [NSString stringWithFormat:@"%.0f",model.bigImage.size.height];
         [imageDicArray addObject:imageJson];
         //end
-         
+        
+        NSData *uploadingData = [SDImageWebPCoder.sharedCoder encodedDataWithImage:model.bigImage format:(SDImageFormatWebP) options:@{}];
+        
+        uploadingData = [SDImageHEICCoder.sharedCoder encodedDataWithImage:model.bigImage format:0 options:@{}];
+        
         putObject.objectKey = relative_url;
-        putObject.uploadingData = UIImageJPEGRepresentation(model.bigImage, 0.295);
+        putObject.uploadingData = uploadingData;
         
         OSSTask * putTask = [self.oss_client putObject:putObject];
          
@@ -206,6 +213,7 @@
 }
 
 +(void)uploadMedia:(NSData *)data file_format:(NSString *)file_format success:(void (^)(NSString *oss_relative_url))success failure:(void (^)(NSError *error))failure{
+    
     [[self sharedClient] uploadMedia:data file_format:file_format success:success failure:failure];
 }
 

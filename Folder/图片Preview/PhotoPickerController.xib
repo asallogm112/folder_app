@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -21,9 +22,42 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dy4-G4-MuD" userLabel="navi_view">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MNQ-HC-nfh">
+                            <rect key="frame" x="176.5" y="44" width="61" height="44"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="44" id="xkH-PM-745"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                            <inset key="contentEdgeInsets" minX="12" minY="0.0" maxX="12" maxY="0.0"/>
+                            <state key="normal" title="相册">
+                                <color key="titleColor" name="font_222_fff"/>
+                            </state>
+                            <connections>
+                                <action selector="showAlbums:" destination="-1" eventType="touchUpInside" id="Nyt-VP-Dgv"/>
+                            </connections>
+                        </button>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3y0-0R-yGw" userLabel="line_view">
+                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
+                            <color key="backgroundColor" name="line_234_222"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="0.5" id="Vfo-QQ-dMK"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="3y0-0R-yGw" firstAttribute="leading" secondItem="Dy4-G4-MuD" secondAttribute="leading" id="Aw7-pT-nwz"/>
+                        <constraint firstItem="MNQ-HC-nfh" firstAttribute="centerX" secondItem="Dy4-G4-MuD" secondAttribute="centerX" id="Xu1-Ai-TsX"/>
+                        <constraint firstAttribute="trailing" secondItem="3y0-0R-yGw" secondAttribute="trailing" id="si9-ZL-Tu9"/>
+                        <constraint firstAttribute="bottom" secondItem="3y0-0R-yGw" secondAttribute="bottom" id="wzx-b0-pV5"/>
+                    </constraints>
+                </view>
                 <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" indicatorStyle="white" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="023-5Y-bdY">
                     <rect key="frame" x="0.0" y="88" width="414" height="724"/>
-                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="backgroundColor" name="bg_fff_111"/>
                     <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="V5X-Zy-eU8">
                         <size key="itemSize" width="50" height="50"/>
                         <size key="headerReferenceSize" width="0.0" height="0.0"/>
@@ -35,7 +69,7 @@
                         <outlet property="delegate" destination="-1" id="IEf-pM-Drr"/>
                     </connections>
                 </collectionView>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ym0-k2-ufS">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ym0-k2-ufS" userLabel="btm_tool_view">
                     <rect key="frame" x="0.0" y="812" width="414" height="50"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="xr5-sH-ihh" userLabel="seperator">
@@ -45,21 +79,21 @@
                                 <constraint firstAttribute="height" constant="0.5" id="1hY-5Z-A44"/>
                             </constraints>
                         </view>
-                        <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6Lb-qU-lKx">
+                        <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6Lb-qU-lKx">
                             <rect key="frame" x="10" y="6.5" width="51" height="37"/>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             <inset key="contentEdgeInsets" minX="8" minY="8" maxX="8" maxY="8"/>
                             <state key="normal" title="预览">
-                                <color key="titleColor" cocoaTouchSystemColor="scrollViewTexturedBackgroundColor"/>
+                                <color key="titleColor" systemColor="scrollViewTexturedBackgroundColor"/>
                             </state>
                             <connections>
                                 <action selector="preview:" destination="-1" eventType="touchUpInside" id="P4Y-zC-dkX"/>
                             </connections>
                         </button>
-                        <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jM1-5X-VMg">
+                        <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jM1-5X-VMg">
                             <rect key="frame" x="339" y="7.5" width="63" height="35"/>
-                            <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                            <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             <inset key="contentEdgeInsets" minX="14" minY="7" maxX="14" maxY="7"/>
                             <state key="normal" title="确认">
@@ -87,40 +121,7 @@
                         <constraint firstAttribute="trailing" secondItem="xr5-sH-ihh" secondAttribute="trailing" id="vp3-dF-FNa"/>
                     </constraints>
                 </view>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dy4-G4-MuD">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
-                    <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MNQ-HC-nfh">
-                            <rect key="frame" x="176.5" y="44" width="61" height="44"/>
-                            <constraints>
-                                <constraint firstAttribute="height" constant="44" id="xkH-PM-745"/>
-                            </constraints>
-                            <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
-                            <inset key="contentEdgeInsets" minX="12" minY="0.0" maxX="12" maxY="0.0"/>
-                            <state key="normal" title="相册">
-                                <color key="titleColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                            </state>
-                            <connections>
-                                <action selector="showAlbums:" destination="-1" eventType="touchUpInside" id="Nyt-VP-Dgv"/>
-                            </connections>
-                        </button>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3y0-0R-yGw" userLabel="seperator">
-                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
-                            <color key="backgroundColor" red="0.91764705882352937" green="0.91764705882352937" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                            <constraints>
-                                <constraint firstAttribute="height" constant="0.5" id="Vfo-QQ-dMK"/>
-                            </constraints>
-                        </view>
-                    </subviews>
-                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                    <constraints>
-                        <constraint firstItem="3y0-0R-yGw" firstAttribute="leading" secondItem="Dy4-G4-MuD" secondAttribute="leading" id="Aw7-pT-nwz"/>
-                        <constraint firstItem="MNQ-HC-nfh" firstAttribute="centerX" secondItem="Dy4-G4-MuD" secondAttribute="centerX" id="Xu1-Ai-TsX"/>
-                        <constraint firstAttribute="trailing" secondItem="3y0-0R-yGw" secondAttribute="trailing" id="si9-ZL-Tu9"/>
-                        <constraint firstAttribute="bottom" secondItem="3y0-0R-yGw" secondAttribute="bottom" id="wzx-b0-pV5"/>
-                    </constraints>
-                </view>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DtC-se-aD2">
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DtC-se-aD2">
                     <rect key="frame" x="0.0" y="44" width="61" height="44"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="44" id="YwX-2G-oFy"/>
@@ -128,14 +129,15 @@
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <inset key="contentEdgeInsets" minX="14" minY="0.0" maxX="12" maxY="0.0"/>
                     <state key="normal" title="取消">
-                        <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="titleColor" name="font_222_fff"/>
                     </state>
                     <connections>
                         <action selector="dismissVC:" destination="-1" eventType="touchUpInside" id="1wK-HZ-Bpb"/>
                     </connections>
                 </button>
             </subviews>
-            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
+            <color key="backgroundColor" name="bg_fff_111"/>
             <constraints>
                 <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="Dy4-G4-MuD" secondAttribute="trailing" id="2cn-ba-EOg"/>
                 <constraint firstItem="Ym0-k2-ufS" firstAttribute="top" secondItem="023-5Y-bdY" secondAttribute="bottom" id="3Xn-Dl-LiM"/>
@@ -153,8 +155,24 @@
                 <constraint firstItem="DtC-se-aD2" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="olk-jL-aeu"/>
                 <constraint firstItem="Dy4-G4-MuD" firstAttribute="bottom" secondItem="DtC-se-aD2" secondAttribute="bottom" id="sLa-zs-pNM"/>
             </constraints>
-            <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
             <point key="canvasLocation" x="137.68115942028987" y="91.741071428571431"/>
         </view>
     </objects>
+    <resources>
+        <namedColor name="bg_fff_111">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="font_222_fff">
+            <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="line_234_222">
+            <color red="0.9179999828338623" green="0.9179999828338623" blue="0.9179999828338623" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <systemColor name="groupTableViewBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="scrollViewTexturedBackgroundColor">
+            <color red="0.43529411764705878" green="0.44313725490196082" blue="0.47450980392156861" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
 </document>

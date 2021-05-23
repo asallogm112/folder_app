@@ -11,6 +11,8 @@
 #import "PlayerLayerView.h"
 #import "ProgressView.h"
 #import <AVKit/AVKit.h>
+#import "GoodsInfoPopView.h"
+#import "HttpClient.h"
 
 @interface VideoDetailController ()<UIGestureRecognizerDelegate>
  
@@ -21,17 +23,20 @@
 @property (weak, nonatomic) IBOutlet UILabel *slide_label;
 @property (weak, nonatomic) IBOutlet UIImageView *cover_image;
 @property (weak, nonatomic) IBOutlet UIView *btm_container;
-@property (weak, nonatomic) IBOutlet UIButton *back_btn;
+
 @property (weak, nonatomic) IBOutlet PlayerLayerView *player_layer_view;
 
 @property (nonatomic, strong) id observer;
 @property (nonatomic, strong) AVPlayer *player;
-@property (nonatomic, assign) CGRect animateFrame;
+
 @property (nonatomic, strong) ProgressView *progress_view;
 @property (nonatomic, strong) VideoResourceLoader *video_loader;
 
-@property (weak, nonatomic) IBOutlet UIView *main_view;
-@property (nonatomic, assign) CGPoint gestureBeganLocation;
+@property (nonatomic, strong) NSDictionary *goods_dic;
+
+@property (nonatomic, strong) GoodsInfoPopView *goods_info_view;
+
+@property (nonatomic, assign) CGFloat safeAreaTop;
 
 @end
 
@@ -41,6 +46,40 @@
     [super viewDidLoad];
     
     [self addGestures];
+    
+    [self initialize: [NSURL URLWithString:@"https://folder-app.oss-cn-shanghai.aliyuncs.com/im/ff707f801f2199cc9a51db16f1096bb6/1613553298_1641132886.mp4"]];
+}
+
+-(void)viewSafeAreaInsetsDidChange{
+    [super viewSafeAreaInsetsDidChange];
+    
+    UIEdgeInsets safeAreaInsets = self.view.safeAreaInsets;
+    self.safeAreaTop = safeAreaInsets.top;
+    
+    CGFloat y = safeAreaInsets.top + 44; //+44 navi height
+    
+    CGSize screen_size = UIScreen.mainScreen.bounds.size;
+    self.goods_info_view.frame = CGRectMake(0, y, screen_size.width, screen_size.height - y); //y在导航条下面
+    
+    [self.goods_info_view safeAreaInsetsDidChange:safeAreaInsets]; //告诉它, safeArea 是多少.
+    [self.view addSubview:self.goods_info_view];
+    
+    [self.goods_info_view addObserver:self forKeyPath:@"frame" options:(NSKeyValueObservingOptionNew) context:nil];
+}
+
+-(void)fetch_data{
+    
+    NSMutableDictionary *params = @{}.mutableCopy;
+    [params setValue:self.goods_id forKey:@"goods_id"];
+    
+    [HttpClient GET:@"goods/goods_detail" parameters:params success:^(id  _Nonnull json) {
+        
+        self.goods_dic = json[@"data"];
+        self.goods_info_view.goods_dic = self.goods_dic;
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
 }
 
 -(void)initialize:(NSURL *)url{
@@ -74,7 +113,7 @@
     
     [self addObserver];
     
-    self.progress_view = [ProgressView showInView:self];
+    self.progress_view = [ProgressView showInView:self.view];
 }
 
 -(void)addGestures{
@@ -82,9 +121,6 @@
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(handleTap)];
     [self.view addGestureRecognizer:tap];
     
-    UIPanGestureRecognizer *pan = [[UIPanGestureRecognizer alloc]initWithTarget:self action:@selector(handlePan:)]; //scale in , scale out
-    pan.delegate = self;
-    [self.view addGestureRecognizer:pan];
 }
 
 //instance methods
@@ -167,6 +203,7 @@
 }
 
 -(void)handleSlide:(UISlider *)slider{
+    
     if (self.observer) {
         [self.player removeTimeObserver:self.observer];
         self.observer = nil;
@@ -220,83 +257,8 @@
 -(void)handleTap{
     [self play_video:nil];
 }
- 
--(void)handlePan:(UIPanGestureRecognizer *)gesture{ //scale in || out
-    if (gesture.state == UIGestureRecognizerStateBegan) {
-        
-        self.gestureBeganLocation = [gesture locationInView:gesture.view];
-        
-    }else if (gesture.state == UIGestureRecognizerStateChanged){
-         
-        CGPoint location = [gesture locationInView:gesture.view];
-        CGFloat horizontalDistance = location.x - self.gestureBeganLocation.x;
-        CGFloat verticalDistance = location.y - self.gestureBeganLocation.y;
-          
-        self.main_view.hidden = YES;
-        
-        CGFloat ratio = ABS(horizontalDistance)/(self.view.frame.size.width * 2);
-        if (ratio < ABS(verticalDistance)/(self.view.frame.size.height)) {
-            ratio = ABS(verticalDistance)/(self.view.frame.size.height);
-        }
-        
-        CGFloat scale = MAX(1 - ratio, 0.45);
-        CGFloat alpha = MAX(1 - ratio, 0.35);
 
-        self.view.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:alpha];
-
-        CGAffineTransform transform = CGAffineTransformMakeTranslation(horizontalDistance, verticalDistance);
-        transform = CGAffineTransformScale(transform, scale, scale);
-        self.cover_image.transform = transform;
-        self.player_layer_view.transform = transform;
-    
-    }else if(gesture.state == UIGestureRecognizerStateEnded){
-        
-        CGPoint velocity = [gesture velocityInView:gesture.view];
-
-        CGPoint location = [gesture locationInView:gesture.view];
-        CGFloat horizontalDistance = location.x - self.gestureBeganLocation.x;
-        CGFloat verticalDistance = location.y - self.gestureBeganLocation.y;
-
-        if (horizontalDistance > 100 || velocity.x > 1000 || verticalDistance > 100 || velocity.y > 1000) { //大于120 判断成功
-            [self hideAnimated:nil];
-        }else{
-            [UIView animateWithDuration:0.2 animations:^{
-                self.main_view.hidden = NO;
-                self.view.backgroundColor = [UIColor blackColor];
-                self.player_layer_view.transform = CGAffineTransformIdentity;
-            }];
-        }
-    }
-}
-
--(BOOL)gestureRecognizerShouldBegin:(UIPanGestureRecognizer *)gesture{
-    
-    CGPoint velocity = [gesture velocityInView:gesture.view];
-    if (velocity.x > 0 || velocity.y > 0) {
-        return YES;
-    }
-    return NO;
-}
-
--(void)showAnimated:(CGRect)animateFrame{
-    self.animateFrame = animateFrame;
-    
-    CGRect layoutFrame = self.cover_image.frame;
-    
-    self.cover_image.frame = self.animateFrame;
-    self.player_layer_view.frame = self.animateFrame;
-    
-    self.player_layer_view.alpha = 0;
-    
-    [UIView animateWithDuration:0.2 animations:^{
-        self.cover_image.alpha = 0;
-        self.player_layer_view.alpha = 1;
-        self.cover_image.frame = layoutFrame;
-        self.player_layer_view.frame = layoutFrame;
-    }];
-}
-
-- (IBAction)hideAnimated:(id)sender {
+- (IBAction)popVC:(id)sender {
     [self.navigationController popViewControllerAnimated:YES];
 }
 

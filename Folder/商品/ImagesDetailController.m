@@ -13,14 +13,16 @@
 #import "ImagePreview.h"
 #import "GoodsInfoPopView.h"
 
-@interface ImagesDetailController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
+@interface ImagesDetailController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>{
+    CGPoint _draggingPoint;
+}
 
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 @property (weak, nonatomic) IBOutlet UIVisualEffectView *blur_view;
 
 @property (nonatomic, strong) NSDictionary *goods_dic;
 
-@property (nonatomic, strong) GoodsInfoPopView *pop_view;
+@property (nonatomic, strong) GoodsInfoPopView *goods_info_view;
 
 @property (nonatomic, assign) CGFloat safeAreaTop;
 @end
@@ -52,15 +54,15 @@
     UIEdgeInsets safeAreaInsets = self.view.safeAreaInsets;
     self.safeAreaTop = safeAreaInsets.top;
     
-    CGFloat y = safeAreaInsets.top + 44;
+    CGFloat y = safeAreaInsets.top + 44; //+44 navi height
     
     CGSize screen_size = UIScreen.mainScreen.bounds.size;
-    self.pop_view.frame = CGRectMake(0, y, screen_size.width, screen_size.height - y); //y在导航条下面
+    self.goods_info_view.frame = CGRectMake(0, y, screen_size.width, screen_size.height - y); //y在导航条下面
     
-    [self.pop_view safeAreaInsetsDidChange:safeAreaInsets]; //告诉它, safeArea 是多少.
-    [self.view addSubview:self.pop_view];
+    [self.goods_info_view safeAreaInsetsDidChange:safeAreaInsets]; //告诉它, safeArea 是多少.
+    [self.view addSubview:self.goods_info_view];
     
-    [self.pop_view addObserver:self forKeyPath:@"frame" options:(NSKeyValueObservingOptionNew) context:nil];
+    [self.goods_info_view addObserver:self forKeyPath:@"frame" options:(NSKeyValueObservingOptionNew) context:nil];
 }
 
 -(void)fetch_data{
@@ -71,7 +73,7 @@
     [HttpClient GET:@"goods/goods_detail" parameters:params success:^(id  _Nonnull json) {
         
         self.goods_dic = json[@"data"];
-        self.pop_view.goods_dic = self.goods_dic;
+        self.goods_info_view.goods_dic = self.goods_dic;
          
         [self.collectionview reloadData];
         
@@ -129,11 +131,26 @@
     }
 }
 
--(GoodsInfoPopView *)pop_view{
-    if (_pop_view == nil) {
-        _pop_view = [[UINib nibWithNibName:@"GoodsInfoPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+-(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
+    _draggingPoint = scrollView.contentOffset;
+}
+
+-(void)scrollViewDidScroll:(UIScrollView *)scrollView{
+    
+    CGPoint offset = scrollView.contentOffset;
+    
+    if (offset.y - _draggingPoint.y > 20) {
+        [self.goods_info_view scrollToInVisible];
+    }else{
+        [self.goods_info_view scrollToVisible];
     }
-    return _pop_view;
+}
+
+-(GoodsInfoPopView *)goods_info_view{
+    if (_goods_info_view == nil) {
+        _goods_info_view = [[UINib nibWithNibName:@"GoodsInfoPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+    }
+    return _goods_info_view;
 }
 
 -(IBAction)popVC:(id)sender{

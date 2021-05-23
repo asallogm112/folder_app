@@ -11,6 +11,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface HomeCatalogCell : UICollectionViewCell
+
 @property (weak, nonatomic) IBOutlet UIImageView *image_view;
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 

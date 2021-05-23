@@ -14,6 +14,10 @@
 #import "AllGoodsPopView.h"
 #import "AlignLeftFlowLayout.h"
 
+#import "ImagesDetailController.h"
+#import "VideoDetailController.h"
+#import "GoodsDetailController.h"
+
 @interface ShopCategoryController ()<UITableViewDataSource,UITableViewDelegate,UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
@@ -21,12 +25,13 @@
 
 @property (nonatomic, strong) NSArray *all_goods_list;
 @property (nonatomic, strong) NSArray *category_list;
-@property (nonatomic, assign) NSInteger selected_index;
+
+@property (nonatomic, assign) NSInteger selected_category_index;
 
 @property (nonatomic, strong) NSMutableDictionary *filter_goods_dic;
 
-@property (nonatomic, strong) AllGoodsPopView *all_goods_view;
-@property (nonatomic, strong) NewCategoryPopView *category_pop_view;
+@property (nonatomic, strong) AllGoodsPopView *all_goods_pop_view;
+@property (nonatomic, strong) NewCategoryPopView *new_category_pop_view;
 
 @end
 
@@ -47,7 +52,7 @@
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
     CGFloat item_width = (width - 100 - layout.minimumInteritemSpacing - layout.sectionInset.left - layout.sectionInset.right) / 2;
     
-    layout.itemSize = CGSizeMake(item_width, item_width + 6 + 36 + 6 + 21 + 6);
+    layout.itemSize = CGSizeMake(item_width, item_width * 3 / 4 + 8 + 36 + 8 + 21 + 8);
     self.collectionview.collectionViewLayout = layout;
      
     [self fetch_data];
@@ -75,56 +80,58 @@
 
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
 
-    return self.category_list.count + 1;
+    return self.category_list.count + 1; //最后一个 新增按钮
 }
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
     
-    ShopCategoryItemCell *cell=[tableView dequeueReusableCellWithIdentifier:@"ShopCategoryItemCell"];
+    ShopCategoryItemCell *cell = [tableView dequeueReusableCellWithIdentifier:@"ShopCategoryItemCell"];
     
     if (indexPath.row == self.category_list.count) {
         
-        cell.indicator.hidden = YES;
+        cell.indicator_view.hidden = YES;
         cell.title_label.text = @"点击新增";
         cell.title_label.textColor = [UIColor redColor];
         cell.contentView.backgroundColor = [UIColor groupTableViewBackgroundColor];
-    }else{
-        NSDictionary *model = self.category_list[indexPath.row];
         
-        cell.title_label.text = model[@"name"];
+    }else{
+        NSDictionary *dic = self.category_list[indexPath.row];
+        
+        cell.title_label.text = dic[@"name"];
         cell.title_label.textColor = [UIColor blackColor];
         
-        if (self.selected_index == indexPath.row) {
+        if (self.selected_category_index == indexPath.row) {
             cell.contentView.backgroundColor = [UIColor whiteColor];
-            cell.indicator.hidden = NO;
+            cell.indicator_view.hidden = NO;
         }else{
             cell.contentView.backgroundColor = [UIColor groupTableViewBackgroundColor];
-            cell.indicator.hidden = YES;
+            cell.indicator_view.hidden = YES;
         }
     }
     
     return cell;
 }
 
+//collection view delegate
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
     
-    if (self.category_list.count >= self.selected_index) {
+    if (_selected_category_index >= self.category_list.count) {
         return 0;
     }
-    NSDictionary *category = self.category_list[self.selected_index];
+    NSDictionary *category = self.category_list[self.selected_category_index];
     NSString *category_id = category[@"category_id"];
     
-    NSArray *array = self.filter_goods_dic[category_id];
-    return array.count;
+    NSArray *goods_list = self.filter_goods_dic[category_id];
+    return goods_list.count;
 }
 
 -(__kindof UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
     
-    NSDictionary *category = self.category_list[self.selected_index];
+    NSDictionary *category = self.category_list[self.selected_category_index];
     NSString *category_id = category[@"category_id"];
     
-    NSArray *array = self.filter_goods_dic[category_id];
-    NSDictionary *dic = array[indexPath.row];
+    NSArray *goods_list = self.filter_goods_dic[category_id];
+    NSDictionary *dic = goods_list[indexPath.row];
     
     CategoryGoodsCell *cell=[collectionView dequeueReusableCellWithReuseIdentifier:@"CategoryGoodsCell" forIndexPath:indexPath];
     
@@ -135,12 +142,42 @@
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     
     if (indexPath.row == self.category_list.count) {
-        [self.category_pop_view showAnimated];
+        [self.new_category_pop_view showAnimated];
     }else{
-        self.selected_index = indexPath.row;
+        self.selected_category_index = indexPath.row;
         [tableView reloadData];
         
         [self filter_goods];
+    }
+}
+
+-(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+    
+    NSDictionary *category = self.category_list[self.selected_category_index];
+    NSString *category_id = category[@"category_id"];
+    
+    NSArray *goods_list = self.filter_goods_dic[category_id];
+    NSDictionary *goods_dic = goods_list[indexPath.row];
+    
+    int detail_vc_type = [goods_dic[@"detail_vc_type"] intValue];
+    
+    if (detail_vc_type == 0) { //images
+        
+        ImagesDetailController *vc = [[ImagesDetailController alloc]init];
+        vc.goods_id = goods_dic[@"goods_id"];
+        [self.navigationController pushViewController:vc animated:YES];
+        
+    }else if (detail_vc_type == 1) { //video
+    
+        VideoDetailController *vc = [[VideoDetailController alloc]init];
+        vc.goods_id = goods_dic[@"goods_id"];
+        [self.navigationController pushViewController:vc animated:YES];
+        
+    }else if (detail_vc_type == 2) { //traditional
+        
+        GoodsDetailController *vc = [[GoodsDetailController alloc]init];
+        vc.goods_id = goods_dic[@"goods_id"];
+        [self.navigationController pushViewController:vc animated:YES];
     }
 }
 
@@ -149,12 +186,13 @@
     if (self.category_list.count == 0) {
         return;
     }
-    NSDictionary *category = self.category_list[self.selected_index];
+    NSDictionary *category = self.category_list[self.selected_category_index];
     NSString *category_id = category[@"category_id"];
     
-    NSArray *array = self.filter_goods_dic[category_id];
+    NSArray *array = _filter_goods_dic[category_id];
      
     if (array.count == 0) {
+        
         NSMutableArray *mdata = [NSMutableArray new];
         for (NSDictionary *goods in self.all_goods_list) {
             if ([category_id isEqualToString:goods[@"category_id"]]) {
@@ -168,40 +206,40 @@
 
 - (IBAction)add_goods:(id)sender {
     
-    NSDictionary *category = self.category_list[self.selected_index];
+    NSDictionary *category = self.category_list[self.selected_category_index];
     NSString *category_id = category[@"category_id"];
     
-    self.all_goods_view.category_id = category_id;
-    [self.all_goods_view showAnimated];
+    self.all_goods_pop_view.category_id = category_id;
+    [self.all_goods_pop_view showAnimated];
 }
 
--(NewCategoryPopView *)category_pop_view{
-    if (_category_pop_view == nil) {
-        _category_pop_view = [[UINib nibWithNibName:@"NewCategoryPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
-        _category_pop_view.shop_id = self.shop_id;
+-(NewCategoryPopView *)new_category_pop_view{
+    if (_new_category_pop_view == nil) {
+        _new_category_pop_view = [[UINib nibWithNibName:@"NewCategoryPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+        _new_category_pop_view.shop_id = self.shop_id;
         
         __weak typeof(self) ws = self;
-        _category_pop_view.callback = ^{
+        _new_category_pop_view.callback = ^{
             __strong typeof(self) self = ws;
             [self fetch_data];
         };
     }
-    return _category_pop_view;
+    return _new_category_pop_view;
 }
 
--(AllGoodsPopView *)all_goods_view{
-    if (_all_goods_view == nil) {
-        _all_goods_view = [[UINib nibWithNibName:@"AllGoodsPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+-(AllGoodsPopView *)all_goods_pop_view{
+    if (_all_goods_pop_view == nil) {
+        _all_goods_pop_view = [[UINib nibWithNibName:@"AllGoodsPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     }
     
-    _all_goods_view.goods_list = self.all_goods_list;
+    _all_goods_pop_view.goods_list = self.all_goods_list;
     
     __weak typeof(self) ws = self;
-    _all_goods_view.callback = ^{
+    _all_goods_pop_view.callback = ^{
         __strong typeof(self) self = ws;
         [self fetch_data];
     };
-    return _all_goods_view;
+    return _all_goods_pop_view;
 }
 
 -(NSMutableDictionary *)filter_goods_dic{

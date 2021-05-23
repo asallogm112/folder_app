@@ -57,8 +57,10 @@
 }
 
 -(void)fetch_data{
+    
     NSMutableDictionary *params = @{}.mutableCopy;
-    [params addEntriesFromDictionary:@{@"id":@"0"}];
+    [params setValue:@"0" forKey:@"cursor_id"]; //todo 用于分页
+    [params setValue:@"0" forKey:@"id"];
     
     [HttpClient GET:@"moment/moment_list" parameters:params success:^(id json) {
         
@@ -91,7 +93,7 @@
         
         [cell.avatar_btn addTarget:self action:@selector(to_shop_info:) forControlEvents:(UIControlEventTouchUpInside)];
         
-        [cell.comment_btn addTarget:self action:@selector(comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
+        [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
          
         [cell.like_btn addTarget:self action:@selector(like:) forControlEvents:(UIControlEventTouchUpInside)];
         
@@ -109,7 +111,7 @@
         
         [cell.avatar_btn addTarget:self action:@selector(to_shop_info:) forControlEvents:(UIControlEventTouchUpInside)];
         
-        [cell.comment_btn addTarget:self action:@selector(comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
+        [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
          
         [cell.like_btn addTarget:self action:@selector(like:) forControlEvents:(UIControlEventTouchUpInside)];
         
@@ -127,7 +129,7 @@
         
         [cell.avatar_btn addTarget:self action:@selector(to_shop_info:) forControlEvents:(UIControlEventTouchUpInside)];
         
-        [cell.comment_btn addTarget:self action:@selector(comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
+        [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
          
         [cell.like_btn addTarget:self action:@selector(like:) forControlEvents:(UIControlEventTouchUpInside)];
         
@@ -156,7 +158,7 @@
     [self.navigationController pushViewController:vc animated:YES];
 }
 
--(void)comment_list:(UIButton *)sender{
+-(void)show_comment_list:(UIButton *)sender{
     
     NSDictionary *item = self.data_array[sender.tag];
      

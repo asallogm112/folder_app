@@ -56,7 +56,7 @@
     self.photo_model = photoModel;
     [self resetZoomScale]; //cell复用 - scroll_view重置为初始状态
           
-    if (photoModel.bigImage) {
+    if (photoModel.bigImage) { //存在大图
         if (self.animated) {
             self.animated = NO;
             self.image_view.frame = self.animateFrame;
@@ -95,10 +95,11 @@
     }
 }
 
--(void)webImage:(NSDictionary *)image_dic{
+-(void)webImage:(NSDictionary *)image_dic{ //是网络图片
     
     UIImage *image_large = [[SDImageCache sharedImageCache] imageFromMemoryCacheForKey:image_dic[@"image_large"]];
-      
+    
+    [self resetZoomScale]; //cell复用 - scroll_view重置为初始状态
     [self.progress_view removeFromSuperview];
     
     if (image_large) { //在内存中
@@ -109,11 +110,7 @@
                 [self layoutImageview:image_large];
             }];
         }else{
-            if (self.image_view.image) {
-                self.image_view.image = image_large;
-            }else{
-                [self layoutImageview:image_large];
-            }
+            [self layoutImageview:image_large];
         }
     }else{
         BOOL diskImageExists = [[SDImageCache sharedImageCache] diskImageDataExistsWithKey:image_dic[@"image_large"]];

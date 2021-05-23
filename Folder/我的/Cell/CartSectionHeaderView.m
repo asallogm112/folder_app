@@ -15,6 +15,7 @@
 @property (weak, nonatomic) IBOutlet UIImageView *cover_image;
 @property (weak, nonatomic) IBOutlet UILabel *name_label;
 
+@property (weak, nonatomic) IBOutlet UILabel *status_label; //default: hidden
 @end
 
 @implementation CartSectionHeaderView
@@ -23,6 +24,11 @@
     
     [self.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"avatar_url"]]];
     self.name_label.text = dic[@"shop_name"];
+    
+    if (dic[@"order_status"] || dic[@"status_code"]) {
+        self.status_label.hidden = NO;
+        self.status_label.text = dic[@"order_status"];
+    }
 }
 
 @end

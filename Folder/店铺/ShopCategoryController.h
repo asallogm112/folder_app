@@ -13,6 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface ShopCategoryController : UIViewController
 
 @property (nonatomic, strong) NSString *shop_id;
+
 @end
 
 NS_ASSUME_NONNULL_END

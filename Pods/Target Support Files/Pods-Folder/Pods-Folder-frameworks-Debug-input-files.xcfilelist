@@ -1,9 +1,13 @@
 ${PODS_ROOT}/Target Support Files/Pods-Folder/Pods-Folder-frameworks.sh
 ${BUILT_PRODUCTS_DIR}/AFNetworking/AFNetworking.framework
 ${BUILT_PRODUCTS_DIR}/AliyunOSSiOS/AliyunOSSiOS.framework
+${BUILT_PRODUCTS_DIR}/AutoScrollLabel/AutoScrollLabel.framework
 ${BUILT_PRODUCTS_DIR}/CocoaAsyncSocket/CocoaAsyncSocket.framework
 ${BUILT_PRODUCTS_DIR}/FMDB/FMDB.framework
 ${BUILT_PRODUCTS_DIR}/MJExtension/MJExtension.framework
+${BUILT_PRODUCTS_DIR}/MarqueeLabel/MarqueeLabel.framework
 ${BUILT_PRODUCTS_DIR}/SDWebImage/SDWebImage.framework
 ${BUILT_PRODUCTS_DIR}/SDWebImageWebPCoder/SDWebImageWebPCoder.framework
+${BUILT_PRODUCTS_DIR}/SWTableViewCell/SWTableViewCell.framework
+${BUILT_PRODUCTS_DIR}/TXScrollLabelView/TXScrollLabelView.framework
 ${BUILT_PRODUCTS_DIR}/libwebp/libwebp.framework

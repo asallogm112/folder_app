@@ -14,7 +14,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic, strong) NSDictionary *goods_dic;
 
--(void)safeAreaInsetsDidChange:(UIEdgeInsets)safeAreaInsets;
+-(void)safeAreaInsetsDidChange:(UIEdgeInsets)safeAreaInsets; //向内部传值
+
+-(void)scrollToVisible;
+
+-(void)scrollToInVisible;
 
 @end
 

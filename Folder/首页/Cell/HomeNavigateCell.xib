@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -48,7 +49,7 @@
                                 </userDefinedRuntimeAttributes>
                             </view>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemGray5Color" red="0.8980392157" green="0.8980392157" blue="0.91764705879999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" name="bg_234_44"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="36" id="Cs6-d9-p5V"/>
                             <constraint firstItem="Sw6-N6-4zW" firstAttribute="leading" secondItem="sdy-A3-Bqe" secondAttribute="leading" id="OtN-TF-Coj"/>
@@ -63,7 +64,7 @@
                     </view>
                 </subviews>
             </view>
-            <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+            <viewLayoutGuide key="safeArea" id="SEy-5g-ep8"/>
             <constraints>
                 <constraint firstItem="sdy-A3-Bqe" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="4Sa-pE-1Q8"/>
                 <constraint firstItem="mgx-Be-WPi" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="FB8-YH-p7L"/>
@@ -72,7 +73,6 @@
                 <constraint firstAttribute="bottom" secondItem="sdy-A3-Bqe" secondAttribute="bottom" constant="8" id="ixA-U9-lMh"/>
                 <constraint firstAttribute="bottom" secondItem="mgx-Be-WPi" secondAttribute="bottom" constant="20" id="l6b-z6-4il"/>
             </constraints>
-            <viewLayoutGuide key="safeArea" id="SEy-5g-ep8"/>
             <size key="customSize" width="237" height="75"/>
             <connections>
                 <outlet property="collectionview" destination="mgx-Be-WPi" id="qTh-YU-Cee"/>
@@ -80,4 +80,9 @@
             <point key="canvasLocation" x="147.10144927536234" y="43.191964285714285"/>
         </collectionViewCell>
     </objects>
+    <resources>
+        <namedColor name="bg_234_44">
+            <color red="0.91764705882352937" green="0.91764705882352937" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
 </document>

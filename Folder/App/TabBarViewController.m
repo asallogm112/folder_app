@@ -40,10 +40,10 @@
     [[UITabBar appearance] setBackgroundColor:[UIColor whiteColor]];
     [[UITabBar appearance] setBackgroundImage:img];
     
-    UIView *top_seperator = [[UIView alloc]initWithFrame:CGRectMake(0, 0, UIScreen.mainScreen.bounds.size.width, 0.5f)]; //tabbar顶部黑线
+    UIView *top_line_view = [[UIView alloc]initWithFrame:CGRectMake(0, 0, UIScreen.mainScreen.bounds.size.width, 0.5)]; //tabbar顶部黑线
     CGFloat rgb = 234/255.0f;
-    top_seperator.backgroundColor = [UIColor colorWithRed:rgb green:rgb blue:rgb alpha:1];
-    [self.tabBar addSubview:top_seperator];
+    top_line_view.backgroundColor = [UIColor colorNamed:@"line_234_222"];
+    [self.tabBar addSubview:top_line_view];
        
     [self initControllers];
 

@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -21,8 +25,8 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8Z7-kl-EXw">
-                    <rect key="frame" x="0.0" y="0.0" width="44" height="44"/>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8Z7-kl-EXw" userLabel="back_btn">
+                    <rect key="frame" x="0.0" y="44" width="44" height="44"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="44" id="8Jj-zq-HLM"/>
                         <constraint firstAttribute="height" constant="44" id="WnH-MM-Qio"/>
@@ -33,29 +37,30 @@
                     </connections>
                 </button>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="手机动态码登录" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PAH-RK-eOp">
-                    <rect key="frame" x="30" y="64" width="170.5" height="29"/>
+                    <rect key="frame" x="30" y="108" width="170.5" height="29"/>
                     <fontDescription key="fontDescription" type="system" weight="medium" pointSize="24"/>
-                    <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="textColor" name="font_222_fff"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="未注册的手机号验证后将自动注册" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nEo-Ha-YG6">
-                    <rect key="frame" x="30" y="108" width="230" height="18"/>
+                    <rect key="frame" x="30" y="152" width="230" height="18"/>
                     <fontDescription key="fontDescription" type="system" pointSize="15"/>
                     <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="I31-kn-Ccv">
-                    <rect key="frame" x="30" y="151" width="354" height="50"/>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="I31-kn-Ccv" userLabel="phone_view">
+                    <rect key="frame" x="30" y="195" width="354" height="50"/>
                     <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nqN-sW-Us2">
+                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nqN-sW-Us2">
                             <rect key="frame" x="15" y="9" width="30" height="32"/>
                             <fontDescription key="fontDescription" type="system" pointSize="16"/>
                             <state key="normal" title="+86">
-                                <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="titleColor" name="font_222_fff"/>
                             </state>
                         </button>
                         <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="11111111111" placeholder="请输入手机号" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="w8v-bg-5yW">
                             <rect key="frame" x="72.5" y="2" width="269.5" height="46"/>
+                            <color key="textColor" name="font_222_fff"/>
                             <fontDescription key="fontDescription" type="system" pointSize="16"/>
                             <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
                             <connections>
@@ -70,7 +75,7 @@
                             </constraints>
                         </view>
                     </subviews>
-                    <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                    <color key="backgroundColor" name="bg_234_44"/>
                     <constraints>
                         <constraint firstItem="HV6-Yz-dfL" firstAttribute="leading" secondItem="nqN-sW-Us2" secondAttribute="trailing" constant="15" id="69g-qx-01e"/>
                         <constraint firstAttribute="trailing" secondItem="w8v-bg-5yW" secondAttribute="trailing" constant="12" id="8tu-wQ-p2z"/>
@@ -89,29 +94,30 @@
                         </userDefinedRuntimeAttribute>
                     </userDefinedRuntimeAttributes>
                 </view>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hXL-Cu-BHN">
-                    <rect key="frame" x="30" y="203" width="354" height="50"/>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hXL-Cu-BHN" userLabel="code_view">
+                    <rect key="frame" x="30" y="247" width="354" height="50"/>
                     <subviews>
                         <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="1111 11" placeholder="请输入验证码" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="qtv-bK-SZI">
                             <rect key="frame" x="12" y="2" width="241" height="46"/>
+                            <color key="textColor" name="font_222_fff"/>
                             <fontDescription key="fontDescription" type="system" pointSize="16"/>
                             <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
                             <connections>
                                 <outlet property="delegate" destination="-1" id="dpc-F8-QU6"/>
                             </connections>
                         </textField>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="P8d-qh-xvc">
+                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="P8d-qh-xvc">
                             <rect key="frame" x="265" y="10" width="77" height="30"/>
                             <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
                             <state key="normal" title="获取验证码">
-                                <color key="titleColor" red="0.78431372549019607" green="0.78431372549019607" blue="0.78431372549019607" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="titleColor" name="line_220_34"/>
                             </state>
                             <connections>
                                 <action selector="getCode:" destination="-1" eventType="touchUpInside" id="Eeu-TW-qeL"/>
                             </connections>
                         </button>
                     </subviews>
-                    <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                    <color key="backgroundColor" name="bg_234_44"/>
                     <constraints>
                         <constraint firstItem="qtv-bK-SZI" firstAttribute="centerY" secondItem="hXL-Cu-BHN" secondAttribute="centerY" id="HSa-KI-93G"/>
                         <constraint firstItem="qtv-bK-SZI" firstAttribute="top" secondItem="hXL-Cu-BHN" secondAttribute="top" constant="2" id="I4S-Hs-Lho"/>
@@ -127,9 +133,9 @@
                         </userDefinedRuntimeAttribute>
                     </userDefinedRuntimeAttributes>
                 </view>
-                <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FWl-Oq-sv8">
-                    <rect key="frame" x="30" y="283" width="354" height="44"/>
-                    <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FWl-Oq-sv8">
+                    <rect key="frame" x="30" y="327" width="354" height="44"/>
+                    <color key="backgroundColor" name="bg_234_44"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="44" id="V0F-4U-PnP"/>
                     </constraints>
@@ -146,14 +152,8 @@
                         <action selector="doLogin:" destination="-1" eventType="touchUpInside" id="Mwt-rx-GQc"/>
                     </connections>
                 </button>
-                <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="--" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gbL-R6-9dI">
-                    <rect key="frame" x="200.5" y="374" width="13" height="17"/>
-                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                    <color key="textColor" systemColor="systemRedColor" red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                    <nil key="highlightedColor"/>
-                </label>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FIC-xg-yYR">
-                    <rect key="frame" x="74" y="342" width="266" height="20"/>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FIC-xg-yYR" userLabel="protocol_view">
+                    <rect key="frame" x="74" y="386" width="266" height="20"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="登录既表明您同意" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YiX-M4-hjG">
                             <rect key="frame" x="0.0" y="1.5" width="114.5" height="17"/>
@@ -167,7 +167,7 @@
                             <color key="textColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ixc-j6-irO">
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ixc-j6-irO">
                             <rect key="frame" x="118.5" y="0.0" width="62" height="20"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="20" id="o8E-ch-ipo"/>
@@ -177,7 +177,7 @@
                                 <action selector="protocol:" destination="-1" eventType="touchUpInside" id="Ssp-Ay-uWc"/>
                             </connections>
                         </button>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gKi-oV-ncG">
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gKi-oV-ncG">
                             <rect key="frame" x="204" y="0.0" width="62" height="20"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="20" id="fEX-vM-jKS"/>
@@ -203,24 +203,24 @@
                     </constraints>
                 </view>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="u2j-8j-DSf">
-                    <rect key="frame" x="185" y="832" width="44" height="44"/>
+                    <rect key="frame" x="185" y="798" width="44" height="44"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="44" id="mio-Er-mbC"/>
                     </constraints>
                     <state key="normal" image="wx_icon">
-                        <color key="titleColor" systemColor="systemGreenColor" red="0.20392156859999999" green="0.78039215689999997" blue="0.34901960780000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="titleColor" systemColor="systemGreenColor"/>
                     </state>
                     <connections>
                         <action selector="wxLogin:" destination="-1" eventType="touchUpInside" id="6Q9-H2-PAw"/>
                     </connections>
                 </button>
             </subviews>
-            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
+            <color key="backgroundColor" name="bg_fff_111"/>
             <constraints>
                 <constraint firstItem="I31-kn-Ccv" firstAttribute="leading" secondItem="PAH-RK-eOp" secondAttribute="leading" id="Bk9-CJ-raO"/>
                 <constraint firstItem="FIC-xg-yYR" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="CD0-Ym-g8G"/>
                 <constraint firstItem="nEo-Ha-YG6" firstAttribute="top" secondItem="PAH-RK-eOp" secondAttribute="bottom" constant="15" id="EkQ-CZ-yLS"/>
-                <constraint firstItem="gbL-R6-9dI" firstAttribute="top" secondItem="FIC-xg-yYR" secondAttribute="bottom" constant="12" id="I2H-8V-FWR"/>
                 <constraint firstItem="FIC-xg-yYR" firstAttribute="top" secondItem="FWl-Oq-sv8" secondAttribute="bottom" constant="15" id="JkW-bX-J4x"/>
                 <constraint firstItem="hXL-Cu-BHN" firstAttribute="top" secondItem="I31-kn-Ccv" secondAttribute="bottom" constant="2" id="KbT-aB-b6S"/>
                 <constraint firstItem="FWl-Oq-sv8" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="LZ8-r7-MeC"/>
@@ -230,7 +230,6 @@
                 <constraint firstItem="u2j-8j-DSf" firstAttribute="width" secondItem="u2j-8j-DSf" secondAttribute="height" multiplier="1:1" id="Slp-29-ZqI"/>
                 <constraint firstItem="Q5M-cg-NOt" firstAttribute="bottom" secondItem="u2j-8j-DSf" secondAttribute="bottom" constant="20" id="SsN-Er-6DT"/>
                 <constraint firstItem="FWl-Oq-sv8" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" constant="30" id="Tr4-5U-eTv"/>
-                <constraint firstItem="gbL-R6-9dI" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="WsF-3Q-L6r"/>
                 <constraint firstItem="FWl-Oq-sv8" firstAttribute="top" secondItem="hXL-Cu-BHN" secondAttribute="bottom" constant="30" id="YHd-Rw-OHc"/>
                 <constraint firstItem="I31-kn-Ccv" firstAttribute="top" secondItem="nEo-Ha-YG6" secondAttribute="bottom" constant="25" id="Yzo-cZ-Sh4"/>
                 <constraint firstItem="u2j-8j-DSf" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="om0-gI-Iww"/>
@@ -240,12 +239,26 @@
                 <constraint firstItem="hXL-Cu-BHN" firstAttribute="trailing" secondItem="I31-kn-Ccv" secondAttribute="trailing" id="xbG-Ut-0Ha"/>
                 <constraint firstItem="nEo-Ha-YG6" firstAttribute="leading" secondItem="PAH-RK-eOp" secondAttribute="leading" id="z5N-ac-hmc"/>
             </constraints>
-            <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
             <point key="canvasLocation" x="137.68115942028987" y="127.90178571428571"/>
         </view>
     </objects>
     <resources>
-        <image name="back_black_12_24" width="128" height="128"/>
+        <image name="back_black_12_24" width="12" height="24"/>
         <image name="wx_icon" width="46" height="46"/>
+        <namedColor name="bg_234_44">
+            <color red="0.9179999828338623" green="0.9179999828338623" blue="0.9179999828338623" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="bg_fff_111">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="font_222_fff">
+            <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="line_220_34">
+            <color red="0.86299997568130493" green="0.86299997568130493" blue="0.86299997568130493" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
     </resources>
 </document>

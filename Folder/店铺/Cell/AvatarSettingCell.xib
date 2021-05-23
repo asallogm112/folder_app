@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097.3" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -13,12 +14,12 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="66"/>
             <autoresizingMask key="autoresizingMask"/>
             <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="q8d-rS-LKs" id="RkD-Bh-D7x">
-                <rect key="frame" x="0.0" y="0.0" width="383" height="66"/>
+                <rect key="frame" x="0.0" y="0.0" width="384.5" height="66"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="oQA-0t-MZ2">
-                        <rect key="frame" x="325" y="10" width="46" height="46"/>
-                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <rect key="frame" x="326.5" y="10" width="46" height="46"/>
+                        <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="46" id="Aex-JD-wHR"/>
                             <constraint firstAttribute="width" constant="46" id="QFw-Sg-EyG"/>
@@ -27,14 +28,24 @@
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZP1-VJ-P8q">
                         <rect key="frame" x="15" y="23.5" width="40.5" height="19.5"/>
                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
-                        <nil key="textColor"/>
+                        <color key="textColor" name="font_222_fff"/>
                         <nil key="highlightedColor"/>
                     </label>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9Fe-Y5-r5Q" userLabel="line_view">
+                        <rect key="frame" x="15" y="65.5" width="369.5" height="0.5"/>
+                        <color key="backgroundColor" name="line_234_222"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="0.5" id="azq-uL-yJ4"/>
+                        </constraints>
+                    </view>
                 </subviews>
                 <constraints>
+                    <constraint firstItem="9Fe-Y5-r5Q" firstAttribute="leading" secondItem="RkD-Bh-D7x" secondAttribute="leading" constant="15" id="Aia-UF-A32"/>
+                    <constraint firstAttribute="bottom" secondItem="9Fe-Y5-r5Q" secondAttribute="bottom" id="L9y-2f-xde"/>
                     <constraint firstAttribute="bottom" secondItem="oQA-0t-MZ2" secondAttribute="bottom" priority="250" constant="8" id="Tvb-Ms-2tW"/>
                     <constraint firstItem="oQA-0t-MZ2" firstAttribute="centerY" secondItem="RkD-Bh-D7x" secondAttribute="centerY" id="WYJ-jX-Vv2"/>
                     <constraint firstItem="ZP1-VJ-P8q" firstAttribute="leading" secondItem="RkD-Bh-D7x" secondAttribute="leading" constant="15" id="ZiP-mf-89J"/>
+                    <constraint firstAttribute="trailing" secondItem="9Fe-Y5-r5Q" secondAttribute="trailing" id="acs-TH-IeA"/>
                     <constraint firstAttribute="trailing" secondItem="oQA-0t-MZ2" secondAttribute="trailing" constant="12" id="kEC-10-TY9"/>
                     <constraint firstItem="ZP1-VJ-P8q" firstAttribute="centerY" secondItem="RkD-Bh-D7x" secondAttribute="centerY" id="wOG-ck-hNj"/>
                 </constraints>
@@ -46,4 +57,15 @@
             <point key="canvasLocation" x="15.942028985507248" y="105.80357142857143"/>
         </tableViewCell>
     </objects>
+    <resources>
+        <namedColor name="font_222_fff">
+            <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="line_234_222">
+            <color red="0.9179999828338623" green="0.9179999828338623" blue="0.9179999828338623" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <systemColor name="groupTableViewBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
 </document>

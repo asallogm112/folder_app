@@ -13,7 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface PoiListCell : UITableViewCell
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 
-@property (weak, nonatomic) IBOutlet UILabel *address_label;
+@property (weak, nonatomic) IBOutlet UILabel *sub_label;
 
 @end
 

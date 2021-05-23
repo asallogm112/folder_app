@@ -133,7 +133,7 @@
     NSMutableDictionary *compress = [NSMutableDictionary new];
     [compress setValue:@(1500 * 1024) forKey:AVVideoAverageBitRateKey]; //bps
     [compress setValue:@(25) forKey:AVVideoExpectedSourceFrameRateKey]; //fps
-    [compress setValue:(id)kVTProfileLevel_HEVC_Main_AutoLevel forKey:AVVideoProfileLevelKey]; //profile level
+    [compress setValue:(id)kVTProfileLevel_HEVC_Main_AutoLevel forKey:AVVideoProfileLevelKey]; //douyin: HEVC_Main_AutoLevel
     
     [settings setValue:AVVideoCodecTypeHEVC forKey:AVVideoCodecKey];
     [settings setValue:compress forKey:AVVideoCompressionPropertiesKey];

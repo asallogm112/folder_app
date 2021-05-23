@@ -4,8 +4,8 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -29,19 +29,18 @@
                                 <constraint firstAttribute="height" constant="44" id="fd2-YC-Oai"/>
                             </constraints>
                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                            <nil key="textColor"/>
+                            <color key="textColor" name="font_222_fff"/>
                             <nil key="highlightedColor"/>
                         </label>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AJP-wf-aKg" userLabel="line_view">
                             <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
-                            <color key="backgroundColor" red="0.94117647058823528" green="0.94117647058823528" blue="0.94117647058823528" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            <color key="backgroundColor" name="line_234_222"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="0.5" id="oU5-3M-Vud"/>
                             </constraints>
                         </view>
                     </subviews>
                     <viewLayoutGuide key="safeArea" id="gGX-32-bcN"/>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
                         <constraint firstItem="O49-V9-mXl" firstAttribute="centerX" secondItem="o6g-Ft-9cg" secondAttribute="centerX" id="3vH-tQ-Apd"/>
                         <constraint firstItem="AJP-wf-aKg" firstAttribute="leading" secondItem="gGX-32-bcN" secondAttribute="leading" id="4dM-FE-r3h"/>
@@ -64,7 +63,7 @@
                 </button>
                 <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="kO4-e0-96e">
                     <rect key="frame" x="0.0" y="88" width="414" height="704"/>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <color key="backgroundColor" name="bg_234_111"/>
                     <connections>
                         <outlet property="dataSource" destination="-1" id="OQh-4x-ap5"/>
                         <outlet property="delegate" destination="-1" id="S6O-H1-fEi"/>
@@ -91,7 +90,7 @@
                 </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="lrp-oc-n2o"/>
-            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <color key="backgroundColor" name="bg_fff_111"/>
             <constraints>
                 <constraint firstItem="lrp-oc-n2o" firstAttribute="trailing" secondItem="o6g-Ft-9cg" secondAttribute="trailing" id="97k-82-AbB"/>
                 <constraint firstItem="kO4-e0-96e" firstAttribute="top" secondItem="o6g-Ft-9cg" secondAttribute="bottom" id="BUK-sX-pKw"/>
@@ -112,8 +111,17 @@
     </objects>
     <resources>
         <image name="back_black_12_24" width="12" height="24"/>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
+        <namedColor name="bg_234_111">
+            <color red="0.94900000095367432" green="0.94900000095367432" blue="0.96899998188018799" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="bg_fff_111">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="font_222_fff">
+            <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="line_234_222">
+            <color red="0.9179999828338623" green="0.9179999828338623" blue="0.9179999828338623" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
     </resources>
 </document>

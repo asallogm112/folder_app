@@ -211,7 +211,7 @@
     [path closePath];
     path.lineWidth = 1.5f;
     path.lineCapStyle = kCGLineCapRound;
-    path.lineJoinStyle = kCGLineCapRound;
+    path.lineJoinStyle = kCGLineJoinRound;
 
     CGContextSetStrokeColorWithColor(UIGraphicsGetCurrentContext(), [UIColor blackColor].CGColor);
     [path stroke];
@@ -223,8 +223,8 @@
 +(UIColor *)hexColor:(NSString *)hexColor{
     hexColor = [[hexColor stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] uppercaseString];
 
-    if (hexColor.length<6) {
-        return [UIColor blackColor];
+    if (hexColor.length < 6) {
+        return [UIColor clearColor];
     }
     
     NSString *cString;
@@ -235,8 +235,8 @@
     }else if ([hexColor hasPrefix:@"0X"]){
         cString = [hexColor substringFromIndex:2];
     }
-    if (cString.length<6) {
-        return [UIColor blackColor];
+    if (cString.length < 6) {
+        return [UIColor clearColor];
     }
     
     NSRange range;

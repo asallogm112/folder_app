@@ -14,7 +14,9 @@ PODS:
   - AFNetworking/Serialization (4.0.1)
   - AFNetworking/UIKit (4.0.1):
     - AFNetworking/NSURLSession
+  - AlipaySDK-iOS (15.7.9)
   - AliyunOSSiOS (2.10.8)
+  - AutoScrollLabel (0.4.3)
   - BaiduMapKit (6.2.0):
     - BaiduMapKit/Base (= 6.2.0)
     - BaiduMapKit/Cloud (= 6.2.0)
@@ -30,10 +32,12 @@ PODS:
     - BaiduMapKit/Base
   - BaiduMapKit/Utils (6.2.0):
     - BaiduMapKit/Base
+  - BMKLocationKit (2.0.0)
   - CocoaAsyncSocket (7.6.5)
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
+  - JhtMarquee (1.0.6)
   - libwebp (1.2.0):
     - libwebp/demux (= 1.2.0)
     - libwebp/mux (= 1.2.0)
@@ -43,48 +47,72 @@ PODS:
   - libwebp/mux (1.2.0):
     - libwebp/demux
   - libwebp/webp (1.2.0)
+  - MarqueeLabel (4.0.5)
   - MJExtension (3.2.4)
   - SDWebImage/Core (5.10.4)
   - SDWebImageWebPCoder (0.8.3):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.10)
+  - SWTableViewCell (0.3.7)
+  - TXScrollLabelView (1.3.2)
   - WechatOpenSDK (1.8.5)
 
 DEPENDENCIES:
   - AFNetworking
+  - AlipaySDK-iOS
   - AliyunOSSiOS
+  - AutoScrollLabel
   - BaiduMapKit
+  - BMKLocationKit
   - CocoaAsyncSocket
   - FMDB
+  - JhtMarquee
+  - MarqueeLabel
   - MJExtension
   - SDWebImageWebPCoder
+  - SWTableViewCell
+  - TXScrollLabelView
   - WechatOpenSDK (< 1.8.6)
 
 SPEC REPOS:
   trunk:
     - AFNetworking
+    - AlipaySDK-iOS
     - AliyunOSSiOS
+    - AutoScrollLabel
     - BaiduMapKit
+    - BMKLocationKit
     - CocoaAsyncSocket
     - FMDB
+    - JhtMarquee
     - libwebp
+    - MarqueeLabel
     - MJExtension
     - SDWebImage
     - SDWebImageWebPCoder
+    - SWTableViewCell
+    - TXScrollLabelView
     - WechatOpenSDK
 
 SPEC CHECKSUMS:
   AFNetworking: 7864c38297c79aaca1500c33288e429c3451fdce
+  AlipaySDK-iOS: 94ff4c0e17c5e7d126b8207596d5033006534c25
   AliyunOSSiOS: 8db92936545593b9e5c66d680ef2ac0738946651
+  AutoScrollLabel: bee53a1d4532569b49cbecaf9b80ca003bed3767
   BaiduMapKit: 907c6d9b74f66c3ff4741fc4b568ae0b339917f8
+  BMKLocationKit: 097814ef672b1e57e86e6c1968d7892fb78002bf
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
+  JhtMarquee: 38eb0ceb3d515092e77a88b9005e2179c7cd1b2d
   libwebp: e90b9c01d99205d03b6bb8f2c8c415e5a4ef66f0
+  MarqueeLabel: 00cc0bcd087111dca575878b3531af980559707d
   MJExtension: 88e0900751b6cac8de1cf724ca9838a0b28d5acb
   SDWebImage: c666b97e1fa9c64b4909816a903322018f0a9c84
   SDWebImageWebPCoder: bbf46e29fb8d1980a78ad3d5e9b4123c77f10ebc
+  SWTableViewCell: 2a94aadc9d47b2b611fa064566bf57948b95b579
+  TXScrollLabelView: 0e1650caf61198bf5dc0938ea6493254aeb80f90
   WechatOpenSDK: 9b15110aba1d502456d8e83677357e6437f2e751
 
-PODFILE CHECKSUM: 5ed9fb8a32594146d2e38c15f42d633cf8841e70
+PODFILE CHECKSUM: eeaa852f9425c62b835760c36335c6f430af8054
 
 COCOAPODS: 1.10.1

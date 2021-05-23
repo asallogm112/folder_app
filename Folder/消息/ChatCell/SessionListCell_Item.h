@@ -10,10 +10,12 @@
 #import "AbstractPacket.h"
 #import <UIImageView+WebCache.h>
 #import "ChatSession.h"
+#import <SWTableViewCell.h>
+
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface SessionListCell_Item : UITableViewCell
+@interface SessionListCell_Item : SWTableViewCell
 
 @property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
 @property (weak, nonatomic) IBOutlet UILabel *nameLabel;

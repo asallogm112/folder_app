@@ -12,7 +12,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface ImagesDetailController : UIViewController
 
-@property (nonatomic, strong) NSString *goods_id; 
+@property (nonatomic, strong) NSString *goods_id;
+
 @end
 
 NS_ASSUME_NONNULL_END

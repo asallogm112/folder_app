@@ -13,8 +13,8 @@
 - (void)awakeFromNib {
     [super awakeFromNib];
     self.contentView.layer.borderWidth = 0.8f;
-    CGFloat rgb = 234/255.0f;
-    self.contentView.layer.borderColor = [UIColor colorWithRed:rgb green:rgb blue:rgb alpha:1].CGColor;
+    
+    self.contentView.layer.borderColor = [UIColor colorNamed:@"line_234_222"].CGColor;
 }
 
 @end

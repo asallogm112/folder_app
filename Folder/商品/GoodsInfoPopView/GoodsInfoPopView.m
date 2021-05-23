@@ -10,13 +10,15 @@
 #import "GoodsInfoHeaderCell.h"
 #import "GoodsInfoTagsCell.h"
 #import "GoodsInfoShopCell.h"
-#import "AskQuestionCell.h"
+#import "FAQGoodsCell.h"
 #import "GoodsInfoBarCell.h"
 #import "KeyValueTableCell.h"
 #import "DotLabelTableCell.h"
 #import "GoodsCommentCell.h"
 #import "SkuListPopView.h"
 #import "HttpClient.h"
+#import "ConfirmOrderController.h"
+#import "ChatViewController.h"
 
 
 @interface GoodsInfoPopView ()<UITableViewDataSource,UITableViewDelegate,UIGestureRecognizerDelegate>
@@ -24,7 +26,9 @@
     CGPoint _topPoint;
     CGPoint _bottomPoint;
     CGPoint _invisiblePoint;
+    
     CGPoint _beginPoint;
+    CGPoint _draggingPoint;
 }
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (weak, nonatomic) IBOutlet UIView *top_separator; //用于获取 tableview origin
@@ -52,19 +56,53 @@
     [self.tableview registerNib:[UINib nibWithNibName:@"KeyValueTableCell" bundle:nil] forCellReuseIdentifier:@"KeyValueTableCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"DotLabelTableCell" bundle:nil] forCellReuseIdentifier:@"DotLabelTableCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"GoodsCommentCell" bundle:nil] forCellReuseIdentifier:@"GoodsCommentCell"];
-    [self.tableview registerNib:[UINib nibWithNibName:@"AskQuestionCell" bundle:nil] forCellReuseIdentifier:@"AskQuestionCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"FAQGoodsCell" bundle:nil] forCellReuseIdentifier:@"FAQGoodsCell"];
     
+}
+
+-(void)layoutSubviews{
+    [super layoutSubviews];
+    
+    CGFloat y = self.top_separator.frame.origin.y;
+    y = UIScreen.mainScreen.bounds.size.height - y;
+    _bottomPoint = CGPointMake(0, y);
+    
+    _invisiblePoint = CGPointMake(0, UIScreen.mainScreen.bounds.size.height);
 }
 
 -(void)safeAreaInsetsDidChange:(UIEdgeInsets)safeAreaInsets{
     _topPoint = CGPointMake(0, safeAreaInsets.top + 44); //44 : navi_height
 }
 
--(void)layoutSubviews{
-    [super layoutSubviews];
-    CGFloat y = self.top_separator.frame.origin.y;
-    y = UIScreen.mainScreen.bounds.size.height - y;
-    _bottomPoint = CGPointMake(0, y);
+-(void)scrollToVisible{
+    
+    CGPoint point = self.frame.origin;
+    
+    if (point.y == _bottomPoint.y) {
+        return;
+    }
+    
+    CGRect frame = self.frame;
+    frame.origin = _bottomPoint;
+    
+    [UIView animateWithDuration:0.2 animations:^{
+        self.frame = frame;
+    }];
+}
+
+-(void)scrollToInVisible{
+    CGPoint point = self.frame.origin;
+    
+    if (point.y == _invisiblePoint.y) {
+        return;
+    }
+    
+    CGRect frame = self.frame;
+    frame.origin = _invisiblePoint;
+    
+    [UIView animateWithDuration:0.2 animations:^{
+        self.frame = frame;
+    }];
 }
 
 -(NSInteger)numberOfSectionsInTableView:(UITableView *)tableView{
@@ -81,6 +119,17 @@
         return 3;
     }
     return 1;
+}
+
+-(CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
+    return 0.01;
+}
+
+-(CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section{
+    if (section == [tableView numberOfSections] - 1) {
+        return 12;
+    }
+    return 0.01;
 }
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
@@ -136,7 +185,7 @@
             
             return cell;
         }else{
-            AskQuestionCell *cell = [tableView dequeueReusableCellWithIdentifier:@"AskQuestionCell"];
+            FAQGoodsCell *cell = [tableView dequeueReusableCellWithIdentifier:@"FAQGoodsCell"];
             
             cell.question_label.text = @"的记录卡解放路口金额为家乐福焦恩俊";
             cell.answer_label.text = @"的记录卡解放路口金额为家乐福焦恩俊家里看风景第三方交付该附件";
@@ -162,6 +211,7 @@
 
 -(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
     self.scrollViewDragging = YES;
+    _draggingPoint = scrollView.contentOffset;
 }
 
 -(void)scrollViewDidEndDragging:(UIScrollView *)scrollView willDecelerate:(BOOL)decelerate{
@@ -250,6 +300,56 @@
     }
 }
 
+- (IBAction)scroll_to_top:(id)sender {
+    
+    CGRect frame = self.frame;
+    if (frame.origin.y == _topPoint.y) {
+        return;
+    }
+    frame.origin = _topPoint;
+    
+    [UIView animateWithDuration:0.25 animations:^{
+        self.frame = frame;
+    }];
+}
+
+- (IBAction)addToCart:(id)sender {
+    
+    NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
+    
+    if (sku_spec_list.count > 0) {
+        
+        self.sku_pop_view.goods_dic = self.goods_dic;
+        [self.sku_pop_view showAnimated];
+        
+        __weak typeof(self) ws = self;
+        self.sku_pop_view.confirmBlock = ^(NSDictionary * _Nonnull params) {
+            
+            __strong typeof(self) ss = ws;
+            [ss _add_to_cart:params];
+        };
+    }else{ //没有sku 的商品
+        
+        NSMutableDictionary *params = @{}.mutableCopy;
+        
+        [params setValue:@"1" forKey:@"count"];
+        [params setValue:self.goods_dic[@"price"] forKey:@"add_price"]; //价格取自于 goods
+        [params setValue:self.goods_dic[@"goods_id"] forKey:@"goods_id"];
+        [params setValue:self.goods_dic[@"shop_id"] forKey:@"shop_id"];
+        
+        [self _add_to_cart:params];
+    }
+}
+
+-(void)_add_to_cart:(NSDictionary *)params{
+    
+    [HttpClient POST:@"cart/add_to_cart" parameters:params success:^(id  _Nonnull json) {
+        
+    } failure:^(NSError * _Nonnull error) {
+            
+    }];
+}
+
 - (IBAction)buyNow:(id)sender {
     
     NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
@@ -281,48 +381,60 @@
     
     [HttpClient POST:@"order/buy_now" parameters:params success:^(id  _Nonnull json) {
         
+        NSDictionary *data_dic = json[@"data"];
+        
+        ConfirmOrderController *vc = [[ConfirmOrderController alloc]init];
+        vc.data_dic = data_dic;
+        
+        UINavigationController *root_navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
+        
+        UIViewController *visibleVC = (id)root_navi.visibleViewController;
+        UINavigationController *current_navi = (id)visibleVC.parentViewController;
+        
+        [current_navi pushViewController:vc animated:YES];
         
     } failure:^(NSError * _Nonnull error) {
             
     }];
 }
 
-- (IBAction)addToCart:(id)sender {
-    
-    NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
-    
-    if (sku_spec_list.count > 0) {
-        
-        self.sku_pop_view.goods_dic = self.goods_dic;
-        [self.sku_pop_view showAnimated];
-        
-        __weak typeof(self) ws = self;
-        self.sku_pop_view.confirmBlock = ^(NSDictionary * _Nonnull params) {
-            
-            __strong typeof(self) ss = ws;
-            [ss _add_to_cart:params];
-        };
-    }else{
-        
-        NSMutableDictionary *params = @{}.mutableCopy;
-        
-        [params setValue:@"1" forKey:@"count"];
-        [params setValue:self.goods_dic[@"price"] forKey:@"add_price"];
-        [params setValue:self.goods_dic[@"goods_id"] forKey:@"goods_id"];
-        [params setValue:self.goods_dic[@"shop_id"] forKey:@"shop_id"];
-        
-        [self _add_to_cart:params];
-    }
+- (IBAction)to_shop_vc:(id)sender {
 }
 
--(void)_add_to_cart:(NSDictionary *)params{
+
+- (IBAction)chat_online:(id)sender {
+
+    NSDictionary *shop_dic = self.goods_dic[@"shop"];
     
-    [HttpClient POST:@"cart/add_to_cart" parameters:params success:^(id  _Nonnull json) {
+    ChatViewController *vc = [[ChatViewController alloc]init];
+    vc.receiver_id = shop_dic[@"shop_id"];
+    vc.receiver_name = shop_dic[@"shop_name"];
+    vc.receiver_avatar = shop_dic[@"avatar_url"];
+    
+    UINavigationController *root_navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
+    
+    UIViewController *visibleVC = (id)root_navi.visibleViewController;
+    UINavigationController *current_navi = (id)visibleVC.parentViewController;
+    
+    [current_navi pushViewController:vc animated:YES];
+}
+
+- (IBAction)collect_goods:(id)sender {
+    
+    NSMutableDictionary *params = @{}.mutableCopy;
+    [params setValue:self.goods_dic[@"goods_id"] forKey:@"goods_id"];
+    
+    [HttpClient POST:@"user/add_collection" parameters:params success:^(id  _Nonnull json) {
+        
+        id a = json[@"data"];
+        
+        
         
     } failure:^(NSError * _Nonnull error) {
-            
+        
     }];
 }
+
 
 -(SkuListPopView *)sku_pop_view{
     if (_sku_pop_view == nil) {

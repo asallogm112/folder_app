@@ -39,8 +39,7 @@
     }
 }
 
--(void)fill_view:(NSArray *)sku_spec_array sku_item_array_dic:(NSDictionary *)sku_item_array_dic{
+-(void)fill_view:(NSArray *)sku_spec_list sku_spec_item_dic:(NSDictionary *)sku_spec_item_dic{
     
-     
 }
 @end

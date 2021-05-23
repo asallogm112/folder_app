@@ -57,13 +57,15 @@
 }
 
 -(UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
+    
+    NSDictionary *dic = self.data_array[indexPath.row];
+    
     HomeNavigateSubCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"HomeNavigateSubCell" forIndexPath:indexPath];
     
-    NSDictionary *model=self.data_array[indexPath.row];
-    cell.title_label.text = model[@"title"];
-    cell.title_label.textColor = [Utils hexColor:model[@"font_color"]];
+    cell.title_label.text = dic[@"title"];
+//    cell.title_label.textColor = [Utils hexColor:dic[@"font_color"]];
     
-    [cell.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"image_url"]]];
+    [cell.image_view sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url"]]];
     
     return cell;
 }

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="OrderSectionFooterView">
+            <rect key="frame" x="0.0" y="0.0" width="436" height="111"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KSl-mc-93m" userLabel="white_bg_view">
+                    <rect key="frame" x="0.0" y="0.0" width="436" height="111"/>
+                    <color key="backgroundColor" name="bg_fff_111"/>
+                </view>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="¥0.00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZCv-n4-IiV">
+                    <rect key="frame" x="366" y="15" width="55" height="24"/>
+                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                    <color key="textColor" red="0.91372549020000005" green="0.27058823529999998" blue="0.35294117650000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="合计" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eh4-E5-Fjr">
+                    <rect key="frame" x="333" y="18.5" width="29" height="17"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                    <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="72j-jb-lvy">
+                    <rect key="frame" x="339" y="54" width="82" height="29"/>
+                    <color key="backgroundColor" red="0.91372549020000005" green="0.27058823529999998" blue="0.35294117650000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                    <inset key="contentEdgeInsets" minX="12" minY="6" maxX="12" maxY="6"/>
+                    <state key="normal" title="继续支付">
+                        <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </state>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                            <real key="value" value="0.59999999999999998"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="teu-aQ-ssz">
+                    <rect key="frame" x="249" y="54" width="82" height="29"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                    <inset key="contentEdgeInsets" minX="12" minY="6" maxX="12" maxY="6"/>
+                    <state key="normal" title="取消订单">
+                        <color key="titleColor" red="0.66666666666666663" green="0.66666666666666663" blue="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    </state>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                            <real key="value" value="0.69999999999999996"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="abY-EG-CMF">
+                    <rect key="frame" x="159" y="54" width="82" height="29"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                    <inset key="contentEdgeInsets" minX="12" minY="6" maxX="12" maxY="6"/>
+                    <state key="normal" title="继续支付">
+                        <color key="titleColor" red="0.66666666666666663" green="0.66666666666666663" blue="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    </state>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                            <real key="value" value="0.59999999999999998"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </button>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eMc-cG-Uyg" userLabel="padding_view">
+                    <rect key="frame" x="0.0" y="99" width="436" height="12"/>
+                    <color key="backgroundColor" name="bg_234_44"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="12" id="Bpn-MT-Oew"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <constraints>
+                <constraint firstItem="eMc-cG-Uyg" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="1Xg-tn-xe0"/>
+                <constraint firstItem="ZCv-n4-IiV" firstAttribute="leading" secondItem="eh4-E5-Fjr" secondAttribute="trailing" constant="4" id="1jq-DA-Yak"/>
+                <constraint firstAttribute="trailing" secondItem="72j-jb-lvy" secondAttribute="trailing" constant="15" id="4I6-hu-cOA"/>
+                <constraint firstItem="KSl-mc-93m" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="6yA-Ks-lAk"/>
+                <constraint firstItem="KSl-mc-93m" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="BZe-dm-UAB"/>
+                <constraint firstItem="teu-aQ-ssz" firstAttribute="leading" secondItem="abY-EG-CMF" secondAttribute="trailing" constant="8" id="Dvk-t8-lbb"/>
+                <constraint firstAttribute="trailing" secondItem="ZCv-n4-IiV" secondAttribute="trailing" constant="15" id="FFG-dh-hsJ"/>
+                <constraint firstItem="teu-aQ-ssz" firstAttribute="centerY" secondItem="72j-jb-lvy" secondAttribute="centerY" id="IQc-5Z-iTV"/>
+                <constraint firstAttribute="bottom" secondItem="KSl-mc-93m" secondAttribute="bottom" id="IRO-uj-poQ"/>
+                <constraint firstItem="ZCv-n4-IiV" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" constant="15" id="OhQ-tJ-c2x"/>
+                <constraint firstAttribute="trailing" secondItem="eMc-cG-Uyg" secondAttribute="trailing" id="ShM-n9-TBl"/>
+                <constraint firstAttribute="bottom" secondItem="eMc-cG-Uyg" secondAttribute="bottom" id="eDy-Vf-yWu"/>
+                <constraint firstItem="eh4-E5-Fjr" firstAttribute="centerY" secondItem="ZCv-n4-IiV" secondAttribute="centerY" id="hoA-aA-lNO"/>
+                <constraint firstItem="abY-EG-CMF" firstAttribute="centerY" secondItem="72j-jb-lvy" secondAttribute="centerY" id="nAJ-97-fYs"/>
+                <constraint firstItem="72j-jb-lvy" firstAttribute="top" secondItem="ZCv-n4-IiV" secondAttribute="bottom" constant="15" id="pRt-x9-p5H"/>
+                <constraint firstItem="72j-jb-lvy" firstAttribute="leading" secondItem="teu-aQ-ssz" secondAttribute="trailing" constant="8" id="w27-xi-XKb"/>
+                <constraint firstAttribute="trailing" secondItem="KSl-mc-93m" secondAttribute="trailing" id="ytF-Js-EJg"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <connections>
+                <outlet property="btn_1" destination="72j-jb-lvy" id="QiX-C4-RK7"/>
+                <outlet property="btn_2" destination="teu-aQ-ssz" id="trm-Z0-xiD"/>
+                <outlet property="btn_3" destination="abY-EG-CMF" id="DCX-N2-fgB"/>
+                <outlet property="total_label" destination="ZCv-n4-IiV" id="8sL-xq-PAR"/>
+            </connections>
+            <point key="canvasLocation" x="-304.34782608695656" y="39.84375"/>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="bg_234_44">
+            <color red="0.94900000095367432" green="0.94900000095367432" blue="0.96899998188018799" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="bg_fff_111">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

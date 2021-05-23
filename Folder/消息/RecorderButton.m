@@ -25,7 +25,7 @@
 
 @property (nonatomic, strong) NSString *relative_url;
 
-@property (nonatomic, assign) int duration;
+@property (nonatomic, assign) double duration;
 @property (nonatomic, assign) BOOL is_drag_out;
 @end
 
@@ -39,9 +39,9 @@
      
     self.recorderView = [[UINib nibWithNibName:@"AudioRecorderView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
      
-    self.recorderView.frame = CGRectMake(0, 0, 180, 180);
+    self.recorderView.frame = CGRectMake(0, 0, 180, 180); //录音 view
     CGSize screenSize = UIScreen.mainScreen.bounds.size;
-    self.recorderView.center = CGPointMake(screenSize.width/2, screenSize.height/2-60);
+    self.recorderView.center = CGPointMake(screenSize.width / 2, screenSize.height / 2 - 60);
 
     [self addTarget:self action:@selector(drag_exit) forControlEvents:(UIControlEventTouchDragExit)];
     [self addTarget:self action:@selector(drag_enter) forControlEvents:(UIControlEventTouchDragEnter)];
@@ -53,11 +53,12 @@
 }
 
 -(void)long_press:(UIGestureRecognizer *)gesture{
+    
     if (gesture.state == UIGestureRecognizerStateBegan) {
         self.is_drag_out = NO;
         [self touch_down];
     }else if (gesture.state == UIGestureRecognizerStateChanged) {
-        //empty impl
+        //empty impl nope
     }else{
         if (self.is_drag_out) {
             [self touch_up_outside];
@@ -93,24 +94,26 @@
 }
 
 -(void)startRecording{
-       
+    
+    //dispatch_after min : 0.15
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.15 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         self.audioRecorder = [self createAudioRecorder];
         [self.audioRecorder recordForDuration:32];
     });
      
     self.duration = 0;
-    self.count_down_timer = [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(count_down) userInfo:nil repeats:YES];
-    self.decibelTimer = [NSTimer scheduledTimerWithTimeInterval:0.5 target:self selector:@selector(updateMeters) userInfo:nil repeats:YES];
+    self.count_down_timer = [NSTimer scheduledTimerWithTimeInterval:0.2 target:self selector:@selector(count_down) userInfo:nil repeats:YES];
+    self.decibelTimer = [NSTimer scheduledTimerWithTimeInterval:0.4 target:self selector:@selector(updateMeters) userInfo:nil repeats:YES];
 }
 
 -(void)count_down{
-    self.duration ++;
+    
+    self.duration += 0.2;
     if (self.duration >= 30) {
         [self touch_up_inside];
-    }else if (self.duration >= 25){ // 5 4 3 2 1
+    }else if (self.duration >= 25){ //倒计时: 5 4 3 2 1
         self.recorderView.tipLabel.textColor = [UIColor systemRedColor];
-        self.recorderView.tipLabel.text = [NSString stringWithFormat:@"%i",30 - self.duration];
+        self.recorderView.tipLabel.text = [NSString stringWithFormat:@"%.0f",30 - self.duration];
     }
 }
 
@@ -134,7 +137,7 @@
     }
     
     self.recorderView.voiceImage.image = [UIImage imageNamed:@"recording_mic"];
-    [self setBackgroundColor:[UIColor colorWithRed:220/255.f green:220/255.f blue:220/255.f alpha:1]];
+    [self setBackgroundColor:[UIColor colorNamed:@"bg_220_44"]]; //rgb: 220/255.0
 
     self.recorderView.tipLabel.text = @"松手发送";
     self.recorderView.tipLabel.textColor = [UIColor whiteColor];
@@ -147,6 +150,7 @@
 }
 
 -(void)drag_exit{
+    
     AVAudioSessionRecordPermission recordPermission = [AVAudioSession sharedInstance].recordPermission;
     if (recordPermission != AVAudioSessionRecordPermissionGranted) {
         return;
@@ -158,6 +162,7 @@
 }
 
 -(void)drag_enter{
+    
     AVAudioSessionRecordPermission recordPermission = [AVAudioSession sharedInstance].recordPermission;
     if (recordPermission != AVAudioSessionRecordPermissionGranted) {
         return;
@@ -179,13 +184,13 @@
       
     [self.audioRecorder stop];
 
-    if (self.duration <= 1) {
+    if (self.duration < 0.5) {
         [self.audioRecorder deleteRecording];
         self.recorderView.tipLabel.text = @"时间太短!";
         self.recorderView.voiceImage.image = [UIImage imageNamed:@"recording_cancelled"];
         self.recorderView.tipLabel.textColor = [UIColor systemRedColor];
         
-        [self.recorderView performSelector:@selector(removeFromSuperview) withObject:nil afterDelay:0.7];
+        [self.recorderView performSelector:@selector(removeFromSuperview) withObject:nil afterDelay:0.6];
         
         if (self.delegate && [self.delegate respondsToSelector:@selector(audioRecorderCancelled)]) {
             [self.delegate audioRecorderCancelled];
@@ -193,12 +198,13 @@
     }else{
         [self.recorderView removeFromSuperview];
         if (self.delegate && [self.delegate respondsToSelector:@selector(audioRecorderDidFinishRecording:duration:)]) {
-            [self.delegate audioRecorderDidFinishRecording:self.relative_url duration:self.duration];
+            [self.delegate audioRecorderDidFinishRecording:self.relative_url duration:ceil(self.duration)];
         }
     }
 }
 
 -(void)touch_up_outside{
+    
     [self invalidate_timer];
     [self.recorderView removeFromSuperview];
     [self.audioRecorder stop];
@@ -210,10 +216,11 @@
 
 - (void)audioRecorderDidFinishRecording:(AVAudioRecorder *)recorder successfully:(BOOL)success{
       
-    [self setBackgroundColor:[UIColor whiteColor]];
+    [self setBackgroundColor:[UIColor colorNamed:@"bg_fff_44"]];
 }
 
 -(AVAudioRecorder *)createAudioRecorder{
+    
     [AudioTool instance].currentUrl = nil;
     
     if([[NSFileManager defaultManager] fileExistsAtPath:self.user_dir] == NO){
@@ -272,7 +279,7 @@
         [self.count_down_timer invalidate];
         self.count_down_timer = nil;
     }
-    self.backgroundColor = [UIColor whiteColor];
+    self.backgroundColor = [UIColor colorNamed:@"bg_fff_44"];
 }
 
 @end

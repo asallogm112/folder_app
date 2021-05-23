@@ -7,7 +7,6 @@
 //
 
 #import "MeViewController.h"
-
 #import "MeHeaderCell.h"
 #import "MeImageTextCell.h"
 #import "HttpClient.h"
@@ -19,6 +18,12 @@
 #import "ShoppingCartController.h"
 #import "MyOrderListController.h"
 #import "ChatViewController.h"
+#import "CreateShopController.h"
+#import "MomentPageController.h"
+#import "GoodsCollectionController.h"
+#import "DarkModeController.h"
+#import "ReportViewController.h"
+
 
 @interface MeViewController ()<UITableViewDataSource,UITableViewDelegate>
     
@@ -32,9 +37,12 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
      
-    
+    //vid: v0300fg10000c2jl51j2ksv5v9sg3tfg
+    //video_cover_uri: tos-cn-p-0015/cf9d10130a304b60a625d872f9ccde41
+    //https://p29.douyinpic.com/img/tos-cn-p-0015/cf9d10130a304b60a625d872f9ccde41~c5_300x400.jpeg?from=4257465056_large
 //    @"https://realsee.com/lianjia/vdrj5DR6qdXDq8Oe/kRmPjrQJyQoAIAIMhATnO6DHDJ9xnKB7/?isnewimsdk=100"; //gallery
-//    vr = @"https://vr.realsee.cn/vr/K8xbMyPd8b73A62d/k8GnqRzSOhBx9rYyEyy2saF4yAlZfbLV/"; //door
+    
+//    vr = @"https://vr.realsee.cn/vr/K8xbMyPd8b73A62d/k8GnqRzSOhBx9rYyEyy2saF4yAlZfbLV/"; //realsee: door
     
     [self.tableview registerNib:[UINib nibWithNibName:@"MeHeaderCell" bundle:nil] forCellReuseIdentifier:@"MeHeaderCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"MeImageTextCell" bundle:nil] forCellReuseIdentifier:@"MeImageTextCell"];
@@ -59,7 +67,7 @@
 }
 
 -(CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
-    return 0.1;
+    return 0.01;
 }
 
 -(CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section{
@@ -74,7 +82,7 @@
     }
 
     NSArray *section_list = self.data_dic[@"section_list"];
-    return 1 + section_list.count;
+    return section_list.count;
 }
 
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
@@ -83,7 +91,7 @@
     }
     NSArray *section_list = self.data_dic[@"section_list"];
     
-    NSArray *section_items = section_list[section - 1];
+    NSArray *section_items = section_list[section];
     
     int count = ceilf(section_items.count / 4.0);
     
@@ -96,11 +104,14 @@
         
         MeHeaderCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MeHeaderCell"];
         
-        [cell fill_view:self.data_dic[@"userInfo"]];
+        NSArray *section_list = self.data_dic[@"section_list"];
+        NSDictionary *dic = section_list[indexPath.section]; //user data map
         
-        [cell.btn_1 addTarget:self action:@selector(pushToMomentsVC:) forControlEvents:(UIControlEventTouchUpInside)];
+        [cell fill_view:dic];
+        
+        [cell.btn_1 addTarget:self action:@selector(pushToMomentVC:) forControlEvents:(UIControlEventTouchUpInside)];
         [cell.btn_2 addTarget:self action:@selector(pushToFollowingVC:) forControlEvents:(UIControlEventTouchUpInside)];
-        [cell.btn_3 addTarget:self action:@selector(pushToFollowersVC:) forControlEvents:(UIControlEventTouchUpInside)];
+        [cell.btn_3 addTarget:self action:@selector(pushToFollowerVC:) forControlEvents:(UIControlEventTouchUpInside)];
         
         return cell;
         
@@ -110,14 +121,14 @@
         
         NSArray *section_list = self.data_dic[@"section_list"];
         
-        NSArray *section_items = section_list[indexPath.section - 1];
+        NSArray *section_items = section_list[indexPath.section];
         
         NSInteger index = indexPath.row * 4 ;
         
-        cell.btn_1.tag = index + 0 + 10 * (indexPath.section - 1);
-        cell.btn_2.tag = index + 1 + 10 * (indexPath.section - 1);
-        cell.btn_3.tag = index + 2 + 10 * (indexPath.section - 1);
-        cell.btn_4.tag = index + 3 + 10 * (indexPath.section - 1);
+        cell.btn_1.tag = index + 0 + 100 * (indexPath.section);
+        cell.btn_2.tag = index + 1 + 100 * (indexPath.section);
+        cell.btn_3.tag = index + 2 + 100 * (indexPath.section);
+        cell.btn_4.tag = index + 3 + 100 * (indexPath.section);
         
         [cell.btn_1 addTarget:self action:@selector(itemDidClicked:) forControlEvents:(UIControlEventTouchUpInside)];
         [cell.btn_2 addTarget:self action:@selector(itemDidClicked:) forControlEvents:(UIControlEventTouchUpInside)];
@@ -156,31 +167,44 @@
     return [UITableViewCell new];
 }
 
--(void)pushToMomentsVC:(UIButton *)sender{
+-(void)pushToMomentVC:(UIButton *)sender{
     
+    MomentPageController *vc = [[MomentPageController alloc]init];
+    vc.user_id = UserEntity.sharedUser.user_id;
+    [self.navigationController pushViewController:vc animated:YES];
 }
 
 -(void)pushToFollowingVC:(UIButton *)sender{
+    
     FollowingListController *vc = [[FollowingListController alloc]init];
     vc.following_id = UserEntity.sharedUser.user_id;
     [self.navigationController pushViewController:vc animated:YES];
 }
 
--(void)pushToFollowersVC:(UIButton *)sender{
+-(void)pushToFollowerVC:(UIButton *)sender{
+    
     FollowersListController *vc = [[FollowersListController alloc]init];
     vc.following_id = UserEntity.sharedUser.user_id;
     [self.navigationController pushViewController:vc animated:YES];
 }
 
 -(void)itemDidClicked:(UIButton *)sender{
+    
     NSInteger tag = sender.tag;
     
-    NSInteger section = tag / 10;
-    NSInteger row = tag % 10;
+    NSInteger section = tag / 100;
+    NSInteger row = tag % 100;
     
     NSArray *section_list = self.data_dic[@"section_list"];
+    if (section >= section_list.count) {
+        return;
+    }
     
     NSArray *section_items = section_list[section];
+    if (row >= section_items.count) {
+        return;
+    }
+    
     NSDictionary *dic = section_items[row];
     
     NSString *title = dic[@"title"];
@@ -191,7 +215,7 @@
         
         [self.navigationController pushViewController:vc animated:YES];
         
-    }else if ([title containsString:@"订单"]) {
+    }else if ([title containsString:@"我的订单"]) {
         
         MyOrderListController *vc = [[MyOrderListController alloc]init];
         
@@ -203,7 +227,7 @@
         
         [self.navigationController pushViewController:vc animated:YES];
         
-    }if ([title containsString:@"客服"]) {
+    }else if ([title containsString:@"客服"]) {
         
         NSDictionary *action_info = dic[@"action_info"];
         
@@ -212,7 +236,29 @@
         vc.receiver_name = action_info[@"receiver_name"];
         vc.receiver_avatar = action_info[@"receiver_avatar"];
         [self.navigationController pushViewController:vc animated:YES];
+        
+    }else if ([title containsString:@"我的店铺"]) {
+        
+        CreateShopController *vc = [[CreateShopController alloc]init];
+        [self.navigationController pushViewController:vc animated:YES];
+        
+    }else if ([title containsString:@"商品收藏"]) {
+        
+        GoodsCollectionController *vc = [[GoodsCollectionController alloc]init];
+        [self.navigationController pushViewController:vc animated:YES];
+        
+    }else if ([title containsString:@"模式"]) {
+        
+        DarkModeController *vc = [[DarkModeController alloc]init];
+        [self.navigationController pushViewController:vc animated:YES];
+        
+    }else if ([title containsString:@"意见反馈"]) {
+        
+        ReportViewController *vc = [[ReportViewController alloc]init];
+        [self.navigationController pushViewController:vc animated:YES];
+        
     }
+    
 }
 
 @end

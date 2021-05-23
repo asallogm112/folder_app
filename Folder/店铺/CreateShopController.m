@@ -74,6 +74,8 @@
         
         if (self.shop_dic[@"shop_id"]) {
             self.title_label.text = @"编辑资料";
+            self.preview_btn.titleLabel.text = @"预览";
+            [self.preview_btn setTitle:@"预览" forState:(UIControlStateNormal)];
         }else{
             self.title_label.text = @"创建店铺";
         }
@@ -93,7 +95,7 @@
 }
 
 -(CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
-    return 1;
+    return 0.01;
 }
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
@@ -186,8 +188,8 @@
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
-        cell.key_label.text = @"设置公告";
-        cell.value_label.text = self.shop_dic[@"shop_brand"] ? @"已设置" :@"点击设置";
+        cell.key_label.text = @"文字公告";
+        cell.value_label.text = self.shop_dic[@"notice_text"] ? :@"点击设置";
         
         return cell;
     }else if (indexPath.row == 9) {
@@ -379,8 +381,22 @@
             vc.shop_id = self.shop_dic[@"shop_id"];
             [self.navigationController pushViewController:vc animated:YES];
             
-        }else if ([title containsString:@"设置公告"]){
-                 
+        }else if ([title containsString:@"文字公告"]){
+            
+            TextViewController *vc = [[TextViewController alloc]init];
+            vc.inputted_text = self.shop_dic[@"notice_text"];
+            [self.navigationController pushViewController:vc animated:YES];
+            
+            vc.callback = ^(NSString * _Nonnull text) {
+                
+                if (self.shop_dic[@"shop_id"]) {
+                    NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
+                                               @"notice_text":text};
+                    [self update_shop_info:shop_dic];
+                }
+                self.shop_dic[@"notice_text"] = text;
+                [self.tableview reloadData];
+            };
         }else if ([title containsString:@"搜索码"]){
             
         }
@@ -437,11 +453,34 @@
     }];
 }
 
+-(void)create_shop{
+    if (self.to_upload_banner && _shop_dic[@"banner_list"] == nil) {
+        return;
+    }
+    if (self.to_upload_avatar && self.shop_dic[@"avatar_url"] == nil) {
+        return;
+    }
+    
+    [HttpClient POST:@"shop/create_shop" parameters:self.shop_dic success:^(id  _Nonnull json) {
+        
+        [self fetch_data];
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
+}
+
 -(IBAction)apply:(id)sender{
+    
+    if (self.shop_dic[@"shop_id"]) {
+        [self preview_shop:sender];
+        return;
+    }
     
     NSTimeInterval interval = [[NSDate date] timeIntervalSince1970] + arc4random_uniform(100 * 10000);
     NSString *image_id = [NSString stringWithFormat:@"%f",interval];
     image_id = [image_id stringByReplacingOccurrencesOfString:@"." withString:@"_"];
+    
     if (self.shop_dic[@"shop_id"]) {
         image_id = self.shop_dic[@"banner_id"];
     }
@@ -473,24 +512,7 @@
     }
 }
 
--(void)create_shop{
-    if (self.to_upload_banner && _shop_dic[@"banner_list"] == nil) {
-        return;
-    }
-    if (self.to_upload_avatar && self.shop_dic[@"avatar_url"] == nil) {
-        return;
-    }
-    
-    [HttpClient POST:@"shop/create_shop" parameters:self.shop_dic success:^(id  _Nonnull json) {
-        
-        [self fetch_data];
-        
-    } failure:^(NSError * _Nonnull error) {
-        
-    }];
-}
-
--(IBAction)preview_shop:(id)sender{
+-(void)preview_shop:(id)sender{
     
     ShopViewController *vc = [[ShopViewController alloc]init];
     vc.shop_id = self.shop_dic[@"shop_id"];

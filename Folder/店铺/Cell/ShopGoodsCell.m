@@ -7,6 +7,7 @@
 //
 
 #import "ShopGoodsCell.h"
+#import <SDWebImage.h>
 
 @interface ShopGoodsCell ()
 

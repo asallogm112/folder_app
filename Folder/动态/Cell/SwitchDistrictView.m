@@ -41,9 +41,11 @@
 }
 
 -(__kindof UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
+    
     LabelCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"LabelCollectionCell" forIndexPath:indexPath];
     
     cell.text_label.text = [NSString stringWithFormat:@"%zd",indexPath.row];
+    
     return cell;
 }
 

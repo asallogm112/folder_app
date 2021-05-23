@@ -12,14 +12,13 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface ImagePreviewCell : UICollectionViewCell
- 
-@property (weak, nonatomic) IBOutlet UIScrollView *scrollview; //用于双击放大
-@property (weak, nonatomic) IBOutlet UIImageView *image_view; //父视图 缩放动画用到
-@property (nonatomic, assign) CGRect animateFrame; //手势下拉退出时, 放大缩小动画用到
-@property (nonatomic, assign) BOOL animated;
-@property (nonatomic, weak) UITapGestureRecognizer *single_tap_gesture;
 
--(void)resetZoomScale;
+@property (weak, nonatomic) IBOutlet UIScrollView *scrollview; //used in parent, 用于双击 image 放大,
+@property (weak, nonatomic) IBOutlet UIImageView *image_view; //used in parent, 父视图 缩放动画用到
+@property (nonatomic, assign) CGRect animateFrame; //used in parent, 手势下拉退出时, 放大缩小动画用到
+@property (nonatomic, assign) BOOL animated; //used in parent, 是否动画展示
+@property (nonatomic, weak) UITapGestureRecognizer *single_tap_gesture; //used in parent, single, double 手势冲突
+
 -(void)assetModel:(AssetPhotoModel *)photoModel; //本地图片
 -(void)webImage:(NSDictionary *)image_dic; //网络图片
 

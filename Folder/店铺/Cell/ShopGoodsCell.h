@@ -7,7 +7,6 @@
 //
 
 #import <UIKit/UIKit.h>
-#import <SDWebImage.h>
 
 NS_ASSUME_NONNULL_BEGIN
 

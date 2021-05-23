@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -32,19 +33,18 @@
                                 <constraint firstAttribute="height" constant="44" id="daR-FP-YE7"/>
                             </constraints>
                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                            <nil key="textColor"/>
+                            <color key="textColor" name="font_222_fff"/>
                             <nil key="highlightedColor"/>
                         </label>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="k6o-U5-Yie" userLabel="line_view">
                             <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
-                            <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
+                            <color key="backgroundColor" name="line_234_222"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="0.5" id="92E-sE-QDV"/>
                             </constraints>
                         </view>
                     </subviews>
                     <viewLayoutGuide key="safeArea" id="eCF-Pg-nhN"/>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
                         <constraint firstItem="eCF-Pg-nhN" firstAttribute="trailing" secondItem="k6o-U5-Yie" secondAttribute="trailing" id="64a-B2-hE7"/>
                         <constraint firstItem="huf-G9-f8H" firstAttribute="top" secondItem="eCF-Pg-nhN" secondAttribute="top" id="DEl-Ub-Wd7"/>
@@ -73,10 +73,10 @@
                         <outlet property="delegate" destination="-1" id="CcR-lF-euo"/>
                     </connections>
                 </tableView>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LFf-iY-RS6">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LFf-iY-RS6" userLabel="btm_total_view">
                     <rect key="frame" x="0.0" y="812" width="414" height="84"/>
                     <subviews>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lmV-6K-MRz">
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lmV-6K-MRz" userLabel="safe_view">
                             <rect key="frame" x="0.0" y="0.0" width="414" height="50"/>
                             <subviews>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sRB-rm-9pX">
@@ -85,7 +85,7 @@
                                     <inset key="contentEdgeInsets" minX="15" minY="0.0" maxX="12" maxY="0.0"/>
                                     <inset key="titleEdgeInsets" minX="0.0" minY="0.0" maxX="-12" maxY="0.0"/>
                                     <state key="normal" title="合计:" image="check_circle_n">
-                                        <color key="titleColor" systemColor="darkTextColor"/>
+                                        <color key="titleColor" name="font_222_fff"/>
                                     </state>
                                     <connections>
                                         <action selector="check_all_clicked:" destination="-1" eventType="touchUpInside" id="xBg-Nh-0aF"/>
@@ -107,9 +107,9 @@
                                         <action selector="go_confirm:" destination="-1" eventType="touchUpInside" id="Wgg-lA-6gp"/>
                                     </connections>
                                 </button>
-                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZmG-qL-2UC">
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZmG-qL-2UC" userLabel="line_view">
                                     <rect key="frame" x="0.0" y="0.0" width="414" height="0.5"/>
-                                    <color key="backgroundColor" red="0.91764705882352937" green="0.91764705882352937" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                    <color key="backgroundColor" name="line_234_222"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="0.5" id="rYT-Ic-FpD"/>
                                     </constraints>
@@ -171,9 +171,12 @@
     <resources>
         <image name="back_black_12_24" width="12" height="24"/>
         <image name="check_circle_n" width="22" height="22"/>
-        <systemColor name="darkTextColor">
-            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
+        <namedColor name="font_222_fff">
+            <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="line_234_222">
+            <color red="0.9179999828338623" green="0.9179999828338623" blue="0.9179999828338623" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
         <systemColor name="groupTableViewBackgroundColor">
             <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>

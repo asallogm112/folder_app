@@ -7,26 +7,25 @@
 //
 
 #import "LocationController.h"
+
 #import <CoreLocation/CoreLocation.h>
+
 #import <BaiduMapAPI_Map/BMKMapComponent.h>
 #import <BaiduMapAPI_Base/BMKBaseComponent.h>
 #import <BaiduMapAPI_Search/BMKSearchComponent.h>
+#import <BMKLocationKit/BMKLocationManager.h>
 
-@interface LocationController ()<CLLocationManagerDelegate,BMKMapViewDelegate,BMKRouteSearchDelegate>
+@interface LocationController ()<BMKLocationManagerDelegate,BMKMapViewDelegate,BMKRouteSearchDelegate,CLLocationManagerDelegate>
 
 @property (weak, nonatomic) IBOutlet BMKMapView *map_view;
-@property (nonatomic, strong) CLLocationManager *locationManager;
+@property (nonatomic, strong) BMKLocationManager *locationManager;
+@property (nonatomic, strong) BMKPolylineView *polylineView;
+@property (nonatomic, strong) BMKUserLocation *userLocation;
 
 @property (weak, nonatomic) IBOutlet UILabel *name_label;
 @property (weak, nonatomic) IBOutlet UILabel *address_label;
 
-@property (nonatomic, assign) BOOL locate_by_user;
-@property (nonatomic, strong) BMKUserLocation *user_location;
-
-@property (nonatomic, strong) BMKPolylineView *polylineView;
-
 @property (weak, nonatomic) IBOutlet UIButton *back_btn;
-@property (nonatomic, strong) BMKPointAnnotation *me_pin_annotation;
 
 @end
 
@@ -35,10 +34,29 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    _locationManager = [[CLLocationManager alloc]init];
+    //初始化实例
+    _locationManager = [[BMKLocationManager alloc] init];
+    //设置delegate
     _locationManager.delegate = self;
-    _locationManager.distanceFilter = 50;
+    //设置返回位置的坐标系类型
+    _locationManager.coordinateType = BMKLocationCoordinateTypeBMK09LL;
+    //设置距离过滤参数
+    _locationManager.distanceFilter = kCLDistanceFilterNone;
+    //设置预期精度参数
     _locationManager.desiredAccuracy = kCLLocationAccuracyBest;
+    //设置应用位置类型
+    _locationManager.activityType = CLActivityTypeAutomotiveNavigation;
+    //设置是否自动停止位置更新
+    _locationManager.pausesLocationUpdatesAutomatically = NO;
+    //设置是否允许后台定位
+    //_locationManager.allowsBackgroundLocationUpdates = YES;
+    //设置位置获取超时时间
+    _locationManager.locationTimeout = 10;
+    //设置获取地址信息超时时间
+    _locationManager.reGeocodeTimeout = 10;
+     
+    [_locationManager startUpdatingLocation];
+    [_locationManager startUpdatingHeading];
       
     self.map_view.userTrackingMode = BMKUserTrackingModeHeading;
     self.map_view.delegate = self;
@@ -67,7 +85,11 @@
         [self.locationManager startUpdatingHeading];
         
     }else if (status == kCLAuthorizationStatusNotDetermined){
-        [self.locationManager requestWhenInUseAuthorization];
+        
+        CLLocationManager *manager = [[CLLocationManager alloc]init];
+        manager.delegate = self;
+        [manager requestWhenInUseAuthorization];
+        
     }else{
         UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"提示" message:@"未打开位置权限,请授权" preferredStyle:(UIAlertControllerStyleAlert)];
         [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
@@ -80,22 +102,28 @@
     }
 }
 
-
--(void)locationManager:(CLLocationManager *)manager didUpdateHeading:(CLHeading *)newHeading{
+- (void)BMKLocationManager:(BMKLocationManager * _Nonnull)manager didUpdateLocation:(BMKLocation * _Nullable)location orError:(NSError * _Nullable)error{
     
-    if (self.user_location == nil) {
-        self.user_location = [[BMKUserLocation alloc]init];
+    [manager stopUpdatingLocation];
+    
+    if (_userLocation == nil) {
+        _userLocation = [[BMKUserLocation alloc]init];
     }
-    self.user_location.heading = newHeading;
-    [self.map_view updateLocationData:self.user_location];
     
+    CLLocation *cl_location = location.location;
+    _userLocation.location = cl_location;
+    
+    [self.map_view updateLocationData:_userLocation];
+    [self.map_view setCenterCoordinate:_userLocation.location.coordinate animated:YES];
+    
+    //路径规划
     BMKRouteSearch *routeSearch = [[BMKRouteSearch alloc]init];
     routeSearch.delegate = self;
     
     BMKWalkingRoutePlanOption *option = [[BMKWalkingRoutePlanOption alloc] init];
     
     BMKPlanNode *start = [[BMKPlanNode alloc]init];
-    start.pt = self.user_location.location.coordinate;
+    start.pt = cl_location.coordinate;
     
     BMKPlanNode *end = [[BMKPlanNode alloc]init];
     end.pt = CLLocationCoordinate2DMake(self.latitude, self.longitude);
@@ -106,27 +134,12 @@
     [routeSearch walkingSearch:option];
 }
 
--(void)locationManager:(CLLocationManager *)manager didUpdateLocations:(NSArray<CLLocation *> *)locations{
-
-    [manager stopUpdatingLocation];
-
-    CLLocation *location = locations.firstObject;
-     
-    self.user_location.location = location;
-    
-    if (self.locate_by_user) {
-        [self.map_view setCenterCoordinate:location.coordinate animated:YES];
-    }else{
-        [self.map_view updateLocationData:self.user_location];
+-(void)BMKLocationManager:(BMKLocationManager *)manager didUpdateHeading:(CLHeading *)heading{
+    if (_userLocation == nil) {
+        _userLocation = [[BMKUserLocation alloc]init];
     }
-     
-    [self.map_view removeAnnotation:self.me_pin_annotation];
-    //我的位置pin
-    self.me_pin_annotation = [[BMKPointAnnotation alloc]init];
-    self.me_pin_annotation.coordinate = self.user_location.location.coordinate;
-    [self.map_view addAnnotation:self.me_pin_annotation];
-    
-    [self.map_view setCenterCoordinate:self.user_location.location.coordinate animated:YES];
+    _userLocation.heading = heading;
+    [self.map_view updateLocationData:_userLocation];
 }
 
 #pragma mark - BMKMapViewDelegate
@@ -185,6 +198,7 @@
 
 //根据polyline设置地图范围
 - (void)mapViewFitPolyline:(BMKPolyline *)polyline {
+    
     double leftTop_x, leftTop_y, rightBottom_x, rightBottom_y;
     if (polyline.pointCount < 1) {
         return;
@@ -221,11 +235,11 @@
 
 - (IBAction)locate_to_myself:(id)sender {
     
-    self.locate_by_user = YES;
-    [self authorizationStatus];
+    [self.map_view setCenterCoordinate:_userLocation.location.coordinate animated:YES];
 }
  
 - (IBAction)popVC:(id)sender {
     [self.navigationController popViewControllerAnimated:YES];
 }
+
 @end

@@ -42,6 +42,7 @@
     pan.delegate = self;
     [self addGestureRecognizer:pan];
     
+    //点击自身, removeFromSuperview
     UITapGestureRecognizer *single_tap_gesture = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(single_tap)];
     [self addGestureRecognizer:single_tap_gesture];
     self.single_tap_gesture = single_tap_gesture;
@@ -50,7 +51,7 @@
 -(void)single_tap{
     
     ImagePreviewCell *cell = [self currentCell];
-    [cell resetZoomScale];
+    [cell.scrollview setZoomScale:1.0 animated:NO]; //当前图片可能被放大
     
     [UIView animateWithDuration:0.2 animations:^{
         
@@ -84,7 +85,8 @@
 }
 
 -(UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
-    ImagePreviewCell *cell=[collectionView dequeueReusableCellWithReuseIdentifier:@"ImagePreviewCell" forIndexPath:indexPath];
+    
+    ImagePreviewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImagePreviewCell" forIndexPath:indexPath];
      
     cell.animated = self.index == indexPath.row && !self.scrollToGivenIndex;
     cell.animateFrame = self.animateFrame;
@@ -109,10 +111,6 @@
             self.scrollToGivenIndex = YES;
         }
     }
-}
-
--(void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath{
-    [((ImagePreviewCell *)cell) resetZoomScale];
 }
 
 //滑动处理
@@ -157,6 +155,7 @@
             cell.image_view.transform = transform;
         }
     }else if(gesture.state == UIGestureRecognizerStateEnded){
+        
         self.collectionview.scrollEnabled = YES;
         
         CGPoint velocity = [gesture velocityInView:gesture.view];

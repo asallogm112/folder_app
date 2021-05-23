@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -23,7 +23,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="dUV-PY-od0">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="862"/>
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="1Ei-pJ-eZk">
                         <size key="itemSize" width="50" height="50"/>
@@ -44,11 +44,12 @@
                             <constraints>
                                 <constraint firstAttribute="height" constant="44" id="lCR-Tn-4Ou"/>
                             </constraints>
-                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="17"/>
+                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
                             <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <nil key="highlightedColor"/>
                         </label>
                     </subviews>
+                    <viewLayoutGuide key="safeArea" id="J10-1U-p5W"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstItem="KkG-mr-c9g" firstAttribute="centerX" secondItem="qJB-oT-NRX" secondAttribute="centerX" id="7JD-gd-XVk"/>
@@ -56,9 +57,8 @@
                         <constraint firstItem="KkG-mr-c9g" firstAttribute="top" secondItem="J10-1U-p5W" secondAttribute="top" id="J4z-DC-DIN"/>
                         <constraint firstAttribute="bottom" secondItem="KkG-mr-c9g" secondAttribute="bottom" id="uop-Tw-cQH"/>
                     </constraints>
-                    <viewLayoutGuide key="safeArea" id="J10-1U-p5W"/>
                 </view>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qzR-MY-UQx">
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qzR-MY-UQx" userLabel="close_btn">
                     <rect key="frame" x="12" y="51" width="30" height="30"/>
                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
@@ -76,19 +76,19 @@
                     </connections>
                 </button>
             </subviews>
+            <viewLayoutGuide key="safeArea" id="byw-0k-GF9"/>
             <color key="backgroundColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
             <constraints>
                 <constraint firstItem="qzR-MY-UQx" firstAttribute="centerY" secondItem="KkG-mr-c9g" secondAttribute="centerY" id="00I-We-Ufi"/>
                 <constraint firstItem="qzR-MY-UQx" firstAttribute="leading" secondItem="byw-0k-GF9" secondAttribute="leading" constant="12" id="134-A6-SIV"/>
-                <constraint firstItem="dUV-PY-od0" firstAttribute="bottom" secondItem="byw-0k-GF9" secondAttribute="bottom" id="DMP-zn-SsI"/>
                 <constraint firstItem="dUV-PY-od0" firstAttribute="trailing" secondItem="byw-0k-GF9" secondAttribute="trailing" id="SnG-1O-Dcw"/>
+                <constraint firstAttribute="bottom" secondItem="dUV-PY-od0" secondAttribute="bottom" id="XvI-1l-34X"/>
                 <constraint firstItem="qJB-oT-NRX" firstAttribute="top" secondItem="cbL-eg-MsT" secondAttribute="top" id="bnH-8d-nhz"/>
                 <constraint firstItem="qJB-oT-NRX" firstAttribute="trailing" secondItem="byw-0k-GF9" secondAttribute="trailing" id="fei-8d-3tX"/>
                 <constraint firstItem="dUV-PY-od0" firstAttribute="leading" secondItem="byw-0k-GF9" secondAttribute="leading" id="gfQ-fY-Wqg"/>
                 <constraint firstItem="dUV-PY-od0" firstAttribute="top" secondItem="cbL-eg-MsT" secondAttribute="top" id="jeF-lF-kVF"/>
                 <constraint firstItem="qJB-oT-NRX" firstAttribute="leading" secondItem="byw-0k-GF9" secondAttribute="leading" id="vs2-Jb-UAL"/>
             </constraints>
-            <viewLayoutGuide key="safeArea" id="byw-0k-GF9"/>
             <point key="canvasLocation" x="137.68115942028987" y="87.723214285714278"/>
         </view>
     </objects>

@@ -12,7 +12,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface ConfirmOrderController : UIViewController
 
-@property(strong, nonatomic) NSArray *cart_id_array;
+@property (strong, nonatomic) NSDictionary *data_dic;
+
 @end
 
 NS_ASSUME_NONNULL_END

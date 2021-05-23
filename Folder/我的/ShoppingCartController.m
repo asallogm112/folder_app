@@ -19,7 +19,7 @@
 
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 
-@property (nonatomic, strong) NSArray *section_data_array;
+@property (nonatomic, strong) NSArray *section_shop_list;
 
 @property (nonatomic, strong) NSMutableArray *cart_id_array;
 
@@ -47,10 +47,10 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"user/shopping_cart" parameters:@{} success:^(id  _Nonnull json) {
+    [HttpClient GET:@"user/cart_list" parameters:@{} success:^(id  _Nonnull json) {
          
         NSArray *data = json[@"data"];
-        self.section_data_array = data;
+        self.section_shop_list = data;
         [self.tableview reloadData];
         
         [self update_check_all_btn];
@@ -61,24 +61,24 @@
 }
 
 -(NSInteger)numberOfSectionsInTableView:(UITableView *)tableView{
-    return _section_data_array.count;
+    return _section_shop_list.count;
 }
 
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
     
-    NSDictionary *section_dic = _section_data_array[section];
+    NSDictionary *section_dic = _section_shop_list[section];
     NSArray *shop_goods_list = section_dic[@"shop_goods_list"];
     
     return shop_goods_list.count;
 }
 
 -(CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
-    return 6 + 26 + 6;
+    return 12 + 26 + 12;
 }
 
 -(UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section{
     
-    NSDictionary *section_dic = _section_data_array[section];
+    NSDictionary *section_dic = _section_shop_list[section];
     
     CartSectionHeaderView *view = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CartSectionHeaderView"];
     
@@ -92,7 +92,7 @@
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
     
-    NSDictionary *section_dic = _section_data_array[indexPath.section];
+    NSDictionary *section_dic = _section_shop_list[indexPath.section];
     NSArray *shop_goods_list = section_dic[@"shop_goods_list"];
     
     NSDictionary *cart_dic = shop_goods_list[indexPath.row];
@@ -115,11 +115,11 @@
 
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     
-    if (indexPath.section >= _section_data_array.count) {
+    if (indexPath.section >= _section_shop_list.count) {
         return;
     }
     
-    NSDictionary *section_dic = _section_data_array[indexPath.section];
+    NSDictionary *section_dic = _section_shop_list[indexPath.section];
     NSArray *shop_goods_list = section_dic[@"shop_goods_list"];
     
     NSDictionary *cart_dic = shop_goods_list[indexPath.row];
@@ -131,7 +131,7 @@
 
 -(void)to_shop_vc:(UIButton *)sender{
     
-    NSDictionary *section_dic = _section_data_array[sender.tag];
+    NSDictionary *section_dic = _section_shop_list[sender.tag];
     
     ShopViewController *vc = [[ShopViewController alloc]init];
     vc.shop_id = section_dic[@"shop_id"];
@@ -142,14 +142,15 @@
 -(void)check_goods:(UIButton *)sender{
     
     NSInteger tag = sender.tag;
+    
     NSInteger section = tag / 1000;
     NSInteger row = tag % 1000;
     
-    if (section >= self.section_data_array.count) {
+    if (section >= self.section_shop_list.count) {
         return;
     }
  
-    NSDictionary *section_dic = _section_data_array[section];
+    NSDictionary *section_dic = _section_shop_list[section];
     NSArray *shop_goods_list = section_dic[@"shop_goods_list"];
     
     NSDictionary *cart_dic = shop_goods_list[row];
@@ -168,8 +169,9 @@
 
 -(void)update_check_all_btn{
     
-    BOOL selectAll = YES;
-    for (NSDictionary *section_dic in self.section_data_array) {
+    BOOL selectAll = self.section_shop_list.count > 0; //购物车有 goods
+    
+    for (NSDictionary *section_dic in self.section_shop_list) {
         
         NSArray *shop_goods_list = section_dic[@"shop_goods_list"];
         
@@ -187,12 +189,15 @@
     }else{
         [self.check_all_btn setImage:[UIImage imageNamed:@"check_circle_n"] forState:(UIControlStateNormal)];
     }
+    NSString *title = [NSString stringWithFormat:@"去结算(%zd)",self.cart_id_array.count];
+    self.go_btn.titleLabel.text = title;
+    [self.go_btn setTitle:title forState:(UIControlStateNormal)];
 }
 
 - (IBAction)check_all_clicked:(id)sender {
     
     BOOL selectAll = YES;
-    for (NSDictionary *section_dic in self.section_data_array) {
+    for (NSDictionary *section_dic in self.section_shop_list) {
         
         NSArray *shop_goods_list = section_dic[@"shop_goods_list"];
         
@@ -210,7 +215,7 @@
     if (selectAll) {
         
         [self.cart_id_array removeAllObjects];
-        for (NSDictionary *section_dic in self.section_data_array) {
+        for (NSDictionary *section_dic in self.section_shop_list) {
             
             NSArray *shop_goods_list = section_dic[@"shop_goods_list"];
             
@@ -236,22 +241,29 @@
         return;
     }
     
-    ConfirmOrderController *vc = [[ConfirmOrderController alloc]init];
-    
-    vc.cart_id_array = _cart_id_array;
-    
-    [self.navigationController pushViewController:vc animated:YES];
+    [HttpClient GET:@"order/confirm_order" parameters:@{@"cart_id_list":[self.cart_id_array componentsJoinedByString:@","]} success:^(id  _Nonnull json) {
+        
+        NSDictionary *data_dic = json[@"data"];
+        
+        ConfirmOrderController *vc = [[ConfirmOrderController alloc]init];
+        vc.data_dic = data_dic;
+        
+        [self.navigationController pushViewController:vc animated:YES];
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
 }
 
 -(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
     [self.view endEditing:YES];
 }
 
-//-(NSMutableArray *)section_data_array{
-//    if (_section_data_array == nil) {
-//        _section_data_array = [NSMutableArray new];
+//-(NSMutableArray *)section_shop_list{
+//    if (_section_shop_list == nil) {
+//        _section_shop_list = [NSMutableArray new];
 //    }
-//    return _section_data_array;
+//    return _section_shop_list;
 //}
 
 -(NSMutableArray *)cart_id_array{

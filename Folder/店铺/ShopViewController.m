@@ -24,6 +24,8 @@
 #import "ImagesDetailController.h"
 #import "ShopCategoryCell.h"
 #import "MomentPageController.h"
+#import "VideoDetailController.h"
+
 
 typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     LabelRenderModeHalf = 0,
@@ -35,7 +37,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 @property (weak, nonatomic) IBOutlet UIView *navi_view;
-@property (weak, nonatomic) IBOutlet UIButton *back_btn;
+@property (weak, nonatomic) IBOutlet UIButton *back_btn; //用于顶部 alpha 变换
 
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 
@@ -45,6 +47,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 @property (nonatomic, assign) UICollectionViewScrollDirection scrollDirection;
 
 @property (nonatomic, strong) NSArray *eachLineTextArray;
+@property (nonatomic, assign) NSInteger selected_category_index;
 @end
 
 @implementation ShopViewController
@@ -136,8 +139,13 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
     }else if (section == [self numberOfSectionsInCollectionView:collectionView] - 1) {
         
-        NSArray *array = self.shop_dic[@"goods_list"];
-        return array.count;
+        NSArray *category_list = self.shop_dic[@"category_list"];
+        
+        NSDictionary *category_dic = category_list[_selected_category_index];
+        
+        NSArray *goods_list = category_dic[@"goods_list"];
+        
+        return goods_list.count;
     }
     return 0;
 }
@@ -171,7 +179,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
             return CGSizeZero;
         }
         
-        return CGSizeMake(screen_width, 70 + 10 * 2);
+        return CGSizeMake(screen_width, 70 + 10 + 10); //padd-top: 10, padd-btm: 10
         
     }else if (section == 2){ //notice board text
         
@@ -206,9 +214,9 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
                 NSString *text = dic[@"name"];
                 CGSize size = [text sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:15]}];
                 
-                return CGSizeMake(screen_width, ceilf(size.height) + 10 * 2 + 10 * 2);
+                return CGSizeMake(screen_width, ceilf(size.height) + 10 * 2 + 10 + 15); //padding-top:10, padding-btm:15
             }
-            return CGSizeMake(screen_width, 18 + 10 * 2 + 10 * 2); // +2 : no clear
+            return CGSizeMake(screen_width, 18 + 10 * 2 + 10 + 15); //padding-top:10, padding-btm:15
         }else{
             
             NSArray *category_list = self.shop_dic[@"category_list"];
@@ -219,7 +227,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
             NSInteger lines = 1;
             
             for (NSDictionary *dic in category_list) {
-                index ++;
+                index ++; //先 ++
                 NSString *text = dic[@"name"];
                 CGSize size = [text sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:15]}];
                 
@@ -233,7 +241,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
                 }
             }
             
-            return CGSizeMake(screen_width, height * lines + (lines - 1) * 10 + 10 * 2);
+            return CGSizeMake(screen_width, height * lines + (lines - 1) * 10 + 10 + 15); //padding-top:10, padding-btm:15
         }
     }else{ //goods item
         
@@ -269,8 +277,8 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
         NoticeBoardImageCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"NoticeBoardImageCell" forIndexPath:indexPath];
         
-        [cell.image_view sd_setImageWithURL:[NSURL URLWithString:self.shop_dic[@"notice_image"]]];
-
+        [cell fill_view:self.shop_dic];
+        
         return cell;
         
     }else if(section == 2){ // notice text
@@ -327,10 +335,16 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     }else{
         
         ShopGoodsCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ShopGoodsCell" forIndexPath:indexPath];
-        NSArray *goods_list = self.shop_dic[@"goods_list"];
-        NSDictionary *model = goods_list[indexPath.row];
         
-        [cell fill_view:model];
+        NSArray *category_list = self.shop_dic[@"category_list"];
+        
+        NSDictionary *category_dic = category_list[_selected_category_index];
+        
+        NSArray *goods_list = category_dic[@"goods_list"];
+        
+        NSDictionary *dic = goods_list[indexPath.row];
+        
+        [cell fill_view:dic];
         
         return cell;
     }
@@ -356,15 +370,42 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         }
         [self.collectionview reloadData];
         
-    }else if(indexPath.section == [self numberOfSectionsInCollectionView:collectionView] - 1){ //商品 list
+    }else if(indexPath.section == 3){ //点击 category_list
         
-        NSArray *goods_list = self.shop_dic[@"goods_list"];
-        NSDictionary *model = goods_list[indexPath.row];
-//        GoodsDetailController *vc = [[GoodsDetailController alloc]init];
-        ImagesDetailController *vc = [[ImagesDetailController alloc]init];
-        vc.goods_id = model[@"goods_id"];
-        [self.navigationController pushViewController:vc animated:YES];
+        _selected_category_index = indexPath.row;
+        [self.collectionview reloadData];
         
+    }else if(indexPath.section == [self numberOfSectionsInCollectionView:collectionView] - 1){ //商品 list_item
+        
+        NSArray *category_list = self.shop_dic[@"category_list"];
+        
+        NSDictionary *category_dic = category_list[_selected_category_index];
+        
+        NSArray *goods_list = category_dic[@"goods_list"];
+        
+        NSDictionary *goods_dic = goods_list[indexPath.row];
+        
+        //detail vc type 
+        int detail_vc_type = [goods_dic[@"detail_vc_type"] intValue];
+        
+        if (detail_vc_type == 0) { //images
+            
+            ImagesDetailController *vc = [[ImagesDetailController alloc]init];
+            vc.goods_id = goods_dic[@"goods_id"];
+            [self.navigationController pushViewController:vc animated:YES];
+            
+        }else if (detail_vc_type == 1) { //video
+        
+            VideoDetailController *vc = [[VideoDetailController alloc]init];
+            vc.goods_id = goods_dic[@"goods_id"];
+            [self.navigationController pushViewController:vc animated:YES];
+            
+        }else if (detail_vc_type == 2) { //traditional
+            
+            GoodsDetailController *vc = [[GoodsDetailController alloc]init];
+            vc.goods_id = goods_dic[@"goods_id"];
+            [self.navigationController pushViewController:vc animated:YES];
+        }
     }
 }
 

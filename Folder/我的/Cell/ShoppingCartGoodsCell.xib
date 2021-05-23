@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -40,13 +41,13 @@
                         </constraints>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="r1v-jq-yIW" userLabel="name_label">
-                        <rect key="frame" x="151" y="15" width="255" height="17"/>
-                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
-                        <nil key="textColor"/>
+                        <rect key="frame" x="151" y="15" width="255" height="19.5"/>
+                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                        <color key="textColor" name="font_222_fff"/>
                         <nil key="highlightedColor"/>
                     </label>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="43B-4A-sTj" userLabel="sku_view">
-                        <rect key="frame" x="151" y="40" width="67" height="22"/>
+                        <rect key="frame" x="151" y="42.5" width="67" height="22"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" lineBreakMode="clip" translatesAutoresizingMaskIntoConstraints="NO" id="7cQ-Io-l9p" userLabel="sku_btn">
                                 <rect key="frame" x="0.0" y="0.0" width="67" height="22"/>
@@ -86,13 +87,13 @@
                         </constraints>
                     </view>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="249" text="¥0.0" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9HZ-r0-lev" userLabel="price_label">
-                        <rect key="frame" x="151" y="70" width="32.5" height="19.5"/>
+                        <rect key="frame" x="151" y="72.5" width="32.5" height="19.5"/>
                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                         <color key="textColor" red="0.91372549020000005" green="0.27058823529999998" blue="0.35294117650000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <nil key="highlightedColor"/>
                     </label>
                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="QEp-SO-2TQ" userLabel="plus_btn">
-                        <rect key="frame" x="378" y="68" width="24" height="24"/>
+                        <rect key="frame" x="378" y="70.5" width="24" height="24"/>
                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
                             <constraint firstAttribute="width" secondItem="QEp-SO-2TQ" secondAttribute="height" multiplier="1:1" id="8Pw-0X-vBM"/>
@@ -100,7 +101,7 @@
                         </constraints>
                         <inset key="titleEdgeInsets" minX="0.0" minY="0.0" maxX="0.0" maxY="2"/>
                         <state key="normal" title="+">
-                            <color key="titleColor" red="0.1333333333" green="0.1333333333" blue="0.1333333333" alpha="1" colorSpace="calibratedRGB"/>
+                            <color key="titleColor" name="font_222_fff"/>
                         </state>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -112,12 +113,13 @@
                         </connections>
                     </button>
                     <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="1" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Er1-SL-eB2" userLabel="count_field">
-                        <rect key="frame" x="346" y="69" width="32" height="22"/>
-                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <rect key="frame" x="346" y="71.5" width="32" height="22"/>
+                        <color key="backgroundColor" name="bg_fff_111"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="22" id="IJK-OU-4Sa"/>
                             <constraint firstAttribute="width" constant="32" id="P1M-Mv-OGg"/>
                         </constraints>
+                        <color key="textColor" name="font_222_fff"/>
                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="11"/>
                         <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
                         <userDefinedRuntimeAttributes>
@@ -127,7 +129,7 @@
                         </userDefinedRuntimeAttributes>
                     </textField>
                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ggE-K8-s1R" userLabel="minus_btn">
-                        <rect key="frame" x="322" y="68" width="24" height="24"/>
+                        <rect key="frame" x="322" y="70.5" width="24" height="24"/>
                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
                             <constraint firstAttribute="width" secondItem="ggE-K8-s1R" secondAttribute="height" multiplier="1:1" id="Qau-YJ-FwX"/>
@@ -135,7 +137,7 @@
                         </constraints>
                         <inset key="titleEdgeInsets" minX="0.0" minY="0.0" maxX="0.0" maxY="1"/>
                         <state key="normal" title="-">
-                            <color key="titleColor" red="0.1333333333" green="0.1333333333" blue="0.1333333333" alpha="1" colorSpace="calibratedRGB"/>
+                            <color key="titleColor" name="font_222_fff"/>
                         </state>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -146,14 +148,15 @@
                             <action selector="minus_count:" destination="5vG-zo-86C" eventType="touchUpInside" id="SwU-cg-Ldk"/>
                         </connections>
                     </button>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KvD-fk-OeN">
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KvD-fk-OeN" userLabel="line_view">
                         <rect key="frame" x="0.0" y="130.5" width="414" height="0.5"/>
-                        <color key="backgroundColor" red="0.91764705882352937" green="0.91764705882352937" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <color key="backgroundColor" name="line_234_222"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="0.5" id="MP1-81-KvP"/>
                         </constraints>
                     </view>
                 </subviews>
+                <color key="backgroundColor" name="bg_fff_111"/>
                 <constraints>
                     <constraint firstItem="Va9-21-QVg" firstAttribute="leading" secondItem="uqn-2V-1CC" secondAttribute="leading" id="0dK-hm-ihE"/>
                     <constraint firstItem="r1v-jq-yIW" firstAttribute="top" secondItem="uqn-2V-1CC" secondAttribute="top" constant="15" id="3f9-Pb-afL"/>
@@ -201,6 +204,15 @@
     <resources>
         <image name="checkbox_unselected_24" width="24" height="24"/>
         <image name="droplot_gray_12_24" width="24" height="12"/>
+        <namedColor name="bg_fff_111">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="font_222_fff">
+            <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="line_234_222">
+            <color red="0.9179999828338623" green="0.9179999828338623" blue="0.9179999828338623" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
         <systemColor name="groupTableViewBackgroundColor">
             <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>

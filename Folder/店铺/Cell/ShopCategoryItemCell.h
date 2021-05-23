@@ -11,8 +11,9 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface ShopCategoryItemCell : UITableViewCell
+
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
-@property (weak, nonatomic) IBOutlet UIView *indicator;
+@property (weak, nonatomic) IBOutlet UIView *indicator_view;
 
 @end
 

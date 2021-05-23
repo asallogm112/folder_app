@@ -13,6 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface CategoryGoodsCell : UICollectionViewCell
 
 @property (weak, nonatomic) IBOutlet UIButton *check_btn;
+
 -(void)fill_view:(NSDictionary *)model;
 
 @end

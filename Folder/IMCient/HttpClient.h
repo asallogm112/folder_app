@@ -18,6 +18,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 +(void)POST:(NSString *)URLString parameters:(nullable id)parameters success:(void (^)(id json))success failure:(void (^)(NSError *error))failure;
 
+//+(void)JSON:(NSString *)URLString parameters:(nullable id)parameters success:(void (^)(id json))success failure:(void (^)(NSError *error))failure;
+
 //语音文件下载 *.caf (todo => use SDCache to deprecate this method)
 +(void)DOWNLOAD:(NSString *)URLString parameters:(nullable id)parameters downloadURL:(NSURL *)downloadURL success:(void (^)(id json))success failure:( void (^)(NSError *error))failure;
 

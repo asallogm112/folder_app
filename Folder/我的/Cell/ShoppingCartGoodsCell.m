@@ -36,17 +36,22 @@
 
 -(void)fill_view:(NSDictionary *)dic{
     
-    _cart_dic = dic.mutableCopy;
+    _cart_dic = dic;
     
-    NSDictionary *goods_dic = dic[@"goods"];
-    
-    [self.cover_image sd_setImageWithURL:[NSURL URLWithString:goods_dic[@"cover_url"]]];
+    NSDictionary *goods_dic = _cart_dic[@"goods"];
     
     self.name_label.text = goods_dic[@"title"];
-    self.count_field.text = [NSString stringWithFormat:@"%@",dic[@"count"]];
+    [self.cover_image sd_setImageWithURL:[NSURL URLWithString:goods_dic[@"cover_url"]]];
     
-    [self.sku_btn setTitle:dic[@"sku_combine"] forState:(UIControlStateNormal)];
-    self.price_label.text = [NSString stringWithFormat:@"¥%@",goods_dic[@"price"]];
+    self.count_field.text = [NSString stringWithFormat:@"%@",_cart_dic[@"count"]];
+    
+    self.price_label.text = [NSString stringWithFormat:@"¥%@",_cart_dic[@"add_price"]];
+    
+    if (_cart_dic[@"sku_combine"]) {
+        [self.sku_btn setTitle:_cart_dic[@"sku_combine"] forState:(UIControlStateNormal)];
+    }else{
+        self.sku_btn.hidden = YES;
+    }
 }
 
 -(void)textFieldDidEndEditing:(UITextField *)textField{

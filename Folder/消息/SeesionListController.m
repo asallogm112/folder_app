@@ -59,7 +59,7 @@
 }
 
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
-    if (section == 0) {
+    if (section == 0) { //3 个 按钮 cell
         return 1;
     }
     return self.sessionsDic.allKeys.count;

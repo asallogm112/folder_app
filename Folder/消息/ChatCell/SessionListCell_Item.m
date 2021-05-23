@@ -12,6 +12,20 @@
 
 @implementation SessionListCell_Item
 
+-(void)awakeFromNib{
+    [super awakeFromNib];
+    
+    UIButton *button = [UIButton buttonWithType:(UIButtonTypeCustom)];
+    [button setTitle:@"11" forState:(UIControlStateNormal)];
+    button.backgroundColor = [UIColor redColor];
+    
+    UIButton *button2 = [UIButton buttonWithType:(UIButtonTypeCustom)];
+    [button2 setTitle:@"222" forState:(UIControlStateNormal)];
+    button2.backgroundColor = [UIColor greenColor];
+    
+    [self setRightUtilityButtons:@[button,button2]];
+}
+
 -(void)fill_view:(ChatSession *)session{
       
     NSString *avatar_url;

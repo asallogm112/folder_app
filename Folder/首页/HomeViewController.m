@@ -55,11 +55,13 @@
 -(UICollectionReusableView *)collectionView:(UICollectionView *)collectionView viewForSupplementaryElementOfKind:(NSString *)kind atIndexPath:(NSIndexPath *)indexPath{
     
     if ([kind isEqualToString:UICollectionElementKindSectionHeader]) {
+        
         HomeHeaderView *view=[collectionView dequeueReusableSupplementaryViewOfKind:kind withReuseIdentifier:@"HomeHeaderView" forIndexPath:indexPath];
+        
         if (indexPath.section == 2) {
-            view.title_label.text =@"目录分类";
+            view.title_label.text = @"目录分类";
         }else{
-            view.title_label.text =@"";
+            view.title_label.text = @"";
         }
         
         return view;
@@ -83,9 +85,9 @@
     if (section == 0) {
         return CGSizeMake(width, 200);
     }else if (section == 1){
-        return CGSizeMake(width,10+24+20+18 + 20);
+        return CGSizeMake(width, 10 + 24 + 20 + 18 + 20);
     }else{
-        return CGSizeMake((width-40-15)/2, width/2);
+        return CGSizeMake((width - 40 - 15) / 2, width / 2);
     }
 }
 
@@ -126,12 +128,14 @@
     NSInteger row = indexPath.row;
     
     if (section == 0) {
+        
         BannerCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"BannerCollectionCell" forIndexPath:indexPath];
         NSArray *banner_list = self.datasource[@"banner_list"];
         cell.dataSource = banner_list;
         
         return cell;
     }else if (section == 1){
+        
         NSArray *navigate_list = self.datasource[@"navigate_list"];
         HomeNavigateCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"HomeNavigateCell" forIndexPath:indexPath];
 
@@ -141,6 +145,7 @@
     }else{
         NSArray *catalog_list = self.datasource[@"catalog_list"];
         NSDictionary *model = catalog_list[row];
+        
         HomeCatalogCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"HomeCatalogCell" forIndexPath:indexPath];
         
         NSString *base = @"iVBORw0KGgoAAAANSUhEUgAAAAUAAAADCAIAAADUVFKvAAAAO0lEQVQIHQEwAM//AdKfYvj/B7PI5jEmH/7v1QHDp4IE8+UE8dePuv8E+OABqoZhAwAC1dDEHfsK3AH3klQaGzvofS0AAAAASUVORK5CYII=";
@@ -149,7 +154,7 @@
          
         UIImage *image = [UIImage imageWithData:data];
         
-        [cell.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"imgUrl"]] placeholderImage:image];
+        [cell.image_view sd_setImageWithURL:[NSURL URLWithString:@"https://p3.douyinpic.com/tos-cn-p-0015/31e754d089054255ad232918b255966f_1588741628~tplv-dy-resize-origshort-autoq-75:248.awebp?from=4257465056_large&s=PackSourceEnum_PUBLISH&se=false&sh=&sc=dynamic_cover&l=2021052114365101013112522619BEB2BD&biz_tag="] placeholderImage:image];
         
         cell.title_label.text = model[@"title"];
         
@@ -173,12 +178,9 @@
             
         }else if ([model[@"type"] integerValue]== 4) { //意见反馈
             
-            ShopViewController *vc = [[ShopViewController alloc]init];
-            
-            InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
-            [self presentViewController:navi animated:YES completion:nil];
             
         }else if ([model[@"type"] integerValue]== 5) { //新版本更新
+            
             
         }else if ([model[@"type"] integerValue]== 6) { //店铺入驻
             

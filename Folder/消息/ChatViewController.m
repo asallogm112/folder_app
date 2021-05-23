@@ -40,7 +40,9 @@
 
 
 @interface ChatViewController ()<UITextViewDelegate,UITableViewDataSource,UITableViewDelegate,
-                            IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>
+IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
+    UIEdgeInsets _safeAreaInsets;
+}
 
 @property (weak, nonatomic) IBOutlet ChatTableView *tableview;
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
@@ -140,6 +142,11 @@
     if (self.menu_panel.superview == nil) { //放后面添加, 因为用到 btm_panel_container.bounds
         [self.btm_panel_container addSubview:self.menu_panel];
     }
+}
+
+-(void)viewSafeAreaInsetsDidChange{
+    [super viewSafeAreaInsetsDidChange];
+    _safeAreaInsets = self.view.safeAreaInsets;
 }
 
 -(void)viewDidAppear:(BOOL)animated{
@@ -414,6 +421,8 @@
     CGRect rect = [infoDic[UIKeyboardFrameEndUserInfoKey] CGRectValue];
     CGFloat height = rect.size.height;
     
+    height = height - _safeAreaInsets.bottom;
+    
     double duration = [infoDic[UIKeyboardAnimationDurationUserInfoKey] doubleValue];
     
     [UIView animateWithDuration:duration animations:^{
@@ -429,6 +438,7 @@
         [UIView animateWithDuration:0.25 animations:^{
             self.panel_height_constraint.constant = 0;
             [self.view layoutIfNeeded];
+            self.menu_panel.alpha = 0;
         }];
     }
 }
@@ -467,6 +477,7 @@
 }
 
 - (void)audioRecorderCancelled { //remove recording cell
+    
     NSPredicate *predicate = [NSPredicate predicateWithFormat:@"self.msg_type = %d",MsgType_AudioRecording];
     NSArray *recording =  [self.msgArray filteredArrayUsingPredicate:predicate];
     
@@ -585,9 +596,12 @@
     if (self.panel_height_constraint.constant == 240) { //panel showing ... , 点击 切换到输入状态
         [self.input_field becomeFirstResponder];
     }else{
+        
         self.showingMenuPanel = YES;
         [self.view endEditing:YES]; //constant > 240 == editing
         [UIView animateWithDuration:0.25 animations:^{
+            
+            self.menu_panel.alpha = 1;
             self.panel_height_constraint.constant = 240;
             [self.view layoutIfNeeded];
             [self scrollToBottom]; //后执行,此时  while constant == 240 or == 0, 执行无效
@@ -601,6 +615,7 @@
     if (_menu_panel == nil) {
         _menu_panel = [[ChatMenuPanel alloc]initWithFrame:CGRectMake(0, 0, UIScreen.mainScreen.bounds.size.width, 240)];
         _menu_panel.delegate = self;
+        _menu_panel.alpha = 0;
     }
     return _menu_panel;
 }
@@ -651,6 +666,8 @@
             if (chat_msg.msg_type == MsgType_Audio) { //音频发送接收 -提示音 - 滴一声
                 [AudioTool.instance audioSentAndReceived];
             }
+        }else{ //别人的消息, 顶部弹 通知栏
+                 
         }
     }else if (packetType == PacketType_Receipt){
          

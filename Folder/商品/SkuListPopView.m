@@ -104,7 +104,7 @@
     
     NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
     
-    if (section == sku_spec_list.count) { //最后一个 count cell
+    if (section == sku_spec_list.count) { //最后一个 buy_quantity cell
         return 1;
     }
     
@@ -208,7 +208,7 @@
     NSDictionary *spec_item_dic = sku_spec_item_list[indexPath.row];
     
     NSString *key = [NSString stringWithFormat:@"%@",@(indexPath.section)];
-    NSString *exsit = self.selectedSpecDic[key];
+    NSString *exsit = _selectedSpecDic[key];
     
     if ([exsit isEqualToString:spec_item_dic[@"title"]]) {
         [self.selectedSpecDic removeObjectForKey:key];
@@ -216,16 +216,28 @@
         [self.selectedSpecDic setValue:spec_item_dic[@"title"] forKey:key];
     }
     
-    //update view
-    NSString *sku_combine = [self.selectedSpecDic.allValues componentsJoinedByString:@","];
+    //按序 过滤
+    NSMutableArray *sku_array = @[].mutableCopy;
+    for (int i = 0; i < _selectedSpecDic.allValues.count; i++) {
+        NSString *key = [NSString stringWithFormat:@"%@",@(i)];
+        
+        NSString *sku_title = _selectedSpecDic[key];
+        if (sku_title == nil) {
+            continue;
+        }
+        [sku_array addObject:sku_title];
+    }
+    //sku_combine
+    NSString *sku_combine = [sku_array componentsJoinedByString:@","];
+    
     self.spec_label.text = [NSString stringWithFormat:@"已选规格: %@",sku_combine];
     
     NSArray *sku_price_list = self.goods_dic[@"sku_price_list"];
-    for (NSDictionary *dic in sku_price_list) {
+    for (NSDictionary *sku_price_dic in sku_price_list) {
         
-        if ([sku_combine isEqualToString:dic[@"sku_combine"]]) {
+        if ([sku_combine isEqualToString:sku_price_dic[@"sku_combine"]]) {
             
-            self.price_label.text = [NSString stringWithFormat:@"¥%@",dic[@"price"]];
+            self.price_label.text = [NSString stringWithFormat:@"¥%@",sku_price_dic[@"price"]];
             self.spec_label.text = [NSString stringWithFormat:@"已选规格: %@",sku_combine];
             break;
         }
@@ -281,6 +293,7 @@
         
         NSString *key = [NSString stringWithFormat:@"%d",i];
         NSString *title = self.selectedSpecDic[key];
+        
         if (title.length == 0) {
             NSDictionary *dic = sku_spec_list[i];
             NSString *text = [NSString stringWithFormat:@"请选择 %@",dic[@"title"]];
@@ -290,13 +303,24 @@
         }
     }
     
-    NSString *sku_combine = [_selectedSpecDic.allValues componentsJoinedByString:@","];
+    //按序 过滤
+    NSMutableArray *sku_array = @[].mutableCopy;
+    for (int i = 0; i < _selectedSpecDic.allValues.count; i++) {
+        NSString *key = [NSString stringWithFormat:@"%@",@(i)];
+        
+        NSString *sku_title = _selectedSpecDic[key];
+        [sku_array addObject:sku_title];
+    }
+    //sku_combine
+    NSString *sku_combine = [sku_array componentsJoinedByString:@","];
+    
     NSArray *sku_price_list = self.goods_dic[@"sku_price_list"];
     
     NSString *sku_price_id;
     NSString *sku_price;
+    
     for (NSDictionary *dic in sku_price_list) {
-        if ([dic[@"sku_combine"] containsString:sku_combine]) {
+        if ([dic[@"sku_combine"] isEqualToString:sku_combine]) {
             sku_price_id = dic[@"sku_price_id"];
             sku_price = dic[@"price"];
             break;
@@ -328,6 +352,10 @@
     [image setValue:cover_url forKey:@"image_large"];
     
     [ImagePreview show_with_array:@[image] animateFrame:animateFrame];
+}
+
+-(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
+    [self endEditing:YES];
 }
 
 -(NSMutableDictionary *)selectedSpecDic{

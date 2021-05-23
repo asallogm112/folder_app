@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097.3" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -17,7 +20,7 @@
                 <subviews>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="FNU-0z-5gX">
                         <rect key="frame" x="264" y="12" width="44" height="44"/>
-                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="44" id="Atv-eC-G4l"/>
                             <constraint firstAttribute="height" constant="44" id="JnT-xs-RuK"/>
@@ -37,7 +40,7 @@
                     </button>
                     <imageView clipsSubviews="YES" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="d3Z-hP-5LP">
                         <rect key="frame" x="208" y="12" width="44" height="44"/>
-                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                        <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="44" id="9Zb-rI-c3B"/>
                             <constraint firstAttribute="height" constant="44" id="VH9-Rd-Hr5"/>
@@ -55,7 +58,7 @@
                         <nil key="highlightedColor"/>
                     </label>
                 </subviews>
-                <color key="backgroundColor" red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                <color key="backgroundColor" name="chat_bg_236_111"/>
                 <constraints>
                     <constraint firstItem="lZn-9w-wut" firstAttribute="centerY" secondItem="d3Z-hP-5LP" secondAttribute="centerY" id="0aq-le-f2t"/>
                     <constraint firstItem="d3Z-hP-5LP" firstAttribute="leading" secondItem="lZn-9w-wut" secondAttribute="trailing" constant="12" id="8iW-i7-WEd"/>
@@ -69,8 +72,8 @@
                     <constraint firstItem="d3Z-hP-5LP" firstAttribute="top" secondItem="FNU-0z-5gX" secondAttribute="top" id="nYq-FM-Fyc"/>
                 </constraints>
             </tableViewCellContentView>
-            <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
             <viewLayoutGuide key="safeArea" id="ASq-jl-aVZ"/>
+            <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
             <connections>
                 <outlet property="avatar_image" destination="FNU-0z-5gX" id="jyn-Sw-GvZ"/>
                 <outlet property="failedBtn" destination="lZn-9w-wut" id="bYT-Uc-gAE"/>
@@ -84,7 +87,13 @@
         </tableViewCell>
     </objects>
     <resources>
-        <image name="avatar_square_90" width="128" height="128"/>
+        <image name="avatar_square_90" width="90" height="90"/>
         <image name="msg_send_failed" width="22" height="22"/>
+        <namedColor name="chat_bg_236_111">
+            <color red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="groupTableViewBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
     </resources>
 </document>

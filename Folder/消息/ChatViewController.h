@@ -8,9 +8,9 @@
 
 #import <UIKit/UIKit.h>
 
-
 NS_ASSUME_NONNULL_BEGIN
 
+//before dark mode : bg_color: 236 237 238
 @interface ChatViewController : UIViewController
  
 //must && required
