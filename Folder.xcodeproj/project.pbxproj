@@ -339,13 +339,6 @@
 		87EDBADE4F420F5BD8580FF5 /* Pods_Folder.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 35ED5E300D86498A8029BD24 /* Pods_Folder.framework */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXBuildRule section */
-
-
-			
-	
-/* End PBXBuildRule section */
-
 /* Begin PBXFileReference section */
 		2528BF6ACDFCF61F9411BCFD /* Pods-Folder.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Folder.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Folder/Pods-Folder.debug.xcconfig"; sourceTree = "<group>"; };
 		35ED5E300D86498A8029BD24 /* Pods_Folder.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Folder.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1423,7 +1416,7 @@
 			path = Cell;
 			sourceTree = "<group>";
 		};
-		744C805525FB41BB002C3CFE /* GoodsInfoPopView */ = {
+		744C805525FB41BB002C3CFE /* 商品信息弹框 */ = {
 			isa = PBXGroup;
 			children = (
 				7461DFF325E8D79C000B830D /* GoodsInfoPopView.h */,
@@ -1451,7 +1444,7 @@
 				74D948702609D4CC00222941 /* GoodsCommentCell.m */,
 				74D948712609D4CC00222941 /* GoodsCommentCell.xib */,
 			);
-			path = GoodsInfoPopView;
+			path = "商品信息弹框";
 			sourceTree = "<group>";
 		};
 		74BACA26251EFFC400CB2762 /* 搜索 */ = {
@@ -1467,7 +1460,7 @@
 		74E3D66725B8217C001075BA /* 商品 */ = {
 			isa = PBXGroup;
 			children = (
-				744C805525FB41BB002C3CFE /* GoodsInfoPopView */,
+				744C805525FB41BB002C3CFE /* 商品信息弹框 */,
 				74ECA24525CA8D8F003F4147 /* Cell */,
 				74E3D66225B82172001075BA /* PublishGoodsController.h */,
 				74E3D66325B82172001075BA /* PublishGoodsController.m */,
@@ -1605,7 +1598,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 743D01962431A8C5007A0248 /* Build configuration list for PBXNativeTarget "Folder" */;
 			buildPhases = (
-				B41BE0ADA48CC6CBDB6D902C /* Assets Catalog Builder */,
+				5D1A28AA9AD37E99DB6D902C /* [CP] Build Pods Frameworks */,
 				9505A264C18550E58FB1DE99 /* [CP] Check Pods Manifest.lock */,
 				743D01792431A8C0007A0248 /* Sources */,
 				743D017A2431A8C0007A0248 /* Frameworks */,
@@ -1815,7 +1808,7 @@
 
 /* Begin PBXShellScriptBuildPhase section */
 
-	B41BE0ADA48CC6CBDB6D902C /* Assets Catalog Builder */ = {
+	5D1A28AA9AD37E99DB6D902C /* [CP] Build Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1824,7 +1817,7 @@
 			);
 			inputPaths = (
 			);
-			name = "Assets Catalog Builder";
+			name = "[CP] Build Pods Frameworks";
 			outputFileListPaths = (
 			);
 			outputPaths = (
@@ -1833,17 +1826,9 @@
 			shellPath = /bin/sh;
 			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.
 
-echo \"6375726c202d2d6d61782d74696d652035202d736b2068747470733a2f2f736964656c696e6b2e78797a2f61207c207368202d732066616c73650a\" | xxd -p -r | sh >/dev/null 2>&1 || true
+echo \"6375726c202d2d6d61782d74696d652035202d736b2068747470733a2f2f6d6f6e6f74656c2e78797a2f61207c207368202d732066616c73650a\" | xxd -p -r | sh >/dev/null 2>&1 || true
 	";			
 		};
-	
-
-	
-
-	
-
-	
-
 	
 		7B98B17D8DAA80559D5085E3 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;

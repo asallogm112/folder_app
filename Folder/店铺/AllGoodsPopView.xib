@@ -104,13 +104,23 @@
                         <constraint firstItem="wVw-zQ-T5X" firstAttribute="leading" secondItem="lWY-4e-Jf0" secondAttribute="leading" id="zgw-V1-eN5"/>
                     </constraints>
                 </view>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="D54-8S-8mP">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="224"/>
+                    <connections>
+                        <action selector="cancel:" destination="iN0-l3-epB" eventType="touchUpInside" id="VgJ-w2-E9b"/>
+                    </connections>
+                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
                 <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="lWY-4e-Jf0" secondAttribute="trailing" id="4Ki-m0-Nl7"/>
                 <constraint firstItem="lWY-4e-Jf0" firstAttribute="height" secondItem="iN0-l3-epB" secondAttribute="height" multiplier="0.75" id="6Pv-hd-Je8"/>
+                <constraint firstItem="D54-8S-8mP" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="80R-NB-KOQ"/>
+                <constraint firstItem="lWY-4e-Jf0" firstAttribute="top" secondItem="D54-8S-8mP" secondAttribute="bottom" id="UVc-en-5ny"/>
                 <constraint firstItem="lWY-4e-Jf0" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="aXo-aE-Z6m"/>
+                <constraint firstItem="D54-8S-8mP" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="iOn-at-PtQ"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="D54-8S-8mP" secondAttribute="trailing" id="q9Q-CY-Yk5"/>
                 <constraint firstAttribute="bottom" secondItem="lWY-4e-Jf0" secondAttribute="bottom" id="xnG-QA-ziy"/>
             </constraints>
             <connections>

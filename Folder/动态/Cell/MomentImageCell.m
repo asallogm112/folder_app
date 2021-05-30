@@ -107,9 +107,8 @@
     
     CGRect cellFrame = [vc.view convertRect:cell.frame fromView:cell];
     
-    ImagePreview *preview_view = [ImagePreview show_with_array:image_list animateFrame:cellFrame];
+    ImagePreview *preview_view = [ImagePreview showArray:image_list animateFrame:cellFrame index:indexPath.row];
     preview_view.superCollectionview = self.collectionview;
-    preview_view.index = indexPath.row;
 }
 
 -(CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath{

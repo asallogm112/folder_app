@@ -12,7 +12,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="SeesionListController">
             <connections>
                 <outlet property="indicator_view" destination="aDP-TY-O6r" id="gDU-z1-Fs7"/>
-                <outlet property="tableview" destination="sta-EC-cGj" id="3DO-GH-ACx"/>
+                <outlet property="tableview" destination="PY7-hp-Brh" id="UiL-fv-xlF"/>
                 <outlet property="title_label" destination="dlE-1D-agY" id="JOK-c9-ko6"/>
                 <outlet property="view" destination="99G-Y4-fax" id="o0R-qD-srR"/>
             </connections>
@@ -52,14 +52,6 @@
                         <constraint firstItem="dlE-1D-agY" firstAttribute="leading" secondItem="aDP-TY-O6r" secondAttribute="trailing" constant="4" id="y5u-AY-b5p"/>
                     </constraints>
                 </view>
-                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="sta-EC-cGj">
-                    <rect key="frame" x="0.0" y="88" width="414" height="808"/>
-                    <color key="backgroundColor" name="bg_fff_111"/>
-                    <connections>
-                        <outlet property="dataSource" destination="-1" id="qx2-oE-OYZ"/>
-                        <outlet property="delegate" destination="-1" id="jT0-AX-37k"/>
-                    </connections>
-                </tableView>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IHK-2Y-3PL" userLabel="right_btn">
                     <rect key="frame" x="366" y="44" width="48" height="44"/>
                     <constraints>
@@ -89,6 +81,13 @@
                         <action selector="mark_all_read:" destination="-1" eventType="touchUpInside" id="ezm-kc-xBN"/>
                     </connections>
                 </button>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="PY7-hp-Brh">
+                    <rect key="frame" x="0.0" y="88" width="414" height="808"/>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="lvx-5Q-DXj"/>
+                        <outlet property="delegate" destination="-1" id="MbL-Gv-OaK"/>
+                    </connections>
+                </tableView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="5m3-BI-sK0"/>
             <color key="backgroundColor" name="bg_fff_111"/>
@@ -96,14 +95,14 @@
                 <constraint firstItem="HBx-ng-ja8" firstAttribute="leading" secondItem="5m3-BI-sK0" secondAttribute="leading" id="1qx-yk-Zn0"/>
                 <constraint firstItem="HBx-ng-ja8" firstAttribute="top" secondItem="5m3-BI-sK0" secondAttribute="top" id="2Bn-ID-Cfh"/>
                 <constraint firstAttribute="trailing" secondItem="IHK-2Y-3PL" secondAttribute="trailing" id="4fm-uO-bfc"/>
-                <constraint firstItem="sta-EC-cGj" firstAttribute="top" secondItem="hgO-Lb-8Ln" secondAttribute="bottom" id="9io-BO-IWh"/>
                 <constraint firstItem="hgO-Lb-8Ln" firstAttribute="trailing" secondItem="99G-Y4-fax" secondAttribute="trailing" id="CcJ-xx-dq8"/>
-                <constraint firstAttribute="bottom" secondItem="sta-EC-cGj" secondAttribute="bottom" id="I4y-PG-zKG"/>
-                <constraint firstItem="sta-EC-cGj" firstAttribute="leading" secondItem="99G-Y4-fax" secondAttribute="leading" id="VxA-91-3kf"/>
+                <constraint firstItem="PY7-hp-Brh" firstAttribute="trailing" secondItem="5m3-BI-sK0" secondAttribute="trailing" id="CgE-G7-Kx4"/>
+                <constraint firstItem="PY7-hp-Brh" firstAttribute="top" secondItem="hgO-Lb-8Ln" secondAttribute="bottom" id="IYf-Su-Hc6"/>
                 <constraint firstItem="hgO-Lb-8Ln" firstAttribute="bottom" secondItem="IHK-2Y-3PL" secondAttribute="bottom" id="YWr-3O-b0Q"/>
                 <constraint firstItem="hgO-Lb-8Ln" firstAttribute="top" secondItem="99G-Y4-fax" secondAttribute="top" id="Yg1-eb-JC1"/>
                 <constraint firstItem="dlE-1D-agY" firstAttribute="centerY" secondItem="IHK-2Y-3PL" secondAttribute="centerY" id="eCj-Zm-Ysl"/>
-                <constraint firstAttribute="trailing" secondItem="sta-EC-cGj" secondAttribute="trailing" id="qYh-et-Omg"/>
+                <constraint firstAttribute="bottom" secondItem="PY7-hp-Brh" secondAttribute="bottom" id="hjq-nz-I1u"/>
+                <constraint firstItem="PY7-hp-Brh" firstAttribute="leading" secondItem="5m3-BI-sK0" secondAttribute="leading" id="qIO-mG-HKR"/>
                 <constraint firstItem="hgO-Lb-8Ln" firstAttribute="leading" secondItem="99G-Y4-fax" secondAttribute="leading" id="qzs-ju-2dq"/>
                 <constraint firstItem="IHK-2Y-3PL" firstAttribute="top" secondItem="5m3-BI-sK0" secondAttribute="top" id="yhA-Rr-bar"/>
             </constraints>

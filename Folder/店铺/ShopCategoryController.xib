@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -21,31 +22,6 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="Ei5-xw-PYj">
-                    <rect key="frame" x="0.0" y="88" width="100" height="774"/>
-                    <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
-                    <constraints>
-                        <constraint firstAttribute="width" constant="100" id="Iat-5y-eGn"/>
-                    </constraints>
-                    <connections>
-                        <outlet property="dataSource" destination="-1" id="vXu-7B-qYO"/>
-                        <outlet property="delegate" destination="-1" id="MNH-EO-OLW"/>
-                    </connections>
-                </tableView>
-                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="gfF-iu-C7d">
-                    <rect key="frame" x="100" y="88" width="314" height="774"/>
-                    <color key="backgroundColor" red="0.91764705879999997" green="0.91764705879999997" blue="0.91764705879999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="MYR-pJ-IoS">
-                        <size key="itemSize" width="50" height="50"/>
-                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
-                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
-                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
-                    </collectionViewFlowLayout>
-                    <connections>
-                        <outlet property="dataSource" destination="-1" id="u15-9B-yoj"/>
-                        <outlet property="delegate" destination="-1" id="wUO-XK-MVg"/>
-                    </connections>
-                </collectionView>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="wt4-EL-3dY" userLabel="navi_view">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
                     <subviews>
@@ -58,13 +34,6 @@
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fYO-wa-Hwc" userLabel="line_view">
-                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
-                            <color key="backgroundColor" red="0.90196078430000004" green="0.90196078430000004" blue="0.90196078430000004" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                            <constraints>
-                                <constraint firstAttribute="height" constant="0.5" id="rYe-i7-D20"/>
-                            </constraints>
-                        </view>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9km-fK-Udf" userLabel="back_btn">
                             <rect key="frame" x="0.0" y="44" width="44" height="44"/>
                             <constraints>
@@ -90,6 +59,13 @@
                                 <action selector="add_goods:" destination="-1" eventType="touchUpInside" id="nFz-9C-9Tf"/>
                             </connections>
                         </button>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fYO-wa-Hwc" userLabel="line_view">
+                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
+                            <color key="backgroundColor" name="bg_234_111"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="0.5" id="rYe-i7-D20"/>
+                            </constraints>
+                        </view>
                     </subviews>
                     <viewLayoutGuide key="safeArea" id="q6b-SA-JmO"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -106,9 +82,34 @@
                         <constraint firstItem="fYO-wa-Hwc" firstAttribute="trailing" secondItem="q6b-SA-JmO" secondAttribute="trailing" id="ywi-uc-we3"/>
                     </constraints>
                 </view>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="Ei5-xw-PYj">
+                    <rect key="frame" x="0.0" y="88" width="100" height="774"/>
+                    <color key="backgroundColor" name="bg_234_111"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="100" id="Iat-5y-eGn"/>
+                    </constraints>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="vXu-7B-qYO"/>
+                        <outlet property="delegate" destination="-1" id="MNH-EO-OLW"/>
+                    </connections>
+                </tableView>
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="gfF-iu-C7d">
+                    <rect key="frame" x="100" y="88" width="314" height="774"/>
+                    <color key="backgroundColor" name="bg_234_111"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="MYR-pJ-IoS">
+                        <size key="itemSize" width="50" height="50"/>
+                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                    </collectionViewFlowLayout>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="u15-9B-yoj"/>
+                        <outlet property="delegate" destination="-1" id="wUO-XK-MVg"/>
+                    </connections>
+                </collectionView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="Hg6-00-dgh"/>
-            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color key="backgroundColor" name="bg_234_111"/>
             <constraints>
                 <constraint firstItem="Hg6-00-dgh" firstAttribute="bottom" secondItem="gfF-iu-C7d" secondAttribute="bottom" id="0LU-cU-JGW"/>
                 <constraint firstItem="Hg6-00-dgh" firstAttribute="trailing" secondItem="gfF-iu-C7d" secondAttribute="trailing" id="BLX-pI-e8K"/>
@@ -126,9 +127,9 @@
     </objects>
     <resources>
         <image name="back_black_12_24" width="12" height="24"/>
-        <systemColor name="groupTableViewBackgroundColor">
-            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
+        <namedColor name="bg_234_111">
+            <color red="0.94900000095367432" green="0.94900000095367432" blue="0.96899998188018799" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

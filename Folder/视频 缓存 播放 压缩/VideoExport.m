@@ -8,6 +8,7 @@
 
 #import "VideoExport.h"
 #import <VideoToolbox/VideoToolbox.h>
+#import <CoreImage/CoreImage.h>
 
 @interface VideoExport ()
 
@@ -39,7 +40,7 @@
     AVAsset *asset = self.asset;
     AVAssetReader *reader = [AVAssetReader assetReaderWithAsset:asset error:nil];
     
-    AVAssetReaderTrackOutput *videoOutput = [AVAssetReaderTrackOutput assetReaderTrackOutputWithTrack:[asset tracksWithMediaType:AVMediaTypeVideo].firstObject outputSettings:@{(id)kCVPixelBufferPixelFormatTypeKey:@(kCVPixelFormatType_32BGRA)}];
+    AVAssetReaderTrackOutput *videoOutput = [AVAssetReaderTrackOutput assetReaderTrackOutputWithTrack:[asset tracksWithMediaType:AVMediaTypeVideo].firstObject outputSettings:@{(id)kCVPixelBufferPixelFormatTypeKey:@(kCVPixelFormatType_32RGBA)}];
       
     AVAssetReaderTrackOutput *audioOutput = [AVAssetReaderTrackOutput assetReaderTrackOutputWithTrack:[asset tracksWithMediaType:AVMediaTypeAudio].firstObject outputSettings:@{AVFormatIDKey:@(kAudioFormatLinearPCM)}];
     
@@ -55,7 +56,7 @@
     AVAssetWriterInput *videoInput = [AVAssetWriterInput assetWriterInputWithMediaType:AVMediaTypeVideo outputSettings:[self video_settings]];
     
     AVAssetWriterInput *audioInput = [AVAssetWriterInput assetWriterInputWithMediaType:AVMediaTypeAudio outputSettings:[self audio_settings]];
-    
+
     if ([writer canAddInput:videoInput]) {
         [writer addInput:videoInput];
     }
@@ -66,6 +67,7 @@
     [reader startReading];
     [writer startWriting];
     [writer startSessionAtSourceTime:kCMTimeZero];
+    
     dispatch_queue_t videoQueue = dispatch_queue_create("Video Queue", DISPATCH_QUEUE_SERIAL);
     dispatch_queue_t audioQueue = dispatch_queue_create("Audio Queue", DISPATCH_QUEUE_SERIAL);
     dispatch_group_t group = dispatch_group_create();
@@ -83,6 +85,7 @@
                 [videoInput appendSampleBuffer:sampleBuffer];
                 CFRelease(sampleBuffer);
             } else {
+                //Before calling this method, you must ensure that the receiver is attached to an AVAssetWriter via a prior call to -addInput: and that -startWriting has been called on the asset writer.
                 [videoInput markAsFinished];
                 dispatch_group_leave(group);
                 break;

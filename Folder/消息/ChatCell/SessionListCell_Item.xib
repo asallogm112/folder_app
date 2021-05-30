@@ -31,8 +31,8 @@
                         </userDefinedRuntimeAttributes>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="昵称" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="S1N-kG-ft7">
-                        <rect key="frame" x="77" y="12" width="35" height="20.5"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <rect key="frame" x="77" y="12" width="33" height="19.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
                         <color key="textColor" name="font_222_fff"/>
                         <nil key="highlightedColor"/>
                     </label>
@@ -50,8 +50,8 @@
                         </constraints>
                     </view>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="-- --" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FFE-xU-w2K">
-                        <rect key="frame" x="287.5" y="8" width="24.5" height="13.5"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="11"/>
+                        <rect key="frame" x="285.5" y="8" width="26.5" height="14.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
                         <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <nil key="highlightedColor"/>
                     </label>
@@ -73,7 +73,7 @@
                         </userDefinedRuntimeAttributes>
                     </label>
                     <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mAw-ek-vDI">
-                        <rect key="frame" x="120" y="12.5" width="35" height="20"/>
+                        <rect key="frame" x="118" y="12" width="35" height="20"/>
                         <color key="backgroundColor" red="0.91372549020000005" green="0.27058823529999998" blue="0.35294117650000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <fontDescription key="fontDescription" type="system" pointSize="12"/>
                         <inset key="contentEdgeInsets" minX="5" minY="2" maxX="5" maxY="3"/>
@@ -87,7 +87,6 @@
                         </userDefinedRuntimeAttributes>
                     </button>
                 </subviews>
-                <color key="backgroundColor" name="bg_fff_111"/>
                 <constraints>
                     <constraint firstAttribute="trailing" secondItem="FFE-xU-w2K" secondAttribute="trailing" constant="8" id="04I-bP-t8f"/>
                     <constraint firstAttribute="bottom" secondItem="dxD-2v-msj" secondAttribute="bottom" id="0eM-L4-XmN"/>
@@ -122,9 +121,6 @@
     </objects>
     <resources>
         <image name="avatar_square_90" width="90" height="90"/>
-        <namedColor name="bg_fff_111">
-            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
         <namedColor name="font_222_fff">
             <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

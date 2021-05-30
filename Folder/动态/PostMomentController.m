@@ -197,7 +197,7 @@
             }else{ //点击图片item
                 UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
                 CGRect cellFrame =  [self.view convertRect:cell.frame fromView:collectionView];
-                ImagePreview *view = [ImagePreview show_with_array:self.image_array animateFrame:cellFrame];
+                ImagePreview *view = [ImagePreview showArray:self.image_array animateFrame:cellFrame index:indexPath.row];
                 view.superCollectionview = collectionView;
             }
         }else if (self.media_type == PHAssetMediaTypeVideo){

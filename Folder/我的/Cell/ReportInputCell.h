@@ -12,6 +12,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface ReportInputCell : UITableViewCell
 
+@property (weak, nonatomic) IBOutlet UITextView *text_view;
+@property (weak, nonatomic) IBOutlet UITextField *phone_field;
+
 @end
 
 NS_ASSUME_NONNULL_END

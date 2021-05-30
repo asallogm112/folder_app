@@ -48,8 +48,8 @@
       
 }
 
--(void)viewWillAppear:(BOOL)animated{
-    [super viewWillAppear:animated];
+-(void)viewDidAppear:(BOOL)animated{
+    [super viewDidAppear:animated];
     self.sessionsDic = [DBTool allSessions];
     [self.tableview reloadData];
 }
@@ -93,8 +93,6 @@
         return;
     }
     
-    [tableView deselectRowAtIndexPath:indexPath animated:YES];
-     
     ChatViewController *vc = [[ChatViewController alloc]init];
     NSString *key = self.sessionsDic.allKeys[indexPath.row];
     ChatMsgPacket *msg = self.sessionsDic[key];
@@ -113,8 +111,13 @@
 
 -(void)system_notify_clicked:(UIButton *)sender{
     
-    NSInteger tag = sender.tag;
+    NSInteger index = sender.tag;
     
+    if (index == 0) {
+        
+    }else if (index == 1){
+        
+    }
 }
 
 #pragma mark IMClientDelegate

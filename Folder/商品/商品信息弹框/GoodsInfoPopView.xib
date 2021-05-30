@@ -46,10 +46,10 @@
                             <nil key="highlightedColor"/>
                         </label>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GSW-VA-ho0" userLabel="line_view">
-                            <rect key="frame" x="0.0" y="60" width="414" height="1"/>
+                            <rect key="frame" x="0.0" y="60.5" width="414" height="0.5"/>
                             <color key="backgroundColor" name="line_234_222"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="1" id="IkZ-7e-mBT"/>
+                                <constraint firstAttribute="height" constant="0.59999999999999998" id="IkZ-7e-mBT"/>
                             </constraints>
                         </view>
                     </subviews>

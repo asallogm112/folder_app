@@ -37,7 +37,7 @@
     NSString *dir = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
     self.user_dir = [dir stringByAppendingPathComponent:[Utils md5:UserEntity.sharedUser.user_id]];
      
-    self.recorderView = [[UINib nibWithNibName:@"AudioRecorderView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+//    self.recorderView = [[UINib nibWithNibName:@"AudioRecorderView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
      
     self.recorderView.frame = CGRectMake(0, 0, 180, 180); //录音 view
     CGSize screenSize = UIScreen.mainScreen.bounds.size;
@@ -137,7 +137,7 @@
     }
     
     self.recorderView.voiceImage.image = [UIImage imageNamed:@"recording_mic"];
-    [self setBackgroundColor:[UIColor colorNamed:@"bg_220_44"]]; //rgb: 220/255.0
+    //[self setBackgroundColor:[UIColor colorNamed:@"bg_220_44"]]; //rgb: 220/255.0
 
     self.recorderView.tipLabel.text = @"松手发送";
     self.recorderView.tipLabel.textColor = [UIColor whiteColor];

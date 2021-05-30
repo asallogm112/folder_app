@@ -7,18 +7,121 @@
 //
 
 #import "ReportInputCell.h"
+#import "ImageCollectionCell.h"
+#import "AssetAlbumModel.h"
+#import "PhotoPickerController.h"
+#import "ImagePreview.h"
+
+
+@interface ReportInputCell ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout,UITextViewDelegate,UITextFieldDelegate>
+
+@property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
+@property (weak, nonatomic) IBOutlet UILabel *placeholder;
+
+@property (strong, nonatomic) NSMutableArray *assetArray;
+@end
 
 @implementation ReportInputCell
 
 - (void)awakeFromNib {
     [super awakeFromNib];
-    // Initialization code
+    
+    
+    [self.collectionview registerNib:[UINib nibWithNibName:@"ImageCollectionCell" bundle:nil] forCellWithReuseIdentifier:@"ImageCollectionCell"];
+    
+    CGFloat screen_width = UIScreen.mainScreen.bounds.size.width;
+    
+    UICollectionViewFlowLayout *layout = [[UICollectionViewFlowLayout alloc]init];
+    layout.minimumInteritemSpacing = 8;
+    
+    CGFloat item_width = screen_width - 15 * 2 - 3 * layout.minimumInteritemSpacing;
+    item_width = item_width /4 ;
+    
+    layout.itemSize = CGSizeMake(item_width, item_width);
+    
+    self.collectionview.collectionViewLayout = layout;
 }
 
-- (void)setSelected:(BOOL)selected animated:(BOOL)animated {
-    [super setSelected:selected animated:animated];
-
-    // Configure the view for the selected state
+-(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
+    if (self.assetArray.count >= 4) {
+        return 4;
+    }
+    return self.assetArray.count + 1;
 }
 
+-(__kindof UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
+    
+    ImageCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImageCollectionCell" forIndexPath:indexPath];
+    
+    if (indexPath.row == self.assetArray.count) {
+        
+        cell.image_view.image = [UIImage imageNamed:@"post_add"];
+    }else{
+        AssetPhotoModel *phone = self.assetArray[indexPath.row];
+        
+        cell.image_view.image = phone.bigImage;
+    }
+    
+    return cell;
+}
+
+-(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+    
+    if (indexPath.row == self.assetArray.count) {
+        PhotoPickerController *vc = [[PhotoPickerController alloc]init];
+        
+        InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+        
+        UIViewController *rootVC = UIApplication.sharedApplication.keyWindow.rootViewController;
+        [rootVC presentViewController:navi animated:YES completion:nil];
+        
+        vc.max_select_count = 4 - self.assetArray.count;
+        vc.didSelectPhotos = ^(NSArray<AssetPhotoModel *> *photos) {
+            
+            [self.assetArray addObjectsFromArray:photos];
+            [self.collectionview reloadData];
+        };
+    }else{
+        UIViewController *vc = UIApplication.sharedApplication.keyWindow.rootViewController;
+        
+        ImageCollectionCell *cell = (id)[collectionView cellForItemAtIndexPath:indexPath];
+        CGRect animateFrame = [vc.view convertRect:cell.image_view.frame fromView:cell];
+        ImagePreview *view = [ImagePreview showArray:self.assetArray animateFrame:animateFrame index:indexPath.row];   
+    }
+}
+
+-(void)textViewDidChange:(UITextView *)textView{
+    if (textView.text.length > 0) {
+        self.placeholder.hidden = YES;
+    }else{
+        self.placeholder.hidden = NO;
+    }
+}
+
+-(BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string{
+     
+    NSString *text = textField.text;
+    if ([@"" isEqualToString:string]) { //点击了 删除 键
+        
+        if ([text hasSuffix:@" "]) {
+            textField.text = [text stringByReplacingCharactersInRange:NSMakeRange(text.length -1, 1) withString:@""];
+        }
+        return YES;
+    }
+    if (text.length == 3) {
+        textField.text = [text stringByAppendingString:@" "];
+    }else if (text.length == 8){
+        textField.text = [text stringByAppendingString:@" "];
+    }else if (text.length >= 13) {
+        return NO;
+    }
+    return YES;
+}
+
+-(NSMutableArray *)assetArray{
+    if (_assetArray == nil) {
+        _assetArray = [NSMutableArray new];
+    }
+    return _assetArray;
+}
 @end

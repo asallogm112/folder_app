@@ -23,7 +23,12 @@
     [button2 setTitle:@"222" forState:(UIControlStateNormal)];
     button2.backgroundColor = [UIColor greenColor];
     
-    [self setRightUtilityButtons:@[button,button2]];
+//    [self setRightUtilityButtons:@[button,button2]];
+    
+    UIView *bg_view = [[UIView alloc]initWithFrame:self.bounds];
+    bg_view.backgroundColor = [UIColor colorNamed:@"bg_session_item"];
+    
+    self.selectedBackgroundView = bg_view;
 }
 
 -(void)fill_view:(ChatSession *)session{
@@ -72,6 +77,7 @@
     NSDate *date = [NSDate dateWithTimeIntervalSince1970:time];
     NSCalendar *calendar = [NSCalendar calendarWithIdentifier:NSCalendarIdentifierGregorian];
     [calendar setFirstWeekday:2];
+    
     NSCalendarUnit unit = NSCalendarUnitYear | NSCalendarUnitMonth | NSCalendarUnitDay | NSCalendarUnitHour | NSCalendarUnitMinute | NSCalendarUnitWeekday;
     NSDateComponents *cellTime = [calendar components:unit fromDate:date];
     NSDateComponents *nowTime = [calendar components:unit fromDate:[NSDate date]];

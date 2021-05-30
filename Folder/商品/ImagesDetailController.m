@@ -107,9 +107,9 @@
     
     CGRect cellFrame = [self.view convertRect:cell.frame fromView:cell];
     
-    ImagePreview *preview_view = [ImagePreview show_with_array:banner_list animateFrame:cellFrame];
+    ImagePreview *preview_view = [ImagePreview showArray:banner_list animateFrame:cellFrame  index:indexPath.row];
     preview_view.superCollectionview = self.collectionview;
-    preview_view.index = indexPath.row;
+    
 }
 
 -(void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context{

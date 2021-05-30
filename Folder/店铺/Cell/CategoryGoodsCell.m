@@ -23,7 +23,7 @@
     [super awakeFromNib];
     
     self.layer.borderWidth = 0.7;
-    self.layer.borderColor = [UIColor groupTableViewBackgroundColor].CGColor;
+    self.layer.borderColor = [UIColor colorNamed:@"line_234_222"].CGColor;
 }
 
 -(void)fill_view:(NSDictionary *)model{

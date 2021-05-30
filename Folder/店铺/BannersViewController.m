@@ -55,9 +55,8 @@
     
     CGRect cellFrame = [self.view convertRect:cell.frame fromView:cell];
     
-    ImagePreview *preview_view = [ImagePreview show_with_array:self.bannerArray animateFrame:cellFrame];
+    ImagePreview *preview_view = [ImagePreview showArray:self.bannerArray animateFrame:cellFrame index:indexPath.row];
     preview_view.superCollectionview = self.collectionview;
-    preview_view.index = indexPath.row;
 }
  
 -(IBAction)popVC:(id)sender{

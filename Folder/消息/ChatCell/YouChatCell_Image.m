@@ -32,7 +32,7 @@
                                 @"image_large":[NSString stringWithFormat:@"%@/large",self.chat_msg.image_url]};
   
     CGRect animateFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
-    [ImagePreview show_with_array:@[image_dic] animateFrame:animateFrame];
+    [ImagePreview showArray:@[image_dic] animateFrame:animateFrame index:0];
 }
 
 -(void)fill_view:(ChatMsgPacket *)msg{

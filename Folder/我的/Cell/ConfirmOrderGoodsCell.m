@@ -63,7 +63,7 @@
     NSMutableDictionary *image = @{}.mutableCopy;
     [image setValue:cover_url forKey:@"image_large"];
     
-    [ImagePreview show_with_array:@[image] animateFrame:animateFrame];
+    [ImagePreview showArray:@[image] animateFrame:animateFrame index:0];
 }
 
 @end

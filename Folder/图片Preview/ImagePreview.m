@@ -14,6 +14,8 @@
 
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 @property (nonatomic, assign) CGRect animateFrame;
+@property (nonatomic, assign) NSInteger index; //初始 index
+
 @property (nonatomic, assign) CGPoint gestureBeganLocation;
 
 @property (nonatomic, assign) BOOL scrollToGivenIndex; //用于初始化 移动到指定index
@@ -63,11 +65,12 @@
     }];
 }
 
-+(instancetype)show_with_array:(NSArray *)image_array animateFrame:(CGRect)animateFrame{
++(instancetype)showArray:(NSArray *)imageArray animateFrame:(CGRect)animateFrame index:(NSInteger)index{
     
     ImagePreview *view = [[UINib nibWithNibName:@"ImagePreview" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
-    view.dataSource = image_array;
+    view.dataSource = imageArray;
     view.animateFrame = animateFrame;
+    view.index = index;
     [UIApplication.sharedApplication.keyWindow addSubview:view];
     return view;
 }

@@ -39,6 +39,10 @@
       
     self.max_select_count = 1;
     
+    if (self.media_type == PHAssetMediaTypeUnknown) {
+        self.media_type = PHAssetMediaTypeImage;
+    }
+    
     [self.collectionview registerNib:[UINib nibWithNibName:@"PhotoThumbCell" bundle:nil] forCellWithReuseIdentifier:@"PhotoThumbCell"];
      
     UICollectionViewFlowLayout *layout=[[UICollectionViewFlowLayout alloc]init];
@@ -133,9 +137,9 @@
         
         UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
         CGRect cellFrame =  [self.view convertRect:cell.frame fromView:collectionView];
-        ImagePreview *preview_view = [ImagePreview show_with_array:self.currentAlbum.photos animateFrame:cellFrame];
+        ImagePreview *preview_view = [ImagePreview showArray:self.currentAlbum.photos animateFrame:cellFrame index:indexPath.row];
         preview_view.superCollectionview = self.collectionview;
-        preview_view.index = indexPath.row;
+
     }else{ //video
         
         AssetPhotoModel *model = self.currentAlbum.photos[indexPath.row];
@@ -224,9 +228,9 @@
     
     CGRect cellFrame =  [self.view convertRect:cell.frame fromView:self.collectionview];
         
-    ImagePreview *preview_view = [ImagePreview show_with_array:self.selectedPhotos animateFrame:cellFrame];
+    ImagePreview *preview_view = [ImagePreview showArray:self.selectedPhotos animateFrame:cellFrame index:0];
     preview_view.superCollectionview = self.collectionview;
-    preview_view.index = 0; 
+
 }
 
 - (IBAction)next_step:(id)sender {

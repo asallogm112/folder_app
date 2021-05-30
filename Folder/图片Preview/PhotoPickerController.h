@@ -15,4 +15,5 @@
 @property (nonatomic, copy) void(^didSelectPhotos)(NSArray<AssetPhotoModel *> *photos);
 @property (nonatomic, assign) PHAssetMediaType media_type;
 @property (nonatomic, assign) NSInteger max_select_count;
+
 @end 

@@ -98,13 +98,13 @@
         NSDictionary *dic = self.category_list[indexPath.row];
         
         cell.title_label.text = dic[@"name"];
-        cell.title_label.textColor = [UIColor blackColor];
+        cell.title_label.textColor = [UIColor colorNamed:@"font_222_fff"];
         
         if (self.selected_category_index == indexPath.row) {
-            cell.contentView.backgroundColor = [UIColor whiteColor];
+            cell.contentView.backgroundColor = [UIColor colorNamed:@"bg_234_111"];
             cell.indicator_view.hidden = NO;
         }else{
-            cell.contentView.backgroundColor = [UIColor groupTableViewBackgroundColor];
+            cell.contentView.backgroundColor = [UIColor colorNamed:@"bg_234_222"];
             cell.indicator_view.hidden = YES;
         }
     }
@@ -136,6 +136,7 @@
     CategoryGoodsCell *cell=[collectionView dequeueReusableCellWithReuseIdentifier:@"CategoryGoodsCell" forIndexPath:indexPath];
     
     [cell fill_view:dic];
+    
     return cell;
 }
 

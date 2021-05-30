@@ -178,7 +178,4 @@
     return _selected_array;
 }
 
--(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
-    [self cancel:nil];
-}
 @end
