@@ -1,17 +1,17 @@
 //
-//  ReportViewController.m
+//  ReportFeedbackController.m
 //  Folder
 //
 //  Created by chen on 2020/12/31.
 //  Copyright © 2020 CJ. All rights reserved.
 //
 
-#import "ReportViewController.h"
+#import "ReportFeedbackController.h"
 #import "ReportInputCell.h"
 #import "ReportMediaCell.h"
 #import "HttpClient.h"
 
-@interface ReportViewController ()<UITableViewDataSource,UITableViewDelegate>
+@interface ReportFeedbackController ()<UITableViewDataSource,UITableViewDelegate>
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 
@@ -20,7 +20,7 @@
 
 @end
 
-@implementation ReportViewController
+@implementation ReportFeedbackController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -59,12 +59,27 @@
     NSString *phone = self.phone_field.text;
     
     NSMutableDictionary *params = @{}.mutableCopy;
+        
     [params setValue:content forKey:@"content"];
     [params setValue:phone forKey:@"phone"];
     
-    [HttpClient POST:@"report/feedback" parameters:params success:^(id  _Nonnull json) {
+    NSString *api;
+    
+    if (self.params_dic) {
         
-        [self.navigationController popViewControllerAnimated:YES];
+        [params addEntriesFromDictionary:self.params_dic];
+        api = @"report";
+    }else{
+        
+        api = @"feedback";
+    }
+    
+    [HttpClient POST:api parameters:params success:^(id  _Nonnull json) {
+        
+        dispatch_time_t time = dispatch_time(DISPATCH_TIME_NOW, 0.5 * NSEC_PER_SEC);
+        dispatch_after(time, dispatch_get_main_queue(), ^{
+            [self.navigationController popViewControllerAnimated:YES];
+        });
         
     } failure:^(NSError * _Nonnull error) {
         

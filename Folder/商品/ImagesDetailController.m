@@ -15,6 +15,7 @@
 
 @interface ImagesDetailController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>{
     CGPoint _draggingPoint;
+    BOOL _isDragging;
 }
 
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
@@ -22,7 +23,7 @@
 
 @property (nonatomic, strong) NSDictionary *goods_dic;
 
-@property (nonatomic, strong) GoodsInfoPopView *goods_info_view;
+@property (nonatomic, strong) GoodsInfoPopView *goods_info_pop_view;
 
 @property (nonatomic, assign) CGFloat safeAreaTop;
 @end
@@ -57,12 +58,12 @@
     CGFloat y = safeAreaInsets.top + 44; //+44 navi height
     
     CGSize screen_size = UIScreen.mainScreen.bounds.size;
-    self.goods_info_view.frame = CGRectMake(0, y, screen_size.width, screen_size.height - y); //y在导航条下面
+    self.goods_info_pop_view.frame = CGRectMake(0, y, screen_size.width, screen_size.height - y); //y在导航条下面
     
-    [self.goods_info_view safeAreaInsetsDidChange:safeAreaInsets]; //告诉它, safeArea 是多少.
-    [self.view addSubview:self.goods_info_view];
+    [self.goods_info_pop_view safeAreaInsetsDidChange:safeAreaInsets]; //告诉它, safeArea 是多少.
+    [self.view addSubview:self.goods_info_pop_view];
     
-    [self.goods_info_view addObserver:self forKeyPath:@"frame" options:(NSKeyValueObservingOptionNew) context:nil];
+    [self.goods_info_pop_view addObserver:self forKeyPath:@"frame" options:(NSKeyValueObservingOptionNew) context:nil];
 }
 
 -(void)fetch_data{
@@ -73,7 +74,7 @@
     [HttpClient GET:@"goods/goods_detail" parameters:params success:^(id  _Nonnull json) {
         
         self.goods_dic = json[@"data"];
-        self.goods_info_view.goods_dic = self.goods_dic;
+        self.goods_info_pop_view.goods_dic = self.goods_dic;
          
         [self.collectionview reloadData];
         
@@ -132,25 +133,34 @@
 }
 
 -(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
+    _isDragging = YES;
     _draggingPoint = scrollView.contentOffset;
+}
+
+-(void)scrollViewDidEndDragging:(UIScrollView *)scrollView willDecelerate:(BOOL)decelerate{
+    _isDragging = NO;
 }
 
 -(void)scrollViewDidScroll:(UIScrollView *)scrollView{
     
+    if (_isDragging == NO) {
+        return;
+    }
+    
     CGPoint offset = scrollView.contentOffset;
     
-    if (offset.y - _draggingPoint.y > 20) {
-        [self.goods_info_view scrollToInVisible];
+    if (offset.y - _draggingPoint.y > 0) {
+        [self.goods_info_pop_view scrollToInVisible];
     }else{
-        [self.goods_info_view scrollToVisible];
+        [self.goods_info_pop_view scrollToVisible];
     }
 }
 
--(GoodsInfoPopView *)goods_info_view{
-    if (_goods_info_view == nil) {
-        _goods_info_view = [[UINib nibWithNibName:@"GoodsInfoPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+-(GoodsInfoPopView *)goods_info_pop_view{
+    if (_goods_info_pop_view == nil) {
+        _goods_info_pop_view = [[UINib nibWithNibName:@"GoodsInfoPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     }
-    return _goods_info_view;
+    return _goods_info_pop_view;
 }
 
 -(IBAction)popVC:(id)sender{

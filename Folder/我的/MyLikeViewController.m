@@ -1,46 +1,42 @@
 //
-//  MomentsViewController.m
-//  Nearby
+//  MyLikeViewController.m
+//  Folder
 //
-//  Created by chen on 2020/3/16.
-//  Copyright © 2020 CJ. All rights reserved.
+//  Created by chen on 2021/5/31.
+//  Copyright © 2021 CJ. All rights reserved.
 //
 
-#import "MomentsViewController.h"
+#import "MyLikeViewController.h"
+
 #import "MomentImageCell.h"
 #import "MomentVideoCell.h"
-#import "ImageCollectionCell.h"
+#import "MomentVRCell.h"
+
+#import "CommentListView.h"
+#import "ShopViewController.h"
 #import "HttpClient.h"
 #import "InteractiveNavigationController.h"
-#import "PostMomentController.h"
-#import "SwitchDistrictView.h"
-#import "UserEntity.h"
-#import "AuthLoginViewController.h"
-#import "ShopViewController.h"
-#import "CommentListView.h"
-#import "MomentVRCell.h"
 #import "HtmlViewController.h"
 
-@interface MomentsViewController ()<UITableViewDataSource,UITableViewDelegate>
 
-@property (nonatomic, strong) SwitchDistrictView *switch_view;
+@interface MyLikeViewController ()
 
-@property (nonatomic, strong) NSDictionary *json_data; //for sorting
-@property (nonatomic, strong) NSMutableArray *data_array;
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
+@property (nonatomic, strong) NSMutableArray *data_array;
+@property (nonatomic, strong) NSDictionary *json_data; //for sorting
+
 @property (nonatomic, strong) CommentListView *comment_list_view;
 
 @end
 
-@implementation MomentsViewController
+@implementation MyLikeViewController
 
--(void)viewDidLoad{
+- (void)viewDidLoad {
     [super viewDidLoad];
     
     [self.tableview registerNib:[UINib nibWithNibName:@"MomentImageCell" bundle:nil] forCellReuseIdentifier:@"MomentImageCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"MomentVideoCell" bundle:nil] forCellReuseIdentifier:@"MomentVideoCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"MomentVRCell" bundle:nil] forCellReuseIdentifier:@"MomentVRCell"];
-    
 }
 
 -(void)viewWillAppear:(BOOL)animated{
@@ -48,21 +44,15 @@
     
     if (self.data_array.count == 0) {
         [self fetch_data];
-    } 
-}
-
--(void)viewDidDisappear:(BOOL)animated {
-    [super viewDidDisappear:animated];
-    [self.switch_view hideAnimated];
+    }
 }
 
 -(void)fetch_data{
     
     NSMutableDictionary *params = @{}.mutableCopy;
-    [params setValue:@"0" forKey:@"cursor_id"]; //todo 用于分页
-    [params setValue:@"0" forKey:@"id"];
+    [params addEntriesFromDictionary:@{@"id":@"0"}];
     
-    [HttpClient GET:@"moment/moment_list" parameters:params success:^(id json) {
+    [HttpClient GET:@"user/my_like_list" parameters:params success:^(id json) {
         
         self.json_data = json[@"data"]; //allkeys 无规则 ,所以本地重新排序 todo
         self.data_array = json[@"data"];
@@ -78,14 +68,14 @@
 }
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
+
+    NSDictionary *dic = self.data_array[indexPath.row];
     
-    NSDictionary *model = self.data_array[indexPath.row];
-    
-    if (model[@"video_url"]) {
+    if (dic[@"video_url"]) { // video_url
         
         MomentVideoCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentVideoCell"];
         
-        [cell fill_view:model];
+        [cell fill_view:dic];
         
         cell.avatar_btn.tag = indexPath.row;
         cell.comment_btn.tag = indexPath.row;
@@ -99,11 +89,11 @@
         
         return cell;
         
-    }else if ([model[@"is_vr"] boolValue]){
+    }else if ([dic[@"is_vr"] boolValue]){ // is_vr
         
         MomentVRCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentVRCell"];
          
-        [cell fill_view:model];
+        [cell fill_view:dic];
         
         cell.avatar_btn.tag = indexPath.row;
         cell.comment_btn.tag = indexPath.row;
@@ -118,10 +108,10 @@
         [cell.vr_btn addTarget:self action:@selector(show_vr:) forControlEvents:(UIControlEventTouchUpInside)];
         
         return cell;
-    }else{
+    }else{ // image
         MomentImageCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentImageCell"];
         
-        [cell fill_view:model];
+        [cell fill_view:dic];
         
         cell.avatar_btn.tag = indexPath.row;
         cell.comment_btn.tag = indexPath.row;
@@ -135,7 +125,7 @@
         
         return cell;
     }
-} 
+}
 
 -(void)to_shop_info:(UIButton *)sender{
     
@@ -177,45 +167,11 @@
     return _comment_list_view;
 }
 
--(void)like:(UIButton *)sender{
-     
+-(void)like:(UIButton *)sender{ //duet
     
 }
 
-- (IBAction)switchDistrict:(id)sender {
-     
-    if (self.switch_view.superview) {
-        [self.switch_view hideAnimated];
-    }else{
-        [self.view insertSubview:self.switch_view aboveSubview:self.tableview];
-        [self.switch_view showAnimated];
-    }
+- (IBAction)popVC:(id)sender {
+    [self.navigationController popViewControllerAnimated:YES];
 }
-
-- (IBAction)post_moment:(id)sender {
-    
-    if (self.switch_view.superview) {
-        [self.switch_view hideAnimated];
-    }
-    if (UserEntity.isLogin == NO) {
-        
-        AuthLoginViewController *vc = [[AuthLoginViewController alloc]init];
-        InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
-        [self presentViewController:navi animated:YES completion:nil];
-        
-    }else{
-        PostMomentController *vc=[[PostMomentController alloc]init];
-        InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
-        [self presentViewController:navi animated:YES completion:nil];
-    }
-}
-
--(SwitchDistrictView *)switch_view{
-    if (_switch_view == nil) {
-        _switch_view = [[UINib nibWithNibName:@"SwitchDistrictView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
-        _switch_view.frame = self.tableview.frame;
-    }
-    return _switch_view;
-}
-
 @end

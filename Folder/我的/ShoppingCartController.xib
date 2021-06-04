@@ -27,6 +27,13 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CS9-rh-Fco" userLabel="navi_view">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
                     <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="k6o-U5-Yie" userLabel="line_view">
+                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
+                            <color key="backgroundColor" name="line_234_222"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="0.5" id="92E-sE-QDV"/>
+                            </constraints>
+                        </view>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="购物车" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="huf-G9-f8H">
                             <rect key="frame" x="181" y="44" width="52" height="44"/>
                             <constraints>
@@ -36,13 +43,17 @@
                             <color key="textColor" name="font_222_fff"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="k6o-U5-Yie" userLabel="line_view">
-                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
-                            <color key="backgroundColor" name="line_234_222"/>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="av5-sd-8Qh" userLabel="back_btn">
+                            <rect key="frame" x="0.0" y="44" width="48" height="44"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="0.5" id="92E-sE-QDV"/>
+                                <constraint firstAttribute="height" constant="44" id="Lkn-mt-qCB"/>
+                                <constraint firstAttribute="width" constant="48" id="bgQ-e9-X8x"/>
                             </constraints>
-                        </view>
+                            <state key="normal" image="back_black_12_24"/>
+                            <connections>
+                                <action selector="popVC:" destination="-1" eventType="touchUpInside" id="YKW-DZ-1uh"/>
+                            </connections>
+                        </button>
                     </subviews>
                     <viewLayoutGuide key="safeArea" id="eCF-Pg-nhN"/>
                     <constraints>
@@ -50,21 +61,13 @@
                         <constraint firstItem="huf-G9-f8H" firstAttribute="top" secondItem="eCF-Pg-nhN" secondAttribute="top" id="DEl-Ub-Wd7"/>
                         <constraint firstAttribute="bottom" secondItem="k6o-U5-Yie" secondAttribute="bottom" id="Nc9-rw-rZz"/>
                         <constraint firstItem="huf-G9-f8H" firstAttribute="centerX" secondItem="CS9-rh-Fco" secondAttribute="centerX" id="XZM-qk-rbD"/>
+                        <constraint firstAttribute="bottom" secondItem="av5-sd-8Qh" secondAttribute="bottom" id="Xp3-J0-M7T"/>
+                        <constraint firstItem="av5-sd-8Qh" firstAttribute="leading" secondItem="eCF-Pg-nhN" secondAttribute="leading" id="e60-pc-aMz"/>
                         <constraint firstItem="k6o-U5-Yie" firstAttribute="leading" secondItem="eCF-Pg-nhN" secondAttribute="leading" id="fCd-W8-R5H"/>
-                        <constraint firstItem="eCF-Pg-nhN" firstAttribute="bottom" secondItem="huf-G9-f8H" secondAttribute="bottom" id="fbr-kW-Hsh"/>
+                        <constraint firstAttribute="bottom" secondItem="huf-G9-f8H" secondAttribute="bottom" id="ory-gJ-Y1N"/>
+                        <constraint firstItem="av5-sd-8Qh" firstAttribute="top" secondItem="eCF-Pg-nhN" secondAttribute="top" id="zOo-YU-0Ne"/>
                     </constraints>
                 </view>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="av5-sd-8Qh" userLabel="back_btn">
-                    <rect key="frame" x="0.0" y="44" width="48" height="44"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="44" id="Lkn-mt-qCB"/>
-                        <constraint firstAttribute="width" constant="48" id="bgQ-e9-X8x"/>
-                    </constraints>
-                    <state key="normal" image="back_black_12_24"/>
-                    <connections>
-                        <action selector="popVC:" destination="-1" eventType="touchUpInside" id="YKW-DZ-1uh"/>
-                    </connections>
-                </button>
                 <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="Zba-f0-CkP">
                     <rect key="frame" x="0.0" y="88" width="414" height="724"/>
                     <color key="backgroundColor" red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -149,13 +152,11 @@
                 </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="gEU-d7-IHB"/>
-            <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
+            <color key="backgroundColor" name="bg_fff_111"/>
             <constraints>
                 <constraint firstItem="CS9-rh-Fco" firstAttribute="top" secondItem="onE-Xg-yyt" secondAttribute="top" id="4a0-Qw-iUj"/>
                 <constraint firstItem="LFf-iY-RS6" firstAttribute="leading" secondItem="gEU-d7-IHB" secondAttribute="leading" id="4kO-d1-gET"/>
                 <constraint firstItem="gEU-d7-IHB" firstAttribute="trailing" secondItem="Zba-f0-CkP" secondAttribute="trailing" id="9Ag-SA-N69"/>
-                <constraint firstItem="CS9-rh-Fco" firstAttribute="bottom" secondItem="av5-sd-8Qh" secondAttribute="bottom" id="AAf-xZ-56g"/>
-                <constraint firstItem="av5-sd-8Qh" firstAttribute="leading" secondItem="gEU-d7-IHB" secondAttribute="leading" id="Aky-Xb-rQ1"/>
                 <constraint firstAttribute="bottom" secondItem="LFf-iY-RS6" secondAttribute="bottom" id="KCR-I7-uHu"/>
                 <constraint firstItem="gEU-d7-IHB" firstAttribute="trailing" secondItem="CS9-rh-Fco" secondAttribute="trailing" id="LUg-a1-oxH"/>
                 <constraint firstItem="Zba-f0-CkP" firstAttribute="top" secondItem="CS9-rh-Fco" secondAttribute="bottom" id="NFK-QG-2IU"/>
@@ -163,7 +164,6 @@
                 <constraint firstItem="Zba-f0-CkP" firstAttribute="leading" secondItem="gEU-d7-IHB" secondAttribute="leading" id="ZP2-VB-ZL7"/>
                 <constraint firstItem="CS9-rh-Fco" firstAttribute="leading" secondItem="gEU-d7-IHB" secondAttribute="leading" id="iXA-6n-qxY"/>
                 <constraint firstItem="LFf-iY-RS6" firstAttribute="top" secondItem="Zba-f0-CkP" secondAttribute="bottom" id="kzl-Fk-qB9"/>
-                <constraint firstItem="av5-sd-8Qh" firstAttribute="top" secondItem="gEU-d7-IHB" secondAttribute="top" id="rro-Cg-sff"/>
             </constraints>
             <point key="canvasLocation" x="137.68115942028987" y="126.5625"/>
         </view>
@@ -171,15 +171,15 @@
     <resources>
         <image name="back_black_12_24" width="12" height="24"/>
         <image name="check_circle_n" width="22" height="22"/>
+        <namedColor name="bg_fff_111">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <namedColor name="font_222_fff">
             <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="line_234_222">
             <color red="0.9179999828338623" green="0.9179999828338623" blue="0.9179999828338623" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
-        <systemColor name="groupTableViewBackgroundColor">
-            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

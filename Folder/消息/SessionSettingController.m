@@ -15,10 +15,11 @@
 #import "UserEntity.h"
 #import "HttpClient.h"
 #import <SDWebImage.h>
-#import "ReportViewController.h"
+#import "ReportFeedbackController.h"
 #import "TextFieldController.h"
 #import "ShopViewController.h"
 #import "LabelCenterTableCell.h"
+#import "MomentPageController.h"
 
 
 @interface SessionSettingController ()<UITableViewDataSource,UITableViewDelegate>
@@ -172,6 +173,9 @@
             [self.navigationController pushViewController:vc animated:YES];
         }else{
             //user page
+            MomentPageController *vc = [[MomentPageController alloc]init];
+            vc.user_id = self.receiver_id;
+            [self.navigationController pushViewController:vc animated:YES];
         }
         
     }else if (indexPath.section == 2) {
@@ -188,7 +192,7 @@
             
         }else if (indexPath.row == 1){ //report
             
-            ReportViewController *vc = [[ReportViewController alloc]init];
+            ReportFeedbackController *vc = [[ReportFeedbackController alloc]init];
             
             [self.navigationController pushViewController:vc animated:YES];
             

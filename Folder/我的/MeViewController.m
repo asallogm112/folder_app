@@ -22,8 +22,8 @@
 #import "MomentPageController.h"
 #import "GoodsCollectionController.h"
 #import "DarkModeController.h"
-#import "ReportViewController.h"
-
+#import "ReportFeedbackController.h"
+#import "MyLikeViewController.h"
 
 @interface MeViewController ()<UITableViewDataSource,UITableViewDelegate>
     
@@ -254,9 +254,12 @@
         
     }else if ([title containsString:@"意见反馈"]) {
         
-        ReportViewController *vc = [[ReportViewController alloc]init];
+        ReportFeedbackController *vc = [[ReportFeedbackController alloc]init];
         [self.navigationController pushViewController:vc animated:YES];
         
+    }else if ([title containsString:@"喜欢"]) {
+        MyLikeViewController *vc = [[MyLikeViewController alloc]init];
+        [self.navigationController pushViewController:vc animated:YES];
     }
     
 }

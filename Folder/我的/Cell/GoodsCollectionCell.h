@@ -12,6 +12,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface GoodsCollectionCell : UITableViewCell
 
+-(void)fill_view:(NSDictionary *)dic;
+
 @end
 
 NS_ASSUME_NONNULL_END

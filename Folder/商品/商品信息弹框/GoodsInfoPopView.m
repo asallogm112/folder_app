@@ -422,12 +422,11 @@
 - (IBAction)collect_goods:(id)sender {
     
     NSMutableDictionary *params = @{}.mutableCopy;
-    [params setValue:self.goods_dic[@"goods_id"] forKey:@"goods_id"];
+    [params setValue:_goods_dic[@"goods_id"] forKey:@"goods_id"];
     
     [HttpClient POST:@"user/add_collection" parameters:params success:^(id  _Nonnull json) {
         
         id a = json[@"data"];
-        
         
         
     } failure:^(NSError * _Nonnull error) {

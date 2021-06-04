@@ -7,28 +7,30 @@
 //
 
 #import "SessionListCell_Item.h" 
-#import <UIImageView+WebCache.h>
+#import <SDWebImage.h>
+#import <AVKit/AVKit.h>
 #import "UserEntity.h"
+
+@interface SessionListCell_Item ()<UIGestureRecognizerDelegate>{
+    
+    UIView *_aboveView;
+    UIView *_belowView;
+    BOOL _isPanning;
+    UITableView *_tableView;
+}
+
+@end
 
 @implementation SessionListCell_Item
 
 -(void)awakeFromNib{
     [super awakeFromNib];
     
-    UIButton *button = [UIButton buttonWithType:(UIButtonTypeCustom)];
-    [button setTitle:@"11" forState:(UIControlStateNormal)];
-    button.backgroundColor = [UIColor redColor];
-    
-    UIButton *button2 = [UIButton buttonWithType:(UIButtonTypeCustom)];
-    [button2 setTitle:@"222" forState:(UIControlStateNormal)];
-    button2.backgroundColor = [UIColor greenColor];
-    
-//    [self setRightUtilityButtons:@[button,button2]];
-    
     UIView *bg_view = [[UIView alloc]initWithFrame:self.bounds];
-    bg_view.backgroundColor = [UIColor colorNamed:@"bg_session_item"];
-    
+    bg_view.backgroundColor = [UIColor colorNamed:@"bg_session_item"]; //248 <=> 44
     self.selectedBackgroundView = bg_view;
+    
+    [self initialize];
 }
 
 -(void)fill_view:(ChatSession *)session{
@@ -72,9 +74,9 @@
     }
 }
 
--(void)setTime:(int)time{
+-(void)setTime:(int)timestamp{
      
-    NSDate *date = [NSDate dateWithTimeIntervalSince1970:time];
+    NSDate *date = [NSDate dateWithTimeIntervalSince1970:timestamp];
     NSCalendar *calendar = [NSCalendar calendarWithIdentifier:NSCalendarIdentifierGregorian];
     [calendar setFirstWeekday:2];
     
@@ -95,4 +97,253 @@
     }
 }
 
+#pragma mark ----------------
+
+-(void)prepareForReuse{
+    [super prepareForReuse];
+    [self hideAnimted:NO];
+}
+
+-(void)initialize{
+    
+    _belowView = [[UIView alloc]initWithFrame:CGRectMake(375, 0, 300, CGRectGetHeight(self.frame))];
+    _belowView.backgroundColor = [UIColor grayColor];
+    
+    UIButton *belowBtn = [[UIButton alloc]initWithFrame:CGRectMake(0, 0, [self btnWidth:@"删除"], CGRectGetHeight(self.frame))];
+    [belowBtn setTitle:@"删除" forState:(UIControlStateNormal)];
+    belowBtn.titleLabel.font = [UIFont systemFontOfSize:17];
+    [belowBtn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)];
+    [belowBtn addTarget:self action:@selector(deleteAction:) forControlEvents:(UIControlEventTouchUpInside)];
+    
+    [_belowView addSubview:belowBtn];
+    
+    [self addSubview:_belowView];
+    
+    _aboveView = [[UIView alloc]initWithFrame:CGRectMake(375, 0, 300, CGRectGetHeight(self.frame))];
+    _aboveView.backgroundColor = [UIColor redColor];
+    
+    UIButton *aboveBtn = [[UIButton alloc]initWithFrame:CGRectMake(0, 0, [self btnWidth:@"置顶"], CGRectGetHeight(self.frame))];
+    [aboveBtn setTitle:@"置顶" forState:(UIControlStateNormal)];
+    aboveBtn.titleLabel.font = [UIFont systemFontOfSize:17];
+    [aboveBtn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)];
+    [aboveBtn addTarget:self action:@selector(deleteAction:) forControlEvents:(UIControlEventTouchUpInside)];
+    
+    [_aboveView addSubview:aboveBtn];
+    
+    [self addSubview:_aboveView];
+    
+    UIPanGestureRecognizer *pan = [[UIPanGestureRecognizer alloc]initWithTarget:self action:@selector(handlePan:)];
+    pan.delegate = self;
+    [self addGestureRecognizer:pan];
+    
+    //for 显示按钮的时候,点击hide
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(handleTap:)];
+    tap.delegate = self;
+    [self addGestureRecognizer:tap];
+}
+
+-(void)deleteAction:(id)sender{
+    
+    self.nameLabel.text = [NSString stringWithFormat:@"%d",arc4random()];
+    [self hideAnimted:YES];
+}
+
+-(void)didMoveToSuperview{
+    [super didMoveToSuperview];
+    
+    UIView *view = self.superview;
+    
+    do {
+        if ([view isKindOfClass:[UITableView class]]) {
+            _tableView = (id)view;
+            [_tableView.panGestureRecognizer addObserver:self forKeyPath:@"state" options:(NSKeyValueObservingOptionNew) context:nil];
+            break;
+        }
+    } while ((view = view.superview));
+}
+
+-(void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context{
+    
+    UIGestureRecognizerState state = [change[NSKeyValueChangeNewKey] integerValue];
+    if (state == UIGestureRecognizerStateBegan) { // || state == UIGestureRecognizerStateFailedr
+        [self resetOtherCells];
+        [self hideAnimted:YES];
+    }
+}
+
+-(void)handlePan:(UIPanGestureRecognizer *)gesture{
+    
+    CGRect frame = self.contentView.frame;
+    CGFloat total_btn_width = [self btnWidth:@"删除"] + [self btnWidth:@"置顶"];
+
+    if (gesture.state == UIGestureRecognizerStateBegan) { //required
+        //nope for _isPanning = NO
+    }else if (gesture.state == UIGestureRecognizerStateChanged) {
+        
+        if (frame.origin.x <= 0) {
+            CGPoint translation = [gesture translationInView:self];
+            
+            CGRect aboveFrame = _aboveView.frame;
+            CGRect belowFrame = _belowView.frame;
+                        
+            if (frame.origin.x <= -total_btn_width && translation.x < 0) {
+                
+                frame.origin.x = MIN(0, frame.origin.x + translation.x/4);
+                belowFrame.origin.x = MIN(375, belowFrame.origin.x + translation.x/4);
+                aboveFrame.origin.x = MIN(375, aboveFrame.origin.x + translation.x/4/2);
+                
+            }else{
+                frame.origin.x = MIN(0, frame.origin.x + translation.x);
+                belowFrame.origin.x = MIN(375, belowFrame.origin.x + translation.x);
+                aboveFrame.origin.x = MIN(375, aboveFrame.origin.x + translation.x/2);
+            }
+            
+            self.contentView.frame = frame;
+            _aboveView.frame = aboveFrame;
+            _belowView.frame = belowFrame;
+        }
+        [gesture setTranslation:CGPointZero inView:self];
+    }else {
+
+        _isPanning = NO;
+        
+        CGPoint velocity = [gesture velocityInView:self];
+        
+        if (frame.origin.x < - total_btn_width / 2 || velocity.x < -1000) { //show threhold
+            
+            [self showAnimted];
+            
+        }else if (frame.origin.x > - total_btn_width / 2 || velocity.x > 600) {
+            
+            [self hideAnimted:YES];
+        }
+    }
+}
+
+
+-(void)handleTap:(UIPanGestureRecognizer *)gesture{
+    NSLog(@"----  %@ ----",@"handleTap");
+}
+
+-(CGFloat)btnWidth:(NSString *)title{
+    
+    CGSize size = [title sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:17]}];
+    
+    return size.width + 15 * 2;
+}
+
+-(void)showAnimted{
+    CGFloat total_btn_width = [self btnWidth:@"删除"] + [self btnWidth:@"置顶"];
+    
+    CGRect frame_content = self.contentView.frame;
+    frame_content.origin.x = -total_btn_width;
+    
+    CGRect frame_below = _belowView.frame;
+    frame_below.origin.x = CGRectGetWidth(self.frame) - total_btn_width;
+    
+    
+    CGRect frame_above = _aboveView.frame;
+    frame_above.origin.x = CGRectGetWidth(self.frame) - [self btnWidth:@"置顶"];;
+    
+    [UIView animateWithDuration:0.2 animations:^{
+        self.contentView.frame = frame_content;
+        self->_belowView.frame = frame_below;
+        self->_aboveView.frame = frame_above;
+    }];
+    
+}
+
+-(void)hideAnimted:(BOOL)animated{
+    
+    CGRect frame_content = self.contentView.frame;
+    frame_content.origin.x = 0;
+    
+    CGRect frame = _belowView.frame;
+    frame.origin.x = CGRectGetWidth(self.frame);
+    
+    if (animated) {
+        [UIView animateWithDuration:0.2 animations:^{
+            self.contentView.frame = frame_content;
+            self->_belowView.frame = frame;
+            self->_aboveView.frame = frame;
+        }];
+    }else{
+        self.contentView.frame = frame_content;
+        self->_belowView.frame = frame;
+        self->_aboveView.frame = frame;
+    } 
+}
+
+#pragma mark -- delegate --
+- (BOOL)gestureRecognizerShouldBegin:(UIPanGestureRecognizer *)gesture{
+
+    NSLog(@"---- ShouldBegin %@ ----",[gesture class]);
+    
+    if ([gesture isKindOfClass:[UIPanGestureRecognizer class]]) {
+        
+        CGPoint velocity = [gesture velocityInView:self.contentView];
+        
+        if (fabs(velocity.x) > fabs(velocity.y)) {
+            
+            [self resetOtherCells];
+            _isPanning = YES;
+            return YES;
+        }
+        return NO;
+    }else if ([gesture isKindOfClass:[UITapGestureRecognizer class]]){
+        [self resetOtherCells];
+        [self hideAnimted:YES];
+    }
+    return YES;
+}
+
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gesture shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)otherGesture{
+    
+    NSLog(@"---- Simultaneously  %@ ---- %@",[gesture class],[otherGesture class]);
+    
+    if ([gesture isKindOfClass:[UIPanGestureRecognizer class]]) {
+        
+        return !_isPanning;
+        
+    }else if ([gesture isKindOfClass:[UITapGestureRecognizer class]]) {
+        
+        if (self.contentView.frame.origin.x < 0) {
+            return NO;
+        }
+        return YES;
+    }
+    
+    return YES;
+}
+
+-(BOOL)gestureRecognizer:(UIGestureRecognizer *)gesture shouldReceiveTouch:(nonnull UITouch *)touch{
+
+    if ([gesture isKindOfClass:[UITapGestureRecognizer class]]) {
+        if (self.contentView.frame.origin.x < 0) {
+            
+            return YES;
+        }else{
+            [self resetOtherCells];
+            return NO;
+        }
+    }else if ([gesture isKindOfClass:[UIPanGestureRecognizer class]]) {
+        
+        if ([touch.view isKindOfClass:[UIControl class]]) {
+            return YES;
+        }
+    }
+    return YES;
+}
+
+-(void)resetOtherCells{
+    for (SessionListCell_Item *cell in _tableView.visibleCells) {
+        if (cell != self && [cell isKindOfClass:[self class]]) {
+            [cell hideAnimted:YES];
+        }
+    }
+}
+
+- (void)dealloc{
+    [_tableView.panGestureRecognizer removeObserver:self forKeyPath:@"state"];
+}
 @end

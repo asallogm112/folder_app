@@ -48,7 +48,11 @@
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
     
+    NSDictionary *dic = self.dataArray[indexPath.row];
+    
     GoodsCollectionCell *cell = [tableView dequeueReusableCellWithIdentifier:@"GoodsCollectionCell"];
+    
+    [cell fill_view:dic];
     
     return cell;
 }

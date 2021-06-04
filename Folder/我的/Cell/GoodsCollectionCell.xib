@@ -10,41 +10,38 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" rowHeight="98" id="6G2-ma-xgp" customClass="GoodsCollectionCell">
-            <rect key="frame" x="0.0" y="0.0" width="414" height="98"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" rowHeight="105" id="6G2-ma-xgp" customClass="GoodsCollectionCell">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="105"/>
             <autoresizingMask key="autoresizingMask"/>
             <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="6G2-ma-xgp" id="DOW-qm-0MC">
-                <rect key="frame" x="0.0" y="0.0" width="414" height="98"/>
+                <rect key="frame" x="0.0" y="0.0" width="414" height="105"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="scg-Kk-dVe" userLabel="preview_btn">
-                        <rect key="frame" x="15" y="15" width="93.5" height="70"/>
-                        <connections>
-                            <action selector="previewCoverImage:" destination="6G2-ma-xgp" eventType="touchUpInside" id="Kcw-Ka-CxI"/>
-                        </connections>
+                        <rect key="frame" x="15" y="15" width="70" height="70"/>
                     </button>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="rQT-or-3Yn" userLabel="cover_image">
-                        <rect key="frame" x="15" y="15" width="93.5" height="70"/>
+                        <rect key="frame" x="15" y="15" width="70" height="70"/>
                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
-                            <constraint firstAttribute="width" secondItem="rQT-or-3Yn" secondAttribute="height" multiplier="4:3" id="0dn-nv-PYt"/>
+                            <constraint firstAttribute="width" secondItem="rQT-or-3Yn" secondAttribute="height" id="0dn-nv-PYt"/>
                             <constraint firstAttribute="height" constant="70" id="YZI-Dt-tvG"/>
                         </constraints>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dVd-dX-uT4" userLabel="name_label">
-                        <rect key="frame" x="120.5" y="15" width="285.5" height="19.5"/>
-                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                        <rect key="frame" x="97" y="15" width="309" height="19.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
                         <color key="textColor" name="font_222_fff"/>
                         <nil key="highlightedColor"/>
                     </label>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="249" text="¥0.0" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1KE-VC-9Yd" userLabel="price_label">
-                        <rect key="frame" x="120.5" y="65.5" width="32.5" height="19.5"/>
+                        <rect key="frame" x="97" y="65.5" width="32.5" height="19.5"/>
                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                         <color key="textColor" red="0.80000000000000004" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <nil key="highlightedColor"/>
                     </label>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="u9b-B7-Cu8" userLabel="line_view">
-                        <rect key="frame" x="0.0" y="97.5" width="414" height="0.5"/>
+                        <rect key="frame" x="0.0" y="104.5" width="414" height="0.5"/>
                         <color key="backgroundColor" name="line_234_222"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="0.5" id="TDx-pE-oUP"/>
@@ -72,11 +69,11 @@
                 </constraints>
             </tableViewCellContentView>
             <connections>
-                <outlet property="cover_image" destination="rQT-or-3Yn" id="Fce-Vh-7h0"/>
-                <outlet property="name_label" destination="dVd-dX-uT4" id="D3O-I9-tRo"/>
-                <outlet property="price_label" destination="1KE-VC-9Yd" id="iL1-Lg-zmK"/>
+                <outlet property="cover_image" destination="rQT-or-3Yn" id="9K7-we-Bv2"/>
+                <outlet property="name_label" destination="dVd-dX-uT4" id="AYb-B4-iVQ"/>
+                <outlet property="price_label" destination="1KE-VC-9Yd" id="ma3-W4-bkT"/>
             </connections>
-            <point key="canvasLocation" x="4.3478260869565224" y="-0.6696428571428571"/>
+            <point key="canvasLocation" x="4.3478260869565224" y="1.6741071428571428"/>
         </tableViewCell>
     </objects>
     <resources>

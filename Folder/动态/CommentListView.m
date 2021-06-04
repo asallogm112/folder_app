@@ -14,7 +14,7 @@
 #import "ChatViewController.h"
 #import "Toast.h"
 #import "UserEntity.h"
-#import "ReportViewController.h"
+#import "ReportFeedbackController.h"
 
 @interface CommentListView ()<UIGestureRecognizerDelegate,UITableViewDataSource,UITableViewDelegate>
 
@@ -281,7 +281,7 @@
             
             [vc addAction:[UIAlertAction actionWithTitle:@"举报" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
                 
-                ReportViewController *vc = [[ReportViewController alloc]init];
+                ReportFeedbackController *vc = [[ReportFeedbackController alloc]init];
                 UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
                 [navi pushViewController:vc animated:YES];;
             }]];

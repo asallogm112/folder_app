@@ -8,7 +8,7 @@
 
 #import "TabBarViewController.h"
 #import "HomeViewController.h"
-#import "MomentsViewController.h"
+#import "MomentViewController.h"
 #import "SeesionListController.h"
 #import "MeViewController.h"
 #import "AuthLoginViewController.h"
@@ -65,7 +65,7 @@
     home.tabBarItem.title = @"首页";
     [home.tabBarItem setTitlePositionAdjustment:UIOffsetMake(0, -15)];
     
-    MomentsViewController *moments = [[MomentsViewController alloc]init];
+    MomentViewController *moments = [[MomentViewController alloc]init];
     moments.tabBarItem.title = @"动态";
     [moments.tabBarItem setTitlePositionAdjustment:UIOffsetMake(0, -15)];
     

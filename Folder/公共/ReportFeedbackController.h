@@ -1,5 +1,5 @@
 //
-//  ReportViewController.h
+//  ReportFeedbackController.h
 //  Folder
 //
 //  Created by chen on 2020/12/31.
@@ -10,7 +10,9 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface ReportViewController : UIViewController
+@interface ReportFeedbackController : UIViewController
+
+@property(nonatomic, strong) NSDictionary *params_dic; //report
 
 @end
 

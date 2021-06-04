@@ -86,7 +86,8 @@
         
         ImageCollectionCell *cell = (id)[collectionView cellForItemAtIndexPath:indexPath];
         CGRect animateFrame = [vc.view convertRect:cell.image_view.frame fromView:cell];
-        ImagePreview *view = [ImagePreview showArray:self.assetArray animateFrame:animateFrame index:indexPath.row];   
+        ImagePreview *view = [ImagePreview showArray:self.assetArray animateFrame:animateFrame index:indexPath.row];
+        view.superCollectionview = self.collectionview;
     }
 }
 
@@ -103,7 +104,7 @@
     NSString *text = textField.text;
     if ([@"" isEqualToString:string]) { //点击了 删除 键
         
-        if ([text hasSuffix:@" "]) {
+        if ([text hasSuffix:@" "]) { //电话号码 数字之间 间隔
             textField.text = [text stringByReplacingCharactersInRange:NSMakeRange(text.length -1, 1) withString:@""];
         }
         return YES;

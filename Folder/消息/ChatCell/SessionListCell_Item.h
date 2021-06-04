@@ -8,14 +8,11 @@
 
 #import <UIKit/UIKit.h>
 #import "AbstractPacket.h"
-#import <UIImageView+WebCache.h>
 #import "ChatSession.h"
-#import <SWTableViewCell.h>
-
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface SessionListCell_Item : SWTableViewCell
+@interface SessionListCell_Item : UITableViewCell
 
 @property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
 @property (weak, nonatomic) IBOutlet UILabel *nameLabel;
@@ -24,6 +21,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak, nonatomic) IBOutlet UILabel *badge_label;
 
 -(void)fill_view:(ChatSession *)msg;
+
+-(void)hideAnimted:(BOOL)animated;
 
 @end
 

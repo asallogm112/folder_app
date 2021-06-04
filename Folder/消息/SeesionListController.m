@@ -48,6 +48,14 @@
       
 }
 
+-(void)viewWillAppear:(BOOL)animated{
+    [super viewWillAppear:animated];
+    if (self.sessionsDic == nil) {
+        self.sessionsDic = [DBTool allSessions];
+        [self.tableview reloadData];
+    }
+}
+
 -(void)viewDidAppear:(BOOL)animated{
     [super viewDidAppear:animated];
     self.sessionsDic = [DBTool allSessions];

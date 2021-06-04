@@ -1,5 +1,5 @@
 //
-//  MomentsViewController.h
+//  MomentViewController.h
 //  Nearby
 //
 //  Created by chen on 2020/3/16.
@@ -11,7 +11,7 @@
  
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MomentsViewController : UIViewController
+@interface MomentViewController : UIViewController
 
 @end
 

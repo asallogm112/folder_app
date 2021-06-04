@@ -37,7 +37,7 @@
                         <nil key="highlightedColor"/>
                     </label>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="消息" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Udg-5C-ntd">
-                        <rect key="frame" x="77" y="46" width="231" height="17"/>
+                        <rect key="frame" x="77" y="44" width="231" height="17"/>
                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
                         <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <nil key="highlightedColor"/>
@@ -96,7 +96,7 @@
                     <constraint firstItem="FFE-xU-w2K" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="8" id="H7O-aL-WpE"/>
                     <constraint firstItem="mAw-ek-vDI" firstAttribute="leading" secondItem="S1N-kG-ft7" secondAttribute="trailing" constant="8" id="Iox-qp-H5h"/>
                     <constraint firstAttribute="trailing" secondItem="Udg-5C-ntd" secondAttribute="trailing" constant="12" id="IpE-JU-ReI"/>
-                    <constraint firstAttribute="bottom" secondItem="Udg-5C-ntd" secondAttribute="bottom" constant="10" id="KUB-hl-n1H"/>
+                    <constraint firstAttribute="bottom" secondItem="Udg-5C-ntd" secondAttribute="bottom" constant="12" id="KUB-hl-n1H"/>
                     <constraint firstItem="S1N-kG-ft7" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="NAe-bR-beZ"/>
                     <constraint firstItem="mAw-ek-vDI" firstAttribute="centerY" secondItem="S1N-kG-ft7" secondAttribute="centerY" id="aUk-0L-edD"/>
                     <constraint firstItem="FFE-xU-w2K" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="mAw-ek-vDI" secondAttribute="trailing" constant="12" id="ag3-3c-twA"/>
