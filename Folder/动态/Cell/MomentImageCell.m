@@ -105,7 +105,7 @@
     
     UIViewController *vc = UIApplication.sharedApplication.keyWindow.rootViewController;
     
-    CGRect cellFrame = [vc.view convertRect:cell.frame fromView:cell];
+    CGRect cellFrame = [vc.view convertRect:cell.frame fromView:cell.superview];
     
     ImagePreview *preview_view = [ImagePreview showArray:image_list animateFrame:cellFrame index:indexPath.row];
     preview_view.superCollectionview = self.collectionview;

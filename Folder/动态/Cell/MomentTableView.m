@@ -35,6 +35,7 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
  
 @property (nonatomic, strong) UIActivityIndicatorView *middle_indicator;
 @property (nonatomic, strong) UIActivityIndicatorView *bottom_indicator;
+
 @property (nonatomic, assign) RefreshState refreshState;
 @property (nonatomic, strong) UILabel *tip_label;
 
@@ -69,7 +70,38 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
      
     if (_refresh_view == nil) {
         _refresh_view = [[WifiRefresh alloc] initWithFrame:CGRectMake(0, - self.refresh_height, self.frame.size.width, self.refresh_height)];
-        _refresh_view = [[JumpingBall alloc] initWithFrame:CGRectMake(0, - self.refresh_height, self.frame.size.width, self.refresh_height)];
+        _refresh_view = [[UIView alloc] initWithFrame:CGRectMake(0, - self.refresh_height, self.frame.size.width, self.refresh_height)];
+        
+        
+        
+        CAGradientLayer *gradient_layer = [CAGradientLayer layer];
+        
+        gradient_layer.frame = CGRectMake(210, 10, 22, 22);
+        
+        gradient_layer.colors = @[(id)[[UIColor redColor] colorWithAlphaComponent:0.0].CGColor,
+                                  (id)[[UIColor redColor] colorWithAlphaComponent:0.1].CGColor,
+        ];
+        gradient_layer.startPoint = CGPointMake(0.5, 0);
+        gradient_layer.endPoint = CGPointMake(0.5, 1);
+        
+        
+        UIBezierPath *path = [UIBezierPath bezierPathWithRoundedRect:CGRectMake(10, 2, 30, 30) cornerRadius:15];
+        
+        
+        CAShapeLayer *shape = [CAShapeLayer layer];
+        shape.path = path.CGPath;
+        shape.lineWidth = 4;
+        shape.strokeColor = [UIColor greenColor].CGColor;
+        shape.fillColor = [UIColor clearColor].CGColor;
+        
+//        shape.strokeStart = 0.1;
+//        shape.strokeEnd = 0.88;
+        
+        
+        [gradient_layer setMask:shape];
+        
+        [_refresh_view.layer addSublayer:gradient_layer];
+        
         [self addSubview:_refresh_view];
     }
 }
@@ -78,7 +110,7 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
     if ([keyPath isEqualToString:@"contentSize"]) {
         [self contentSizeDidChange];
     }else if ([keyPath isEqualToString:@"contentOffset"]){
-        [self offsetDidScroll];
+        [self offsetDidChange];
     }
 }
 
@@ -90,7 +122,7 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
     }
 }
 
--(void)offsetDidScroll{
+-(void)offsetDidChange{
     
     CGFloat offset_y = self.contentOffset.y;
     CGFloat content_height = self.contentSize.height;
@@ -127,7 +159,7 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
                 [self setContentOffset:offset animated:NO];
             }];
             
-            [self.refresh_view performSelector:@selector(startAnimating)];
+//            [self.refresh_view performSelector:@selector(startAnimating)];
         }
     }
 }
@@ -181,7 +213,7 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
     [super didMoveToWindow];
     
     if (self.window && self.refreshState == RefreshStateRefreshing) {
-        [self.refresh_view performSelector:@selector(startAnimating)];
+//        [self.refresh_view performSelector:@selector(startAnimating)];
     }
 }
 

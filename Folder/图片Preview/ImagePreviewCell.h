@@ -19,7 +19,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) BOOL animated; //used in parent, 是否动画展示
 @property (nonatomic, weak) UITapGestureRecognizer *single_tap_gesture; //used in parent, single, double 手势冲突
 
--(void)assetModel:(AssetPhotoModel *)photoModel; //本地图片
+-(void)assetImage:(AssetPhotoModel *)photoModel; //本地图片
 -(void)webImage:(NSDictionary *)image_dic; //网络图片
 
 @end

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16096" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -15,7 +15,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" directionalLockEnabled="YES" alwaysBounceHorizontal="YES" pagingEnabled="YES" showsHorizontalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" indicatorStyle="white" bouncesZoom="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="mOf-9V-JeC">
-                    <rect key="frame" x="-8" y="0.0" width="430" height="862"/>
+                    <rect key="frame" x="-8" y="0.0" width="430" height="896"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="28N-w9-lG9">
                         <size key="itemSize" width="50" height="50"/>
@@ -37,16 +37,16 @@
                     <color key="currentPageIndicatorTintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 </pageControl>
             </subviews>
+            <viewLayoutGuide key="safeArea" id="Ale-TI-fyV"/>
             <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
                 <constraint firstItem="9kd-Zm-JU1" firstAttribute="centerX" secondItem="1sp-tM-3xz" secondAttribute="centerX" id="K9G-xK-MMV"/>
                 <constraint firstItem="Ale-TI-fyV" firstAttribute="bottom" secondItem="9kd-Zm-JU1" secondAttribute="bottom" constant="15" id="eE6-kc-hB3"/>
+                <constraint firstAttribute="bottom" secondItem="mOf-9V-JeC" secondAttribute="bottom" id="i99-nT-T3b"/>
                 <constraint firstItem="mOf-9V-JeC" firstAttribute="leading" secondItem="Ale-TI-fyV" secondAttribute="leading" constant="-8" id="mJk-yN-idL"/>
                 <constraint firstItem="mOf-9V-JeC" firstAttribute="top" secondItem="1sp-tM-3xz" secondAttribute="top" id="ogj-UD-mSa"/>
                 <constraint firstItem="Ale-TI-fyV" firstAttribute="trailing" secondItem="mOf-9V-JeC" secondAttribute="trailing" constant="-8" id="sNX-VO-fdI"/>
-                <constraint firstItem="mOf-9V-JeC" firstAttribute="bottom" secondItem="Ale-TI-fyV" secondAttribute="bottom" id="vzb-Wx-bdW"/>
             </constraints>
-            <viewLayoutGuide key="safeArea" id="Ale-TI-fyV"/>
             <connections>
                 <outlet property="collectionview" destination="mOf-9V-JeC" id="Wxc-fq-DZN"/>
                 <outlet property="page_control" destination="9kd-Zm-JU1" id="Y5V-sI-Zel"/>

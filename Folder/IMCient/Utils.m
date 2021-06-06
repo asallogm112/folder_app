@@ -268,6 +268,7 @@
 }
 
 + (NSArray *)getEachLineText:(NSString *)text width:(CGFloat)width{
+    
     UIFont *font = [UIFont systemFontOfSize:16];
     
     NSMutableAttributedString *attrText = [[NSMutableAttributedString alloc]initWithString:text];

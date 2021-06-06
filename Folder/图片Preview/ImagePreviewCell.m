@@ -52,7 +52,7 @@
     }
 }
 
--(void)assetModel:(AssetPhotoModel *)photoModel{ //本地图片
+-(void)assetImage:(AssetPhotoModel *)photoModel{ //本地图片
     self.photo_model = photoModel;
     [self resetZoomScale]; //cell复用 - scroll_view重置为初始状态
           
@@ -89,7 +89,7 @@
                 [Toast showWithText:[NSString stringWithFormat:@"下载失败:%@",msg] inView:self];
             }else{
                 self.photo_model.bigImage = image;
-                [self assetModel:self.photo_model];
+                [self assetImage:self.photo_model];
             }
         }];
     }

@@ -18,7 +18,7 @@
 
 @property (nonatomic, assign) CGPoint gestureBeganLocation;
 
-@property (nonatomic, assign) BOOL scrollToGivenIndex; //用于初始化 移动到指定index
+@property (nonatomic, assign) BOOL scrolledToGivenIndex; //用于初始化 移动到指定index
 @property (weak, nonatomic) IBOutlet UIPageControl *page_control;
 @property (nonatomic, strong) NSArray *dataSource;
 @property (nonatomic, strong) UITapGestureRecognizer *single_tap_gesture;
@@ -68,9 +68,9 @@
 +(instancetype)showArray:(NSArray *)imageArray animateFrame:(CGRect)animateFrame index:(NSInteger)index{
     
     ImagePreview *view = [[UINib nibWithNibName:@"ImagePreview" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
-    view.dataSource = imageArray;
-    view.animateFrame = animateFrame;
     view.index = index;
+    view.animateFrame = animateFrame;
+    view.dataSource = imageArray;
     [UIApplication.sharedApplication.keyWindow addSubview:view];
     return view;
 }
@@ -91,14 +91,14 @@
     
     ImagePreviewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImagePreviewCell" forIndexPath:indexPath];
      
-    cell.animated = self.index == indexPath.row && !self.scrollToGivenIndex;
+    cell.animated = self.index == indexPath.row;
     cell.animateFrame = self.animateFrame;
     cell.single_tap_gesture = self.single_tap_gesture;
     
     id photoModel = self.dataSource[indexPath.row];
     
     if ([photoModel isKindOfClass:[AssetPhotoModel class]]) {
-        [cell assetModel:photoModel];
+        [cell assetImage:photoModel];
     }else{
         [cell webImage:photoModel];
     }
@@ -106,12 +106,13 @@
 }
 
 -(void)collectionView:(UICollectionView *)collectionView willDisplayCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath{
-     
-    if (self.scrollToGivenIndex == NO) {
-        [collectionView scrollToItemAtIndexPath:[NSIndexPath indexPathForRow:self.index inSection:0] atScrollPosition:(UICollectionViewScrollPositionNone) animated:NO];
+
+    if (self.scrolledToGivenIndex == NO) {
+        
+        [collectionView scrollToItemAtIndexPath:[NSIndexPath indexPathForRow:self.index inSection:0] atScrollPosition:(UICollectionViewScrollPositionRight) animated:NO];
         
         if (indexPath.row == self.index) {
-            self.scrollToGivenIndex = YES;
+            self.scrolledToGivenIndex = YES;
         }
     }
 }

@@ -149,4 +149,8 @@
 -(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
     [scrollView endEditing:YES];
 }
+
+- (IBAction)popVC:(id)sender {
+    [self.navigationController popViewControllerAnimated:YES];
+}
 @end
