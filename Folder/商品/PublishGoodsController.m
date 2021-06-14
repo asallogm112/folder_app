@@ -252,9 +252,11 @@
         
         PhotoPickerController *vc = [[PhotoPickerController alloc]init];
         vc.media_type = PHAssetMediaTypeImage;
+        
         InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
         
         [self presentViewController:navi animated:YES completion:nil];
+        
         vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
             [self.banner_array addObjectsFromArray:photos];
             [self.tableview reloadData];
@@ -263,9 +265,11 @@
         
         PhotoPickerController *vc = [[PhotoPickerController alloc]init];
         vc.media_type = PHAssetMediaTypeImage;
+        
         InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
         
         [self presentViewController:navi animated:YES completion:nil];
+        
         vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
             [self.detail_image_array addObjectsFromArray:photos];
             [self.tableview reloadData];

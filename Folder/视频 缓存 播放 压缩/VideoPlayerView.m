@@ -72,12 +72,12 @@
     return view;
 }
 
-+(instancetype)showWithImage:(UIImage *)cover_image URL:(NSURL *)URL animateFrame:(CGRect)animateFrame{
++(instancetype)showWithImage:(UIImage *)cover_image videoURL:(NSURL *)videoURL animateFrame:(CGRect)animateFrame{
    
     VideoPlayerView *view = [[UINib nibWithNibName:@"VideoPlayerView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     view.cover_image.image = cover_image;
     [view layout_cover_image:cover_image.size];
-    [view initialize:URL];
+    [view initialize:videoURL];
     [view showAnimated:animateFrame];
     
     return view;
@@ -90,10 +90,11 @@
         image = model.bigImage;
     }
     
-    if (model.URL) {
-        return [self showWithImage:image URL:model.URL animateFrame:animateFrame];
+    if (model.videoURL) {
+        
+        return [self showWithImage:image videoURL:model.videoURL animateFrame:animateFrame];
     }else{
-        VideoPlayerView *view = [self showWithImage:image URL:nil animateFrame:animateFrame];
+        VideoPlayerView *view = [self showWithImage:image videoURL:nil animateFrame:animateFrame];
         
         __weak typeof(VideoPlayerView) *weak_self = view;
         
@@ -107,7 +108,7 @@
                 
                 [strong_self.progress_view removeFromSuperview];
                 [strong_self initialize:asset.URL];
-                model.URL = asset.URL; //用于再次点击 , 直接play => if (model.URL) { ... }
+                model.videoURL = asset.URL; //用于再次点击 , 直接play => if (model.URL) { ... }
             }
         }];
         model.request_id = request_id;

@@ -182,6 +182,8 @@
                 
                 PhotoPickerController *vc = [[PhotoPickerController alloc]init];
                 
+                vc.media_type = self.media_type;
+                
                 vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
                     AssetPhotoModel *model = photos.firstObject;
                     self.media_type = model.asset.mediaType;
@@ -190,7 +192,6 @@
                     [self textFieldDidChange];
                 };
                 
-                vc.media_type = self.media_type;
                 InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
                 [self presentViewController:navi animated:YES completion:nil];
                 
@@ -206,9 +207,11 @@
              
             CGRect frame = [self.view convertRect:cell.frame fromView:self.collectionview];
             AssetPhotoModel *model = self.image_array.firstObject;
-            [VideoPlayerView showWithImage:model.bigImage URL:model.URL animateFrame:frame];
+            [VideoPlayerView showWithImage:model.bigImage videoURL:model.videoURL animateFrame:frame];
+            
         }else{
             PhotoPickerController *vc = [[PhotoPickerController alloc]init];
+            vc.media_type = PHAssetMediaTypeImage;
             
             vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
                 AssetPhotoModel *model = photos.firstObject;
@@ -299,13 +302,13 @@
         
         AssetPhotoModel *model = self.image_array.firstObject;
               
-        if (model.URL) { //说明是video
-            VideoExport *compress = [[VideoExport alloc]initWithURL:model.URL];
+        if (model.videoURL) { //说明是video
+            VideoExport *compress = [[VideoExport alloc]initWithURL:model.videoURL];
                 
                 [compress exportWithCompletion:^(NSURL * _Nonnull outputURL) {
                     
-                    model.URL = outputURL; //设置给model , 用于后面本地播放
-                    NSData *data = [NSData dataWithContentsOfURL:model.URL];
+                    model.videoURL = outputURL; //设置给model , 用于后面本地播放
+                    NSData *data = [NSData dataWithContentsOfURL:model.videoURL];
                     
                     [HttpClient uploadMedia:data file_format:@"mp4" success:^(NSString * _Nonnull oss_relative_url) {
                         
@@ -385,9 +388,9 @@
     }else if (media_type == (NSString *)kUTTypeVideo || media_type == (NSString *)kUTTypeMovie){
         
         self.media_type = PHAssetMediaTypeVideo;
-        NSURL *url = info[UIImagePickerControllerMediaURL];
+        NSURL *videoURL = info[UIImagePickerControllerMediaURL];
         
-        AVAssetImageGenerator *generator = [AVAssetImageGenerator assetImageGeneratorWithAsset:[AVAsset assetWithURL:url]];
+        AVAssetImageGenerator *generator = [AVAssetImageGenerator assetImageGeneratorWithAsset:[AVAsset assetWithURL:videoURL]];
         generator.appliesPreferredTrackTransform = YES;
         CGImageRef imageRef = [generator copyCGImageAtTime:CMTimeMake(1, 1) actualTime:nil error:nil];
         UIImage *image = [UIImage imageWithCGImage:imageRef];
@@ -395,7 +398,7 @@
          
         AssetPhotoModel *model = [[AssetPhotoModel alloc]init];
         model.bigImage = image;
-        model.URL = url;
+        model.videoURL = videoURL;
         [self.image_array addObject:model];
     }
     [self.collectionview reloadData];

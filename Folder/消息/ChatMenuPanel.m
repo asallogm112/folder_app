@@ -26,10 +26,6 @@
     return self;
 }
 
--(instancetype)init{
-    return [self initWithFrame:CGRectZero];
-}
-
 -(void)initialize{
     
     self.panel_array = @[@{@"title":@"照片",@"icon":@"chat_panel_photo"},
@@ -39,12 +35,18 @@
                          @{@"title":@"红包",@"icon":@"chat_panel_photo"},
                          ];
     
+    CGFloat width = self.frame.size.width;
+
+    UIView *line_view = [[UIView alloc]initWithFrame:CGRectMake(0, 0, width, 0.6)];
+    line_view.backgroundColor = [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1];
+    [self addSubview:line_view];
+    
     AlignLeftFlowLayout *layout = [[AlignLeftFlowLayout alloc]init];
     
     layout.minimumLineSpacing = 10;
     layout.minimumInteritemSpacing = 20;
     layout.sectionInset = UIEdgeInsetsMake(15, 20, 0, 20);
-    CGFloat width = self.frame.size.width;
+
     CGFloat item_width = (width - 20 * 5)/4;
     CGFloat item_height = item_width + 10 + 16 ;
     layout.itemSize = CGSizeMake(item_width, item_height);

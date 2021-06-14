@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="193" id="KGk-i7-Jjw" customClass="LedBoardCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="193"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="193"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="wbf-8h-dvr">
+                        <rect key="frame" x="12" y="12" width="296" height="70"/>
+                        <color key="backgroundColor" name="bg_grouped_dark"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="70" id="H8v-f7-4Pb"/>
+                        </constraints>
+                    </view>
+                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="QVd-Is-1Fj">
+                        <rect key="frame" x="87.5" y="94" width="145" height="26"/>
+                        <segments>
+                            <segment title="横屏滚动"/>
+                            <segment title="竖屏滚动"/>
+                        </segments>
+                    </segmentedControl>
+                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="这里输入轮播滚动内容" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="ZZZ-3o-wca">
+                        <rect key="frame" x="15" y="134" width="290" height="44"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="44" id="u6h-uM-FCX"/>
+                        </constraints>
+                        <color key="textColor" name="font_222_fff"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <textInputTraits key="textInputTraits"/>
+                    </textField>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="ZZZ-3o-wca" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="0QU-9X-eMS"/>
+                    <constraint firstItem="ZZZ-3o-wca" firstAttribute="top" secondItem="QVd-Is-1Fj" secondAttribute="bottom" constant="15" id="EJ2-zU-c2p"/>
+                    <constraint firstAttribute="trailing" secondItem="wbf-8h-dvr" secondAttribute="trailing" constant="12" id="RRk-JB-CBM"/>
+                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ZZZ-3o-wca" secondAttribute="bottom" constant="15" id="lq1-y3-AKW"/>
+                    <constraint firstItem="wbf-8h-dvr" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="ngh-ou-4pE"/>
+                    <constraint firstItem="QVd-Is-1Fj" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="o40-Ua-Otb"/>
+                    <constraint firstAttribute="trailing" secondItem="ZZZ-3o-wca" secondAttribute="trailing" constant="15" id="tLz-Jh-hGY"/>
+                    <constraint firstItem="QVd-Is-1Fj" firstAttribute="top" secondItem="wbf-8h-dvr" secondAttribute="bottom" constant="12" id="wmy-S5-9DS"/>
+                    <constraint firstItem="wbf-8h-dvr" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="12" id="ylV-Dm-80C"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>
+            <connections>
+                <outlet property="led_view" destination="wbf-8h-dvr" id="Pi0-Qn-YAr"/>
+            </connections>
+            <point key="canvasLocation" x="-36.231884057971016" y="113.50446428571428"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <namedColor name="bg_grouped_dark">
+            <color red="0.94900000095367432" green="0.94900000095367432" blue="0.96899998188018799" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="font_222_fff">
+            <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

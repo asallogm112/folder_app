@@ -28,6 +28,8 @@
 #import "PublishCycleCell.h"
 #import <SDWebImage.h>
 #import <CoreServices/CoreServices.h>
+#import "SetNoticeBoardController.h"
+
 
 @interface CreateShopController ()<UITableViewDataSource,UITableViewDelegate,UICollectionViewDelegate,UINavigationControllerDelegate, UIImagePickerControllerDelegate>
 
@@ -188,11 +190,32 @@
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
+        cell.key_label.text = @"公告栏";
+        cell.value_label.text = @"点击设置";
+        
+        if (self.shop_dic[@"led_text"]) {
+            
+            cell.value_label.text = self.shop_dic[@"notice_text"];
+        }
+        else if (self.shop_dic[@"notice_image_url"]) {
+            
+            cell.value_label.text = @"已设置图片";
+        }
+        else if (self.shop_dic[@"notice_video_url"]) {
+            
+            cell.value_label.text = @"已设置视频";
+        }
+        
+        return cell;
+    }else if (indexPath.row == 9) {
+        
+        KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
+        
         cell.key_label.text = @"文字公告";
         cell.value_label.text = self.shop_dic[@"notice_text"] ? :@"点击设置";
         
         return cell;
-    }else if (indexPath.row == 9) {
+    }else if (indexPath.row == 10) {
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
@@ -200,7 +223,7 @@
         cell.value_label.text = @"点击设置";
         
         return cell;
-    }else if (indexPath.row == 10) {
+    }else if (indexPath.row == 11) {
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
@@ -230,6 +253,11 @@
         [view addAction:@"照片" handler:^{
             
             PhotoPickerController *vc = [[PhotoPickerController alloc]init];
+            vc.media_type = PHAssetMediaTypeImage;
+            
+            InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+            [self presentViewController:navi animated:YES completion:nil];
+            
             vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
                 
                 AssetPhotoModel *model = photos.firstObject;
@@ -238,10 +266,6 @@
                 [self.shop_dic addEntriesFromDictionary:@{@"avatar_url":model}];
                 [self.tableview reloadData];
             };
-            
-            vc.media_type = PHAssetMediaTypeImage;
-            InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
-            [self presentViewController:navi animated:YES completion:nil];
         }];
         
         [view addAction:@"相机" handler:^{
@@ -253,7 +277,7 @@
             vc.mediaTypes = @[(NSString *)kUTTypeImage, (NSString *)kUTTypeMovie];
             [self presentViewController:vc animated:YES completion:nil];
         }];
-    }else{
+    }else{ //key value label
         
         KeyValueTableCell *cell = [tableView cellForRowAtIndexPath:indexPath];
         NSString *title = cell.key_label.text;
@@ -399,6 +423,9 @@
             };
         }else if ([title containsString:@"搜索码"]){
             
+        }else if ([title containsString:@"公告栏"]){
+            SetNoticeBoardController *vc = [[SetNoticeBoardController alloc]init];
+            [self.navigationController pushViewController:vc animated:YES];
         }
     }
 }
@@ -410,8 +437,8 @@
     InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
     
     [self presentViewController:navi animated:YES completion:nil];
+    
     vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
-        
         
         if (self.shop_dic[@"shop_id"]) {
             [self update_shop_banner:photos];

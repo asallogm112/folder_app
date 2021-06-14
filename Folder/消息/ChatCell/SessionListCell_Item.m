@@ -17,6 +17,7 @@
     UIView *_belowView;
     BOOL _isPanning;
     UITableView *_tableView;
+    UILongPressGestureRecognizer *_longPress;
 }
 
 @end
@@ -138,6 +139,10 @@
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(handleTap:)];
     tap.delegate = self;
     [self.contentView addGestureRecognizer:tap];
+    
+    UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc]initWithTarget:self action:@selector(handleTap:)];
+    longPress.delegate = self;
+    [self.contentView addGestureRecognizer:longPress];
 }
 
 -(void)deleteAction:(id)sender{
@@ -175,6 +180,14 @@
         if(CGRectContainsPoint(self.frame, locationInView) == NO){
             [self hideAnimted:YES];
         }
+    }
+}
+
+-(void)setHighlighted:(BOOL)highlighted animated:(BOOL)animated{
+    if (self.contentView.frame.origin.x < 0) {
+        [super setHighlighted:NO animated:NO];
+    }else{
+        [super setHighlighted:highlighted animated:animated];
     }
 }
 
@@ -227,9 +240,10 @@
     }
 }
 
-
 -(void)handleTap:(UIPanGestureRecognizer *)gesture{
-    [self hideAnimted:YES];
+    if (gesture.state == UIGestureRecognizerStateBegan || gesture.state == UIGestureRecognizerStateEnded) {
+        [self hideAnimted:YES];
+    }
 }
 
 -(CGFloat)btnWidth:(NSString *)title{
@@ -260,11 +274,11 @@
 }
 
 -(void)hideAnimted:(BOOL)animated{
-    
+     
     if (self.contentView.frame.origin.x >= 0 && _belowView.frame.origin.x >= self.frame.size.width) {
         return;
     }
-    
+
     CGRect frame_content = self.contentView.frame;
     frame_content.origin.x = 0;
     
@@ -312,9 +326,9 @@
     return YES;
 }
 
--(BOOL)gestureRecognizer:(UIGestureRecognizer *)gesture shouldReceiveTouch:(nonnull UITouch *)touch{
+-(BOOL)gestureRecognizer:(UIGestureRecognizer *)gesture shouldReceiveEvent:(nonnull UIEvent *)event{
     
-    if ([gesture isKindOfClass:[UITapGestureRecognizer class]]) {
+    if ([gesture isKindOfClass:[UITapGestureRecognizer class]] || [gesture isKindOfClass:[UILongPressGestureRecognizer class]]) {
         
         if (self.contentView.frame.origin.x < 0) { //按钮显示时, 拦截点击事件,点击hide
             

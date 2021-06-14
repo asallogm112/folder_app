@@ -68,14 +68,15 @@
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     
     if (indexPath.row == self.assetArray.count) {
-        PhotoPickerController *vc = [[PhotoPickerController alloc]init];
         
+        PhotoPickerController *vc = [[PhotoPickerController alloc]init];
+        vc.max_select_count = 4 - self.assetArray.count;
+
         InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
         
         UIViewController *rootVC = UIApplication.sharedApplication.keyWindow.rootViewController;
         [rootVC presentViewController:navi animated:YES completion:nil];
         
-        vc.max_select_count = 4 - self.assetArray.count;
         vc.didSelectPhotos = ^(NSArray<AssetPhotoModel *> *photos) {
             
             [self.assetArray addObjectsFromArray:photos];

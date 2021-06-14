@@ -114,7 +114,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
     }else if (section == 1){ //notice_board image
         
-        NSString *text = self.shop_dic[@"notice_image"];
+        NSString *text = self.shop_dic[@"notice_image_url"];
         if (text.length > 0) {
             return 1;
         }
@@ -173,7 +173,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
     }else if (section == 1){ //notice board image
         
-        NSString *notice_image_url = self.shop_dic[@"notice_image"];
+        NSString *notice_image_url = self.shop_dic[@"notice_image_url"];
         
         if (notice_image_url.length == 0) {
             return CGSizeZero;

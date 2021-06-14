@@ -32,8 +32,7 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
 }
 
 -(void)didTap:(id)sender{
-            
-    [self.superview endEditing:YES];
+    [self.superview endEditing:YES]; //system 键盘 hide,
     [[NSNotificationCenter defaultCenter] postNotificationName:UIKeyboardWillHideNotification object:nil];
 }
 

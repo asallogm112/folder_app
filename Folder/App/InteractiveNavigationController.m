@@ -42,7 +42,7 @@
 }
 
 - (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gestureRecognizer{
-    [self.view endEditing:YES];
+//    [self.view endEditing:YES]; //removed at 2021/0607, chat vc input
     return self.childViewControllers.count > 1;
 }
 

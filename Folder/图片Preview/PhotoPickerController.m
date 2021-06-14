@@ -92,10 +92,6 @@
     }
 }
 
-- (IBAction)dismissVC:(id)sender {
-    [self dismissViewControllerAnimated:YES completion:nil];
-}
-
 -(CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath{
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
     if (self.media_type == PHAssetMediaTypeVideo) {
@@ -206,9 +202,10 @@
     [self.collectionview reloadData];
 }
 
-
-- (IBAction)showAlbums:(id)sender {
+- (IBAction)showAlbumList:(id)sender {
+    
     self.album_list_view.frame = self.collectionview.frame;
+    
     if (self.album_list_view.isShown) {
         [self.album_list_view hideAnimated];
     }else{
@@ -236,8 +233,9 @@
 - (IBAction)next_step:(id)sender {
         
     if (self.media_type == PHAssetMediaTypeVideo) {
+        
         AssetPhotoModel *model = self.selectedPhotos[0];
-        if (model.URL == nil) {
+        if (model.videoURL == nil) {
              
             NSString *msg = [NSString stringWithFormat:@"正在从iCloud下载,请稍等"];
             if (self.alertVC) {
@@ -249,17 +247,19 @@
                 }]];
                 [self presentViewController:self.alertVC animated:YES completion:nil];
             }
+            //从iCloud 开始下载
             [PHAssetUtils requestVideoURL:model.asset completion:^(AVURLAsset *asset, NSDictionary *info) {
                 
                 NSError *error = info[PHImageErrorKey];
                 if (error == nil && asset) {
-                    model.URL = asset.URL;
+                    model.videoURL = asset.URL;
                     [self next_step:nil];
                 }else{
                     [Toast showWithText:error.localizedDescription inView:self.view];
                 }
             }];
         }else if (model.bigImage == nil){
+            
             [PHAssetUtils requestImageForAsset:model.asset completion:^(UIImage *image, NSDictionary *info) {
                 if (image) {
                     model.bigImage = image;
@@ -267,27 +267,32 @@
                 }
             }];
         }else{
-            [self dismiss];
+            [self completion];
         }
-        return; //返回
+        return; //media type = video, 返回
     }
     
-    BOOL dismiss = YES;
-    int downloaded = 0;
+    //media type = image, begin
+    BOOL should_dismiss = YES;
+    int downloaded_from_icloud = 0; //从iCloud下载完成的数量
+    
     for (int i = 0 ; i < self.selectedPhotos.count; i++) {
+        
         AssetPhotoModel *model = self.selectedPhotos[i];
         if (model.bigImage == nil) {
+            
             [self request_image:model]; //从 icloud 下载
-            dismiss = NO;
+            should_dismiss = NO;
         }else{
-            downloaded ++;
+            downloaded_from_icloud ++;
         }
     }
     
-    if (dismiss) { // 选中的大图,已经全部从iCloud获取 finish
-        [self dismiss];
+    if (should_dismiss) { // 选中的大图,已经全部从iCloud获取 finish
+        [self completion];
     }else{
-        NSString *msg = [NSString stringWithFormat:@"正在从iCloud下载,请稍等(%d/%zd)",downloaded,self.selectedPhotos.count];
+        NSString *msg = [NSString stringWithFormat:@"正在从iCloud下载,请稍等(%d/%zd)",downloaded_from_icloud,self.selectedPhotos.count];
+        
         if (self.alertVC) {
             self.alertVC.title = msg;
         }else{
@@ -300,7 +305,13 @@
     }
 }
 
--(void)dismiss{
+-(void)completion{
+    
+    if (CGRectIsNull(self.crop_rect) || CGRectIsEmpty(self.crop_rect)) {
+        
+        return;
+    }
+    
     if (self.didSelectPhotos) {
         self.didSelectPhotos(self.selectedPhotos);
         self.didSelectPhotos = nil;
@@ -334,4 +345,7 @@
     }];
 }
 
+- (IBAction)dismissVC:(id)sender {
+    [self dismissViewControllerAnimated:YES completion:nil];
+}
 @end

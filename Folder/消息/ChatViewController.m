@@ -443,7 +443,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     }
 }
 
-#pragma mark --- 语音 ---
+#pragma mark ------ 语音 ------
 - (IBAction)switch_audio:(id)sender {
     
     self.recorderBtn.hidden = !self.recorderBtn.hidden;
@@ -470,7 +470,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     
     [self.msgArray insertObject:msg atIndex:0]; //放在第一个,因为 msgArray 会倒序
     
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.15 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         self.triggerScrollToBottom = YES; //触发消息置底部 flag
         [self.tableview reloadData];
     });
@@ -529,6 +529,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     
     PhotoPickerController *vc = [[PhotoPickerController alloc]init];
     vc.media_type = media_type;
+    
     vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
           
         for (AssetPhotoModel *photo in photos) {
@@ -558,7 +559,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
                     image_msg.msg_type = MsgType_Image;
                     [IMClient.sharedClient sendMsg:image_msg];
                     
-                    image_msg.image_local_url = photo.URL.absoluteString; //todo
+                    image_msg.image_local_url = photo.videoURL.absoluteString; //todo
                     image_msg.duration = photo.asset.duration;
                     image_msg.image_local_url = photo.asset.localIdentifier;//absoluteString =? localIdentifier, sendMsg发送之后,再设置
                     
@@ -698,7 +699,11 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
 -(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
     
     if ([scrollView isKindOfClass:[UITextView class]] == NO) { //有可能是 输入框 滑动
-        [self.view endEditing:YES];
+        if (self.input_field.isFirstResponder) {
+            [self.view endEditing:YES];
+        }else{
+            [[NSNotificationCenter defaultCenter] postNotificationName:UIKeyboardWillHideNotification object:nil];
+        }
     }
 }
  

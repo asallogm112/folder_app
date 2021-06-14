@@ -16,4 +16,5 @@
 @property (nonatomic, assign) PHAssetMediaType media_type;
 @property (nonatomic, assign) NSInteger max_select_count;
 
+@property(nonatomic, assign) CGRect crop_rect;
 @end 

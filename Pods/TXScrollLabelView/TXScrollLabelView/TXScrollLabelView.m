@@ -133,7 +133,7 @@ typedef NS_ENUM(NSInteger, TXScrollLabelType) {
 - (void)setSomePreference {
     /** Default preference. */
     self.backgroundColor = [UIColor blackColor];
-    self.scrollEnabled = NO;
+//    self.scrollEnabled = NO;
 }
 
 - (void)setSomeSubviews {
@@ -451,6 +451,8 @@ typedef NS_ENUM(NSInteger, TXScrollLabelType) {
         self.upLabel.frame = CGRectMake(_scrollInset.left, 0, labelW, labelH);
         //由于 TXScrollLabelViewTypeLeftRight\UpDown 类型 X\Y 值均不一样，此处不再block中处理！
         self.downLabel.frame = CGRectMake(CGRectGetMaxX(self.upLabel.frame) + self.scrollSpace, 0, labelW, labelH);
+        
+        self.contentOffset = CGPointMake(10, 0);
     }];
 }
 
@@ -549,7 +551,7 @@ typedef NS_ENUM(NSInteger, TXScrollLabelType) {
     if (self.isArray) {
         [self setupInitial];
     }
-    [self startup];
+//    [self startup];
 }
 
 - (void)endScrolling {
