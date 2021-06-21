@@ -178,8 +178,9 @@
         vc.title_label_text = @"商品名称";
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.callback = ^(NSString * _Nonnull text) {
-            [self.goods_dic addEntriesFromDictionary:@{@"title":text}];
+        vc.callback = ^(NSString * _Nonnull input_text) {
+            
+            [self.goods_dic addEntriesFromDictionary:@{@"title":input_text}];
             [self.tableview reloadData];
         };
     }else if (indexPath.section == 2) {
@@ -190,6 +191,7 @@
         [self.navigationController pushViewController:vc animated:YES];
 
         vc.callback = ^(NSArray * _Nonnull title_array) {
+            
             [self.goods_dic addEntriesFromDictionary:@{@"promotion_list":title_array}];
             [self.tableview reloadData];
         };
@@ -201,6 +203,7 @@
         [self.navigationController pushViewController:vc animated:YES];
 
         vc.callback = ^(NSArray * _Nonnull title_array) {
+            
             [self.goods_dic addEntriesFromDictionary:@{@"attention_list":title_array}];
             [self.tableview reloadData];
         };
@@ -226,8 +229,9 @@
         vc.keyboardType = UIKeyboardTypeDecimalPad;
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.callback = ^(NSString * _Nonnull text) {
-            [self.goods_dic addEntriesFromDictionary:@{@"price":text}];
+        vc.callback = ^(NSString * _Nonnull input_text) {
+            
+            [self.goods_dic addEntriesFromDictionary:@{@"price":input_text}];
             [self.tableview reloadData];
         };
     }else if (indexPath.section == 8){
@@ -238,8 +242,8 @@
         vc.keyboardType = UIKeyboardTypeNumberPad;
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.callback = ^(NSString * _Nonnull text) {
-            [self.goods_dic addEntriesFromDictionary:@{@"stock":text}];
+        vc.callback = ^(NSString * _Nonnull input_text) {
+            [self.goods_dic addEntriesFromDictionary:@{@"stock":input_text}];
             [self.tableview reloadData];
         };
     }
@@ -257,8 +261,8 @@
         
         [self presentViewController:navi animated:YES completion:nil];
         
-        vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
-            [self.banner_array addObjectsFromArray:photos];
+        vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+            [self.banner_array addObjectsFromArray:assetArray];
             [self.tableview reloadData];
         };
     }else{
@@ -270,8 +274,8 @@
         
         [self presentViewController:navi animated:YES completion:nil];
         
-        vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
-            [self.detail_image_array addObjectsFromArray:photos];
+        vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+            [self.detail_image_array addObjectsFromArray:assetArray];
             [self.tableview reloadData];
         };
     }

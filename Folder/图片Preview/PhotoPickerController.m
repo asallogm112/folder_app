@@ -16,6 +16,8 @@
 #import "Utils.h"
 #import "VideoPlayerView.h"
 #import "AlignLeftFlowLayout.h"
+#import "ImageCropController.h"
+
 
 @interface PhotoPickerController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 
@@ -24,7 +26,7 @@
 //@property (nonatomic, assign) BOOL enableSelect; //== 9 显示不可再选
 @property (nonatomic, strong) NSArray *albumArray;
 @property (nonatomic, strong) AssetAlbumModel *currentAlbum;
-@property (nonatomic, strong) NSMutableArray *selectedPhotos;
+@property (nonatomic, strong) NSMutableArray *selectedAssetArray;
 @property (weak, nonatomic) IBOutlet UIButton *sendBtn;
 @property (weak, nonatomic) IBOutlet UIButton *previewBtn;
 
@@ -93,36 +95,43 @@
 }
 
 -(CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath{
+   
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
+    
     if (self.media_type == PHAssetMediaTypeVideo) {
-        width = (width - 4*2)/3;
+        width = (width - 4 * 2)/3;
         return CGSizeMake(width, width);
     }else{
-        width = (width - 5*2)/4;
+        width = (width - 5 * 2)/4;
         return CGSizeMake(width, width);
     }
 }
 
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
-    return self.currentAlbum.photos.count;
+    return self.currentAlbum.assetArray.count;
 }
 
 -(UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
     
-    PhotoThumbCell *cell=[collectionView dequeueReusableCellWithReuseIdentifier:@"PhotoThumbCell" forIndexPath:indexPath];
-    AssetPhotoModel *photoModel = self.currentAlbum.photos[indexPath.row];
+    PhotoThumbCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"PhotoThumbCell" forIndexPath:indexPath];
+    AssetPhotoModel *asset_model = self.currentAlbum.assetArray[indexPath.row];
     
-    if (self.selectedPhotos.count < self.max_select_count) {
-        cell.enableSelect = true;
+    if (self.selectedAssetArray.count < self.max_select_count) {
+        cell.enableSelect = YES;
     }else{
-        cell.enableSelect = false;
+        cell.enableSelect = NO;
     }
-    cell.enableSelect = NO;
      
-    cell.photoModel = photoModel;
+    [cell fill_view:asset_model];
     
-    cell.checkBtn.tag = indexPath.row;
-    [cell.checkBtn addTarget:self action:@selector(checkBtnDidClicked:) forControlEvents:(UIControlEventTouchUpInside)];
+    cell.check_btn.tag = indexPath.row;
+    [cell.check_btn addTarget:self action:@selector(checkBtnDidClicked:) forControlEvents:(UIControlEventTouchUpInside)];
+    
+    if (_max_select_count <= 1) {
+        cell.check_btn.hidden = YES;
+    }else{
+        cell.check_btn.hidden = NO;
+    }
     
     return cell;
 }
@@ -131,58 +140,72 @@
     
     if (self.media_type == PHAssetMediaTypeImage) { //image
         
+        if (self.max_select_count <= 1) {
+            
+            [self.selectedAssetArray removeAllObjects];
+            
+            AssetPhotoModel *asset_model = self.currentAlbum.assetArray[indexPath.row];
+            [self.selectedAssetArray addObject:asset_model]; //add
+
+            [self next_step:nil];
+            
+            return;
+        }
+        
         UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
         CGRect cellFrame =  [self.view convertRect:cell.frame fromView:collectionView];
-        ImagePreview *preview_view = [ImagePreview showArray:self.currentAlbum.photos animateFrame:cellFrame index:indexPath.row];
+        ImagePreview *preview_view = [ImagePreview showArray:self.currentAlbum.assetArray animateFrame:cellFrame index:indexPath.row];
         preview_view.superCollectionview = self.collectionview;
 
     }else{ //video
         
-        AssetPhotoModel *model = self.currentAlbum.photos[indexPath.row];
+        AssetPhotoModel *asset_model = self.currentAlbum.assetArray[indexPath.row];
         UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
         CGRect frame = [self.view convertRect:cell.frame fromView:self.collectionview];
-        [VideoPlayerView showWithAsset:model animateFrame:frame];
+        [VideoPlayerView showWithAsset:asset_model animateFrame:frame];
     }
 }
 
 -(void)checkBtnDidClicked:(UIButton *)sender{
+    
     NSInteger index = sender.tag;
     
-    AssetPhotoModel *model = self.currentAlbum.photos[index];
+    AssetPhotoModel *asset_model = self.currentAlbum.assetArray[index];
     
     if (self.media_type == PHAssetMediaTypeVideo) {
-        if (self.selectedPhotos.count && model.isSelected == NO) {
+        if (self.selectedAssetArray.count && asset_model.isSelected == NO) {
             [Toast showWithText:@"只能选择1个视频" inView:nil];
             return;
         }
     }
     
-    if (self.selectedPhotos.count == 9 && model.isSelected == NO) {
+    if (self.selectedAssetArray.count == 9 && asset_model.isSelected == NO) {
         [Toast showWithText:@"只能选择9个图片" inView:nil];
         return;
     }
     
-    model.isSelected = !model.isSelected;
+    asset_model.isSelected = !asset_model.isSelected;
     
-    if (model.isSelected) {
-        model.showAnimation = YES;
-        [self.selectedPhotos addObject:model]; //add
+    if (asset_model.isSelected) {
+        asset_model.showAnimation = YES;
+        [self.selectedAssetArray addObject:asset_model]; //add
     }else{
-        model.index = -1;
-        [self.selectedPhotos removeObject:model]; //remove
+        asset_model.index = -1;
+        [self.selectedAssetArray removeObject:asset_model]; //remove
     }
     
-    for (AssetPhotoModel *item in self.selectedPhotos) {
-        item.index = [self.selectedPhotos indexOfObject:item] + 1 ;
+    for (AssetPhotoModel *asset_model in self.selectedAssetArray) {
+        asset_model.index = [self.selectedAssetArray indexOfObject:asset_model] + 1 ;
     }
     
     //buttons 状态
-    if (self.selectedPhotos.count) { //已选择
-        NSString *title = [NSString stringWithFormat:@"确认(%zd)",self.selectedPhotos.count];
+    if (self.selectedAssetArray.count > 0) { //已选择
+        
+        NSString *title = [NSString stringWithFormat:@"确认(%zd)",self.selectedAssetArray.count];
         self.sendBtn.titleLabel.text=title;
         [self.sendBtn setTitle:title forState:(UIControlStateNormal)];
         
-        if (self.selectedPhotos.count == 1) {
+        if (self.selectedAssetArray.count == 1) {
             self.sendBtn.enabled = YES;
             self.previewBtn.enabled = YES;
             [self.sendBtn setBackgroundColor:[UIColor systemGreenColor]];
@@ -190,6 +213,7 @@
             [self.previewBtn setTitleColor:[UIColor blackColor] forState:(UIControlStateNormal)];//黑色
         }
     }else{ //count == 0
+        
         self.sendBtn.enabled = NO;
         self.previewBtn.enabled = NO;
         NSString *title = @"确认";
@@ -219,23 +243,28 @@
     if (self.media_type == PHAssetMediaTypeVideo) {
         return;
     }
-    NSInteger index = [self.currentAlbum.photos indexOfObject:self.selectedPhotos.firstObject];
+    NSInteger index = [self.currentAlbum.assetArray indexOfObject:self.selectedAssetArray.firstObject];
     
     UICollectionViewCell *cell = [self.collectionview cellForItemAtIndexPath:[NSIndexPath indexPathWithIndex:index]];
     
     CGRect cellFrame =  [self.view convertRect:cell.frame fromView:self.collectionview];
         
-    ImagePreview *preview_view = [ImagePreview showArray:self.selectedPhotos animateFrame:cellFrame index:0];
+    ImagePreview *preview_view = [ImagePreview showArray:self.selectedAssetArray animateFrame:cellFrame index:0];
     preview_view.superCollectionview = self.collectionview;
 
 }
 
 - (IBAction)next_step:(id)sender {
-        
+    
+    if (self.selectedAssetArray.count == 0) { //none
+        return;
+    }
+    
     if (self.media_type == PHAssetMediaTypeVideo) {
         
-        AssetPhotoModel *model = self.selectedPhotos[0];
-        if (model.videoURL == nil) {
+        AssetPhotoModel *asset_model = self.selectedAssetArray.firstObject;
+        
+        if (asset_model.videoURL == nil) {
              
             NSString *msg = [NSString stringWithFormat:@"正在从iCloud下载,请稍等"];
             if (self.alertVC) {
@@ -248,21 +277,22 @@
                 [self presentViewController:self.alertVC animated:YES completion:nil];
             }
             //从iCloud 开始下载
-            [PHAssetUtils requestVideoURL:model.asset completion:^(AVURLAsset *asset, NSDictionary *info) {
+            [PHAssetUtils requestVideoURL:asset_model.asset completion:^(AVURLAsset *asset, NSDictionary *info) {
                 
                 NSError *error = info[PHImageErrorKey];
                 if (error == nil && asset) {
-                    model.videoURL = asset.URL;
+                    asset_model.videoURL = asset.URL;
                     [self next_step:nil];
                 }else{
                     [Toast showWithText:error.localizedDescription inView:self.view];
                 }
             }];
-        }else if (model.bigImage == nil){
+        }else if (asset_model.bigImage == nil){
             
-            [PHAssetUtils requestImageForAsset:model.asset completion:^(UIImage *image, NSDictionary *info) {
+            [PHAssetUtils requestImageForAsset:asset_model.asset completion:^(UIImage *image, NSDictionary *info) {
+                
                 if (image) {
-                    model.bigImage = image;
+                    asset_model.bigImage = image;
                     [self next_step:nil];
                 }
             }];
@@ -274,24 +304,24 @@
     
     //media type = image, begin
     BOOL should_dismiss = YES;
-    int downloaded_from_icloud = 0; //从iCloud下载完成的数量
+    int downloaded_from_iCloud = 0; //从iCloud下载完成的数量
     
-    for (int i = 0 ; i < self.selectedPhotos.count; i++) {
+    for (int i = 0 ; i < self.selectedAssetArray.count; i++) {
         
-        AssetPhotoModel *model = self.selectedPhotos[i];
-        if (model.bigImage == nil) {
+        AssetPhotoModel *asset_model = self.selectedAssetArray[i];
+        if (asset_model.bigImage == nil) {
             
-            [self request_image:model]; //从 icloud 下载
+            [self request_image:asset_model]; //从 iCloud 下载
             should_dismiss = NO;
         }else{
-            downloaded_from_icloud ++;
+            downloaded_from_iCloud ++;
         }
     }
     
     if (should_dismiss) { // 选中的大图,已经全部从iCloud获取 finish
         [self completion];
     }else{
-        NSString *msg = [NSString stringWithFormat:@"正在从iCloud下载,请稍等(%d/%zd)",downloaded_from_icloud,self.selectedPhotos.count];
+        NSString *msg = [NSString stringWithFormat:@"正在从iCloud下载,请稍等(%d/%zd)",downloaded_from_iCloud,self.selectedAssetArray.count];
         
         if (self.alertVC) {
             self.alertVC.title = msg;
@@ -307,14 +337,28 @@
 
 -(void)completion{
     
-    if (CGRectIsNull(self.crop_rect) || CGRectIsEmpty(self.crop_rect)) {
+    if (CGSizeEqualToSize(CGSizeZero, self.crop_size) == NO) {
         
+        ImageCropController *vc = [[ImageCropController alloc]init];
+        
+        vc.crop_size = self.crop_size;
+        vc.selectedAsset = self.selectedAssetArray.firstObject;
+        vc.selectAssetsBlock = self.selectAssetsBlock;
+        
+        if (self.alertVC) {
+            [self.alertVC dismissViewControllerAnimated:NO completion:^{
+                [self.navigationController pushViewController:vc animated:YES];
+            }];
+        }else{
+            [self.navigationController pushViewController:vc animated:YES];
+        }
+
         return;
     }
     
-    if (self.didSelectPhotos) {
-        self.didSelectPhotos(self.selectedPhotos);
-        self.didSelectPhotos = nil;
+    if (self.selectAssetsBlock) {
+        self.selectAssetsBlock(self.selectedAssetArray);
+        self.selectAssetsBlock = nil;
     }
     
     if (self.alertVC) {
@@ -327,11 +371,11 @@
     }
 }
 
--(NSMutableArray *)selectedPhotos{
-    if (_selectedPhotos == nil) {
-        _selectedPhotos = [NSMutableArray new];
+-(NSMutableArray *)selectedAssetArray{
+    if (_selectedAssetArray == nil) {
+        _selectedAssetArray = [NSMutableArray new];
     }
-    return _selectedPhotos;
+    return _selectedAssetArray;
 }
 
 -(void)request_image:(AssetPhotoModel *)photo_model{

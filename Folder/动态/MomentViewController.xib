@@ -11,6 +11,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="MomentViewController">
             <connections>
+                <outlet property="navi_view" destination="3Nt-XD-KNf" id="4Sf-D6-SxI"/>
                 <outlet property="tableview" destination="AOq-tv-cB7" id="GIa-ab-tNC"/>
                 <outlet property="view" destination="k68-uX-jfd" id="6zZ-Wj-cmU"/>
             </connections>
@@ -20,6 +21,14 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="AOq-tv-cB7" customClass="MomentTableView">
+                    <rect key="frame" x="0.0" y="88.5" width="414" height="807.5"/>
+                    <color key="backgroundColor" name="bg_234_111"/>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="yD7-yW-Qke"/>
+                        <outlet property="delegate" destination="-1" id="YT7-2W-QMK"/>
+                    </connections>
+                </tableView>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3Nt-XD-KNf" userLabel="navi_view">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="88.5"/>
                     <subviews>
@@ -61,6 +70,7 @@
                         </view>
                     </subviews>
                     <viewLayoutGuide key="safeArea" id="pg7-cr-COi"/>
+                    <color key="backgroundColor" name="bg_fff_111"/>
                     <constraints>
                         <constraint firstItem="NFe-TG-T9E" firstAttribute="top" secondItem="pg7-cr-COi" secondAttribute="top" id="6Zy-Zx-pcL"/>
                         <constraint firstItem="VbS-QD-GC7" firstAttribute="leading" secondItem="3Nt-XD-KNf" secondAttribute="leading" id="COC-bv-NjG"/>
@@ -75,14 +85,6 @@
                         <constraint firstItem="EIL-xW-e02" firstAttribute="centerY" secondItem="NFe-TG-T9E" secondAttribute="centerY" id="uaD-6H-FJk"/>
                     </constraints>
                 </view>
-                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="AOq-tv-cB7" customClass="MomentTableView">
-                    <rect key="frame" x="0.0" y="88.5" width="414" height="807.5"/>
-                    <color key="backgroundColor" name="bg_234_111"/>
-                    <connections>
-                        <outlet property="dataSource" destination="-1" id="yD7-yW-Qke"/>
-                        <outlet property="delegate" destination="-1" id="YT7-2W-QMK"/>
-                    </connections>
-                </tableView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="PFy-b1-okN"/>
             <color key="backgroundColor" name="bg_fff_111"/>

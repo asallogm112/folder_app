@@ -29,7 +29,7 @@
     layout.minimumInteritemSpacing = 10;
     
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
-    CGFloat item_width = (width - 30 - 10 * 2)/3;
+    CGFloat item_width = (width - layout.sectionInset.left - layout.sectionInset.right - layout.minimumInteritemSpacing * 2)/3;
     layout.itemSize = CGSizeMake(item_width, 40);
     self.collectionview.collectionViewLayout = layout;
     

@@ -269,7 +269,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
         [cell.msg_btn addTarget:self action:@selector(send_msg:) forControlEvents:UIControlEventTouchUpInside];
         [cell.follow_btn addTarget:self action:@selector(follow_shop:) forControlEvents:UIControlEventTouchUpInside];
-        [cell.moments_btn addTarget:self action:@selector(pushToMomentsVC:) forControlEvents:UIControlEventTouchUpInside];
+        [cell.moments_btn addTarget:self action:@selector(push_momentVC:) forControlEvents:UIControlEventTouchUpInside];
         
         return cell;
         
@@ -423,7 +423,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     
     [HttpClient POST:@"shop/follow_shop" parameters:self.shop_dic success:^(id  _Nonnull json) {
         
-        NSLog(@"   ---   :   %@ ---   ",json);
+        [self.collectionview reloadData];
         
     } failure:^(NSError * _Nonnull error) {
         
@@ -439,7 +439,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     [self.navigationController pushViewController:vc animated:YES];
 }
 
--(void)pushToMomentsVC:(UIButton *)sender{
+-(void)push_momentVC:(UIButton *)sender{
     
     MomentPageController *vc = [[MomentPageController alloc]init];
     vc.user_id = self.shop_dic[@"user_id"];

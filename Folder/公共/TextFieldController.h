@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface TextFieldController : UIViewController
 
-@property (nonatomic, copy) void (^callback)(NSString *text);
+@property (nonatomic, copy) void (^callback)(NSString *input_text);
 
 @property (nonatomic, strong) NSString *inputted_text; //从上个页面 带过去
 

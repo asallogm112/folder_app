@@ -53,6 +53,9 @@
                             <state key="normal" title="提交">
                                 <color key="titleColor" systemColor="systemRedColor"/>
                             </state>
+                            <connections>
+                                <action selector="apply:" destination="-1" eventType="touchUpInside" id="y9a-sZ-9Ba"/>
+                            </connections>
                         </button>
                         <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="qev-nE-yqr">
                             <rect key="frame" x="134.5" y="50.5" width="145" height="32"/>

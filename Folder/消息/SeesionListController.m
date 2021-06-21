@@ -7,7 +7,7 @@
 //
 
 #import "SeesionListController.h"
-#import <FMDB.h>
+
 #import <MJExtension.h>
 #import "IMClient.h"
 #import "ChatViewController.h"
@@ -27,7 +27,8 @@
 @property (nonatomic, strong) NSMutableArray *idArray;
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
-@property (nonatomic, strong) NSMutableDictionary *sessionsDic;
+
+@property (nonatomic, strong) NSMutableArray *sessionArray;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator_view;
 
 @end
@@ -50,15 +51,16 @@
 
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
-    if (self.sessionsDic == nil) {
-        self.sessionsDic = [DBTool allSessions];
+    
+    if (self.sessionArray == nil) {
+        self.sessionArray = [DBTool allSessions];
         [self.tableview reloadData];
     }
 }
 
 -(void)viewDidAppear:(BOOL)animated{
     [super viewDidAppear:animated];
-    self.sessionsDic = [DBTool allSessions];
+    self.sessionArray = [DBTool allSessions];
     [self.tableview reloadData];
 }
  
@@ -70,7 +72,7 @@
     if (section == 0) { //3 个 按钮 cell
         return 1;
     }
-    return self.sessionsDic.allKeys.count;
+    return self.sessionArray.count;
 }
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
@@ -86,10 +88,15 @@
     }else{
         SessionListCell_Item *cell = [tableView dequeueReusableCellWithIdentifier:@"SessionListCell_Item"];
         
-        NSString *key = self.sessionsDic.allKeys[indexPath.row];
-        ChatSession * session = self.sessionsDic[key];
+        ChatSession * session = self.sessionArray[indexPath.row];
         
         [cell fill_view:session];
+        
+        cell.leftBtn.tag = indexPath.row;
+        cell.rightBtn.tag = indexPath.row;
+        
+        [cell.leftBtn addTarget:self action:@selector(stick_to_top:) forControlEvents:(UIControlEventTouchUpInside)];
+        [cell.rightBtn addTarget:self action:@selector(delete_session:) forControlEvents:(UIControlEventTouchUpInside)];
         
         return cell;
     }
@@ -97,22 +104,22 @@
 
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     
-    if (indexPath.section == 0) {
+    if (indexPath.section == 0) { //notify
         return;
     }
     
     ChatViewController *vc = [[ChatViewController alloc]init];
-    NSString *key = self.sessionsDic.allKeys[indexPath.row];
-    ChatMsgPacket *msg = self.sessionsDic[key];
     
-    if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) { //我自己发的
-        vc.receiver_id = msg.receiver_id;
-        vc.receiver_name = msg.receiver_name;
-        vc.receiver_avatar = msg.receiver_avatar;
+    ChatSession * session = self.sessionArray[indexPath.row];
+    
+    if ([session.sender_id isEqualToString:UserEntity.sharedUser.user_id]) { //我自己发的
+        vc.receiver_id = session.receiver_id;
+        vc.receiver_name = session.receiver_name;
+        vc.receiver_avatar = session.receiver_avatar;
     }else{
-        vc.receiver_id = msg.sender_id;
-        vc.receiver_name = msg.sender_name;
-        vc.receiver_avatar = msg.sender_avatar;
+        vc.receiver_id = session.sender_id;
+        vc.receiver_name = session.sender_name;
+        vc.receiver_avatar = session.sender_avatar;
     }
     [self.navigationController pushViewController:vc animated:YES];
 }
@@ -125,13 +132,39 @@
         
     }else if (index == 1){
         
+    }else if (index == 2){
+        
     }
+}
+
+-(void)stick_to_top:(UIButton *)sender{
+    
+    NSInteger index = sender.tag;
+    
+    ChatSession *session = self.sessionArray[index];
+    [DBTool stick_to_top:session.msg_id];
+    
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.20 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        self.sessionArray = DBTool.allSessions;
+        [self.tableview reloadData];
+    });
+}
+
+-(void)delete_session:(UIButton *)sender{
+    
+    NSInteger index = sender.tag;
+    
+    ChatSession *session = self.sessionArray[index];
+    [DBTool deleteSession:session.msg_id];
+    
+    [self.sessionArray removeObject:session];
+    [self.tableview reloadData];
 }
 
 #pragma mark IMClientDelegate
 -(void)didReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType{
         
-    self.sessionsDic = [DBTool allSessions];
+    self.sessionArray = [DBTool allSessions];
     [self.tableview reloadData];
 }
 

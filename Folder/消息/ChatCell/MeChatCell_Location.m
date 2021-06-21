@@ -35,7 +35,7 @@
 -(void)fill_view:(ChatMsgPacket *)msg{
     _chat_msg = msg;
     self.title_label.text = msg.text;
-    self.subtitle_label.text = msg.extra;
+    self.subtitle_label.text = msg.sub_text;
     
     [self.map_view setCenterCoordinate:CLLocationCoordinate2DMake(msg.latitude, msg.longitude)];
     

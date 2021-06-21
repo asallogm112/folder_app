@@ -77,9 +77,9 @@
         UIViewController *rootVC = UIApplication.sharedApplication.keyWindow.rootViewController;
         [rootVC presentViewController:navi animated:YES completion:nil];
         
-        vc.didSelectPhotos = ^(NSArray<AssetPhotoModel *> *photos) {
+        vc.selectAssetsBlock = ^(NSArray<AssetPhotoModel *> *assetArray) {
             
-            [self.assetArray addObjectsFromArray:photos];
+            [self.assetArray addObjectsFromArray:assetArray];
             [self.collectionview reloadData];
         };
     }else{

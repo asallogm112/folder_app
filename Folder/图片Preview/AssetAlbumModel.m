@@ -20,7 +20,7 @@
         photo.asset = asset;
         [array addObject:photo];
     }];
-    self.photos = array;
+    self.assetArray = array;
 }
 
 @end

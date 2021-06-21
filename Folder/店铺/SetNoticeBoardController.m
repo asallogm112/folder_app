@@ -10,7 +10,7 @@
 #import "LedBoardCell.h"
 #import "ImageTextBoardCell.h"
 #import "PhotoPickerController.h"
-#import "TextViewController.h"
+#import "TextFieldController.h"
 
 
 @interface SetNoticeBoardController ()<UITableViewDataSource,UITableViewDelegate>
@@ -18,9 +18,10 @@
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (weak, nonatomic) IBOutlet UISegmentedControl *type_segment;
 
-@property(nonatomic, strong) UIImage *cover_image;
-@property(nonatomic, strong) UIImage *show_image;
+@property(nonatomic, strong) UIImage *notice_cover_image;
+@property(nonatomic, strong) AssetPhotoModel *notice_asset;
 
+@property(nonatomic, strong) NSString *led_text;
 @end
 
 @implementation SetNoticeBoardController
@@ -46,12 +47,18 @@
     if (indexPath.section == 0) {
         
         if (self.type_segment.selectedSegmentIndex == 0) {
+            
             LedBoardCell *cell = [tableView dequeueReusableCellWithIdentifier:@"LedBoardCell"];
+            
+            self.led_text = cell.marquee_label.text;
             
             return cell;
         }else{
             ImageTextBoardCell *cell = [tableView dequeueReusableCellWithIdentifier:@"ImageTextBoardCell"];
             
+            if (self.notice_cover_image) {
+                cell.image_view.image = self.notice_cover_image;
+            }
             return cell;
         }
     }else{
@@ -65,7 +72,29 @@
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     
-    if (indexPath.section == 1) {
+    if (indexPath.section == 0) { //pick cover
+        
+        if (self.type_segment.selectedSegmentIndex == 1) { //image notice
+            
+            PhotoPickerController *vc = [[PhotoPickerController alloc]init];
+            
+            vc.max_select_count = 1;
+            vc.crop_size = CGSizeMake(UIScreen.mainScreen.bounds.size.width - 15 * 2, 70);
+            vc.media_type = PHAssetMediaTypeImage;
+            
+            InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+            [self presentViewController:navi animated:YES completion:nil];
+            
+            vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+                
+                AssetPhotoModel *model = assetArray.firstObject;
+                self.notice_cover_image = model.bigImage;
+                
+                [self.tableview reloadData];
+            };
+        }
+        
+    }else if (indexPath.section == 1) {
         
         UIAlertController *vc = [UIAlertController alertControllerWithTitle:@"选择点击布告栏操作" message:nil preferredStyle:(UIAlertControllerStyleActionSheet)];
         
@@ -74,15 +103,17 @@
             PhotoPickerController *vc = [[PhotoPickerController alloc]init];
             
             vc.media_type = PHAssetMediaTypeImage;
+            vc.max_select_count = 1;
+            
             InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
             [self presentViewController:navi animated:YES completion:nil];
             
-            vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
-                AssetPhotoModel *model = photos.firstObject;
-
-
+            vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+                
+                AssetPhotoModel *asset = assetArray.firstObject;
+ 
+                self.notice_asset = asset;
                 [self.tableview reloadData];
-//                [self textFieldDidChange];
             };
         }]];
         
@@ -96,23 +127,24 @@
             InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
             [self presentViewController:navi animated:YES completion:nil];
             
-            vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
-                AssetPhotoModel *model = photos.firstObject;
+            vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+                AssetPhotoModel *asset = assetArray.firstObject;
 
+                self.notice_asset = asset;
                 [self.tableview reloadData];
-//                [self textFieldDidChange];
             };
         }]];
         
         [vc addAction:[UIAlertAction actionWithTitle:@"打开网页" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
             
-            TextViewController *vc = [[TextViewController alloc]init];
+            TextFieldController *vc = [[TextFieldController alloc]init];
             vc.title_label_text = @"输入网址";
             
             [self.navigationController pushViewController:vc animated:YES];
 
-            vc.callback = ^(NSString * _Nonnull text) {
+            vc.callback = ^(NSString * _Nonnull input_text) {
                 
+                [self.tableview reloadData];
             };
         }]];
         
@@ -122,14 +154,23 @@
     }
 }
 
+-(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
+    [self.view endEditing:YES];
+}
+
 - (IBAction)type_changed:(id)sender {
     
     [self.tableview reloadData];
 }
 
-
--(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
-    [self.view endEditing:YES];
+- (IBAction)apply:(id)sender {
+    
+    if (self.type_segment.selectedSegmentIndex == 0) { //led
+        
+        
+    }else{ //image cover
+        
+    }
 }
 
 -(IBAction)popVC:(id)sender{

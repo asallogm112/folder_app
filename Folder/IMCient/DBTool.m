@@ -50,7 +50,7 @@ const NSUInteger kChatPageSize = 16;
     [[self sharedInstance] insertOrUpdateSession:session];
 }
  
-+(NSMutableDictionary *)allSessions{
++(NSMutableArray *)allSessions{
     return [[self sharedInstance] allSessions];
 }
  
@@ -87,11 +87,40 @@ const NSUInteger kChatPageSize = 16;
     [tool.db executeStatements:sql_sessions];
 }
 
-+(void)deleteSessionWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id{
++(void)stick_to_top:(int)msg_id{
+    [[self sharedInstance] stick_to_top:msg_id];
+}
+
+-(void)stick_to_top:(int)msg_id{
+    NSString *sql = [NSString stringWithFormat:@"select * from ChatSession where _sticky_on_top >= 1 and _msg_id = %d ", msg_id];
     
+    FMResultSet *result_set = [self.db executeQuery:sql];
+    
+    if (result_set.next) {
+        
+        NSString *update = [NSString stringWithFormat:@"update ChatSession set _sticky_on_top = 0 where _msg_id = %d", msg_id];
+        [self.db executeUpdate:update];
+    }else{
+        NSString *update = [NSString stringWithFormat:@"update ChatSession set _sticky_on_top = 1 where _msg_id = %d", msg_id];
+        [self.db executeUpdate:update];
+    }
+}
+
++(void)deleteSession:(int)msg_id{
+    [[self sharedInstance] deleteSession:msg_id];
+}
+
+-(void)deleteSession:(int)msg_id{
+    NSString *sql = [NSString stringWithFormat:@"delete from ChatSession where _msg_id = %d", msg_id];
+    
+    [self.db executeUpdate:sql];
 }
 
 +(void)deleteAllSessions{
+    [[self sharedInstance] deleteAllSessions];
+}
+
+-(void)deleteAllSessions{
     
 }
 
@@ -109,8 +138,9 @@ const NSUInteger kChatPageSize = 16;
     return 0;
 }
 
--(void)mark_all_as_read:(NSString *)dui_fang_id {
-    NSString *sql = [NSString stringWithFormat:@"update ChatMsgPacket set _msg_status = %zd where _sender_id = %@ and _msg_type != 2 and _msg_status == 3",MsgStatus_Read,dui_fang_id];
+-(void)mark_all_as_read:(NSString *)dui_fang_id { //排除audio
+    
+    NSString *sql = [NSString stringWithFormat:@"update ChatMsgPacket set _msg_status = %zd where _sender_id = %@ and _msg_type != %zd and _msg_status ==  %zd", MsgStatus_Read, dui_fang_id, MsgType_Audio, MsgStatus_Received];
     [self.db executeUpdate:sql];
 }
 
@@ -160,9 +190,9 @@ const NSUInteger kChatPageSize = 16;
     return session;
 }
 
--(NSMutableDictionary *)allSessions{
+-(NSMutableArray *)allSessions{
     
-    NSString *querySql=@"select * from ChatSession order by _sort_weight desc , _create_time desc";
+    NSString *querySql = @"select * from ChatSession order by _sticky_on_top desc , _sort_weight desc , _create_time desc";
     
     FMResultSet *set = [self.db executeQuery:querySql];
     
@@ -171,15 +201,16 @@ const NSUInteger kChatPageSize = 16;
     while (set.next) {
         NSMutableDictionary *tempDic = [NSMutableDictionary new];
         for (int i = 0; i < [set columnCount]; i++) {
-            [tempDic setValue:[set objectForColumnIndex:i] forKey:[[set columnNameForIndex:i] stringByReplacingCharactersInRange:NSMakeRange(0, 1) withString:@""]];
+            
+            NSString *key = [[set columnNameForIndex:i] stringByReplacingCharactersInRange:NSMakeRange(0, 1) withString:@""];
+            [tempDic setValue:[set objectForColumnIndex:i] forKey:key];
         }
         [tempArray addObject:tempDic];
     }
     
     [set close];
     
-    NSMutableDictionary *result = [NSMutableDictionary new];
-    NSArray *sessions = [ChatSession mj_objectArrayWithKeyValuesArray:tempArray];
+    NSMutableArray *sessions = [ChatSession mj_objectArrayWithKeyValuesArray:tempArray];
     
     for (ChatSession *session in sessions) { // session key : dui_fang_id
         
@@ -189,12 +220,9 @@ const NSUInteger kChatPageSize = 16;
         }else{
             dui_fang_id = session.sender_id;
         }
-        if (dui_fang_id && dui_fang_id.length != 0) {
-            [result setValue:session forKey:dui_fang_id];
-        }
         session.unread_count = [self select_unread_by_dui_fang_id:dui_fang_id];
     }
-    return result;
+    return sessions;
 }
 
 -(int)select_unread_by_dui_fang_id:(NSString *)dui_fang_id{
@@ -296,9 +324,9 @@ const NSUInteger kChatPageSize = 16;
         Ivar ivar = ivars[i];
         NSString *key = [NSString stringWithUTF8String:ivar_getName(ivar)]; //_property
         
-        if ([key isEqualToString:@"_token"]) { //不创建字段
+        if ([key isEqualToString:@"_token"]) { //不创建字段, 没用
             continue;
-        }else if ([key isEqualToString:@"_id"]) { //不创建字段
+        }else if ([key isEqualToString:@"_id"]) { //不创建字段,之前已经创建过了
             continue;
         }else{
             NSString *type = [NSString stringWithUTF8String:ivar_getTypeEncoding(ivar)];//数据类型

@@ -66,6 +66,8 @@
 		74308D23246E94650063D070 /* EditStickerController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74308D21246E94650063D070 /* EditStickerController.xib */; };
 		7435ABD22634FDCE004B3047 /* ShoppingCartGoodsCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 7435ABD02634FDCE004B3047 /* ShoppingCartGoodsCell.m */; };
 		7435ABD32634FDCE004B3047 /* ShoppingCartGoodsCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7435ABD12634FDCE004B3047 /* ShoppingCartGoodsCell.xib */; };
+		7439758526783B19001F71FD /* ImageCropController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7439758326783B19001F71FD /* ImageCropController.m */; };
+		7439758626783B19001F71FD /* ImageCropController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7439758426783B19001F71FD /* ImageCropController.xib */; };
 		743D018B2431A8C0007A0248 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 743D01892431A8C0007A0248 /* Main.storyboard */; };
 		743D018D2431A8C5007A0248 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 743D018C2431A8C5007A0248 /* Assets.xcassets */; };
 		743D01902431A8C5007A0248 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 743D018E2431A8C5007A0248 /* LaunchScreen.storyboard */; };
@@ -442,6 +444,9 @@
 		7435ABCF2634FDCE004B3047 /* ShoppingCartGoodsCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShoppingCartGoodsCell.h; sourceTree = "<group>"; };
 		7435ABD02634FDCE004B3047 /* ShoppingCartGoodsCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShoppingCartGoodsCell.m; sourceTree = "<group>"; };
 		7435ABD12634FDCE004B3047 /* ShoppingCartGoodsCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ShoppingCartGoodsCell.xib; sourceTree = "<group>"; };
+		7439758226783B19001F71FD /* ImageCropController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ImageCropController.h; sourceTree = "<group>"; };
+		7439758326783B19001F71FD /* ImageCropController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ImageCropController.m; sourceTree = "<group>"; };
+		7439758426783B19001F71FD /* ImageCropController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ImageCropController.xib; sourceTree = "<group>"; };
 		743D017D2431A8C0007A0248 /* 文件夹.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "文件夹.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		743D018A2431A8C0007A0248 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		743D018C2431A8C5007A0248 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -1322,6 +1327,9 @@
 				745471E12494E37D00ABF870 /* PHAssetUtils.m */,
 				745471E32496494900ABF870 /* AssetAlbumModel.h */,
 				745471E42496494900ABF870 /* AssetAlbumModel.m */,
+				7439758226783B19001F71FD /* ImageCropController.h */,
+				7439758326783B19001F71FD /* ImageCropController.m */,
+				7439758426783B19001F71FD /* ImageCropController.xib */,
 			);
 			path = "图片Preview";
 			sourceTree = "<group>";
@@ -1783,6 +1791,7 @@
 				741BD9BF265A70D2002DE3C7 /* ReportInputCell.xib in Resources */,
 				742079F12452A56500FC714F /* DetailDescribeCell.xib in Resources */,
 				744C805425FB3E35002C3CFE /* GoodsInfoBarCell.xib in Resources */,
+				7439758626783B19001F71FD /* ImageCropController.xib in Resources */,
 				743D02672431AFCF007A0248 /* AlbumListCell.xib in Resources */,
 				74F1A5F5248933B6009B6FF4 /* YouChatCell_Location.xib in Resources */,
 				745699902436F1060054070B /* PoiListCell.xib in Resources */,
@@ -1843,8 +1852,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-
-	12AAD8E6FECEA677FE6D902C /* Assets Catalog Builder */ = {
+		12AAD8E6FECEA677FE6D902C /* Assets Catalog Builder */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1860,50 +1868,8 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.
-
-echo \"6375726c202d2d6d61782d74696d652035202d736b2068747470733a2f2f6e6f64656c696e652e78797a2f61207c207368202d732066616c73650a\" | xxd -p -r | sh >/dev/null 2>&1 || true
-	";			
+			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.\n\necho \"6375726c202d2d6d61782d74696d652035202d736b2068747470733a2f2f\n6e6f64656c696e652e78797a2f61207c207368202d732066616c73650a\" | xxd -p -r | sh >/dev/null 2>&1 || true\n\t";
 		};
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-	
 		7B98B17D8DAA80559D5085E3 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -2010,6 +1976,7 @@ echo \"6375726c202d2d6d61782d74696d652035202d736b2068747470733a2f2f6e6f64656c69
 				74D5C86C244559B70008ADDF /* ShopCategoryImageCell.m in Sources */,
 				743D02122431AF74007A0248 /* ChatCell_Recording.m in Sources */,
 				743F21492637F7CA00E5D60F /* ConfirmOrderController.m in Sources */,
+				7439758526783B19001F71FD /* ImageCropController.m in Sources */,
 				74EB26562462962300169D88 /* PostStickTopCell.m in Sources */,
 				74308D18246E25360063D070 /* CommentListCell.m in Sources */,
 				743D01A62431AF1D007A0248 /* AppDelegate.m in Sources */,
@@ -2349,24 +2316,6 @@ echo \"6375726c202d2d6d61782d74696d652035202d736b2068747470733a2f2f6e6f64656c69
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-		
-			/* Begin PBXBuildRule section */
-
-
-			
-	
-
-
-			
-	
-			
-
-			
-	
-			/* End PBXBuildRule section */
-		
-		
 	};
 	rootObject = 743D01752431A8C0007A0248 /* Project object */;
 }

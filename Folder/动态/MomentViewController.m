@@ -30,6 +30,8 @@
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (nonatomic, strong) CommentListView *comment_list_view;
 
+@property (weak, nonatomic) IBOutlet UIView *navi_view;
+
 @end
 
 @implementation MomentViewController
@@ -187,7 +189,7 @@
     if (self.switch_view.superview) {
         [self.switch_view hideAnimated];
     }else{
-        [self.view insertSubview:self.switch_view aboveSubview:self.tableview];
+        [self.view insertSubview:self.switch_view belowSubview:self.navi_view];
         [self.switch_view showAnimated];
     }
 }

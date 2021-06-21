@@ -15,11 +15,9 @@ NS_ASSUME_NONNULL_BEGIN
 @interface PhotoThumbCell : UICollectionViewCell
 
 @property (nonatomic, assign) BOOL enableSelect; //== 9 是否可以选择
-@property (weak, nonatomic) IBOutlet UIButton *checkBtn;
-@property (weak, nonatomic) IBOutlet UIImageView *image_view;
+@property (weak, nonatomic) IBOutlet UIButton *check_btn;
 
-@property (nonatomic, strong) AssetPhotoModel *photoModel;
- 
+-(void)fill_view:(AssetPhotoModel *)asset_model;
 @end
 
 NS_ASSUME_NONNULL_END

@@ -12,9 +12,10 @@
 
 @interface PhotoPickerController : UIViewController
 
-@property (nonatomic, copy) void(^didSelectPhotos)(NSArray<AssetPhotoModel *> *photos);
-@property (nonatomic, assign) PHAssetMediaType media_type;
+@property(nonatomic, assign) CGSize crop_size;
 @property (nonatomic, assign) NSInteger max_select_count;
+@property (nonatomic, assign) PHAssetMediaType media_type;
 
-@property(nonatomic, assign) CGRect crop_rect;
+@property (nonatomic, copy) void(^selectAssetsBlock)(NSArray<AssetPhotoModel *> *assetArray);
+
 @end 

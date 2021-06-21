@@ -19,17 +19,21 @@ NS_ASSUME_NONNULL_BEGIN
  
 +(void)insertMsg:(ChatMsgPacket *)msg; 
 +(void)insertOrUpdateSession:(ChatSession *)msg;
+
 +(void)updateMsgStatus:(ReceiptPacket *)receipt;
-+(NSMutableDictionary *)allSessions;
++(NSMutableArray *)allSessions;
+
 +(NSArray *)msgFrom_id:(int)_id dui_fang_id:(NSString *)dui_fang_id;
 +(ChatSession *)latest_session:(NSString *)sender_id;
+
 +(int)all_unread_count;
 +(void)mark_all_as_read:(NSString *)dui_fang_id;
 
 +(void)clearSessionHistoryWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id;
 +(void)clearAllHistory;
 
-+(void)deleteSessionWithSender_id:(NSString *)sender_id receiver_id:(NSString *)receiver_id;
++(void)stick_to_top:(int)msg_id;
++(void)deleteSession:(int)msg_id;
 +(void)deleteAllSessions;
 
 -(instancetype)init NS_UNAVAILABLE;

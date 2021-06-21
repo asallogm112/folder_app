@@ -329,7 +329,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             location_msg.latitude = poi.pt.latitude;
             location_msg.longitude = poi.pt.longitude;
             location_msg.text = poi.name;
-            location_msg.extra = [NSString stringWithFormat:@"%@",poi.address];
+            location_msg.sub_text = [NSString stringWithFormat:@"%@",poi.address];
             
             [IMClient.sharedClient sendMsg:location_msg];
             [IMClient.sharedClient notifyReceivePacket:location_msg packetType:PacketType_Chat];
@@ -345,7 +345,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     vc.latitude = msg.latitude;
     vc.longitude = msg.longitude;
     vc.name = msg.text;
-    vc.address = msg.extra;
+    vc.address = msg.sub_text;
     [self.navigationController pushViewController:vc animated:YES];
 }
  
@@ -470,7 +470,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     
     [self.msgArray insertObject:msg atIndex:0]; //放在第一个,因为 msgArray 会倒序
     
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.20 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         self.triggerScrollToBottom = YES; //触发消息置底部 flag
         [self.tableview reloadData];
     });
@@ -530,9 +530,9 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     PhotoPickerController *vc = [[PhotoPickerController alloc]init];
     vc.media_type = media_type;
     
-    vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
+    vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
           
-        for (AssetPhotoModel *photo in photos) {
+        for (AssetPhotoModel *photo in assetArray) {
             
             ChatMsgPacket *image_msg = [[ChatMsgPacket alloc]init];
             

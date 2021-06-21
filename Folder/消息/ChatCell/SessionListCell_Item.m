@@ -13,11 +13,13 @@
 
 @interface SessionListCell_Item ()<UIGestureRecognizerDelegate>{
     
-    UIView *_aboveView;
-    UIView *_belowView;
-    BOOL _isPanning;
-    UITableView *_tableView;
-    UILongPressGestureRecognizer *_longPress;
+    UIView *_aboveView; //置顶
+    UIView *_belowView; //删除
+    BOOL _isPanning; //OR tableview.scrollEnable = NO;
+    UITableView *_tableView; //super tableview
+    UILongPressGestureRecognizer *_longPress; //super longPress, 会 reset btns show status.
+    UIView *_selectedBackgroundView; //点击 cell dark gray ->改别的颜色
+    CGFloat _fontSize;
 }
 
 @end
@@ -27,9 +29,7 @@
 -(void)awakeFromNib{
     [super awakeFromNib];
     
-    UIView *bg_view = [[UIView alloc]initWithFrame:self.bounds];
-    bg_view.backgroundColor = [UIColor colorNamed:@"bg_session_item"]; //248 <=> 44
-    self.selectedBackgroundView = bg_view;
+    _fontSize = 16;
     
     [self initialize];
 }
@@ -37,6 +37,7 @@
 -(void)fill_view:(ChatSession *)session{
       
     NSString *avatar_url;
+    
     if ([session.sender_id isEqualToString:UserEntity.sharedUser.user_id]) { //myself
         self.nameLabel.text = session.receiver_name;
         avatar_url = session.receiver_avatar;
@@ -49,6 +50,17 @@
         self.badge_label.text = [NSString stringWithFormat:@"%d",session.unread_count];
     }else{
         self.badge_label.hidden = YES;
+    }
+    
+    if (session.sticky_on_top >= 1) { // sticky_on_top
+        
+        self.backgroundColor = [UIColor colorNamed:@"bg_session_top"];
+        [self.leftBtn setTitle:@"取消置顶" forState:(UIControlStateNormal)];
+        self.leftBtn.frame = CGRectMake(0, 0, [self btnWidth:@"取消置顶"], 70);
+    }else{
+        self.backgroundColor = [UIColor colorNamed:@"bg_fff_111"];
+        [self.leftBtn setTitle:@"置顶" forState:(UIControlStateNormal)];
+        self.leftBtn.frame = CGRectMake(0, 0, [self btnWidth:@"置顶"], 70);
     }
     
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
@@ -107,26 +119,30 @@
 -(void)initialize{
     
     CGFloat screenWidth = UIScreen.mainScreen.bounds.size.width;
-    _belowView = [[UIView alloc]initWithFrame:CGRectMake(screenWidth, 0, 300, CGRectGetHeight(self.frame))];
+    _belowView = [[UIView alloc]initWithFrame:CGRectMake(screenWidth, 0, 300, 70)];
     _belowView.backgroundColor = [UIColor grayColor];
     
-    UIButton *belowBtn = [[UIButton alloc]initWithFrame:CGRectMake(0, 0, [self btnWidth:@"置顶"], CGRectGetHeight(self.frame))];
+    UIButton *belowBtn = [[UIButton alloc]initWithFrame:CGRectMake(0, 0, [self btnWidth:@"置顶"], 70)];
     [belowBtn setTitle:@"置顶" forState:(UIControlStateNormal)];
-    belowBtn.titleLabel.font = [UIFont systemFontOfSize:17];
+    belowBtn.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
     [belowBtn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)];
-    [belowBtn addTarget:self action:@selector(deleteAction:) forControlEvents:(UIControlEventTouchUpInside)];
+    [belowBtn addTarget:self action:@selector(clickAction:) forControlEvents:(UIControlEventTouchUpInside)];
+    
+    self.leftBtn = belowBtn;
     
     [_belowView addSubview:belowBtn];
     [self addSubview:_belowView];
     
-    _aboveView = [[UIView alloc]initWithFrame:CGRectMake(screenWidth, 0, 300, CGRectGetHeight(self.frame))];
+    _aboveView = [[UIView alloc]initWithFrame:CGRectMake(screenWidth, 0, 300, 70)];
     _aboveView.backgroundColor = [UIColor redColor];
     
     UIButton *aboveBtn = [[UIButton alloc]initWithFrame:CGRectMake(0, 0, [self btnWidth:@"删除"], CGRectGetHeight(self.frame))];
     [aboveBtn setTitle:@"删除" forState:(UIControlStateNormal)];
-    aboveBtn.titleLabel.font = [UIFont systemFontOfSize:17];
+    aboveBtn.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
     [aboveBtn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)];
-    [aboveBtn addTarget:self action:@selector(deleteAction:) forControlEvents:(UIControlEventTouchUpInside)];
+    [aboveBtn addTarget:self action:@selector(clickAction:) forControlEvents:(UIControlEventTouchUpInside)];
+    
+    self.rightBtn = aboveBtn;
     
     [_aboveView addSubview:aboveBtn];
     [self addSubview:_aboveView];
@@ -145,9 +161,8 @@
     [self.contentView addGestureRecognizer:longPress];
 }
 
--(void)deleteAction:(id)sender{
+-(void)clickAction:(id)sender{
     
-    self.nameLabel.text = [NSString stringWithFormat:@"%d",arc4random()];
     [self hideAnimted:YES];
 }
 
@@ -177,7 +192,7 @@
         UIGestureRecognizer *gesture = object;
         CGPoint locationInView = [gesture locationInView:_tableView];
         
-        if(CGRectContainsPoint(self.frame, locationInView) == NO){
+        if(CGRectContainsPoint(self.frame, locationInView) == NO){ //点击的不是self
             [self hideAnimted:YES];
         }
     }
@@ -193,47 +208,55 @@
 
 -(void)handlePan:(UIPanGestureRecognizer *)gesture{
     
-    CGRect frame = self.contentView.frame;
-    CGFloat total_btn_width = [self btnWidth:@"删除"] + [self btnWidth:@"置顶"];
+    CGRect contentFrame = self.contentView.frame;
+    
+    CGFloat total_btn_width = [self btnWidth:self.leftBtn.titleLabel.text] + [self btnWidth:self.rightBtn.titleLabel.text];
 
     if (gesture.state == UIGestureRecognizerStateBegan) { //required
-        //nope for _isPanning = NO
+        //nope for _isPanning set NO
     }else if (gesture.state == UIGestureRecognizerStateChanged) {
         
-        if (frame.origin.x <= 0) {
+        if (contentFrame.origin.x <= 0) {
             CGPoint translation = [gesture translationInView:self];
             
             CGRect aboveFrame = _aboveView.frame;
             CGRect belowFrame = _belowView.frame;
                         
-            if (frame.origin.x <= -total_btn_width && translation.x < 0) {
+            if (contentFrame.origin.x <= - total_btn_width && translation.x < 0) { //translation.x < 0, 继续左滑, 右滑 不限制
                 
-                frame.origin.x = MIN(0, frame.origin.x + translation.x/4);
+                contentFrame.origin.x = MIN(0, contentFrame.origin.x + translation.x / 4);
                 belowFrame.origin.x = MIN(self.frame.size.width, belowFrame.origin.x + translation.x/4);
                 aboveFrame.origin.x = MIN(self.frame.size.width, aboveFrame.origin.x + translation.x/4/2);
                 
             }else{
-                frame.origin.x = MIN(0, frame.origin.x + translation.x);
-                belowFrame.origin.x = MIN(self.frame.size.width, belowFrame.origin.x + translation.x);
-                aboveFrame.origin.x = MIN(self.frame.size.width, aboveFrame.origin.x + translation.x/2);
+                
+                NSString *right_title = self.rightBtn.titleLabel.text;
+                
+                CGFloat right_width = [self btnWidth:right_title];
+                
+                CGFloat ratio = right_width / total_btn_width;
+                
+                contentFrame.origin.x = MIN(0, contentFrame.origin.x + translation.x);
+                belowFrame.origin.x = MIN(self.frame.size.width, belowFrame.origin.x + translation.x); //MIN() for 超出右边
+                aboveFrame.origin.x = MIN(self.frame.size.width, aboveFrame.origin.x + translation.x * ratio);
             }
             
-            self.contentView.frame = frame;
+            self.contentView.frame = contentFrame;
             _aboveView.frame = aboveFrame;
             _belowView.frame = belowFrame;
         }
         [gesture setTranslation:CGPointZero inView:self];
     }else {
 
-        _isPanning = NO;
+        _isPanning = NO; //OR tableview.scrollEnable = NO;
         
         CGPoint velocity = [gesture velocityInView:self];
         
-        if (frame.origin.x < - total_btn_width / 2 || velocity.x < -1000) { //show threhold
+        if (contentFrame.origin.x < - total_btn_width / 2 || velocity.x < -1000) { //show threhold
             
             [self showAnimted];
             
-        }else if (frame.origin.x > - total_btn_width / 2 || velocity.x > 600) {
+        }else if (contentFrame.origin.x > - total_btn_width / 2 || velocity.x > 600) {
             
             [self hideAnimted:YES];
         }
@@ -241,6 +264,7 @@
 }
 
 -(void)handleTap:(UIPanGestureRecognizer *)gesture{
+    
     if (gesture.state == UIGestureRecognizerStateBegan || gesture.state == UIGestureRecognizerStateEnded) {
         [self hideAnimted:YES];
     }
@@ -248,13 +272,13 @@
 
 -(CGFloat)btnWidth:(NSString *)title{
     
-    CGSize size = [title sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:17]}];
+    CGSize size = [title sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:_fontSize]}];
     
     return size.width + 15 * 2;
 }
 
 -(void)showAnimted{
-    CGFloat total_btn_width = [self btnWidth:@"删除"] + [self btnWidth:@"置顶"];
+    CGFloat total_btn_width = [self btnWidth:@"删除"] + [self btnWidth:self.leftBtn.titleLabel.text];
     
     CGRect frame_content = self.contentView.frame;
     frame_content.origin.x = -total_btn_width;

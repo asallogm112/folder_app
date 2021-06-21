@@ -9,9 +9,7 @@
 #import "LedBoardCell.h"
 #import <TXScrollLabelView.h>
 
-@interface LedBoardCell ()
-
-@property (strong, nonatomic) TXScrollLabelView *led_view;
+@interface LedBoardCell ()<UITextFieldDelegate>
 
 @end
 
@@ -20,17 +18,15 @@
 - (void)awakeFromNib {
     [super awakeFromNib];
     
-    self.led_view = [TXScrollLabelView scrollWithTitle:@"1234567890--1234567890--1234567890--QWERTYUIO" type:(TXScrollLabelViewTypeLeftRight) velocity:1];
-    
-    [self addSubview:self.led_view];
-    
-    [self.led_view beginScrolling];
 }
 
--(void)layoutSubviews{
-    [super layoutSubviews];
-    self.led_view.frame = CGRectMake(0, 0, 375, 70);
+-(void)textFieldDidEndEditing:(UITextField *)textField{
+    self.marquee_label.text = textField.text;
 }
 
-
+-(void)prepareForReuse{
+    [super prepareForReuse];
+    
+    [self.marquee_label restartLabel];
+}
 @end

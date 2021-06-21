@@ -16,8 +16,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSString *name;
 @property (nonatomic, strong) UIImage *thumbImage;
 @property (nonatomic, strong) PHFetchResult *result;
-@property (nonatomic, strong) NSArray *photos;
-@property (nonatomic, strong) NSArray *selectedModels;
+@property (nonatomic, strong) NSArray *assetArray;
+@property (nonatomic, strong) NSArray *selectedAssetsInAlbum;
 @property (nonatomic, assign) BOOL isCameraRoll;
 
 - (void)setResult:(PHFetchResult *)result;

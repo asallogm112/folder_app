@@ -11,6 +11,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface ImageTextBoardCell : UITableViewCell
+@property (weak, nonatomic) IBOutlet UIImageView *image_view;
 
 @end
 

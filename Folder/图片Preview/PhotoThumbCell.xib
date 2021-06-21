@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
-        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -17,11 +16,11 @@
                 <rect key="frame" x="0.0" y="0.0" width="119" height="104"/>
                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                 <subviews>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="PqJ-by-bgj">
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="PqJ-by-bgj" userLabel="image_view">
                         <rect key="frame" x="0.0" y="0.0" width="119" height="104"/>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </imageView>
-                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" adjustsImageWhenHighlighted="NO" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5g3-cf-gTf">
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" adjustsImageWhenHighlighted="NO" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5g3-cf-gTf" userLabel="check_btn">
                         <rect key="frame" x="82" y="0.0" width="37" height="37"/>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
@@ -34,7 +33,7 @@
                             <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         </state>
                     </button>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3dv-L2-7Mm">
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3dv-L2-7Mm" userLabel="index_label">
                         <rect key="frame" x="90" y="5" width="24" height="24"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="24" id="LKT-NE-10y"/>
@@ -47,17 +46,17 @@
                             <userDefinedRuntimeAttribute type="boolean" keyPath="layer.masksToBounds" value="YES"/>
                         </userDefinedRuntimeAttributes>
                     </label>
-                    <view hidden="YES" alpha="0.80000000000000004" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QZp-k4-qGr">
+                    <view hidden="YES" alpha="0.80000000000000004" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QZp-k4-qGr" userLabel="cover_view">
                         <rect key="frame" x="0.0" y="0.0" width="119" height="104"/>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </view>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iso-ra-xmT">
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iso-ra-xmT" userLabel="video_view">
                         <rect key="frame" x="0.0" y="86" width="119" height="18"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="video_icon_picker" translatesAutoresizingMaskIntoConstraints="NO" id="N1y-gg-fc2">
                                 <rect key="frame" x="8" y="-2" width="20" height="20"/>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00:00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JRB-By-TQC">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00:00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JRB-By-TQC" userLabel="duration_label">
                                 <rect key="frame" x="32" y="0.0" width="36.5" height="16"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -93,15 +92,14 @@
                 <constraint firstAttribute="bottom" secondItem="iso-ra-xmT" secondAttribute="bottom" id="sYv-65-MIK"/>
                 <constraint firstAttribute="bottom" secondItem="PqJ-by-bgj" secondAttribute="bottom" id="tfj-qf-Uz8"/>
             </constraints>
-            <viewLayoutGuide key="safeArea" id="SEy-5g-ep8"/>
             <size key="customSize" width="119" height="104"/>
             <connections>
-                <outlet property="checkBtn" destination="5g3-cf-gTf" id="mkg-NK-X5y"/>
-                <outlet property="checkLabel" destination="3dv-L2-7Mm" id="Phy-Xq-XM0"/>
-                <outlet property="coverView" destination="QZp-k4-qGr" id="GFM-U4-4Oc"/>
-                <outlet property="duration_label" destination="JRB-By-TQC" id="Ciu-iM-PLN"/>
-                <outlet property="image_view" destination="PqJ-by-bgj" id="LXG-HB-flR"/>
-                <outlet property="video_container" destination="iso-ra-xmT" id="j80-mi-fNY"/>
+                <outlet property="check_btn" destination="5g3-cf-gTf" id="Vlo-FM-fVG"/>
+                <outlet property="check_label" destination="3dv-L2-7Mm" id="vOj-F6-BmI"/>
+                <outlet property="cover_view" destination="QZp-k4-qGr" id="JV9-nl-8ei"/>
+                <outlet property="duration_label" destination="JRB-By-TQC" id="r7M-Rt-IlH"/>
+                <outlet property="image_view" destination="PqJ-by-bgj" id="45K-Xy-Yi8"/>
+                <outlet property="video_container" destination="iso-ra-xmT" id="NTO-Co-uDB"/>
             </connections>
             <point key="canvasLocation" x="26.811594202898554" y="112.5"/>
         </collectionViewCell>

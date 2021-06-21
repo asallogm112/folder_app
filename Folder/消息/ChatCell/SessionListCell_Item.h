@@ -20,6 +20,10 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak, nonatomic) IBOutlet UILabel *timeLabel;
 @property (weak, nonatomic) IBOutlet UILabel *badge_label;
 
+@property(nonatomic, strong) UIButton *leftBtn;
+@property(nonatomic, strong) UIButton *rightBtn;
+
+
 -(void)fill_view:(ChatSession *)msg;
 
 -(void)hideAnimted:(BOOL)animated;

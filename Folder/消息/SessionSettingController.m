@@ -184,9 +184,9 @@
             TextFieldController *vc = [[TextFieldController alloc]init];
             vc.inputted_text = self.data_dic[@"alias"];
             vc.title_label_text = @"设置备注";
-            vc.callback = ^(NSString * _Nonnull text) {
+            vc.callback = ^(NSString * _Nonnull input_text) {
                 
-                [self session_setting:@{@"alias":text}];
+                [self session_setting:@{@"alias":input_text}];
             };
             [self.navigationController pushViewController:vc animated:YES];
             

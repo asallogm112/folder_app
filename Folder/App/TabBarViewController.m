@@ -56,6 +56,10 @@
 
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
+    
+    if (UserEntity.isLogin == NO) {
+        return;
+    }
     [self update_badge];
     [IMClient.sharedClient connectToServer];
 }

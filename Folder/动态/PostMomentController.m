@@ -140,8 +140,8 @@
              cell.delete_btn.hidden = YES;
              cell.image_view.image = [UIImage imageNamed:@"post_add"];
         }else{
-            AssetPhotoModel *photo = self.image_array[row];
-            cell.image_view.image = photo.bigImage ? : photo.thumbImage;
+            AssetPhotoModel *model = self.image_array[row];
+            cell.image_view.image = model.bigImage;
         }
         return cell;
     }else{
@@ -184,10 +184,10 @@
                 
                 vc.media_type = self.media_type;
                 
-                vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
-                    AssetPhotoModel *model = photos.firstObject;
+                vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+                    AssetPhotoModel *model = assetArray.firstObject;
                     self.media_type = model.asset.mediaType;
-                    [self.image_array addObjectsFromArray:photos];
+                    [self.image_array addObjectsFromArray:assetArray];
                     [self.collectionview reloadData];
                     [self textFieldDidChange];
                 };
@@ -213,10 +213,10 @@
             PhotoPickerController *vc = [[PhotoPickerController alloc]init];
             vc.media_type = PHAssetMediaTypeImage;
             
-            vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
-                AssetPhotoModel *model = photos.firstObject;
+            vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+                AssetPhotoModel *model = assetArray.firstObject;
                 self.media_type = model.asset.mediaType;
-                [self.image_array addObjectsFromArray:photos];
+                [self.image_array addObjectsFromArray:assetArray];
                 [self.collectionview reloadData];
                 [self textFieldDidChange];
             };

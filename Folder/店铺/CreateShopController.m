@@ -243,13 +243,14 @@
 
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     
-    [tableView deselectRowAtIndexPath:indexPath animated:NO];
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
     
     if (indexPath.row == 0) { //click事件被内部collectionview 捕获, 不会走这里 (banner)
          
     }else if (indexPath.row == 1) { //avatar
         
         AlertActionSheet *view = [AlertActionSheet show];
+        
         [view addAction:@"照片" handler:^{
             
             PhotoPickerController *vc = [[PhotoPickerController alloc]init];
@@ -258,9 +259,9 @@
             InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
             [self presentViewController:navi animated:YES completion:nil];
             
-            vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
+            vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
                 
-                AssetPhotoModel *model = photos.firstObject;
+                AssetPhotoModel *model = assetArray.firstObject;
                 self.to_upload_avatar = model;
                 
                 [self.shop_dic addEntriesFromDictionary:@{@"avatar_url":model}];
@@ -269,6 +270,7 @@
         }];
         
         [view addAction:@"相机" handler:^{
+            
             UIImagePickerController *vc = [[UIImagePickerController alloc]init];
             vc.delegate = self;
             vc.videoQuality = UIImagePickerControllerQualityTypeIFrame1280x720;
@@ -289,14 +291,14 @@
             vc.title_label_text = @"店铺名称";
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSString * _Nonnull text) {
+            vc.callback = ^(NSString * _Nonnull input_text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"shop_name":text};
+                                               @"shop_name":input_text};
                     [self update_shop_info:shop_dic];
                 }
-                [self.shop_dic addEntriesFromDictionary:@{@"shop_name":text}];
+                [self.shop_dic addEntriesFromDictionary:@{@"shop_name":input_text}];
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"电话"]){
@@ -307,14 +309,14 @@
             vc.keyboardType = UIKeyboardTypeNumberPad;
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSString * _Nonnull text) {
+            vc.callback = ^(NSString * _Nonnull input_text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"phone":text};
+                                               @"phone":input_text};
                     [self update_shop_info:shop_dic];
                 }
-                [self.shop_dic addEntriesFromDictionary:@{@"phone":text}];
+                [self.shop_dic addEntriesFromDictionary:@{@"phone":input_text}];
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"品牌"]){
@@ -324,14 +326,14 @@
             vc.title_label_text = @"店铺的品牌(可选项)";
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSString * _Nonnull text) {
+            vc.callback = ^(NSString * _Nonnull input_text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"shop_brand":text};
+                                               @"shop_brand":input_text};
                     [self update_shop_info:shop_dic];
                 }
-                [self.shop_dic addEntriesFromDictionary:@{@"shop_brand":text}];
+                [self.shop_dic addEntriesFromDictionary:@{@"shop_brand":input_text}];
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"标签"]){
@@ -356,14 +358,15 @@
             vc.inputted_text = self.shop_dic[@"shop_profile"];
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSString * _Nonnull text) {
+            vc.callback = ^(NSString * _Nonnull input_text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
+                    
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"shop_profile":text};
+                                               @"shop_profile":input_text};
                     [self update_shop_info:shop_dic];
                 }
-                self.shop_dic[@"shop_profile"] = text;
+                self.shop_dic[@"shop_profile"] = input_text;
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"地址"]){
@@ -411,14 +414,14 @@
             vc.inputted_text = self.shop_dic[@"notice_text"];
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSString * _Nonnull text) {
+            vc.callback = ^(NSString * _Nonnull input_text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"notice_text":text};
+                                               @"notice_text":input_text};
                     [self update_shop_info:shop_dic];
                 }
-                self.shop_dic[@"notice_text"] = text;
+                self.shop_dic[@"notice_text"] = input_text;
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"搜索码"]){
@@ -438,18 +441,18 @@
     
     [self presentViewController:navi animated:YES completion:nil];
     
-    vc.didSelectPhotos = ^(NSArray * _Nonnull photos) {
+    vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
         
         if (self.shop_dic[@"shop_id"]) {
-            [self update_shop_banner:photos];
+            [self update_shop_banner:assetArray];
         }
-        [self.to_upload_banner addObjectsFromArray:photos];
+        [self.to_upload_banner addObjectsFromArray:assetArray];
         
         NSArray *array = self.shop_dic[@"banner_list"];
         
         NSMutableArray *appendArray = [NSMutableArray new];
         [appendArray addObjectsFromArray:array];
-        [appendArray addObjectsFromArray:photos];
+        [appendArray addObjectsFromArray:assetArray];
         self.shop_dic[@"banner_list"] = appendArray;
         
         [self.tableview reloadData];
@@ -463,6 +466,7 @@
         [HttpClient POST:@"shop/upload_images" parameters:@{@"body":imageDicArray} success:^(id  _Nonnull json) {
             
             [self fetch_data];
+            
         } failure:^(NSError * _Nonnull error) {
             
         }];
@@ -472,15 +476,18 @@
 }
 
 -(void)update_shop_info:(NSDictionary *)shop_dic{
+    
     [HttpClient POST:@"shop/update_shop_info" parameters:shop_dic success:^(id  _Nonnull json) {
         
         [self fetch_data];
+        
     } failure:^(NSError * _Nonnull error) {
         
     }];
 }
 
 -(void)create_shop{
+    
     if (self.to_upload_banner && _shop_dic[@"banner_list"] == nil) {
         return;
     }

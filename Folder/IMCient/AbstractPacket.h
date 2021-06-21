@@ -84,7 +84,7 @@ NS_ASSUME_NONNULL_BEGIN
 //--- all above is required ----------------
 
 @property (nonatomic, strong) NSString *text; //MsgType_Text
-@property (nonatomic, strong) NSString *extra; //MsgType_Text
+@property (nonatomic, strong) NSString *sub_text; //MsgType_Text
 
 @property (nonatomic, assign) double latitude; //MsgType_Location
 @property (nonatomic, assign) double longitude; //MsgType_Location

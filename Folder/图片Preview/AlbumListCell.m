@@ -18,14 +18,14 @@
     self.titleLabel.text=[self albumName:album.name];
     self.countLabel.text=[NSString stringWithFormat:@"(%zd)",album.result.count];
     
-    AssetPhotoModel *photo = album.photos.lastObject;
+    AssetPhotoModel *model = album.assetArray.lastObject;
     
     if (self.album.thumbImage) {
-        self.thumbImage.image=album.thumbImage;
+        self.thumbImage.image = album.thumbImage;
         return;
     }
      
-    [PHAssetUtils requestThumbForAsset:photo.asset completion:^(UIImage * _Nonnull image, NSDictionary * _Nonnull info) {
+    [PHAssetUtils requestThumbForAsset:model.asset completion:^(UIImage * _Nonnull image, NSDictionary * _Nonnull info) {
         self.thumbImage.image = image;
         self.album.thumbImage = image;
     }];
