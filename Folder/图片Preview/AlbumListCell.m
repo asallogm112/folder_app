@@ -10,17 +10,27 @@
 #import "AssetAlbumModel.h"
 #import "PHAssetUtils.h"
 
+@interface AlbumListCell ()
+
+@property (weak, nonatomic) IBOutlet UIImageView *thumbImage;
+@property (weak, nonatomic) IBOutlet UILabel *titleLabel;
+@property (weak, nonatomic) IBOutlet UILabel *countLabel;
+
+@property (weak, nonatomic) IBOutlet UIImageView *markImage;
+@property (nonatomic, strong) AssetAlbumModel *album;
+@end
+
 @implementation AlbumListCell
 
 -(void)fill_view:(AssetAlbumModel *)album{
     _album = album;
       
-    self.titleLabel.text=[self albumName:album.name];
-    self.countLabel.text=[NSString stringWithFormat:@"(%zd)",album.result.count];
+    self.titleLabel.text = [self albumName:album.name];
+    self.countLabel.text = [NSString stringWithFormat:@"(%zd)",album.result.count];
     
     AssetPhotoModel *model = album.assetArray.lastObject;
     
-    if (self.album.thumbImage) {
+    if (self.album.thumbImage) { //存在缩略图, return
         self.thumbImage.image = album.thumbImage;
         return;
     }
@@ -32,6 +42,7 @@
 }
 
 -(NSString *)albumName:(NSString *)name{
+    
     NSString *albumName;
     if ([@"Recents" isEqualToString:name]) {
         albumName = @"最近项目";

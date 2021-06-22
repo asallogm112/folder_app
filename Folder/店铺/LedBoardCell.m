@@ -8,9 +8,10 @@
 
 #import "LedBoardCell.h"
 #import <TXScrollLabelView.h>
+#import <MarqueeLabel/MarqueeLabel-Swift.h>
 
 @interface LedBoardCell ()<UITextFieldDelegate>
-
+@property (weak, nonatomic) IBOutlet MarqueeLabel *marquee_label;
 @end
 
 @implementation LedBoardCell

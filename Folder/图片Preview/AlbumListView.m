@@ -11,7 +11,7 @@
 
 @interface AlbumListView ()<UITableViewDataSource,UITableViewDelegate>
 
-@property (weak, nonatomic) IBOutlet UIVisualEffectView *mainView;
+@property (weak, nonatomic) IBOutlet UIView *main_view;
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 
 @end
@@ -29,56 +29,68 @@
     [self.tableview reloadData];
 }
 
--(CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath{
-    return 60;
-}
-
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
     return self.dataSource.count;
 }
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
+    
     AlbumListCell *cell=[tableView dequeueReusableCellWithIdentifier:@"AlbumListCell" forIndexPath:indexPath];
     
     AssetAlbumModel *album = self.dataSource[indexPath.row];
     
-    cell.album = album;
+    [cell fill_view:album];
     
     return cell;
 }
 
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
-    AssetAlbumModel *model = self.dataSource[indexPath.row];
+    
+    AssetAlbumModel *album = self.dataSource[indexPath.row];
+    
     if (self.albumDidSelect) {
-        self.albumDidSelect(model);
+        self.albumDidSelect(album);
     }
     [self hideAnimated];
 }
 
 -(void)showAnimated{
      
-    CGRect frame = self.frame;
+    CGRect frame = self.tableview.frame;
     
-    self.alpha = 0;
-    self.transform = CGAffineTransformMakeTranslation(0, -frame.size.height);
+    self.tableview.transform = CGAffineTransformMakeTranslation(0, - frame.size.height);
     
+    self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0];
+
     [UIView animateWithDuration:0.2 animations:^{
-        self.transform = CGAffineTransformIdentity;
-        self.alpha=1;
+        
+        self.tableview.transform = CGAffineTransformIdentity;
+        
+        self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.75];
+        
     } completion:^(BOOL finished) {
-        self.isShown = YES;
+        self.isShowing = YES;
+    }];
+}
+
+-(IBAction)hideAnimated:(id)sender{
+    
+    self.tableview.transform = CGAffineTransformIdentity;
+    
+    [UIView animateWithDuration:0.2 delay:0 options:UIViewAnimationOptionCurveEaseInOut animations:^{
+        
+        self.tableview.transform = CGAffineTransformMakeTranslation(0, - self.tableview.frame.size.height);
+        self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0];
+
+    } completion:^(BOOL finished) {
+        
+        self.isShowing = NO;
+        [self removeFromSuperview];
+        self.tableview.transform = CGAffineTransformIdentity;
     }];
 }
 
 -(void)hideAnimated{
-    self.transform = CGAffineTransformIdentity;
-    [UIView animateWithDuration:0.2 delay:0 options:UIViewAnimationOptionCurveEaseInOut animations:^{
-        self.transform = CGAffineTransformMakeTranslation(0, -200);
-    } completion:^(BOOL finished) {
-        self.isShown = NO;
-        [self removeFromSuperview];
-        self.transform = CGAffineTransformIdentity;
-    }];
+    [self hideAnimated:nil];
 }
- 
 @end

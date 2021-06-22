@@ -55,10 +55,12 @@
     self.collectionview.collectionViewLayout = layout;
     
     self.album_list_view = [[UINib nibWithNibName:@"AlbumListView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+    
     __weak typeof(self) weakSelf = self;
-    self.album_list_view.albumDidSelect = ^(AssetAlbumModel *model) {
+    self.album_list_view.albumDidSelect = ^(AssetAlbumModel *album_model) {
+        
         __strong typeof(self) self = weakSelf;
-        self.currentAlbum = model;
+        self.currentAlbum = album_model;
         [self.collectionview reloadData];
     };
      
@@ -230,7 +232,7 @@
     
     self.album_list_view.frame = self.collectionview.frame;
     
-    if (self.album_list_view.isShown) {
+    if (self.album_list_view.isShowing) {
         [self.album_list_view hideAnimated];
     }else{
         [self.view insertSubview:self.album_list_view aboveSubview:self.collectionview];

@@ -82,7 +82,7 @@
                         <constraint firstItem="qev-nE-yqr" firstAttribute="centerX" secondItem="uO6-wf-TG5" secondAttribute="centerX" id="zsy-eT-4mX"/>
                     </constraints>
                 </view>
-                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="insetGrouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="DaX-KB-cXG">
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="DaX-KB-cXG">
                     <rect key="frame" x="0.0" y="88" width="414" height="808"/>
                     <connections>
                         <outlet property="dataSource" destination="-1" id="Eug-nn-AZG"/>

@@ -21,6 +21,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
+    self.scrollview.scrollsToTop = NO;
     [self.scrollview setMaximumZoomScale:3];
     
     CGRect screen = UIScreen.mainScreen.bounds;
@@ -82,10 +83,6 @@
     return _imageview;
 }
 
--(void)scrollViewDidEndZooming:(UIScrollView *)scrollView withView:(UIView *)view atScale:(CGFloat)scale{
-    
-}
-
 -(void)scrollViewDidZoom:(UIScrollView *)scrollView{
 
     CGFloat offsetX = 0;
@@ -107,7 +104,6 @@
 -(void)scrollViewDidEndDragging:(UIScrollView *)scrollView willDecelerate:(BOOL)decelerate{
     _hollow_layer.opacity = 1;
 }
-
 
 - (IBAction)confirm:(id)sender {
     

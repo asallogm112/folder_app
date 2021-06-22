@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="271" id="KGk-i7-Jjw" customClass="ImageColumnTableCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="271"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="271"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0XH-Z1-vy9" userLabel="border_view">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="12"/>
+                        <color key="backgroundColor" name="bg_234_44"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="12" id="tbn-y9-M8X"/>
+                        </constraints>
+                    </view>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="post_add" translatesAutoresizingMaskIntoConstraints="NO" id="2A1-aQ-qrL">
+                        <rect key="frame" x="15" y="61.5" width="150" height="200"/>
+                        <color key="backgroundColor" red="0.96475893260000001" green="0.96855562930000005" blue="0.97255021330000002" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <constraints>
+                            <constraint firstAttribute="width" secondItem="2A1-aQ-qrL" secondAttribute="height" multiplier="3:4" id="Vig-wq-WXd"/>
+                            <constraint firstAttribute="height" constant="200" id="Vsb-D6-fDf"/>
+                        </constraints>
+                    </imageView>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="play_icon_gray" translatesAutoresizingMaskIntoConstraints="NO" id="SNW-UM-4w3">
+                        <rect key="frame" x="77.5" y="149" width="25" height="25"/>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="点击设置 &lt;用户点击公告栏的操作&gt;" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5cz-L6-ZuR">
+                        <rect key="frame" x="15" y="27" width="252.5" height="19.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                        <color key="textColor" systemColor="systemRedColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="2A1-aQ-qrL" firstAttribute="top" secondItem="5cz-L6-ZuR" secondAttribute="bottom" constant="15" id="3gb-Rt-g1L"/>
+                    <constraint firstItem="SNW-UM-4w3" firstAttribute="centerY" secondItem="2A1-aQ-qrL" secondAttribute="centerY" id="4eG-75-Wd8"/>
+                    <constraint firstAttribute="trailing" secondItem="0XH-Z1-vy9" secondAttribute="trailing" id="5Fm-7U-Ebl"/>
+                    <constraint firstAttribute="bottom" secondItem="2A1-aQ-qrL" secondAttribute="bottom" priority="250" constant="15" id="9HT-Z7-CXN"/>
+                    <constraint firstItem="5cz-L6-ZuR" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="Jfl-8G-i6o"/>
+                    <constraint firstItem="2A1-aQ-qrL" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="SSv-aD-TBn"/>
+                    <constraint firstItem="0XH-Z1-vy9" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="Ukr-Wv-9iT"/>
+                    <constraint firstItem="5cz-L6-ZuR" firstAttribute="top" secondItem="0XH-Z1-vy9" secondAttribute="bottom" constant="15" id="V2t-a2-6AM"/>
+                    <constraint firstItem="SNW-UM-4w3" firstAttribute="centerX" secondItem="2A1-aQ-qrL" secondAttribute="centerX" id="cvY-S7-op2"/>
+                    <constraint firstItem="0XH-Z1-vy9" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="xvw-Bf-NEP"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>
+            <connections>
+                <outlet property="image_view" destination="2A1-aQ-qrL" id="qmG-2Z-0gD"/>
+                <outlet property="play_icon" destination="SNW-UM-4w3" id="kSk-Jm-6Aq"/>
+            </connections>
+            <point key="canvasLocation" x="95.652173913043484" y="109.48660714285714"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="play_icon_gray" width="25" height="25"/>
+        <image name="post_add" width="94" height="94"/>
+        <namedColor name="bg_234_44">
+            <color red="0.94900000095367432" green="0.94900000095367432" blue="0.96899998188018799" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

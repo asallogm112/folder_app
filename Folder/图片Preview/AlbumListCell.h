@@ -13,13 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface AlbumListCell : UITableViewCell
 
-@property (weak, nonatomic) IBOutlet UIImageView *thumbImage;
-@property (weak, nonatomic) IBOutlet UILabel *titleLabel;
-@property (weak, nonatomic) IBOutlet UILabel *countLabel;
-
-@property (weak, nonatomic) IBOutlet UIImageView *markImage;
-@property (nonatomic, strong) AssetAlbumModel *album;
-
+-(void)fill_view:(AssetAlbumModel *)album;
 @end
 
 NS_ASSUME_NONNULL_END

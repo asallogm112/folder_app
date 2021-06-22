@@ -272,6 +272,8 @@
 		74B9207A262AB77A0005C627 /* FollowingListController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74B92078262AB77A0005C627 /* FollowingListController.xib */; };
 		74B9CC2B2611C073000C2C91 /* KeySwitchTableCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74B9CC292611C073000C2C91 /* KeySwitchTableCell.m */; };
 		74B9CC2C2611C073000C2C91 /* KeySwitchTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74B9CC2A2611C073000C2C91 /* KeySwitchTableCell.xib */; };
+		74BBC3DF2681BA340079421C /* ImageColumnTableCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74BBC3DD2681BA340079421C /* ImageColumnTableCell.m */; };
+		74BBC3E02681BA340079421C /* ImageColumnTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74BBC3DE2681BA340079421C /* ImageColumnTableCell.xib */; };
 		74BDD09C2477C55000335A22 /* CopyLabel.m in Sources */ = {isa = PBXBuildFile; fileRef = 74BDD09B2477C55000335A22 /* CopyLabel.m */; };
 		74C037D2259DD81400FDED67 /* ReportFeedbackController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74C037D0259DD81400FDED67 /* ReportFeedbackController.m */; };
 		74C037D3259DD81400FDED67 /* ReportFeedbackController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74C037D1259DD81400FDED67 /* ReportFeedbackController.xib */; };
@@ -766,6 +768,9 @@
 		74B9CC282611C073000C2C91 /* KeySwitchTableCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KeySwitchTableCell.h; sourceTree = "<group>"; };
 		74B9CC292611C073000C2C91 /* KeySwitchTableCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeySwitchTableCell.m; sourceTree = "<group>"; };
 		74B9CC2A2611C073000C2C91 /* KeySwitchTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = KeySwitchTableCell.xib; sourceTree = "<group>"; };
+		74BBC3DC2681BA340079421C /* ImageColumnTableCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ImageColumnTableCell.h; sourceTree = "<group>"; };
+		74BBC3DD2681BA340079421C /* ImageColumnTableCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ImageColumnTableCell.m; sourceTree = "<group>"; };
+		74BBC3DE2681BA340079421C /* ImageColumnTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ImageColumnTableCell.xib; sourceTree = "<group>"; };
 		74BDD09A2477C55000335A22 /* CopyLabel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CopyLabel.h; sourceTree = "<group>"; };
 		74BDD09B2477C55000335A22 /* CopyLabel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CopyLabel.m; sourceTree = "<group>"; };
 		74C037CF259DD81400FDED67 /* ReportFeedbackController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ReportFeedbackController.h; sourceTree = "<group>"; };
@@ -1572,6 +1577,9 @@
 				74EB37EA26732F070045F70F /* ImageTextBoardCell.h */,
 				74EB37EB26732F070045F70F /* ImageTextBoardCell.m */,
 				74EB37EC26732F070045F70F /* ImageTextBoardCell.xib */,
+				74BBC3DC2681BA340079421C /* ImageColumnTableCell.h */,
+				74BBC3DD2681BA340079421C /* ImageColumnTableCell.m */,
+				74BBC3DE2681BA340079421C /* ImageColumnTableCell.xib */,
 			);
 			path = "店铺";
 			sourceTree = "<group>";
@@ -1822,6 +1830,7 @@
 				7498D48924A5D0F800DA25E5 /* VideoPlayerView.xib in Resources */,
 				748FCF72244ECEA8000F2833 /* ShopCategoryItemCell.xib in Resources */,
 				74567DD6246681E300C56BBD /* LabelCollectionCell.xib in Resources */,
+				74BBC3E02681BA340079421C /* ImageColumnTableCell.xib in Resources */,
 				743D018D2431A8C5007A0248 /* Assets.xcassets in Resources */,
 				743D028C2431C086007A0248 /* ShopNameCell.xib in Resources */,
 				7408319526317B1700A4E0F6 /* NewAddressController.xib in Resources */,
@@ -2011,6 +2020,7 @@
 				74F1A5F4248933B6009B6FF4 /* YouChatCell_Location.m in Sources */,
 				743D026B2431AFCF007A0248 /* ImagePreviewCell.m in Sources */,
 				7441C7152463ED95008172F1 /* SwitchDistrictView.m in Sources */,
+				74BBC3DF2681BA340079421C /* ImageColumnTableCell.m in Sources */,
 				74D5C87624459F910008ADDF /* ShopCategoryTextCell.m in Sources */,
 				74AF622125A6CB9E00BACE0F /* KeyValueTableCell.m in Sources */,
 				74E3D67525B95395001075BA /* GoodsAttentionCell.m in Sources */,

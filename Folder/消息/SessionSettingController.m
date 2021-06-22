@@ -167,12 +167,13 @@
     
     if (indexPath.section == 0) {
         
-        if ([self.data_dic[@"is_shop"] boolValue] == YES) {
+        if ([self.data_dic[@"is_shop"] boolValue] == YES) { //to shop vc
+            
             ShopViewController *vc = [[ShopViewController alloc]init];
             vc.shop_id = self.receiver_id;
             [self.navigationController pushViewController:vc animated:YES];
-        }else{
-            //user page
+        }else{ //user page
+            
             MomentPageController *vc = [[MomentPageController alloc]init];
             vc.user_id = self.receiver_id;
             [self.navigationController pushViewController:vc animated:YES];
@@ -184,11 +185,13 @@
             TextFieldController *vc = [[TextFieldController alloc]init];
             vc.inputted_text = self.data_dic[@"alias"];
             vc.title_label_text = @"设置备注";
+            
+            [self.navigationController pushViewController:vc animated:YES];
+            
             vc.callback = ^(NSString * _Nonnull input_text) {
                 
                 [self session_setting:@{@"alias":input_text}];
             };
-            [self.navigationController pushViewController:vc animated:YES];
             
         }else if (indexPath.row == 1){ //report
             

@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -13,44 +14,42 @@
             <rect key="frame" x="0.0" y="0.0" width="434" height="616"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <visualEffectView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="b2J-CA-Sny">
-                    <rect key="frame" x="0.0" y="0.0" width="434" height="556"/>
-                    <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="Vnf-SG-mEd">
-                        <rect key="frame" x="0.0" y="0.0" width="434" height="556"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="eSJ-PF-Xu1">
-                                <rect key="frame" x="0.0" y="0.0" width="434" height="556"/>
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <connections>
-                                    <outlet property="dataSource" destination="iN0-l3-epB" id="cLL-bQ-Izj"/>
-                                    <outlet property="delegate" destination="iN0-l3-epB" id="QcA-8c-B79"/>
-                                </connections>
-                            </tableView>
-                        </subviews>
-                        <constraints>
-                            <constraint firstItem="eSJ-PF-Xu1" firstAttribute="leading" secondItem="Vnf-SG-mEd" secondAttribute="leading" id="253-27-7BQ"/>
-                            <constraint firstItem="eSJ-PF-Xu1" firstAttribute="top" secondItem="Vnf-SG-mEd" secondAttribute="top" id="9mm-6d-RRI"/>
-                            <constraint firstAttribute="bottom" secondItem="eSJ-PF-Xu1" secondAttribute="bottom" id="QHZ-Ab-CuF"/>
-                            <constraint firstAttribute="trailing" secondItem="eSJ-PF-Xu1" secondAttribute="trailing" id="jqF-qk-eWD"/>
-                        </constraints>
-                    </view>
-                    <blurEffect style="dark"/>
-                </visualEffectView>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="eSJ-PF-Xu1">
+                    <rect key="frame" x="0.0" y="0.0" width="434" height="486"/>
+                    <color key="backgroundColor" name="bg_fff_111"/>
+                    <connections>
+                        <outlet property="dataSource" destination="iN0-l3-epB" id="cLL-bQ-Izj"/>
+                        <outlet property="delegate" destination="iN0-l3-epB" id="QcA-8c-B79"/>
+                    </connections>
+                </tableView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="T2X-cr-a7g">
+                    <rect key="frame" x="0.0" y="486" width="434" height="130"/>
+                    <connections>
+                        <action selector="hideAnimated:" destination="iN0-l3-epB" eventType="touchUpInside" id="Xp7-AE-sXB"/>
+                    </connections>
+                </button>
             </subviews>
             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
-                <constraint firstAttribute="trailing" secondItem="b2J-CA-Sny" secondAttribute="trailing" id="48e-SI-u0C"/>
-                <constraint firstItem="b2J-CA-Sny" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="AHf-Qd-WcW"/>
-                <constraint firstItem="b2J-CA-Sny" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="Acg-R2-pxn"/>
-                <constraint firstAttribute="bottom" secondItem="b2J-CA-Sny" secondAttribute="bottom" constant="60" id="zDf-bO-lNr"/>
+                <constraint firstAttribute="bottom" secondItem="eSJ-PF-Xu1" secondAttribute="bottom" constant="130" id="4ud-Jz-tm3"/>
+                <constraint firstItem="eSJ-PF-Xu1" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="DZf-ur-Yvr"/>
+                <constraint firstAttribute="bottom" secondItem="T2X-cr-a7g" secondAttribute="bottom" id="IKO-hK-nRe"/>
+                <constraint firstItem="T2X-cr-a7g" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="KTO-us-KkV"/>
+                <constraint firstAttribute="trailing" secondItem="eSJ-PF-Xu1" secondAttribute="trailing" id="WyR-ON-hBY"/>
+                <constraint firstItem="T2X-cr-a7g" firstAttribute="top" secondItem="eSJ-PF-Xu1" secondAttribute="bottom" id="gPX-po-W2B"/>
+                <constraint firstItem="eSJ-PF-Xu1" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="n8O-3N-zow"/>
+                <constraint firstAttribute="trailing" secondItem="T2X-cr-a7g" secondAttribute="trailing" id="qhP-bp-s1L"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <connections>
-                <outlet property="mainView" destination="b2J-CA-Sny" id="79v-X3-gOK"/>
                 <outlet property="tableview" destination="eSJ-PF-Xu1" id="TLf-XH-ll1"/>
             </connections>
             <point key="canvasLocation" x="-224.63768115942031" y="-117.1875"/>
         </view>
     </objects>
+    <resources>
+        <namedColor name="bg_fff_111">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
 </document>

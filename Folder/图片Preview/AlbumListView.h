@@ -14,9 +14,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface AlbumListView : UIView
 
-@property (nonatomic,copy) void(^albumDidSelect)(AssetAlbumModel *model);
+@property (nonatomic,copy) void(^albumDidSelect)(AssetAlbumModel *album_model);
+
 @property (nonatomic, strong) NSArray *dataSource;
-@property (nonatomic, assign) BOOL isShown;
+@property (nonatomic, assign) BOOL isShowing;
  
 -(void)showAnimated;
 -(void)hideAnimated;

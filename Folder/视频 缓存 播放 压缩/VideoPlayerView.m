@@ -215,6 +215,8 @@
     
     if ([keyPath isEqualToString:@"status"]) {
         if ([change[NSKeyValueChangeNewKey] integerValue] == AVPlayerItemStatusReadyToPlay) { //play
+            
+            self.cover_image.alpha = 0;
             [self.player play];
              
             if (self.progress_view) {
@@ -373,7 +375,7 @@
     self.player_layer_view.alpha = 0;
     
     [UIView animateWithDuration:0.2 animations:^{
-        self.cover_image.alpha = 0;
+
         self.player_layer_view.alpha = 1;
         self.cover_image.frame = layoutFrame;
         self.player_layer_view.frame = layoutFrame;

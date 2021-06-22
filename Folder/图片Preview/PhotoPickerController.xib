@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
@@ -20,11 +22,39 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" indicatorStyle="white" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="023-5Y-bdY">
+                    <rect key="frame" x="0.0" y="88" width="414" height="724"/>
+                    <color key="backgroundColor" name="bg_fff_111"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="V5X-Zy-eU8">
+                        <size key="itemSize" width="50" height="50"/>
+                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                    </collectionViewFlowLayout>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="YM7-xs-bKB"/>
+                        <outlet property="delegate" destination="-1" id="IEf-pM-Drr"/>
+                    </connections>
+                </collectionView>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dy4-G4-MuD" userLabel="navi_view">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="64"/>
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
                     <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DtC-se-aD2">
+                            <rect key="frame" x="0.0" y="44" width="59" height="44"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="44" id="b04-TH-lD7"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <inset key="contentEdgeInsets" minX="12" minY="0.0" maxX="12" maxY="0.0"/>
+                            <state key="normal" title="取消">
+                                <color key="titleColor" name="font_222_fff"/>
+                            </state>
+                            <connections>
+                                <action selector="dismissVC:" destination="-1" eventType="touchUpInside" id="1wK-HZ-Bpb"/>
+                            </connections>
+                        </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MNQ-HC-nfh">
-                            <rect key="frame" x="176.5" y="20" width="61" height="44"/>
+                            <rect key="frame" x="176.5" y="44" width="61" height="44"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="44" id="xkH-PM-745"/>
                             </constraints>
@@ -38,37 +68,28 @@
                             </connections>
                         </button>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3y0-0R-yGw" userLabel="line_view">
-                            <rect key="frame" x="0.0" y="63.5" width="414" height="0.5"/>
+                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
                             <color key="backgroundColor" name="line_234_222"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="0.5" id="Vfo-QQ-dMK"/>
                             </constraints>
                         </view>
                     </subviews>
+                    <viewLayoutGuide key="safeArea" id="mRP-oZ-irh"/>
                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
-                        <constraint firstItem="3y0-0R-yGw" firstAttribute="leading" secondItem="Dy4-G4-MuD" secondAttribute="leading" id="Aw7-pT-nwz"/>
-                        <constraint firstItem="MNQ-HC-nfh" firstAttribute="centerX" secondItem="Dy4-G4-MuD" secondAttribute="centerX" id="Xu1-Ai-TsX"/>
-                        <constraint firstAttribute="trailing" secondItem="3y0-0R-yGw" secondAttribute="trailing" id="si9-ZL-Tu9"/>
-                        <constraint firstAttribute="bottom" secondItem="3y0-0R-yGw" secondAttribute="bottom" id="wzx-b0-pV5"/>
+                        <constraint firstAttribute="trailing" secondItem="3y0-0R-yGw" secondAttribute="trailing" id="0ch-Ag-OVl"/>
+                        <constraint firstItem="DtC-se-aD2" firstAttribute="leading" secondItem="mRP-oZ-irh" secondAttribute="leading" id="2UW-zV-2mU"/>
+                        <constraint firstAttribute="bottom" secondItem="3y0-0R-yGw" secondAttribute="bottom" id="5sd-Eg-umG"/>
+                        <constraint firstItem="MNQ-HC-nfh" firstAttribute="centerY" secondItem="DtC-se-aD2" secondAttribute="centerY" id="8sH-es-EZi"/>
+                        <constraint firstAttribute="bottom" secondItem="DtC-se-aD2" secondAttribute="bottom" id="LOO-W9-f31"/>
+                        <constraint firstItem="DtC-se-aD2" firstAttribute="top" secondItem="mRP-oZ-irh" secondAttribute="top" id="cva-Q3-VNr"/>
+                        <constraint firstItem="MNQ-HC-nfh" firstAttribute="centerX" secondItem="Dy4-G4-MuD" secondAttribute="centerX" id="htJ-Vb-WPD"/>
+                        <constraint firstItem="3y0-0R-yGw" firstAttribute="leading" secondItem="Dy4-G4-MuD" secondAttribute="leading" id="yt3-UR-aiY"/>
                     </constraints>
                 </view>
-                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" indicatorStyle="white" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="023-5Y-bdY">
-                    <rect key="frame" x="0.0" y="64" width="414" height="782"/>
-                    <color key="backgroundColor" name="bg_fff_111"/>
-                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="V5X-Zy-eU8">
-                        <size key="itemSize" width="50" height="50"/>
-                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
-                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
-                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
-                    </collectionViewFlowLayout>
-                    <connections>
-                        <outlet property="dataSource" destination="-1" id="YM7-xs-bKB"/>
-                        <outlet property="delegate" destination="-1" id="IEf-pM-Drr"/>
-                    </connections>
-                </collectionView>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ym0-k2-ufS" userLabel="btm_tool_view">
-                    <rect key="frame" x="0.0" y="846" width="414" height="50"/>
+                    <rect key="frame" x="0.0" y="812" width="414" height="50"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="xr5-sH-ihh" userLabel="seperator">
                             <rect key="frame" x="0.0" y="0.0" width="414" height="0.5"/>
@@ -119,39 +140,20 @@
                         <constraint firstAttribute="trailing" secondItem="xr5-sH-ihh" secondAttribute="trailing" id="vp3-dF-FNa"/>
                     </constraints>
                 </view>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DtC-se-aD2">
-                    <rect key="frame" x="0.0" y="20" width="61" height="44"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="44" id="YwX-2G-oFy"/>
-                    </constraints>
-                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                    <inset key="contentEdgeInsets" minX="14" minY="0.0" maxX="12" maxY="0.0"/>
-                    <state key="normal" title="取消">
-                        <color key="titleColor" name="font_222_fff"/>
-                    </state>
-                    <connections>
-                        <action selector="dismissVC:" destination="-1" eventType="touchUpInside" id="1wK-HZ-Bpb"/>
-                    </connections>
-                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
             <color key="backgroundColor" name="bg_fff_111"/>
             <constraints>
-                <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="Dy4-G4-MuD" secondAttribute="trailing" id="2cn-ba-EOg"/>
                 <constraint firstItem="Ym0-k2-ufS" firstAttribute="top" secondItem="023-5Y-bdY" secondAttribute="bottom" id="3Xn-Dl-LiM"/>
+                <constraint firstItem="Dy4-G4-MuD" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="8eX-hX-gPe"/>
                 <constraint firstItem="Ym0-k2-ufS" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="C40-XC-33A"/>
-                <constraint firstItem="DtC-se-aD2" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" priority="750" id="GaO-oE-EgN"/>
-                <constraint firstItem="023-5Y-bdY" firstAttribute="top" secondItem="Dy4-G4-MuD" secondAttribute="bottom" id="HqZ-vZ-ZzV"/>
+                <constraint firstItem="Dy4-G4-MuD" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="Ho4-gO-qXj"/>
                 <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="023-5Y-bdY" secondAttribute="trailing" id="KZS-Wc-eUW"/>
                 <constraint firstItem="Ym0-k2-ufS" firstAttribute="trailing" secondItem="Q5M-cg-NOt" secondAttribute="trailing" id="NHz-jV-nxy"/>
                 <constraint firstItem="023-5Y-bdY" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="OQx-0C-FNw"/>
-                <constraint firstItem="Dy4-G4-MuD" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="VCl-Ol-pWQ"/>
-                <constraint firstItem="Dy4-G4-MuD" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="dS8-ep-iVN"/>
-                <constraint firstItem="DtC-se-aD2" firstAttribute="top" relation="greaterThanOrEqual" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="20" id="g2z-dM-Md6"/>
                 <constraint firstItem="Ym0-k2-ufS" firstAttribute="bottom" secondItem="Q5M-cg-NOt" secondAttribute="bottom" id="n1y-r3-586"/>
-                <constraint firstItem="MNQ-HC-nfh" firstAttribute="centerY" secondItem="DtC-se-aD2" secondAttribute="centerY" id="nNn-Sr-SyO"/>
-                <constraint firstItem="DtC-se-aD2" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="olk-jL-aeu"/>
-                <constraint firstItem="Dy4-G4-MuD" firstAttribute="bottom" secondItem="DtC-se-aD2" secondAttribute="bottom" id="sLa-zs-pNM"/>
+                <constraint firstItem="023-5Y-bdY" firstAttribute="top" secondItem="Dy4-G4-MuD" secondAttribute="bottom" id="o1M-Xp-KWx"/>
+                <constraint firstItem="Dy4-G4-MuD" firstAttribute="trailing" secondItem="Q5M-cg-NOt" secondAttribute="trailing" id="xrf-Sn-EqH"/>
             </constraints>
             <point key="canvasLocation" x="137.68115942028987" y="91.741071428571431"/>
         </view>

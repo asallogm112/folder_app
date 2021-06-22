@@ -11,6 +11,7 @@
 #import "ImageTextBoardCell.h"
 #import "PhotoPickerController.h"
 #import "TextFieldController.h"
+#import "ImageColumnTableCell.h"
 
 
 @interface SetNoticeBoardController ()<UITableViewDataSource,UITableViewDelegate>
@@ -19,7 +20,7 @@
 @property (weak, nonatomic) IBOutlet UISegmentedControl *type_segment;
 
 @property(nonatomic, strong) UIImage *notice_cover_image;
-@property(nonatomic, strong) AssetPhotoModel *notice_asset;
+@property(nonatomic, strong) AssetPhotoModel *notice_click_asset;
 
 @property(nonatomic, strong) NSString *led_text;
 @end
@@ -31,10 +32,16 @@
     
     [self.tableview registerNib:[UINib nibWithNibName:@"LedBoardCell" bundle:nil] forCellReuseIdentifier:@"LedBoardCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"ImageTextBoardCell" bundle:nil] forCellReuseIdentifier:@"ImageTextBoardCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"ImageColumnTableCell" bundle:nil] forCellReuseIdentifier:@"ImageColumnTableCell"];
+    
 }
 
 -(NSInteger)numberOfSectionsInTableView:(UITableView *)tableView{
     return 2;
+}
+
+-(CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
+    return 0.1;
 }
 
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
@@ -50,7 +57,9 @@
             
             LedBoardCell *cell = [tableView dequeueReusableCellWithIdentifier:@"LedBoardCell"];
             
-            self.led_text = cell.marquee_label.text;
+            self.led_text = cell.input_field.text;
+            
+            [cell.input_field becomeFirstResponder];
             
             return cell;
         }else{
@@ -62,7 +71,17 @@
             return cell;
         }
     }else{
-        ImageTextBoardCell *cell = [tableView dequeueReusableCellWithIdentifier:@"ImageTextBoardCell"];
+        ImageColumnTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"ImageColumnTableCell"];
+        
+        if (self.notice_click_asset != nil) {
+            cell.image_view.image = self.notice_click_asset.bigImage;
+        }
+        
+        if (self.notice_click_asset.videoURL == nil) {
+            cell.play_icon.hidden = YES;
+        }else{
+            cell.play_icon.hidden = NO;
+        }
         
         return cell;
     }
@@ -96,7 +115,7 @@
         
     }else if (indexPath.section == 1) {
         
-        UIAlertController *vc = [UIAlertController alertControllerWithTitle:@"选择点击布告栏操作" message:nil preferredStyle:(UIAlertControllerStyleActionSheet)];
+        UIAlertController *vc = [UIAlertController alertControllerWithTitle:@"选择点击公告栏操作" message:nil preferredStyle:(UIAlertControllerStyleActionSheet)];
         
         [vc addAction:[UIAlertAction actionWithTitle:@"打开图片" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
             
@@ -112,7 +131,7 @@
                 
                 AssetPhotoModel *asset = assetArray.firstObject;
  
-                self.notice_asset = asset;
+                self.notice_click_asset = asset;
                 [self.tableview reloadData];
             };
         }]];
@@ -130,7 +149,7 @@
             vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
                 AssetPhotoModel *asset = assetArray.firstObject;
 
-                self.notice_asset = asset;
+                self.notice_click_asset = asset;
                 [self.tableview reloadData];
             };
         }]];
@@ -165,11 +184,21 @@
 
 - (IBAction)apply:(id)sender {
     
-    if (self.type_segment.selectedSegmentIndex == 0) { //led
+    NSMutableDictionary *params = @{}.mutableCopy;
+    
+    [params setValue:self.shop_id forKey:@"shop_id"];
+    
+    if (self.type_segment.selectedSegmentIndex == 0) { //led text
         
+        [params setValue:self.led_text forKey:@"led_text"];
+        
+        [params setValue:self.led_text forKey:@"notice_image_url"];
+        [params setValue:self.led_text forKey:@"notice_video_url"];
+        [params setValue:self.led_text forKey:@"notice_h5_url"];
         
     }else{ //image cover
         
+        [params setValue:self.led_text forKey:@"notice_cover_url"];
     }
 }
 
