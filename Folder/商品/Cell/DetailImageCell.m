@@ -39,7 +39,7 @@
 
 -(void)fill_web:(NSDictionary *)dic{
     
-    [self.image_view sd_setImageWithURL:[NSURL URLWithString:dic[@"image_large"]]];
+    [self.image_view sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_large"]]];
 
     CGFloat width = [dic[@"image_width"] floatValue];
     CGFloat height = [dic[@"image_height"] floatValue];

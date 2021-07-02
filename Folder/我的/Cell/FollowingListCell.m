@@ -27,7 +27,7 @@
 
 -(void)fill_view:(NSDictionary *)dic{
     
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:dic[@"avatar_url"]]];
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:dic[@"avatar_url_small"]]];
     
     self.nickname_label.text = dic[@"nickname"];
     self.sub_label.text = dic[@"signature"];

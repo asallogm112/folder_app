@@ -44,7 +44,7 @@
 -(void)awakeFromNib{
     [super awakeFromNib];
     self.frame = UIScreen.mainScreen.bounds;
-    self.main_view.frame = UIScreen.mainScreen.bounds;
+    
     [UIApplication.sharedApplication.keyWindow addSubview:self];
     
     self.player_layer_view.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
@@ -56,17 +56,26 @@
    
     VideoPlayerView *view = [[UINib nibWithNibName:@"VideoPlayerView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     
-    BOOL diskImageExists = [[SDImageCache sharedImageCache] diskImageDataExistsWithKey:dic[@"image_large"]];
-    if (diskImageExists) {
-        [view.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"image_large"]]];
+    UIImage *cacheImage = [[SDImageCache sharedImageCache] imageFromCacheForKey:dic[@"image_url_large"]];
+    if (cacheImage) {
+        view.cover_image.image = cacheImage;
     }else{
-        [view.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"image_small"]]];
+        //可能大图先加载完, so 判断一下
+        [view.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_small"]] completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
+            
+            if (view.cover_image.image == nil) {
+                view.cover_image.image = image;
+            }
+        }];
+        
+        [view.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_large"]]];
     }
     
     CGFloat width = [dic[@"image_width"] floatValue];
     CGFloat height = [dic[@"image_height"] floatValue];
+    
     [view layout_cover_image:CGSizeMake(width, height)];
-    [view initialize:[NSURL URLWithString:dic[@"video_url"]]];
+    [view initializeWithURL:[NSURL URLWithString:dic[@"video_url"]]];
     [view showAnimated:animateFrame];
     
     return view;
@@ -77,7 +86,7 @@
     VideoPlayerView *view = [[UINib nibWithNibName:@"VideoPlayerView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     view.cover_image.image = cover_image;
     [view layout_cover_image:cover_image.size];
-    [view initialize:videoURL];
+    [view initializeWithURL:videoURL];
     [view showAnimated:animateFrame];
     
     return view;
@@ -107,7 +116,7 @@
             if ([info[PHImageResultRequestIDKey] intValue] == model.request_id && info[PHImageErrorKey] == nil) {
                 
                 [strong_self.progress_view removeFromSuperview];
-                [strong_self initialize:asset.URL];
+                [strong_self initializeWithURL:asset.URL];
                 model.videoURL = asset.URL; //用于再次点击 , 直接play => if (model.URL) { ... }
             }
         }];
@@ -116,7 +125,7 @@
     }
 }
 
--(void)initialize:(NSURL *)url{
+-(void)initializeWithURL:(NSURL *)url{
     if (url == nil) {
         return;
     }

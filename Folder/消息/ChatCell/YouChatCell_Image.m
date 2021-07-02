@@ -28,11 +28,11 @@
 }
 
 -(void)did_tap{
-    NSDictionary *image_dic = @{@"image_small":[NSString stringWithFormat:@"%@/small",self.chat_msg.image_url],
-                                @"image_large":[NSString stringWithFormat:@"%@/large",self.chat_msg.image_url]};
+    NSDictionary *image_dic = @{@"image_url_small":[NSString stringWithFormat:@"%@/small",self.chat_msg.image_url],
+                                @"image_url_large":[NSString stringWithFormat:@"%@/large",self.chat_msg.image_url]};
   
     CGRect animateFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
-    [ImagePreview showArray:@[image_dic] animateFrame:animateFrame index:0];
+    [ImagePreview showImageDicArray:@[image_dic] animateFrame:animateFrame index:0];
 }
 
 -(void)fill_view:(ChatMsgPacket *)msg{

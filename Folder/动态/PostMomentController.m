@@ -34,7 +34,7 @@
 @property (nonatomic, strong) BMKPoiInfo *poi;
 @property (nonatomic, assign) BOOL isRequesting; //是否正在发布中...
 @property (nonatomic, assign) BOOL sticky_on_top;
-@property (nonatomic, assign) PHAssetMediaType media_type;
+@property (nonatomic, assign) PHAssetMediaType selected_media_type;
 
 @end
 
@@ -70,11 +70,12 @@
  
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
     if (section == 1) { //图片
-        if (self.media_type == PHAssetMediaTypeVideo) { //video
+        if (self.selected_media_type == PHAssetMediaTypeVideo) { //video
             return 1;
         }
         return self.image_array.count >= 9 ? 9: self.image_array.count + 1;
-    }else if (section == [self numberOfSectionsInCollectionView:collectionView] -1){ //位置 , 置顶
+    }
+    else if (section == [self numberOfSectionsInCollectionView:collectionView] -1){ //位置 , 置顶
         return 2;
     }
     return 1;
@@ -92,7 +93,7 @@
         
     }else if (section == 1){ //image + video
         
-        if (self.media_type == PHAssetMediaTypeVideo) { //video
+        if (self.selected_media_type == PHAssetMediaTypeVideo) { //video
             AssetPhotoModel *model = self.image_array[indexPath.row];
             
             CGFloat aspect_ration = model.asset.pixelWidth / (CGFloat)model.asset.pixelHeight;
@@ -100,7 +101,8 @@
             CGFloat max_height = max_width;
             if (aspect_ration > 1) { //宽 > 高 aspect_ration > 1
                 return CGSizeMake(max_width, max_width / aspect_ration);
-            }else{ //宽 < 高 aspect_ration < 1
+            }
+            else{ //宽 < 高 aspect_ration < 1
                 return CGSizeMake(max_height - 40,max_height - 40);
             }
         }else{
@@ -120,7 +122,8 @@
         self.title_field = cell.title_field;
         
         return cell;
-    }else if (section == 1){
+    }
+    else if (section == 1){
         
         ImageCollectionCell *cell=[collectionView dequeueReusableCellWithReuseIdentifier:@"ImageCollectionCell" forIndexPath:indexPath];
         
@@ -129,7 +132,7 @@
         cell.play_btn.hidden = YES;
         cell.delete_btn.hidden = NO;
         
-        if (self.media_type == PHAssetMediaTypeVideo) {
+        if (self.selected_media_type == PHAssetMediaTypeVideo) {
             AssetPhotoModel *model = self.image_array.firstObject;
             cell.image_view.image = model.bigImage ? : [UIImage imageNamed:@"post_add"];
             cell.play_btn.hidden = NO;
@@ -176,17 +179,18 @@
     
     if (indexPath.section == 1) { //点击 +
         
-        if (self.media_type == PHAssetMediaTypeImage) {
+        if (self.selected_media_type == PHAssetMediaTypeImage) {
              
             if (self.image_array.count < 9 && indexPath.row == [collectionView numberOfItemsInSection:1] - 1) { // 点击 +
                 
                 PhotoPickerController *vc = [[PhotoPickerController alloc]init];
-                
-                vc.media_type = self.media_type;
+                vc.max_select_count = 9 - self.image_array.count;
+                vc.media_type = self.selected_media_type;
                 
                 vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+                    
                     AssetPhotoModel *model = assetArray.firstObject;
-                    self.media_type = model.asset.mediaType;
+                    self.selected_media_type = model.asset.mediaType;
                     [self.image_array addObjectsFromArray:assetArray];
                     [self.collectionview reloadData];
                     [self textFieldDidChange];
@@ -194,18 +198,21 @@
                 
                 InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
                 [self presentViewController:navi animated:YES completion:nil];
-                
-            }else{ //点击图片item
+            }
+            else{ //点击图片item
                 UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
+                
                 CGRect cellFrame =  [self.view convertRect:cell.frame fromView:collectionView];
-                ImagePreview *view = [ImagePreview showArray:self.image_array animateFrame:cellFrame index:indexPath.row];
+                
+                ImagePreview *view = [ImagePreview showImageDicArray:self.image_array animateFrame:cellFrame index:indexPath.row];
                 view.superCollectionview = collectionView;
             }
-        }else if (self.media_type == PHAssetMediaTypeVideo){
+        }else if (self.selected_media_type == PHAssetMediaTypeVideo){
             
             UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
              
             CGRect frame = [self.view convertRect:cell.frame fromView:self.collectionview];
+            
             AssetPhotoModel *model = self.image_array.firstObject;
             [VideoPlayerView showWithImage:model.bigImage videoURL:model.videoURL animateFrame:frame];
             
@@ -213,22 +220,17 @@
             PhotoPickerController *vc = [[PhotoPickerController alloc]init];
             vc.media_type = PHAssetMediaTypeImage;
             
-            vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
-                AssetPhotoModel *model = assetArray.firstObject;
-                self.media_type = model.asset.mediaType;
-                [self.image_array addObjectsFromArray:assetArray];
-                [self.collectionview reloadData];
-                [self textFieldDidChange];
-            };
-            
             AlertActionSheet *view = [AlertActionSheet show];
             [view addAction:@"照片" handler:^{
+                
+                vc.max_select_count = 9 - self.image_array.count;
                 vc.media_type = PHAssetMediaTypeImage;
                 InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
                 [self presentViewController:navi animated:YES completion:nil];
             }];
             
             [view addAction:@"视频" handler:^{
+                
                 vc.media_type = PHAssetMediaTypeVideo;
                 InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
                 [self presentViewController:navi animated:YES completion:nil];
@@ -243,6 +245,15 @@
                 vc.mediaTypes = @[(NSString *)kUTTypeImage, (NSString *)kUTTypeMovie];
                 [self presentViewController:vc animated:YES completion:nil];
             }];
+            
+            vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+                
+                AssetPhotoModel *model = assetArray.firstObject;
+                self.selected_media_type = model.asset.mediaType;
+                [self.image_array addObjectsFromArray:assetArray];
+                [self.collectionview reloadData];
+                [self textFieldDidChange];
+            };
         }
     }else if (indexPath.section == 2){ // 位置 - 置顶
         if (indexPath.row == 0) { // 位置
@@ -266,7 +277,7 @@
         [self.collectionview reloadData];
     }
     if (self.image_array.count == 0) {
-        self.media_type = PHAssetMediaTypeUnknown;
+        self.selected_media_type = PHAssetMediaTypeUnknown;
     }
 }
 
@@ -302,26 +313,26 @@
         
         AssetPhotoModel *model = self.image_array.firstObject;
               
-        if (model.videoURL) { //说明是video
-            VideoExport *compress = [[VideoExport alloc]initWithURL:model.videoURL];
-                
-                [compress exportWithCompletion:^(NSURL * _Nonnull outputURL) {
-                    
-                    model.videoURL = outputURL; //设置给model , 用于后面本地播放
-                    NSData *data = [NSData dataWithContentsOfURL:model.videoURL];
-                    
-                    [HttpClient uploadMedia:data file_format:@"mp4" success:^(NSString * _Nonnull oss_relative_url) {
-                        
-                        NSMutableDictionary *model = imageDicArray.firstObject;
-                        model[@"video_url"] = oss_relative_url;
-                        [params addEntriesFromDictionary:@{@"image_list":imageDicArray}];
-                        [params addEntriesFromDictionary:@{@"video_url":oss_relative_url}];
-                        [self post_moment:params];
-                        
-                    } failure:^(NSError * _Nonnull error) {
+        if (model.videoURL != nil) { //说明是video
             
-                    }];
+            [VideoExport exportVideoWithURL:model.videoURL completion:^(NSURL * _Nonnull outputURL) {
+                
+                model.videoURL = outputURL; //设置给model , 用于后面本地播放
+                NSData *data = [NSData dataWithContentsOfURL:model.videoURL];
+                
+                [HttpClient uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
+                    
+                    NSMutableDictionary *model = imageDicArray.firstObject;
+                    model[@"video_url"] = oss_uri;
+                    [params addEntriesFromDictionary:@{@"image_list":imageDicArray}];
+                    [params addEntriesFromDictionary:@{@"video_url":oss_uri}];
+                    [self post_moment:params];
+                    
+                } failure:^(NSError * _Nonnull error) {
+        
                 }];
+            }];
+            
         }else{
             [params addEntriesFromDictionary:@{@"image_list":imageDicArray}];
             [self post_moment:params];
@@ -380,14 +391,14 @@
     if (media_type == (NSString *)kUTTypeImage) {
         
         UIImage *image = info[UIImagePickerControllerOriginalImage];
-        self.media_type = PHAssetMediaTypeImage;
+        self.selected_media_type = PHAssetMediaTypeImage;
         AssetPhotoModel *model = [[AssetPhotoModel alloc]init];
         model.bigImage = image;
         [self.image_array addObject:model]; //add model
         
     }else if (media_type == (NSString *)kUTTypeVideo || media_type == (NSString *)kUTTypeMovie){
         
-        self.media_type = PHAssetMediaTypeVideo;
+        self.selected_media_type = PHAssetMediaTypeVideo;
         NSURL *videoURL = info[UIImagePickerControllerMediaURL];
         
         AVAssetImageGenerator *generator = [AVAssetImageGenerator assetImageGeneratorWithAsset:[AVAsset assetWithURL:videoURL]];

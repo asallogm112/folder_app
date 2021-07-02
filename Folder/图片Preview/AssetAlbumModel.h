@@ -9,8 +9,6 @@
 #import <Foundation/Foundation.h>
 #import <Photos/Photos.h>
 
-NS_ASSUME_NONNULL_BEGIN
-
 @interface AssetAlbumModel : NSObject
 
 @property (nonatomic, strong) NSString *name;
@@ -37,4 +35,3 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-NS_ASSUME_NONNULL_END

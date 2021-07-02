@@ -309,8 +309,8 @@
 		74E34FFE262017C100038DAD /* GlobalSettingController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74E34FFC262017C100038DAD /* GlobalSettingController.xib */; };
 		74E3500C2622266700038DAD /* SessionListCell_System.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E3500A2622266700038DAD /* SessionListCell_System.m */; };
 		74E3500D2622266700038DAD /* SessionListCell_System.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74E3500B2622266700038DAD /* SessionListCell_System.xib */; };
-		74E3D66525B82172001075BA /* PublishGoodsController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E3D66325B82172001075BA /* PublishGoodsController.m */; };
-		74E3D66625B82172001075BA /* PublishGoodsController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74E3D66425B82172001075BA /* PublishGoodsController.xib */; };
+		74E3D66525B82172001075BA /* CreateGoodsController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E3D66325B82172001075BA /* CreateGoodsController.m */; };
+		74E3D66625B82172001075BA /* CreateGoodsController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74E3D66425B82172001075BA /* CreateGoodsController.xib */; };
 		74E3D66B25B9363A001075BA /* PublishCycleCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E3D66925B9363A001075BA /* PublishCycleCell.m */; };
 		74E3D66C25B9363A001075BA /* PublishCycleCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74E3D66A25B9363A001075BA /* PublishCycleCell.xib */; };
 		74E3D67025B94F64001075BA /* GoodsPromoteCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E3D66E25B94F64001075BA /* GoodsPromoteCell.m */; };
@@ -824,9 +824,9 @@
 		74E350092622266700038DAD /* SessionListCell_System.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SessionListCell_System.h; sourceTree = "<group>"; };
 		74E3500A2622266700038DAD /* SessionListCell_System.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SessionListCell_System.m; sourceTree = "<group>"; };
 		74E3500B2622266700038DAD /* SessionListCell_System.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SessionListCell_System.xib; sourceTree = "<group>"; };
-		74E3D66225B82172001075BA /* PublishGoodsController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PublishGoodsController.h; sourceTree = "<group>"; };
-		74E3D66325B82172001075BA /* PublishGoodsController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PublishGoodsController.m; sourceTree = "<group>"; };
-		74E3D66425B82172001075BA /* PublishGoodsController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PublishGoodsController.xib; sourceTree = "<group>"; };
+		74E3D66225B82172001075BA /* CreateGoodsController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CreateGoodsController.h; sourceTree = "<group>"; };
+		74E3D66325B82172001075BA /* CreateGoodsController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CreateGoodsController.m; sourceTree = "<group>"; };
+		74E3D66425B82172001075BA /* CreateGoodsController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CreateGoodsController.xib; sourceTree = "<group>"; };
 		74E3D66825B9363A001075BA /* PublishCycleCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PublishCycleCell.h; sourceTree = "<group>"; };
 		74E3D66925B9363A001075BA /* PublishCycleCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PublishCycleCell.m; sourceTree = "<group>"; };
 		74E3D66A25B9363A001075BA /* PublishCycleCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PublishCycleCell.xib; sourceTree = "<group>"; };
@@ -1498,9 +1498,9 @@
 			children = (
 				744C805525FB41BB002C3CFE /* 商品信息弹框 */,
 				74ECA24525CA8D8F003F4147 /* Cell */,
-				74E3D66225B82172001075BA /* PublishGoodsController.h */,
-				74E3D66325B82172001075BA /* PublishGoodsController.m */,
-				74E3D66425B82172001075BA /* PublishGoodsController.xib */,
+				74E3D66225B82172001075BA /* CreateGoodsController.h */,
+				74E3D66325B82172001075BA /* CreateGoodsController.m */,
+				74E3D66425B82172001075BA /* CreateGoodsController.xib */,
 				74418D6A24342E4600DE44FD /* GoodsDetailController.h */,
 				74418D6B24342E4600DE44FD /* GoodsDetailController.m */,
 				74418D6C24342E4600DE44FD /* GoodsDetailController.xib */,
@@ -1700,7 +1700,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				74E3D66625B82172001075BA /* PublishGoodsController.xib in Resources */,
+				74E3D66625B82172001075BA /* CreateGoodsController.xib in Resources */,
 				743D02142431AF74007A0248 /* ChatCell_Time.xib in Resources */,
 				743D01E32431AF67007A0248 /* MomentVideoCell.xib in Resources */,
 				7418B98026426C5200F9F388 /* ImageTextTableCell.xib in Resources */,
@@ -1959,7 +1959,7 @@
 				743D01C72431AF55007A0248 /* HomeNavigateSubCell.m in Sources */,
 				7408318926314D1D00A4E0F6 /* MyOrderListController.m in Sources */,
 				743D021C2431AF74007A0248 /* YouChatCell_Audio.m in Sources */,
-				74E3D66525B82172001075BA /* PublishGoodsController.m in Sources */,
+				74E3D66525B82172001075BA /* CreateGoodsController.m in Sources */,
 				74308D22246E94650063D070 /* EditStickerController.m in Sources */,
 				74EB26512462798C00169D88 /* CreateStickTopCell.m in Sources */,
 				743D021B2431AF74007A0248 /* MeChatCell_Text.m in Sources */,

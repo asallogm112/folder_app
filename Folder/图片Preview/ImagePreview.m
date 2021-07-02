@@ -20,7 +20,7 @@
 
 @property (nonatomic, assign) BOOL scrolledToGivenIndex; //用于初始化 移动到指定index
 @property (weak, nonatomic) IBOutlet UIPageControl *page_control;
-@property (nonatomic, strong) NSArray *dataSource;
+@property (nonatomic, strong) NSArray *imageDicArray;
 @property (nonatomic, strong) UITapGestureRecognizer *single_tap_gesture;
 
 @end
@@ -45,57 +45,42 @@
     [self addGestureRecognizer:pan];
     
     //点击自身, removeFromSuperview
-    UITapGestureRecognizer *single_tap_gesture = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(single_tap)];
+    UITapGestureRecognizer *single_tap_gesture = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(hideAnimated)];
     [self addGestureRecognizer:single_tap_gesture];
     self.single_tap_gesture = single_tap_gesture;
 }
 
--(void)single_tap{
-    
-    ImagePreviewCell *cell = [self currentCell];
-    [cell.scrollview setZoomScale:1.0 animated:NO]; //当前图片可能被放大
-    
-    [UIView animateWithDuration:0.2 animations:^{
-        
-        cell.image_view.frame = self.animateFrame;
-        self.backgroundColor = [UIColor clearColor];
-        
-    } completion:^(BOOL finished) {
-        [self removeFromSuperview];
-    }];
-}
-
-+(instancetype)showArray:(NSArray *)imageArray animateFrame:(CGRect)animateFrame index:(NSInteger)index{
++(instancetype)showImageDicArray:(NSArray *)imageDicArray animateFrame:(CGRect)animateFrame index:(NSInteger)index{
     
     ImagePreview *view = [[UINib nibWithNibName:@"ImagePreview" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     view.index = index;
     view.animateFrame = animateFrame;
-    view.dataSource = imageArray;
+    view.imageDicArray = imageDicArray;
     [UIApplication.sharedApplication.keyWindow addSubview:view];
     return view;
 }
- 
--(void)setDataSource:(NSArray *)dataSource{
-    _dataSource = dataSource;
+
+-(void)setImageDicArray:(NSArray *)imageDicArray{
+    _imageDicArray = imageDicArray;
     [self.collectionview reloadData];
-    if (dataSource.count <= 9) {
-        self.page_control.numberOfPages = dataSource.count;
+    if (imageDicArray.count <= 9) {
+        self.page_control.numberOfPages = imageDicArray.count;
     }
 }
 
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
-    return self.dataSource.count;
+    return self.imageDicArray.count;
 }
 
 -(UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
     
     ImagePreviewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImagePreviewCell" forIndexPath:indexPath];
      
-    cell.animated = self.index == indexPath.row;
-    cell.animateFrame = self.animateFrame;
+    cell.animateFrame = _animateFrame;
+    cell.showAnimated = self.index == indexPath.row;
     cell.single_tap_gesture = self.single_tap_gesture;
     
-    id photoModel = self.dataSource[indexPath.row];
+    id photoModel = self.imageDicArray[indexPath.row];
     
     if ([photoModel isKindOfClass:[AssetPhotoModel class]]) {
         [cell assetImage:photoModel];
@@ -121,13 +106,17 @@
 -(void)scrollViewDidScroll:(UIScrollView *)scrollView{
     
     int index = self.collectionview.contentOffset.x/self.collectionview.frame.size.width;
-    
-    if (self.superCollectionview) { 
-        [self.superCollectionview scrollToItemAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0] atScrollPosition:(UICollectionViewScrollPositionNone) animated:NO];
-        UICollectionViewCell *cell = [self.superCollectionview cellForItemAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0]];
-        self.animateFrame = [self convertRect:cell.frame fromView:self.superCollectionview];
-    }
     self.page_control.currentPage = index;
+
+    if (self.superCollectionview) {
+
+        [self.superCollectionview scrollToItemAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0] atScrollPosition:(UICollectionViewScrollPositionNone) animated:NO];
+        
+        UICollectionViewCell *cell = [self.superCollectionview cellForItemAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0]];
+        if (cell) {
+            self.animateFrame = [self convertRect:cell.frame fromView:self.superCollectionview];
+        }
+    }
 }
 
 //手势处理
@@ -148,9 +137,9 @@
             
             ImagePreviewCell *cell = [self currentCell];
             
-            CGFloat ratio = ABS(verticalDistance)/(self.frame.size.height);
-            CGFloat scale = MAX(1 - ratio, 0.45);
-            CGFloat alpha = MAX(1 - ratio, 0.35);
+            CGFloat ratio = ABS(verticalDistance)/(self.frame.size.height); //ratio
+            CGFloat scale = MAX(1 - ratio, 0.45); //scale
+            CGFloat alpha = MAX(1 - ratio, 0.35); //alpha
             
             self.backgroundColor = [UIColor colorWithWhite:0 alpha:alpha];
               
@@ -169,23 +158,18 @@
         
         if (verticalDistance > 120 || velocity.y > 1000) { //大于120 判断成功
             
-            ImagePreviewCell *cell = [self currentCell];
-            
-            [UIView animateWithDuration:0.2 animations:^{
-                cell.image_view.frame = self.animateFrame;
-                self.backgroundColor = [UIColor clearColor];
-            } completion:^(BOOL finished) {
-                [self removeFromSuperview];
-            }];
+            [self hideAnimated];
+
         }else{
-            [self resetPreview];
+            [self resetToShow];
         }
     }else{
-        [self resetPreview];
+        [self resetToShow];
     }
 }
  
-- (void)resetPreview {
+- (void)resetToShow {
+    
     ImagePreviewCell *cell = [self currentCell];
     [UIView animateWithDuration:0.2 animations:^{
         cell.image_view.transform = CGAffineTransformIdentity;
@@ -193,8 +177,29 @@
     self.backgroundColor = [UIColor blackColor];
 }
 
+-(void)hideAnimated{ //todo, transform
+    
+    ImagePreviewCell *cell = [self currentCell];
+    [cell.scrollview setZoomScale:1.0 animated:NO]; //当前图片可能被放大
+    
+    if (CGRectEqualToRect(CGRectZero, self.animateFrame)) { //没有 animateFrame
+        [self removeFromSuperview];
+    }
+    else{
+        
+        [UIView animateWithDuration:0.2 animations:^{
+            
+            cell.image_view.frame = self.animateFrame;
+            self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.1];
+            
+        } completion:^(BOOL finished) {
+            [self removeFromSuperview];
+        }];
+    }
+}
+
 -(ImagePreviewCell *)currentCell{ //移动到 哪个cell 了
-    int index = self.collectionview.contentOffset.x/self.collectionview.frame.size.width;
+    int index = self.collectionview.contentOffset.x / self.collectionview.frame.size.width;
     ImagePreviewCell *cell = (ImagePreviewCell *)[self.collectionview cellForItemAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0]];
     return cell;
 }

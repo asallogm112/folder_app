@@ -96,7 +96,9 @@
     
     ImageCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImageCollectionCell" forIndexPath:indexPath];
     
-    [cell.image_view sd_setImageWithURL:[NSURL URLWithString:dic[@"image_large"]]];
+    cell.image_view.backgroundColor = [UIColor colorWithRed:44/255.0 green:44/255.0 blue:44/255.0 alpha:1]; //2c 2c 2c
+    
+    [cell.image_view sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_small"]]];
     
     return cell;
 }
@@ -108,7 +110,7 @@
     
     CGRect cellFrame = [self.view convertRect:cell.frame fromView:cell];
     
-    ImagePreview *preview_view = [ImagePreview showArray:banner_list animateFrame:cellFrame  index:indexPath.row];
+    ImagePreview *preview_view = [ImagePreview showImageDicArray:banner_list animateFrame:cellFrame  index:indexPath.row];
     preview_view.superCollectionview = self.collectionview;
     
 }

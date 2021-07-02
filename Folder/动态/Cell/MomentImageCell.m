@@ -93,7 +93,7 @@
     NSDictionary *model = images[indexPath.row];
     ImageCollectionCell *cell=[collectionView dequeueReusableCellWithReuseIdentifier:@"ImageCollectionCell" forIndexPath:indexPath];
      
-    [cell.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"image_small"]]];
+    [cell.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"image_url_small"]]];
     
     return cell;
 }
@@ -107,7 +107,7 @@
     
     CGRect cellFrame = [vc.view convertRect:cell.frame fromView:cell.superview];
     
-    ImagePreview *preview_view = [ImagePreview showArray:image_list animateFrame:cellFrame index:indexPath.row];
+    ImagePreview *preview_view = [ImagePreview showImageDicArray:image_list animateFrame:cellFrame index:indexPath.row];
     preview_view.superCollectionview = self.collectionview;
 }
 

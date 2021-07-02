@@ -57,9 +57,9 @@
     [self resetZoomScale]; //cell复用 - scroll_view重置为初始状态
           
     if (photoModel.bigImage) { //存在大图
-        if (self.animated) {
-            self.animated = NO;
-            self.image_view.frame = self.animateFrame;
+        if (self.showAnimated) {
+            self.showAnimated = NO;
+            self.image_view.frame = _animateFrame;
             [UIView animateWithDuration:0.2 animations:^{
                 [self layoutImageview:photoModel.bigImage]; 
             }];
@@ -71,8 +71,8 @@
             }
         }
     }else{
-        if (self.animated) {
-            self.animated = NO;
+        if (self.showAnimated) {
+            self.showAnimated = NO;
             self.image_view.frame = self.animateFrame;
             [UIView animateWithDuration:0.2 animations:^{
                [self layoutImageview:photoModel.thumbImage];
@@ -97,14 +97,14 @@
 
 -(void)webImage:(NSDictionary *)image_dic{ //是网络图片
     
-    UIImage *image_large = [[SDImageCache sharedImageCache] imageFromMemoryCacheForKey:image_dic[@"image_large"]];
+    UIImage *image_large = [[SDImageCache sharedImageCache] imageFromCacheForKey:image_dic[@"image_url_large"]];
     
     [self resetZoomScale]; //cell复用 - scroll_view重置为初始状态
     [self.progress_view removeFromSuperview];
     
-    if (image_large) { //在内存中
-        if (self.animated) {
-            self.animated = NO; //来回切换,防止动画
+    if (image_large) { //在缓存中
+        if (self.showAnimated && CGRectEqualToRect(CGRectZero, self.animateFrame) == NO) {
+            self.showAnimated = NO; //左右来回切换,防止动画
             self.image_view.frame = self.animateFrame;
             [UIView animateWithDuration:0.2 animations:^{
                 [self layoutImageview:image_large];
@@ -113,25 +113,32 @@
             [self layoutImageview:image_large];
         }
     }else{
-        BOOL diskImageExists = [[SDImageCache sharedImageCache] diskImageDataExistsWithKey:image_dic[@"image_large"]];
-         
-        [self.image_view sd_setImageWithURL:[NSURL URLWithString:image_dic[@"image_small"]] placeholderImage:nil options:SDWebImageDelayPlaceholder | SDWebImageAvoidAutoSetImage completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
-             
-            if (self.animated) {
-                self.animated = NO;
+        self.progress_view = [ProgressView showInView:self];
+        
+        UIImage *image_small = [[SDImageCache sharedImageCache] imageFromCacheForKey:image_dic[@"image_url_small"]];
+        
+        if (image_small) {
+            
+            if (self.showAnimated && CGRectEqualToRect(CGRectZero, self.animateFrame) == NO) {
+                self.showAnimated = NO; //左右来回切换,防止动画
                 self.image_view.frame = self.animateFrame;
                 [UIView animateWithDuration:0.2 animations:^{
-                   [self layoutImageview:image];
+                    [self layoutImageview:image_small];
                 }];
             }else{
-                [self layoutImageview:image];
+                [self layoutImageview:image_small];
             }
-        }];
-        
-        if (diskImageExists == NO) {
-            self.progress_view = [ProgressView showInView:self];
+            
+        }else{
+            [self.image_view sd_setImageWithURL:[NSURL URLWithString:image_dic[@"image_url_small"]] placeholderImage:nil options:SDWebImageDelayPlaceholder | SDWebImageAvoidAutoSetImage completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
+                
+                if (image && self.image_view.image == nil) { //图片链接不存在 ,死循环, = nil 有可能大图先加载完
+                    [self webImage:image_dic];
+                }
+            }];
         }
-        [self.image_view sd_setImageWithURL:[NSURL URLWithString:image_dic[@"image_large"]] placeholderImage:nil options:SDWebImageDelayPlaceholder | SDWebImageAvoidAutoSetImage completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
+        
+        [self.image_view sd_setImageWithURL:[NSURL URLWithString:image_dic[@"image_url_large"]] placeholderImage:nil options:SDWebImageDelayPlaceholder | SDWebImageAvoidAutoSetImage completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
             
             if (error == nil || image) { //图片链接不存在 ,死循环
                 [self webImage:image_dic];

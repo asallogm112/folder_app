@@ -170,24 +170,28 @@
         
         if ([model[@"type"] integerValue]== 1) { //城市
             [Toast showInView:self.view];
-        }else if ([model[@"type"] integerValue]== 2) { //搜索
+        }
+        else if ([model[@"type"] integerValue]== 2) { //搜索
             
             [self doSearch:nil];
+        }
+        else if ([model[@"type"] integerValue]== 3) { //扫一扫
             
-        }else if ([model[@"type"] integerValue]== 3) { //扫一扫
-            
-        }else if ([model[@"type"] integerValue]== 4) { //意见反馈
-            
-            
-        }else if ([model[@"type"] integerValue]== 5) { //新版本更新
+        }
+        else if ([model[@"type"] integerValue]== 4) { //意见反馈
             
             
-        }else if ([model[@"type"] integerValue]== 6) { //店铺入驻
+        }
+        else if ([model[@"type"] integerValue]== 5) { //新版本更新
+            
+            
+        }
+        else if ([model[@"type"] integerValue]== 6) { //店铺入驻
             
             CreateShopController *vc = [[CreateShopController alloc]init];
             [self.navigationController pushViewController:vc animated:YES];
-            
-        }else if ([model[@"type"] integerValue]== 7) { //关于我们
+        }
+        else if ([model[@"type"] integerValue]== 7) { //关于我们
             
         }else{
             [Toast showWithText:model[@"extra"] inView:self.view];

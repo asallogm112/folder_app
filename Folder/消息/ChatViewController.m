@@ -352,7 +352,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
 #pragma mark --------- 发送消息 (在 UITextView delegate 中触发) ---------
 - (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text{
      
-    if ([text isEqualToString:@"\n"]) { // \n 为点击了发送按钮
+    if ([text isEqualToString:@"\n"]) { // \n 代表 ->点击了发送按钮
         
         NSString *text = textView.text;
         if (text.length > 0) {
@@ -367,7 +367,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
                 return NO;
             }
             
-            textView.text = @""; //text 置位 ""
+            textView.text = @""; //text 重置为 ""
             [self textViewDidChange:textView]; //重置为初始状态
             
             ChatMsgPacket *msg = [ChatMsgPacket new];
@@ -515,9 +515,9 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     NSString *disk_url = [self.userRootDir stringByAppendingPathComponent:relative_url];
     NSData *data = [NSData dataWithContentsOfFile:disk_url];
     
-    [HttpClient uploadMedia:data file_format:@"caf" success:^(NSString * _Nonnull oss_relative_url) {
+    [HttpClient uploadData:data file_format:@"caf" success:^(NSString * _Nonnull oss_uri) {
           
-        audio_msg.audio_url = oss_relative_url;
+        audio_msg.audio_url = oss_uri;
         [IMClient.sharedClient sendMsg:audio_msg];
         
     } failure:^(NSError * _Nonnull error) {
@@ -543,18 +543,18 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             image_msg.image_width = photo.asset.pixelWidth;
             image_msg.image_height = photo.asset.pixelHeight;
              
-            if (photo.asset.mediaType == PHAssetMediaTypeVideo) { //uploadMedia video
+            if (photo.asset.mediaType == PHAssetMediaTypeVideo) { //uploadData video
                 //todo
                 image_msg.msg_type = MsgType_Video;
                 [IMClient.sharedClient sendMsg:image_msg];
                 
-            }else if (photo.asset.mediaType == PHAssetMediaTypeImage) { //uploadMedia video
+            }else if (photo.asset.mediaType == PHAssetMediaTypeImage) { //uploadData video
                 
                 NSData *data = UIImageJPEGRepresentation(photo.bigImage, 0.95);
                 
-                [HttpClient uploadMedia:data file_format:@"jpg" success:^(NSString * _Nonnull oss_relative_url) {
+                [HttpClient uploadData:data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
                     
-                    image_msg.image_url = oss_relative_url;
+                    image_msg.image_url = oss_uri;
                      
                     image_msg.msg_type = MsgType_Image;
                     [IMClient.sharedClient sendMsg:image_msg];
@@ -634,7 +634,8 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
         if ([chat_msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) {
             dui_fang_id = chat_msg.receiver_id;
             is_from_dui_fang = NO;
-        }else{
+        }
+        else{
             dui_fang_id = chat_msg.sender_id;
             is_from_dui_fang = YES;
         }
@@ -667,7 +668,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             if (chat_msg.msg_type == MsgType_Audio) { //音频发送接收 -提示音 - 滴一声
                 [AudioTool.instance audioSentAndReceived];
             }
-        }else{ //别人的消息, 顶部弹 通知栏
+        }else{ //别人的消息, 顶部弹 通知栏, todo
                  
         }
     }else if (packetType == PacketType_Receipt){
@@ -686,7 +687,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
 }
 
 -(void)scrollToBottom{
-    if (self.msgArray.count) {
+    if (self.msgArray.count) { //滑动到 上方, 底部有新消息
 //        CGFloat contentSize = self.tableview.contentSize.height - self.tableview.frame.size.height;
 //        CGFloat offset_y = self.tableview.contentOffset.y;
 //        BOOL animated = fabs(contentSize - offset_y) < 100;

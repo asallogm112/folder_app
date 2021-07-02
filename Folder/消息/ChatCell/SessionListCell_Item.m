@@ -350,12 +350,10 @@
     return YES;
 }
 
--(BOOL)gestureRecognizer:(UIGestureRecognizer *)gesture shouldReceiveEvent:(nonnull UIEvent *)event{
-    
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gesture shouldReceiveTouch:(UITouch *)touch{
     if ([gesture isKindOfClass:[UITapGestureRecognizer class]] || [gesture isKindOfClass:[UILongPressGestureRecognizer class]]) {
         
         if (self.contentView.frame.origin.x < 0) { //按钮显示时, 拦截点击事件,点击hide
-            
             return YES;
         }else{
             return NO;

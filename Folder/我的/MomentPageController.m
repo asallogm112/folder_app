@@ -24,11 +24,12 @@
 
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (nonatomic, strong) NSMutableArray *data_array;
-@property (nonatomic, strong) NSDictionary *json_data; //for sorting
 
 @property (nonatomic, strong) CommentListView *comment_list_view;
-@property (weak, nonatomic) IBOutlet UIView *navi_view;
-@property (weak, nonatomic) IBOutlet UIButton *back_btn;
+@property (weak, nonatomic) IBOutlet UIView *navi_view; //for alpha value
+@property (weak, nonatomic) IBOutlet UIButton *back_btn; //for color change
+
+@property (nonatomic, strong) NSDictionary *user_dic;
 
 @end
 
@@ -55,13 +56,13 @@
 -(void)fetch_data{
     
     NSMutableDictionary *params = @{}.mutableCopy;
-    [params addEntriesFromDictionary:@{@"id":@"0"}];
-    [params addEntriesFromDictionary:@{@"user_id":[NSString stringWithString:self.user_id]}];
+    [params setValue:@"0" forKey:@"cursor_id"];
+    [params setValue:self.user_id forKey:@"user_id"];
     
-    [HttpClient GET:@"moment/moment_list" parameters:params success:^(id json) {
+    [HttpClient GET:@"moment/user_moment_list" parameters:params success:^(id json) {
         
-        self.json_data = json[@"data"]; //allkeys 无规则 ,所以本地重新排序 todo
-        self.data_array = json[@"data"];
+        self.user_dic = json[@"data"][@"user"];
+        self.data_array = json[@"data"][@"moment_list"];
         [self.tableview reloadData];
         
     } failure:^(NSError * _Nonnull error) {
@@ -70,12 +71,15 @@
 }
 
 -(NSInteger)numberOfSectionsInTableView:(UITableView *)tableView{
+    if (self.user_dic == nil) {
+        return 0;
+    }
     return 2;
 }
 
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
     
-    if (section == 0) {
+    if (section == 0) { //header
         return 1;
     }
     return self.data_array.count;
@@ -87,7 +91,7 @@
         
         MomentPageHeaderCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentPageHeaderCell"];
 
-        [cell fill_view:@{}];
+        [cell fill_view:self.user_dic];
         return cell;
         
     }else{
@@ -131,7 +135,8 @@
             [cell.vr_btn addTarget:self action:@selector(show_vr:) forControlEvents:(UIControlEventTouchUpInside)];
             
             return cell;
-        }else{ // image
+        }
+        else{ // image
             MomentImageCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentImageCell"];
             
             [cell fill_view:dic];

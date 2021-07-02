@@ -349,9 +349,9 @@
     NSString *cover_url = self.goods_dic[@"cover_url"];
     
     NSMutableDictionary *image = @{}.mutableCopy;
-    [image setValue:cover_url forKey:@"image_large"];
+    [image setValue:cover_url forKey:@"image_url_large"];
     
-    [ImagePreview showArray:@[image] animateFrame:animateFrame  index:0];
+    [ImagePreview showImageDicArray:@[image] animateFrame:animateFrame  index:0];
 }
 
 -(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{

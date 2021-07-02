@@ -22,7 +22,7 @@
 
 -(void)fill_view:(NSDictionary *)dic{
     
-    [self.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"avatar_url"]]];
+    [self.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"avatar_url_small"]]];
     self.name_label.text = dic[@"shop_name"];
     
     if (dic[@"order_status"] || dic[@"status_code"]) {

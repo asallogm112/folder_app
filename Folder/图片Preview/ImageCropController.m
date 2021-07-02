@@ -76,7 +76,7 @@
 
     border_layer.path = border_path.CGPath;
     
-    [self.view.layer addSublayer:border_layer];
+    [_hollow_layer addSublayer:border_layer];
 }
 
 -(UIView *)viewForZoomingInScrollView:(UIScrollView *)scrollView{
@@ -108,6 +108,8 @@
 - (IBAction)confirm:(id)sender {
     
     if (self.selectAssetsBlock) {
+        
+        [self.hollow_layer removeFromSuperlayer];
         
         CGRect screen = UIScreen.mainScreen.bounds;
         

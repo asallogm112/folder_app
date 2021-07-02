@@ -144,7 +144,7 @@
     ChatSession *session = self.sessionArray[index];
     [DBTool stick_to_top:session.msg_id];
     
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.20 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.25 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         self.sessionArray = DBTool.allSessions;
         [self.tableview reloadData];
     });
@@ -155,7 +155,15 @@
     NSInteger index = sender.tag;
     
     ChatSession *session = self.sessionArray[index];
-    [DBTool deleteSession:session.msg_id];
+    [DBTool deleteSessionById:session.msg_id];
+    
+    NSString *dui_fang_id;
+    if ([session.sender_id isEqualToString:UserEntity.sharedUser.user_id]) {
+        dui_fang_id = session.receiver_id;
+    }else{
+        dui_fang_id = session.sender_id;
+    }
+    [DBTool clearSessionById:dui_fang_id];
     
     [self.sessionArray removeObject:session];
     [self.tableview reloadData];

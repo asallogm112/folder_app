@@ -1,12 +1,12 @@
 //
-//  PublishGoodsController.m
+//  CreateGoodsController.m
 //  Folder
 //
 //  Created by chen on 2021/1/20.
 //  Copyright © 2021 CJ. All rights reserved.
 //
 
-#import "PublishGoodsController.h"
+#import "CreateGoodsController.h"
 #import "PublishCycleCell.h"
 #import "KeyValueTableCell.h"
 #import "TextFieldController.h"
@@ -21,7 +21,7 @@
 #import <MJExtension.h>
 #import "SkuSpecModel.h"
 
-@interface PublishGoodsController ()<UITableViewDataSource,UITableViewDelegate,UICollectionViewDelegate>
+@interface CreateGoodsController ()<UITableViewDataSource,UITableViewDelegate,UICollectionViewDelegate>
 
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (nonatomic, strong) NSMutableDictionary *goods_dic;
@@ -37,7 +37,7 @@
 
 @end
 
-@implementation PublishGoodsController
+@implementation CreateGoodsController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -252,7 +252,7 @@
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     
     NSInteger section = collectionView.tag;
-    if (section == 0) {
+    if (section == 0) { //banner
         
         PhotoPickerController *vc = [[PhotoPickerController alloc]init];
         vc.media_type = PHAssetMediaTypeImage;
@@ -265,7 +265,7 @@
             [self.banner_array addObjectsFromArray:assetArray];
             [self.tableview reloadData];
         };
-    }else{
+    }else{ //detail
         
         PhotoPickerController *vc = [[PhotoPickerController alloc]init];
         vc.media_type = PHAssetMediaTypeImage;

@@ -4,7 +4,6 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
-        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -19,7 +18,7 @@
                 <subviews>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="0Cx-Kj-dIQ" userLabel="image_view">
                         <rect key="frame" x="20" y="10" width="335" height="90"/>
-                        <color key="backgroundColor" name="bg_234_111"/>
+                        <color key="backgroundColor" red="0.066666662693023682" green="0.066666662693023682" blue="0.066666662693023682" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cco-vk-soj" userLabel="marquee_label" customClass="MarqueeLabel" customModule="MarqueeLabel">
                         <rect key="frame" x="20" y="10" width="335" height="90"/>
@@ -39,9 +38,9 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </label>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="更新于:1天前" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eVU-Dc-TlR" userLabel="update_label">
-                        <rect key="frame" x="284" y="15" width="65" height="13.5"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="11"/>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="更新于:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eVU-Dc-TlR" userLabel="update_label">
+                        <rect key="frame" x="315" y="15" width="34" height="12"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="10"/>
                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <nil key="highlightedColor"/>
                     </label>
@@ -51,19 +50,20 @@
             <constraints>
                 <constraint firstItem="0Cx-Kj-dIQ" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="2qQ-7f-Lzu"/>
                 <constraint firstItem="Cco-vk-soj" firstAttribute="top" secondItem="0Cx-Kj-dIQ" secondAttribute="top" id="6Fb-9M-yXc"/>
-                <constraint firstItem="eVU-Dc-TlR" firstAttribute="top" secondItem="Cco-vk-soj" secondAttribute="top" constant="5" id="BBz-wh-fYN"/>
                 <constraint firstItem="Cco-vk-soj" firstAttribute="leading" secondItem="0Cx-Kj-dIQ" secondAttribute="leading" id="LCo-gn-HLH"/>
                 <constraint firstItem="0Cx-Kj-dIQ" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="eEs-nU-FYE"/>
                 <constraint firstItem="0Cx-Kj-dIQ" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="20" id="fmM-YR-7NX"/>
                 <constraint firstAttribute="bottom" secondItem="0Cx-Kj-dIQ" secondAttribute="bottom" constant="10" id="i4A-CN-lsL"/>
                 <constraint firstItem="Cco-vk-soj" firstAttribute="trailing" secondItem="0Cx-Kj-dIQ" secondAttribute="trailing" id="oJ7-08-cmD"/>
                 <constraint firstItem="Cco-vk-soj" firstAttribute="bottom" secondItem="0Cx-Kj-dIQ" secondAttribute="bottom" id="qaV-Zt-K6X"/>
+                <constraint firstItem="eVU-Dc-TlR" firstAttribute="top" secondItem="0Cx-Kj-dIQ" secondAttribute="top" constant="5" id="rDI-ko-wYQ"/>
                 <constraint firstItem="eVU-Dc-TlR" firstAttribute="trailing" secondItem="0Cx-Kj-dIQ" secondAttribute="trailing" constant="-6" id="s6t-yk-YS9"/>
             </constraints>
             <size key="customSize" width="221" height="110"/>
             <connections>
                 <outlet property="image_view" destination="0Cx-Kj-dIQ" id="jvn-yR-qFd"/>
                 <outlet property="marquee_label" destination="Cco-vk-soj" id="eud-5s-ZMt"/>
+                <outlet property="update_label" destination="eVU-Dc-TlR" id="sUf-gG-gZh"/>
             </connections>
             <point key="canvasLocation" x="261.59420289855075" y="126.5625"/>
         </collectionViewCell>
@@ -73,9 +73,4 @@
             <size key="intrinsicContentSize" width="15" height="0.0"/>
         </designable>
     </designables>
-    <resources>
-        <namedColor name="bg_234_111">
-            <color red="0.97299998998641968" green="0.97299998998641968" blue="0.97299998998641968" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
-    </resources>
 </document>

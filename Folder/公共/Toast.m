@@ -52,9 +52,7 @@
         return nil;
     }
     if (superView == nil) {
-        UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
-        UIViewController *vc = navi.visibleViewController;
-        superView = vc.view;
+        superView = UIApplication.sharedApplication.keyWindow; 
     }
     Toast *toast_view = [[self alloc] init];
     toast_view.toast_label.text = text;

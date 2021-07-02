@@ -12,13 +12,14 @@
 
 @interface VideoExport ()
 
+@property (nonatomic, strong) AVURLAsset *asset;
 @property (nonatomic, strong) NSURL *outputURL;
   
 @end
 
 @implementation VideoExport
 
--(instancetype)initWithURL:(NSURL *)URL{ //大的了 : 6642939 - 7123686(mine) 0729 ->7076874
+-(instancetype)initWithURL:(NSURL *)URL{ //大的了 : dy: 664 2939 - 712 3686(mine) 0729 ->707 6874
     self = [super init];
     if (self) {
         self.asset = [AVURLAsset assetWithURL:URL];
@@ -34,9 +35,16 @@
     }
     return self;
 }
+
++ (void)exportVideoWithURL:(NSURL *)videoURL completion:(void (^)(NSURL *outputURL))completion{
+    
+    VideoExport *export = [[self alloc]initWithURL:videoURL];
+    
+    [export exportCompletion:completion];
+}
  
-- (void)exportWithCompletion:(void (^)(NSURL *outputURL))completion{
-     
+- (void)exportCompletion:(void (^)(NSURL *outputURL))completion{
+    
     AVAsset *asset = self.asset;
     AVAssetReader *reader = [AVAssetReader assetReaderWithAsset:asset error:nil];
     

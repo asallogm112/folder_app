@@ -82,7 +82,7 @@
     NSArray *images = _model[@"image_list"];
     NSDictionary *model = images.firstObject;
     
-    [self.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"image_small"]]];
+    [self.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"image_url_small"]]];
      
     CGFloat max_width = UIScreen.mainScreen.bounds.size.width - 70 - 40;
     

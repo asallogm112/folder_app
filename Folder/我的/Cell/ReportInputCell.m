@@ -87,7 +87,7 @@
         
         ImageCollectionCell *cell = (id)[collectionView cellForItemAtIndexPath:indexPath];
         CGRect animateFrame = [vc.view convertRect:cell.image_view.frame fromView:cell];
-        ImagePreview *view = [ImagePreview showArray:self.assetArray animateFrame:animateFrame index:indexPath.row];
+        ImagePreview *view = [ImagePreview showImageDicArray:self.assetArray animateFrame:animateFrame index:indexPath.row];
         view.superCollectionview = self.collectionview;
     }
 }

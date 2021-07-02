@@ -25,6 +25,9 @@
 #import "ShopCategoryCell.h"
 #import "MomentPageController.h"
 #import "VideoDetailController.h"
+#import "VideoPlayerView.h"
+#import "ImagePreview.h"
+#import "H5ViewController.h"
 
 
 typedef NS_ENUM(NSUInteger, LabelRenderMode) {
@@ -38,6 +41,8 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 @property (weak, nonatomic) IBOutlet UIView *navi_view;
 @property (weak, nonatomic) IBOutlet UIButton *back_btn; //用于顶部 alpha 变换
+@property (weak, nonatomic) IBOutlet UIButton *locate_btn;
+
 
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 
@@ -90,9 +95,11 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         self.view.backgroundColor = theme_color;
         self.navi_view.backgroundColor = theme_color;
         
-        NSString *text = self.shop_dic[@"notice_text"];
+        NSString *bulletin_text = self.shop_dic[@"bulletin_text"];
         
-        self.eachLineTextArray = [Utils getEachLineText:text width:UIScreen.mainScreen.bounds.size.width - 25 * 2];
+        if (bulletin_text.length > 0) {
+            self.eachLineTextArray = [Utils getEachLineText:bulletin_text width:UIScreen.mainScreen.bounds.size.width - 25 * 2];
+        }
         
     } failure:^(NSError * _Nonnull error) {
         
@@ -112,17 +119,18 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
         return 1;
         
-    }else if (section == 1){ //notice_board image
+    }else if (section == 1){ //bulletin_board image
         
-        NSString *text = self.shop_dic[@"notice_image_url"];
-        if (text.length > 0) {
+        NSDictionary *bulletin = self.shop_dic[@"bulletin"];
+        
+        if (bulletin != nil) {
             return 1;
         }
         return 0;
         
-    }else if (section == 2){ //notice_board text
+    }else if (section == 2){ //bulletin_board text
         
-        NSString *text = self.shop_dic[@"notice_text"];
+        NSString *text = self.shop_dic[@"bulletin_text"];
         if (text.length > 0) {
             return 1;
         }
@@ -152,7 +160,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 
 -(UIEdgeInsets)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section{
     
-    if (section == [self numberOfSectionsInCollectionView:collectionView] - 1) {
+    if (section == [self numberOfSectionsInCollectionView:collectionView] - 1) { //goods
         return UIEdgeInsetsMake(0, 20, 20, 20);
     }else{
        return UIEdgeInsetsZero;
@@ -169,21 +177,22 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         NSString *text = self.shop_dic[@"shop_name"];
         CGSize size = [text boundingRectWithSize:CGSizeMake(screen_width - 30, 100) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont boldSystemFontOfSize:25]} context:nil].size;
         
-        return CGSizeMake(screen_width, screen_width * 9/16 + 15 + ceilf(size.height) + 15 + 15 + 25 + 10 + 18 + 15 + 10);
+        return CGSizeMake(screen_width, screen_width * 1/2 + 15 + ceilf(size.height) + 15 + 15 + 25 + 10 + 18 + 15 + 10);
         
-    }else if (section == 1){ //notice board image
+    }else if (section == 1){ //bulletin board image
         
-        NSString *notice_image_url = self.shop_dic[@"notice_image_url"];
+        NSDictionary *bulletin = self.shop_dic[@"bulletin"];
+        NSString *bulletin_image_url = bulletin[@"bulletin_image_url"];
         
-        if (notice_image_url.length == 0) {
+        if (bulletin_image_url.length == 0) {
             return CGSizeZero;
         }
         
         return CGSizeMake(screen_width, 70 + 10 + 10); //padd-top: 10, padd-btm: 10
         
-    }else if (section == 2){ //notice board text
+    }else if (section == 2){ //bulletin board text
         
-        NSString *text = self.shop_dic[@"notice_text"];
+        NSString *text = self.shop_dic[@"bulletin_text"];
         
         if (text.length == 0) {
             return CGSizeZero;
@@ -273,7 +282,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
         return cell;
         
-    }else if(section == 1){ // notice image
+    }else if(section == 1){ // bulletin image
         
         NoticeBoardImageCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"NoticeBoardImageCell" forIndexPath:indexPath];
         
@@ -281,36 +290,37 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
         return cell;
         
-    }else if(section == 2){ // notice text
+    }else if(section == 2){ // bulletin text
         
         NoticeBoardTextCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"NoticeBoardTextCell" forIndexPath:indexPath];
         
-        NSArray *lines = self.eachLineTextArray;
+        NSArray *each_lines = self.eachLineTextArray;
         
-        NSString *notice_text = self.shop_dic[@"notice_text"];
+        NSString *bulletin_text = self.shop_dic[@"bulletin_text"];
         
-        if (lines.count > 4) {
+        if (each_lines.count > 4) {
+            
             if (self.labelDisplay == LabelRenderModeFull) {
                 
                 cell.text_label.numberOfLines = 0;
-                cell.text_label.text = notice_text;
+                cell.text_label.text = bulletin_text;
                 
             }else{
                 cell.text_label.numberOfLines = 4;
                 
-                NSString *line_3 = lines[3];
+                NSString *line_3 = each_lines[3];
                 
-                NSRange range = [notice_text rangeOfString:line_3];
-                notice_text = [notice_text substringToIndex:range.location + range.length];
+                NSRange range = [bulletin_text rangeOfString:line_3];
+                bulletin_text = [bulletin_text substringToIndex:range.location + range.length];
                 
-                NSRange replcement = NSMakeRange(notice_text.length - 4, 4);
+                NSRange replcement = NSMakeRange(bulletin_text.length - 4, 4);
                 
                 if (line_3.length > 10) {
-                    notice_text = [notice_text stringByReplacingCharactersInRange:replcement withString:@"..全部"];
+                    bulletin_text = [bulletin_text stringByReplacingCharactersInRange:replcement withString:@"..全部"];
                 }else{
-                    [notice_text stringByAppendingString:@"..全部"];
+                    [bulletin_text stringByAppendingString:@"..全部"];
                 }
-                NSMutableAttributedString *attributedText = [[NSMutableAttributedString alloc]initWithString:notice_text];
+                NSMutableAttributedString *attributedText = [[NSMutableAttributedString alloc]initWithString:bulletin_text];
                 
                 [attributedText addAttributes:@{NSForegroundColorAttributeName:[UIColor lightGrayColor]} range:replcement];
                 
@@ -318,7 +328,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
             }
         }else{
             cell.text_label.numberOfLines = 0;
-            cell.text_label.text = notice_text;
+            cell.text_label.text = bulletin_text;
         }
          
         return cell;
@@ -355,13 +365,32 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     NSInteger section = indexPath.section;
     if (section == 0) { //点击banner图
         
-//        BannersViewController *vc=[[BannersViewController alloc]init];
-//        vc.bannerArray = self.shop_dic[@"banner_list"];
-//        [self.navigationController pushViewController:vc animated:YES];
+        BannersViewController *vc=[[BannersViewController alloc]init];
+        vc.bannerArray = self.shop_dic[@"banner_list"];
+        [self.navigationController pushViewController:vc animated:YES];
         
-    }else if(indexPath.section == 1){ // notice image or video or h5 or pano ...
+    }else if(indexPath.section == 1){ // bulletin image or video or h5 or pano ...
          
-    }else if(indexPath.section == 2){ //notice text
+        NSDictionary *bulletin = self.shop_dic[@"bulletin"];
+        
+        if (bulletin[@"bulletin_video_url"]) {
+            
+            [VideoPlayerView showWithWeb:@{@"image_url_large":bulletin[@"bulletin_image_url"],@"video_url":bulletin[@"bulletin_video_url"]} animateFrame:CGRectZero];
+            
+        }else if (bulletin[@"bulletin_image_url"]) {
+            
+            NSDictionary *image_dic = @{@"image_url_large":bulletin[@"bulletin_image_url"],@"image_url_small":bulletin[@"bulletin_image_url"]};
+            
+            [ImagePreview showImageDicArray:@[image_dic] animateFrame:CGRectZero index:0];
+            
+        }else if (bulletin[@"bulletin_h5_url"]) {
+            
+            H5ViewController *vc = [[H5ViewController alloc]init];
+            vc.url = bulletin[@"bulletin_h5_url"];
+            [self.navigationController pushViewController:vc animated:YES];
+        }
+        
+    }else if(indexPath.section == 2){ //bulletin text
         
         if (self.labelDisplay == LabelRenderModeHalf) {
             self.labelDisplay = LabelRenderModeFull;
@@ -435,7 +464,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     ChatViewController *vc = [[ChatViewController alloc]init];
     vc.receiver_id = self.shop_dic[@"shop_id"];
     vc.receiver_name = self.shop_dic[@"shop_name"];
-    vc.receiver_avatar = self.shop_dic[@"avatar_url"];
+    vc.receiver_avatar = self.shop_dic[@"avatar_url_small"];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
@@ -452,6 +481,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     CGFloat alpha = (y - 120 - 10)/10.0;
     self.navi_view.alpha = alpha;
     self.back_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
+    self.locate_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
     
     if (alpha >= 1) {
         [self.back_btn setImage:[UIImage imageNamed:@"close_white_24"] forState:(UIControlStateNormal)];
@@ -464,7 +494,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     ChatViewController *vc=[[ChatViewController alloc]init];
      
     vc.receiver_id = self.shop_dic[@"shop_id"];
-    vc.receiver_avatar = self.shop_dic[@"avatar_url"];
+    vc.receiver_avatar = self.shop_dic[@"avatar_url_small"];
     vc.receiver_name = self.shop_dic[@"shop_name"];
     
     [self.navigationController pushViewController:vc animated:YES];

@@ -23,11 +23,11 @@ NS_ASSUME_NONNULL_BEGIN
 //语音文件下载 *.caf (todo => use SDCache to deprecate this method)
 +(void)DOWNLOAD:(NSString *)URLString parameters:(nullable id)parameters downloadURL:(NSURL *)downloadURL success:(void (^)(id json))success failure:( void (^)(NSError *error))failure;
 
-//web业务 上传图片 batch upload images
-+(void)uploadImages:(NSArray *)photos directory:(NSString *)directory image_id:(NSString *)image_id success:(void (^)(NSArray *imageDicArray))success failure:(void (^)(NSError *error))failure;
+//web业务, 上传图片 batch upload images
++(void)uploadImages:(NSArray *)assetArray directory:(NSString *)directory image_id:(NSString *)image_id success:(void (^)(NSArray *imageDicArray))success failure:(void (^)(NSError *error))failure;
 
-//IM upload image,video
-+(void)uploadMedia:(NSData *)data file_format:(NSString *)file_format success:(void (^)(NSString *oss_relative_url))success failure:(void (^)(NSError *error))failure;
+//IM, upload image,video
++(void)uploadData:(NSData *)data file_format:(NSString *)file_format success:(void (^)(NSString *oss_uri))success failure:(void (^)(NSError *error))failure;
 
 @end
 

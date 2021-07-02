@@ -42,7 +42,7 @@
     layout.sectionInset = UIEdgeInsetsMake(0, 0, 0, 0);
      
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
-    CGFloat item_width = (width - layout.sectionInset.left - layout.sectionInset.right - layout.minimumInteritemSpacing * 2 - 30)/3;
+    int item_width = (width - layout.sectionInset.left - layout.sectionInset.right - layout.minimumInteritemSpacing * 2 - 15 * 2)/3.0;
     
     layout.itemSize = CGSizeMake(item_width, item_width);
     
@@ -76,7 +76,7 @@
             cell.image_view.image = ((AssetPhotoModel *)model).bigImage;
         }else if ([model isKindOfClass:[NSDictionary class]]) {
             
-            [cell.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"image_large"]]];
+            [cell.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"image_url_large"]]];
         }
     }else{
         cell.image_view.image = [UIImage imageNamed:@"post_add"];
@@ -86,13 +86,14 @@
 }
 
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+    
     if (self.dataSource.count > indexPath.row) {
         UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
          
         UIView *view = UIApplication.sharedApplication.keyWindow;
         CGRect frame = [view convertRect:cell.frame fromView:self.collectionview];
         
-        ImagePreview *preview = [ImagePreview showArray:self.dataSource animateFrame:frame index:indexPath.row];
+        ImagePreview *preview = [ImagePreview showImageDicArray:self.dataSource animateFrame:frame index:indexPath.row];
         preview.superCollectionview = collectionView;
         
     }else if (self.delegate && [self.delegate respondsToSelector:@selector(collectionView:didSelectItemAtIndexPath:)]) {
@@ -109,6 +110,7 @@
 }
 
 -(void)collectionView:(UICollectionView *)collectionView moveItemAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath{
+   
     if (destinationIndexPath.row >= self.dataSource.count) {
         return;
     }

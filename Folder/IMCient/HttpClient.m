@@ -146,13 +146,13 @@
 }
 
 
-+(void)uploadImages:(NSArray *)photos directory:(NSString *)directory image_id:(NSString *)image_id success:(void (^)(NSArray * imageDicArray))success failure:(void (^)(NSError *error))failure{
-    [[self sharedClient] uploadImages:photos directory:directory image_id:image_id success:success failure:failure];
++(void)uploadImages:(NSArray *)assetArray directory:(NSString *)directory image_id:(NSString *)image_id success:(void (^)(NSArray * imageDicArray))success failure:(void (^)(NSError *error))failure{
+    [[self sharedClient] uploadImages:assetArray directory:directory image_id:image_id success:success failure:failure];
 }
 
--(void)uploadImages:(NSArray *)photos directory:(NSString *)directory image_id:(NSString *)image_id success:(void (^)(NSArray *imageDicArray))success failure:(void (^)(NSError *error))failure {
+-(void)uploadImages:(NSArray *)assetArray directory:(NSString *)directory image_id:(NSString *)image_id success:(void (^)(NSArray *imageDicArray))success failure:(void (^)(NSError *error))failure {
    
-    if (photos.count == 0) {
+    if (assetArray.count == 0) {
         return;
     }
     OSSPutObjectRequest *putObject = [[OSSPutObjectRequest alloc]init];
@@ -162,7 +162,7 @@
       
     NSMutableArray *imageDicArray = [NSMutableArray new];
     
-    for (AssetPhotoModel *model in photos) {
+    for (AssetPhotoModel *model in assetArray) {
 
         if ([model isKindOfClass:[AssetPhotoModel class]] == NO) {
             continue;
@@ -177,8 +177,8 @@
         //start
         NSMutableDictionary *imageJson = [NSMutableDictionary new];
         imageJson[@"image_id"] = image_id;
-        imageJson[@"image_small"] = [NSString stringWithFormat:@"%@/small",relative_url];
-        imageJson[@"image_large"] = [NSString stringWithFormat:@"%@/large",relative_url];
+        imageJson[@"image_url_small"] = [NSString stringWithFormat:@"%@/small",relative_url];
+        imageJson[@"image_url_large"] = [NSString stringWithFormat:@"%@/large",relative_url];
         imageJson[@"image_width"] = [NSString stringWithFormat:@"%.0f",model.bigImage.size.width];
         imageJson[@"image_height"] = [NSString stringWithFormat:@"%.0f",model.bigImage.size.height];
         [imageDicArray addObject:imageJson];
@@ -210,12 +210,12 @@
     }
 }
 
-+(void)uploadMedia:(NSData *)data file_format:(NSString *)file_format success:(void (^)(NSString *oss_relative_url))success failure:(void (^)(NSError *error))failure{
++(void)uploadData:(NSData *)data file_format:(NSString *)file_format success:(void (^)(NSString *oss_uri))success failure:(void (^)(NSError *error))failure{
     
-    [[self sharedClient] uploadMedia:data file_format:file_format success:success failure:failure];
+    [[self sharedClient] uploadData:data file_format:file_format success:success failure:failure];
 }
 
--(void)uploadMedia:(NSData *)data file_format:(NSString *)file_format success:(void (^)(NSString *oss_relative_url))success failure:(void (^)(NSError *error))failure{
+-(void)uploadData:(NSData *)data file_format:(NSString *)file_format success:(void (^)(NSString *oss_uri))success failure:(void (^)(NSError *error))failure{
     
     OSSPutObjectRequest *putObject = [[OSSPutObjectRequest alloc]init];
     putObject.bucketName = @"folder-app";

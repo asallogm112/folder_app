@@ -49,7 +49,7 @@
         AssetPhotoModel *photo = self.dataSource[indexPath.row];
         if ([photo isKindOfClass:[NSDictionary class]]) {
             NSDictionary *model = (NSDictionary *)photo;
-            [cell.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"image_large"]]];
+            [cell.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"image_url_large"]]];
         }else{
             cell.image_view.image = photo.bigImage;
         }

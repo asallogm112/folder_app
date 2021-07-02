@@ -11,7 +11,7 @@
 
 @interface PhotoThumbCell ()
    
-@property (weak, nonatomic) IBOutlet UIView *cover_view;
+@property (weak, nonatomic) IBOutlet UIView *black_cover_view;
 @property (weak, nonatomic) IBOutlet UILabel *check_label;
 @property (weak, nonatomic) IBOutlet UIView *video_container;
 @property (weak, nonatomic) IBOutlet UILabel *duration_label;
@@ -74,26 +74,28 @@
     }
     
     if (self.enableSelect == YES) {
-        if (self.asset_model.isSelected  == YES) {
-            //
-        }else{
-            self.cover_view.hidden = NO;
-        }
-        self.cover_view.hidden = YES;
+        self.black_cover_view.hidden = YES;
     }else{
-        self.cover_view.hidden = NO;
+        if (self.asset_model.isSelected  == YES) {
+            self.black_cover_view.hidden = YES;
+        }else{
+            self.black_cover_view.hidden = NO;
+        }
     }
     
     if (asset_model.thumbImage) {
         self.image_view.image = asset_model.thumbImage;
-    }else{
+    }
+    else{
         [PHAssetUtils requestThumbForAsset:asset_model.asset completion:^(UIImage * _Nonnull image, NSDictionary * _Nonnull info) {
             self.image_view.image = image;
             self.asset_model.thumbImage = image;
         }];
     }
-    if (asset_model.bigImage == nil) {
-        [PHAssetUtils requestImageDataForAsset:asset_model.asset completion:nil];
+    if (asset_model.bigImage == nil) { //预加载 大图
+        [PHAssetUtils requestImageDataForAsset:asset_model.asset completion:^(UIImage *image, NSDictionary *info) {
+            asset_model.bigImage = image;
+        }];
     }
 }
   

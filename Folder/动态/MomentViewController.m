@@ -25,7 +25,6 @@
 
 @property (nonatomic, strong) SwitchDistrictView *switch_view;
 
-@property (nonatomic, strong) NSDictionary *json_data; //for sorting
 @property (nonatomic, strong) NSMutableArray *data_array;
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (nonatomic, strong) CommentListView *comment_list_view;
@@ -64,9 +63,8 @@
     [params setValue:@"0" forKey:@"cursor_id"]; //todo 用于分页
     [params setValue:@"0" forKey:@"id"];
     
-    [HttpClient GET:@"moment/moment_list" parameters:params success:^(id json) {
+    [HttpClient GET:@"moment/recommend_moment_list" parameters:params success:^(id json) {
         
-        self.json_data = json[@"data"]; //allkeys 无规则 ,所以本地重新排序 todo
         self.data_array = json[@"data"];
         [self.tableview reloadData];
         

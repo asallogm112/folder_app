@@ -206,7 +206,7 @@
         
         [vc addAction:[UIAlertAction actionWithTitle:@"清空聊天记录" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
             [[NSNotificationCenter defaultCenter] postNotificationName:@"ClearCurrentSession" object:nil];
-            [DBTool clearSessionHistoryWithSender_id:UserEntity.sharedUser.user_id receiver_id:self.receiver_id];
+            [DBTool clearSessionById:self.receiver_id];
         }]];
         [vc addAction:[UIAlertAction actionWithTitle:@"取消" style:(UIAlertActionStyleCancel) handler:nil]];
         [self presentViewController:vc animated:YES completion:nil];

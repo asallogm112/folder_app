@@ -26,13 +26,13 @@
                         </constraints>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="--" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RO7-H7-QeV">
-                        <rect key="frame" x="77" y="26" width="16" height="20.5"/>
+                        <rect key="frame" x="77" y="26" width="15.5" height="20.5"/>
                         <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
                         <color key="textColor" name="font_222_fff"/>
                         <nil key="highlightedColor"/>
                     </label>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="(1)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uSa-I3-U8h">
-                        <rect key="frame" x="105" y="26.5" width="19" height="19.5"/>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="(1)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uSa-I3-U8h">
+                        <rect key="frame" x="104.5" y="26.5" width="165.5" height="19.5"/>
                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                         <color key="textColor" name="font_222_fff"/>
                         <nil key="highlightedColor"/>
@@ -57,9 +57,10 @@
                     <constraint firstAttribute="bottom" secondItem="wVL-WG-k12" secondAttribute="bottom" id="B0o-7C-44K"/>
                     <constraint firstItem="RO7-H7-QeV" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="OVU-a8-GV1"/>
                     <constraint firstItem="uSa-I3-U8h" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="OWc-EH-6vp"/>
-                    <constraint firstAttribute="bottom" secondItem="lzt-7t-DZY" secondAttribute="bottom" priority="250" constant="8" id="RCi-u8-QKf"/>
+                    <constraint firstAttribute="bottom" secondItem="lzt-7t-DZY" secondAttribute="bottom" priority="750" constant="8" id="RCi-u8-QKf"/>
                     <constraint firstItem="uSa-I3-U8h" firstAttribute="leading" secondItem="RO7-H7-QeV" secondAttribute="trailing" constant="12" id="U8n-cA-eH4"/>
                     <constraint firstAttribute="trailing" secondItem="ZAa-Ap-20d" secondAttribute="trailing" constant="20" id="VbZ-Nx-vaL"/>
+                    <constraint firstItem="ZAa-Ap-20d" firstAttribute="leading" secondItem="uSa-I3-U8h" secondAttribute="trailing" constant="8" id="XJ2-Tn-0uZ"/>
                     <constraint firstItem="RO7-H7-QeV" firstAttribute="leading" secondItem="lzt-7t-DZY" secondAttribute="trailing" constant="12" id="aIx-RG-Mr3"/>
                     <constraint firstItem="lzt-7t-DZY" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="aOe-s8-Yac"/>
                     <constraint firstItem="ZAa-Ap-20d" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="ixv-hh-yLr"/>

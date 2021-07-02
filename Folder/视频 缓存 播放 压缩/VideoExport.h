@@ -13,11 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface VideoExport : NSObject
 
-@property (nonatomic, strong) AVURLAsset *asset; 
- 
-- (instancetype)initWithURL:(NSURL *)URL;
-
-- (void)exportWithCompletion:(void (^)(NSURL *outputURL))completion;
++ (void)exportVideoWithURL:(NSURL *)videoURL completion:(void (^)(NSURL *outputURL))completion;
 
 @end
 

@@ -1,5 +1,5 @@
 //
-//  PublishGoodsController.h
+//  CreateGoodsController.h
 //  Folder
 //
 //  Created by chen on 2021/1/20.
@@ -10,7 +10,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface PublishGoodsController : UIViewController
+@interface CreateGoodsController : UIViewController
 @property (nonatomic, strong) NSString *shop_id;
 @end
 

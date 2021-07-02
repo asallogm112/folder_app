@@ -16,8 +16,7 @@
 
 @property (weak, nonatomic) IBOutlet UIImageView *image_view;
 @property (weak, nonatomic) IBOutlet MarqueeLabel *marquee_label;
-
-@property(nonatomic,strong) AVPlayer *player;
+@property (weak, nonatomic) IBOutlet UILabel *update_label;
 
 @end
 
@@ -26,23 +25,49 @@
 - (void)awakeFromNib {
     [super awakeFromNib];
     
-    self.image_view.layer.cornerRadius = 8;
+    self.image_view.layer.cornerRadius = 9;
     self.marquee_label.layer.cornerRadius = 8;
 }
 
 //https://folder-app.oss-cn-shanghai.aliyuncs.com/im/ff707f801f2199cc9a51db16f1096bb6/1620985116_1657325189.mp4
--(void)fill_view:(NSDictionary *)dic{
+-(void)fill_view:(NSDictionary *)shop_dic{
     
-    [self.image_view sd_setImageWithURL:[NSURL URLWithString:dic[@"notice_image_url"]]];
-
-    if (self.marquee_label.text.length == 0) {
+    NSDictionary *bulletin = shop_dic[@"bulletin"];
+    
+    if (bulletin[@"led_text"] != nil) {
         
-        self.marquee_label.text = dic[@"led_text"];
-
-        self.marquee_label.textColor = [Utils hexColor:dic[@"led_text_color"]];
+        self.marquee_label.text = bulletin[@"led_text"];
+        self.marquee_label.textColor = [Utils hexColor:bulletin[@"led_text_color"]];
+    }
+    else{
+        self.marquee_label.hidden = YES;
+        [self.image_view sd_setImageWithURL:[NSURL URLWithString:bulletin[@"bulletin_cover_url"]]];
+    }
+    
+    NSTimeInterval update_time = [bulletin[@"create_timestamp"] doubleValue];
+    
+    NSDate *updateDate = [NSDate dateWithTimeIntervalSince1970:update_time];
+    NSCalendar *calendar = [NSCalendar calendarWithIdentifier:NSCalendarIdentifierGregorian];
+    
+    [calendar setFirstWeekday:2];
+    NSCalendarUnit unit = NSCalendarUnitMonth | NSCalendarUnitDay;
+    
+    NSDateComponents *updateTime = [calendar components:unit fromDate:updateDate];
+    NSDateComponents *nowTime = [calendar components:unit fromDate:[NSDate date]];
+    
+    if (nowTime.month == updateTime.month && nowTime.day == updateTime.day) {
+        self.update_label.text = @"更新于: 今天";
+    }
+    else if (nowTime.month == updateTime.month && nowTime.day - updateTime.day == 1){
+        self.update_label.text = @"更新于: 昨天";
+    }
+    else{
+        
+        NSTimeInterval interval = [[NSDate date] timeIntervalSinceDate:updateDate];
+        int day = (interval / 24 /3600);
+        self.update_label.text = [NSString stringWithFormat:@"更新于: %d天前",day];
     }
 }
-
 
 -(void)prepareForReuse{
     [super prepareForReuse];

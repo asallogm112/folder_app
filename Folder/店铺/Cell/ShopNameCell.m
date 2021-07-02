@@ -59,10 +59,10 @@
     NSString *url = @"";
     if (dic[@"image_url"]) {
         url = dic[@"image_url"];
-    }else if (dic[@"image_large"]){
-        url = dic[@"image_large"];
-    }else if (dic[@"image_small"]){
-        url = dic[@"image_small"];
+    }else if (dic[@"image_url_large"]){
+        url = dic[@"image_url_large"];
+    }else if (dic[@"image_url_small"]){
+        url = dic[@"image_url_small"];
     }
     [cell.image_view sd_setImageWithURL:[NSURL URLWithString:url]];
      

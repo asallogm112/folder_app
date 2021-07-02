@@ -39,7 +39,9 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
       
-    self.max_select_count = 1;
+    if (_max_select_count == 0) {
+        self.max_select_count = 1;
+    }
     
     if (self.media_type == PHAssetMediaTypeUnknown) {
         self.media_type = PHAssetMediaTypeImage;
@@ -118,7 +120,7 @@
     PhotoThumbCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"PhotoThumbCell" forIndexPath:indexPath];
     AssetPhotoModel *asset_model = self.currentAlbum.assetArray[indexPath.row];
     
-    if (self.selectedAssetArray.count < self.max_select_count) {
+    if (self.selectedAssetArray.count < _max_select_count) {
         cell.enableSelect = YES;
     }else{
         cell.enableSelect = NO;
@@ -129,11 +131,6 @@
     cell.check_btn.tag = indexPath.row;
     [cell.check_btn addTarget:self action:@selector(checkBtnDidClicked:) forControlEvents:(UIControlEventTouchUpInside)];
     
-    if (_max_select_count <= 1) {
-        cell.check_btn.hidden = YES;
-    }else{
-        cell.check_btn.hidden = NO;
-    }
     
     return cell;
 }
@@ -156,7 +153,7 @@
         
         UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
         CGRect cellFrame =  [self.view convertRect:cell.frame fromView:collectionView];
-        ImagePreview *preview_view = [ImagePreview showArray:self.currentAlbum.assetArray animateFrame:cellFrame index:indexPath.row];
+        ImagePreview *preview_view = [ImagePreview showImageDicArray:self.currentAlbum.assetArray animateFrame:cellFrame index:indexPath.row];
         preview_view.superCollectionview = self.collectionview;
 
     }else{ //video
@@ -251,7 +248,7 @@
     
     CGRect cellFrame =  [self.view convertRect:cell.frame fromView:self.collectionview];
         
-    ImagePreview *preview_view = [ImagePreview showArray:self.selectedAssetArray animateFrame:cellFrame index:0];
+    ImagePreview *preview_view = [ImagePreview showImageDicArray:self.selectedAssetArray animateFrame:cellFrame index:0];
     preview_view.superCollectionview = self.collectionview;
 
 }

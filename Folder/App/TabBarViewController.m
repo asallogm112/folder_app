@@ -128,10 +128,10 @@
 }
 
 -(void)update_badge{
-    int all_unread_count = [DBTool all_unread_count];
-    if (all_unread_count > 0) { //更新badge_view
+    int all_session_unread_count = [DBTool all_session_unread_count];
+    if (all_session_unread_count > 0) { //更新badge_view
         self.badge_label.hidden = NO;
-        self.badge_label.text = [NSString stringWithFormat:@"%d",all_unread_count];
+        self.badge_label.text = [NSString stringWithFormat:@"%d",all_session_unread_count];
     }else{
         self.badge_label.hidden = YES;
     }

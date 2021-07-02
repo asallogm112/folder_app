@@ -253,10 +253,10 @@
         
         if (interval > 60 * 5 || last_msg == nil) { //超过 5 分钟 或者 是第一条消息 => 插入时间cell
             ChatMsgPacket *time_msg = [[ChatMsgPacket alloc]init];
-            time_msg.create_time = msg.create_time;
             time_msg.msg_type = MsgType_Time;
             time_msg.sender_id = msg.sender_id;
             time_msg.receiver_id = msg.receiver_id;
+            time_msg.create_time = msg.create_time;
             [DBTool insertMsg:time_msg];
         }
         

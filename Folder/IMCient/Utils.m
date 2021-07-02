@@ -271,7 +271,7 @@
     
     UIFont *font = [UIFont systemFontOfSize:16];
     
-    NSMutableAttributedString *attrText = [[NSMutableAttributedString alloc]initWithString:text];
+    NSMutableAttributedString *attrText = [[NSMutableAttributedString alloc] initWithString:text];
     [attrText addAttribute:NSFontAttributeName value:font range:NSMakeRange(0, text.length)];
 
     CTFramesetterRef ctSetter = CTFramesetterCreateWithAttributedString((CFTypeRef)attrText);

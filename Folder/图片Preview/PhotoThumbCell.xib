@@ -46,7 +46,7 @@
                             <userDefinedRuntimeAttribute type="boolean" keyPath="layer.masksToBounds" value="YES"/>
                         </userDefinedRuntimeAttributes>
                     </label>
-                    <view hidden="YES" alpha="0.80000000000000004" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QZp-k4-qGr" userLabel="cover_view">
+                    <view hidden="YES" alpha="0.69999999999999996" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QZp-k4-qGr" userLabel="cover_view">
                         <rect key="frame" x="0.0" y="0.0" width="119" height="104"/>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </view>
@@ -94,9 +94,9 @@
             </constraints>
             <size key="customSize" width="119" height="104"/>
             <connections>
+                <outlet property="black_cover_view" destination="QZp-k4-qGr" id="QmS-pS-d5x"/>
                 <outlet property="check_btn" destination="5g3-cf-gTf" id="Vlo-FM-fVG"/>
                 <outlet property="check_label" destination="3dv-L2-7Mm" id="vOj-F6-BmI"/>
-                <outlet property="cover_view" destination="QZp-k4-qGr" id="JV9-nl-8ei"/>
                 <outlet property="duration_label" destination="JRB-By-TQC" id="r7M-Rt-IlH"/>
                 <outlet property="image_view" destination="PqJ-by-bgj" id="45K-Xy-Yi8"/>
                 <outlet property="video_container" destination="iso-ra-xmT" id="NTO-Co-uDB"/>
