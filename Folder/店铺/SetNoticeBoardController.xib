@@ -54,7 +54,7 @@
                                 <color key="titleColor" systemColor="systemRedColor"/>
                             </state>
                             <connections>
-                                <action selector="apply:" destination="-1" eventType="touchUpInside" id="y9a-sZ-9Ba"/>
+                                <action selector="click_apply:" destination="-1" eventType="touchUpInside" id="XNC-EE-DMs"/>
                             </connections>
                         </button>
                         <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="qev-nE-yqr">

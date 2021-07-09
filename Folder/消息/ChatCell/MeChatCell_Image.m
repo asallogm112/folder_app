@@ -40,8 +40,8 @@
                       @"image_url_large":[NSString stringWithFormat:@"%@/large",self.chat_msg.image_url]};
     }
      
-    CGRect animateFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
-    [ImagePreview showImageDicArray:@[image_dic] animateFrame:animateFrame index:0];
+    CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
+    [ImagePreview showImageDicArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
 }
 
 -(void)fill_view:(ChatMsgPacket *)msg{
@@ -68,22 +68,30 @@
     self.indicator.hidden = YES;
     [self.indicator stopAnimating];
     
+    //update msg_status_label
     if (msg.msg_status == MsgStatus_Sending) {
         self.indicator.hidden = NO;
         [self.indicator startAnimating];
         self.msg_status_label.hidden = YES;
-    }else if (msg.msg_status == MsgStatus_Failed) {
+    }
+    else if (msg.msg_status == MsgStatus_Failed) {
         self.failedBtn.hidden = NO;
         self.msg_status_label.hidden = YES;
-    }else if (msg.msg_status == MsgStatus_Sent){
+    }
+    else if (msg.msg_status == MsgStatus_Sent){
         self.msg_status_label.hidden = NO;
         self.msg_status_label.text = @"已发送";
-    }else if (msg.msg_status == MsgStatus_Received){
+        self.msg_status_label.textColor = [UIColor orangeColor];
+    }
+    else if (msg.msg_status == MsgStatus_Received){
         self.msg_status_label.hidden = NO;
         self.msg_status_label.text = @"已送达";
-    }else if (msg.msg_status == MsgStatus_Read){
+        self.msg_status_label.textColor = [UIColor systemGreenColor];
+    }
+    else if (msg.msg_status == MsgStatus_Read){
         self.msg_status_label.hidden = NO;
         self.msg_status_label.text = @"已读";
+        self.msg_status_label.textColor = [UIColor grayColor];
     }
 }
 

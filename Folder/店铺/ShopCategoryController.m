@@ -91,11 +91,17 @@
         
         cell.indicator_view.hidden = YES;
         cell.title_label.text = @"点击新增";
+        cell.sub_label.text = @"";
         cell.title_label.textColor = [UIColor redColor];
-        cell.contentView.backgroundColor = [UIColor groupTableViewBackgroundColor];
+        cell.contentView.backgroundColor = [UIColor colorNamed:@"bg_234_44"];
         
     }else{
         NSDictionary *dic = self.category_list[indexPath.row];
+        NSString *category_id = dic[@"category_id"];
+        
+        NSArray *category_goods = _filter_goods_dic[category_id];
+        
+        cell.sub_label.text = [NSString stringWithFormat:@"(%zd)",category_goods.count];
         
         cell.title_label.text = dic[@"name"];
         cell.title_label.textColor = [UIColor colorNamed:@"font_222_fff"];
@@ -112,12 +118,13 @@
     return cell;
 }
 
-//collection view delegate
+//collection delegate
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
     
     if (_selected_category_index >= self.category_list.count) {
         return 0;
     }
+    
     NSDictionary *category = self.category_list[self.selected_category_index];
     NSString *category_id = category[@"category_id"];
     
@@ -133,7 +140,7 @@
     NSArray *goods_list = self.filter_goods_dic[category_id];
     NSDictionary *dic = goods_list[indexPath.row];
     
-    CategoryGoodsCell *cell=[collectionView dequeueReusableCellWithReuseIdentifier:@"CategoryGoodsCell" forIndexPath:indexPath];
+    CategoryGoodsCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"CategoryGoodsCell" forIndexPath:indexPath];
     
     [cell fill_view:dic];
     
@@ -147,8 +154,7 @@
     }else{
         self.selected_category_index = indexPath.row;
         [tableView reloadData];
-        
-        [self filter_goods];
+        [self.collectionview reloadData];
     }
 }
 
@@ -187,20 +193,25 @@
     if (self.category_list.count == 0) {
         return;
     }
-    NSDictionary *category = self.category_list[self.selected_category_index];
-    NSString *category_id = category[@"category_id"];
     
-    NSArray *array = _filter_goods_dic[category_id];
-     
-    if (array.count == 0) {
+    for (NSDictionary *category_dic in self.category_list) {
         
-        NSMutableArray *mdata = [NSMutableArray new];
-        for (NSDictionary *goods in self.all_goods_list) {
-            if ([category_id isEqualToString:goods[@"category_id"]]) {
-                [mdata addObject:goods];
+        NSString *category_id = category_dic[@"category_id"];
+        
+        NSMutableArray *goods_array = _filter_goods_dic[category_id];
+         
+        if (goods_array.count == 0) {
+            
+            goods_array = [NSMutableArray new];
+            
+            for (NSDictionary *goods_dic in self.all_goods_list) {
+                
+                if ([category_id isEqualToString:goods_dic[@"category_id"]]) {
+                    [goods_array addObject:goods_dic];
+                }
             }
+            [self.filter_goods_dic setValue:goods_array forKey:category_id];
         }
-        [self.filter_goods_dic setValue:mdata forKey:category_id];
     }
     [self.collectionview reloadData];
 }
@@ -210,7 +221,7 @@
     NSDictionary *category = self.category_list[self.selected_category_index];
     NSString *category_id = category[@"category_id"];
     
-    self.all_goods_pop_view.category_id = category_id;
+    _all_goods_pop_view.category_id = category_id;
     [self.all_goods_pop_view showAnimated];
 }
 
@@ -233,7 +244,7 @@
         _all_goods_pop_view = [[UINib nibWithNibName:@"AllGoodsPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     }
     
-    _all_goods_pop_view.goods_list = self.all_goods_list;
+    _all_goods_pop_view.all_goods_list = self.all_goods_list;
     
     __weak typeof(self) ws = self;
     _all_goods_pop_view.callback = ^{

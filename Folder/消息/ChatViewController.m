@@ -123,14 +123,15 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
         }
     };
     
-    NSArray *history = [DBTool msgFrom_id:10000 * 10000 dui_fang_id:self.receiver_id]; //100000 默认的 offset id
+    NSArray *history = [DBTool msgFrom_id:10000 * 10000 dui_fang_id:_receiver_id]; //100000 默认的 offset id
+    [self.msgArray addObjectsFromArray:history];
+
     if (history.count >= kChatPageSize) {
         [self.tableview enableRefreshing];
     }else{
         [self.tableview disableRefreshing];
     }
     
-    [self.msgArray addObjectsFromArray:history];
     self.triggerScrollToBottom = YES;
     [self.tableview reloadData];
     
@@ -215,7 +216,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     if (msg.msg_type == MsgType_Time) { //时间cell
         
         ChatCell_Time *cell = [tableView dequeueReusableCellWithIdentifier:@"ChatCell_Time"];
-        [cell setTime:msg.create_time];
+        [cell setTime:msg.create_timestamp];
         
         return cell;
         
@@ -650,7 +651,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
                 }
             }
             ChatMsgPacket *last_msg = self.msgArray.firstObject;
-            int interval = chat_msg.create_time - last_msg.create_time;
+            int interval = chat_msg.create_timestamp - last_msg.create_timestamp;
              
             if (interval > 60 * 5 || last_msg == nil) { //超过 x 分钟 或者 是第一条消息 => 插入时间cell
                 ChatMsgPacket *time_msg = [[ChatMsgPacket alloc]init];

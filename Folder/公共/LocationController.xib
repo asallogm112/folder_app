@@ -32,37 +32,46 @@
                     <rect key="frame" x="0.0" y="785" width="414" height="77"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jci-cM-JsW">
-                            <rect key="frame" x="15" y="15" width="384" height="21"/>
+                            <rect key="frame" x="15" y="15" width="309" height="21"/>
                             <fontDescription key="fontDescription" type="system" weight="medium" pointSize="18"/>
                             <color key="textColor" name="font_222_fff"/>
                             <nil key="highlightedColor"/>
                         </label>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iaH-69-ybq">
-                            <rect key="frame" x="15" y="44" width="384" height="18"/>
+                            <rect key="frame" x="15" y="44" width="309" height="18"/>
                             <fontDescription key="fontDescription" type="system" pointSize="15"/>
                             <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <nil key="highlightedColor"/>
                         </label>
+                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="253" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SuT-xi-hNQ" userLabel="locate_btn">
+                            <rect key="frame" x="339" y="8.5" width="60" height="60"/>
+                            <state key="normal" image="locate_to_myself"/>
+                            <connections>
+                                <action selector="locate_to_myself:" destination="-1" eventType="touchUpInside" id="RiN-Om-DfO"/>
+                            </connections>
+                        </button>
                     </subviews>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
+                        <constraint firstItem="SuT-xi-hNQ" firstAttribute="leading" secondItem="jci-cM-JsW" secondAttribute="trailing" constant="15" id="3Vt-eX-1tK"/>
                         <constraint firstItem="iaH-69-ybq" firstAttribute="top" secondItem="jci-cM-JsW" secondAttribute="bottom" constant="8" id="9eu-Z9-blC"/>
                         <constraint firstItem="jci-cM-JsW" firstAttribute="top" secondItem="deO-W3-gSF" secondAttribute="top" constant="15" id="Cgc-nC-3Wz"/>
-                        <constraint firstAttribute="trailing" secondItem="iaH-69-ybq" secondAttribute="trailing" constant="15" id="Cpj-T8-U5m"/>
-                        <constraint firstAttribute="trailing" secondItem="jci-cM-JsW" secondAttribute="trailing" constant="15" id="ECc-eS-hKa"/>
+                        <constraint firstItem="iaH-69-ybq" firstAttribute="trailing" secondItem="jci-cM-JsW" secondAttribute="trailing" id="N6Z-10-lz2"/>
+                        <constraint firstAttribute="trailing" secondItem="SuT-xi-hNQ" secondAttribute="trailing" constant="15" id="OHM-B4-hxd"/>
+                        <constraint firstItem="SuT-xi-hNQ" firstAttribute="centerY" secondItem="deO-W3-gSF" secondAttribute="centerY" id="Ugr-Ad-MW6"/>
                         <constraint firstAttribute="bottom" secondItem="iaH-69-ybq" secondAttribute="bottom" constant="15" id="WvM-ta-39Q"/>
                         <constraint firstItem="jci-cM-JsW" firstAttribute="leading" secondItem="deO-W3-gSF" secondAttribute="leading" constant="15" id="j9G-Rn-BhZ"/>
                         <constraint firstItem="iaH-69-ybq" firstAttribute="leading" secondItem="deO-W3-gSF" secondAttribute="leading" constant="15" id="nrH-pZ-8sw"/>
                     </constraints>
                 </view>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Nya-dc-RbA" userLabel="locate">
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Nya-dc-RbA" userLabel="locate_btn">
                     <rect key="frame" x="334" y="705" width="60" height="60"/>
                     <state key="normal" image="locate_to_myself"/>
                     <connections>
                         <action selector="locate_to_myself:" destination="-1" eventType="touchUpInside" id="XcV-4w-lGg"/>
                     </connections>
                 </button>
-                <button opaque="NO" clearsContextBeforeDrawing="NO" alpha="0.84999999999999998" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HqR-BV-qXq" userLabel="back">
+                <button opaque="NO" clearsContextBeforeDrawing="NO" alpha="0.84999999999999998" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HqR-BV-qXq" userLabel="back_btn">
                     <rect key="frame" x="12" y="56" width="34" height="34"/>
                     <color key="backgroundColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="calibratedRGB"/>
                     <constraints>
@@ -81,7 +90,7 @@
                 </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="d9R-50-2yM"/>
-            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
                 <constraint firstItem="HqR-BV-qXq" firstAttribute="top" secondItem="d9R-50-2yM" secondAttribute="top" constant="12" id="19N-NU-Dxq"/>
                 <constraint firstItem="d9R-50-2yM" firstAttribute="trailing" secondItem="S0e-4Z-mR4" secondAttribute="trailing" id="4Wy-Mp-VfR"/>

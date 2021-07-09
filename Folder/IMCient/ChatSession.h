@@ -16,7 +16,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) int msg_id;
 @property (nonatomic, assign) int msg_type;
 @property (nonatomic, assign) int msg_status;
-@property (nonatomic, assign) int create_time;
+@property (nonatomic, assign) int create_timestamp;
 
 @property (nonatomic, strong) NSString *text;
 

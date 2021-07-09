@@ -173,7 +173,7 @@
 }
 
 //aes(timestamp)
-+(NSString *)token{
++(NSString *)createToken{
     int timestamp = [[NSDate date] timeIntervalSince1970];
     return [Utils encrypt:[NSString stringWithFormat:@"%d",timestamp]];
 }
@@ -294,5 +294,25 @@
         [each_line_array addObject:subText];
     }
     return each_line_array;
+}
+
+
++ (NSString *)createID{
+    
+    int length = 22;
+    NSString *randomString = @"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+    
+    NSMutableString *result = [NSMutableString stringWithCapacity:length];
+    
+    for (int i = 0; i < length; i++) {
+        
+        uint32_t upper_bound = (uint32_t)randomString.length;
+        uint32_t index = arc4random_uniform(upper_bound);
+        unichar c = [randomString characterAtIndex:index];
+        NSString *substring = [NSString stringWithFormat:@"%c", c];
+        [result appendString:substring];
+    }
+    
+    return result;
 }
 @end

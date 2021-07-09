@@ -34,7 +34,7 @@
         self.timeLabel.text = [NSString stringWithFormat:@"昨天 %02zd:%02zd",cellTime.hour,cellTime.minute];
     }
     else{
-        self.timeLabel.text = [NSString stringWithFormat:@"%zd/%zd/%zd %02zd:%02zd",cellTime.year, cellTime.month, cellTime.day ,cellTime.hour, cellTime.minute];
+        self.timeLabel.text = [NSString stringWithFormat:@"%zd/%02zd/%02zd %02zd:%02zd",cellTime.year, cellTime.month, cellTime.day ,cellTime.hour, cellTime.minute];
     }
 }
 

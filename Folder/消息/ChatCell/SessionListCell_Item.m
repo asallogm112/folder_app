@@ -45,6 +45,7 @@
         self.nameLabel.text = session.sender_name;
         avatar_url = session.sender_avatar;
     }
+    
     if (session.unread_count > 0) {
         self.badge_label.hidden = NO;
         self.badge_label.text = [NSString stringWithFormat:@"%d",session.unread_count];
@@ -64,7 +65,7 @@
     }
     
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
-    [self setTime:session.create_time];
+    [self setTime:session.create_timestamp];
     
     switch (session.msg_type) {
         case MsgType_Text:
@@ -106,7 +107,7 @@
     }else if ((nowTime.day - cellTime.day) == 3){
         self.timeLabel.text = @"三天前";
     }else{
-        self.timeLabel.text = [NSString stringWithFormat:@"%zi/%zi/%zi",cellTime.year,cellTime.month,cellTime.day];
+        self.timeLabel.text = [NSString stringWithFormat:@"%zd/%02zd/%02zd",cellTime.year,cellTime.month,cellTime.day];
     }
 }
 

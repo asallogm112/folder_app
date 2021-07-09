@@ -305,7 +305,7 @@
     
     self.goods_dic[@"banner_id"] = banner_id;
     
-    [HttpClient uploadImages:self.banner_array directory:@"web" image_id:banner_id success:^(NSArray * _Nonnull imageDicArray) {
+    [HttpClient uploadAssetImages:self.banner_array directory:@"web" image_id:banner_id success:^(NSArray * _Nonnull imageDicArray) {
         
         self.goods_dic[@"banner_list"] = imageDicArray;
         [self create_goods];
@@ -321,7 +321,7 @@
     NSString *detail_image_id = [[NSString stringWithFormat:@"%f",timestamp_2] stringByReplacingOccurrencesOfString:@"." withString:@"_"];
     self.goods_dic[@"detail_image_id"] = detail_image_id;
       
-    [HttpClient uploadImages:self.detail_image_array directory:@"web" image_id:detail_image_id success:^(NSArray * _Nonnull imageDicArray) {
+    [HttpClient uploadAssetImages:self.detail_image_array directory:@"web" image_id:detail_image_id success:^(NSArray * _Nonnull imageDicArray) {
         
         self.goods_dic[@"detail_image_list"] = imageDicArray;
         [self create_goods];

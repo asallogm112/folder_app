@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "AbstractPacket.h"
 
-#define HeartBeatTimeInterval 1 * 10 //2分钟
+#define HeartBeatTimeInterval 1 * 20 //心跳
 #define ConnectingTimeoutInterval 30 //timeout 秒
 
 typedef NS_ENUM(NSUInteger, ConnectionState) {

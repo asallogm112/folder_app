@@ -20,7 +20,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak, nonatomic) IBOutlet WKWebView *web_view;
 @property (weak, nonatomic) IBOutlet UIButton *vr_btn;
 
--(void)fill_view:(NSDictionary *)model;
+-(void)fill_view:(NSDictionary *)dic;
 
 @end
 

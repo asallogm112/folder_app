@@ -35,7 +35,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 +(NSString *)md5:(NSString *)source;
 
-+(NSString *)token;
++(NSString *)createToken;
 
 +(UIImage *)drawCloseImage:(CGSize)size;
 
@@ -46,6 +46,9 @@ NS_ASSUME_NONNULL_BEGIN
 +(NSString *)userCacheDirectory;
 
 + (NSArray *)getEachLineText:(NSString *)text width:(CGFloat)width;
+
++ (NSString *)createID;
+
 @end
 
 NS_ASSUME_NONNULL_END

@@ -14,6 +14,8 @@
 #import "ImageColumnTableCell.h"
 #import "HttpClient.h"
 #import "VideoExport.h"
+#import "Utils.h"
+#import "UserEntity.h"
 #import <SDImageWebPCoder.h>
 
 @interface SetNoticeBoardController ()<UITableViewDataSource,UITableViewDelegate>
@@ -92,6 +94,7 @@
 
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     
+    [self.view endEditing:YES];
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     
     if (indexPath.section == 0) { //pick cover
@@ -189,12 +192,23 @@
     [self.tableview reloadData];
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)click_apply:(id)sender {
     
     NSMutableDictionary *params = @{}.mutableCopy;
     
     [params setValue:self.shop_id forKey:@"shop_id"];
     
+    NSString *cover_id = [Utils createID];
+    NSString *image_id = [Utils createID];
+    
+    [params setValue:cover_id forKey:@"cover_id"];
+    if (_bulletin_detail_asset.videoURL) {
+        [params setValue:image_id forKey:@"video_id"];
+    }else{
+        [params setValue:image_id forKey:@"image_id"];
+    }
+    
+    //------------
     if (self.type_segment.selectedSegmentIndex == 0) {
         
         if (self.led_field.text.length == 0) {
@@ -204,41 +218,71 @@
         }
         
         [params setValue:self.led_field.text forKey:@"led_text"];
-        [self upload_bulletin_detail:params]; //upload images
     }
     else{ //image bulletin
         
         if (_bulletin_cover_image == nil) {
-            [Toast showWithText:@"公告栏 图文 不能为空" inView:self.view];
+            [Toast showWithText:@"公告栏封面 不能为空" inView:self.view];
             return;
         }
         
-        NSData *webp_data = [SDImageWebPCoder.sharedCoder encodedDataWithImage:_bulletin_cover_image format:(SDImageFormatWebP) options:nil];
+        NSData *image_data = UIImageJPEGRepresentation(_bulletin_cover_image, 0.8);
         
-        [HttpClient uploadData:webp_data file_format:@"webp" success:^(NSString * _Nonnull oss_uri) {
+        [HttpClient uploadData:image_data file_format:@"webp" success:^(NSString * _Nonnull oss_uri) {
             
-            [params setValue:oss_uri forKey:@"bulletin_cover_url"];
-            [self upload_bulletin_detail:params]; //upload images
+            NSMutableDictionary *image_dic = @{}.mutableCopy;
+            
+            [image_dic setValue:cover_id forKey:@"image_id"];
+            [image_dic setValue:oss_uri forKey:@"image_uri"];
+            [image_dic setValue:UserEntity.sharedUser.user_id forKey:@"user_id"];
+            
+            [image_dic setValue:@(self.bulletin_detail_asset.bigImage.size.width) forKey:@"image_width"];
+            [image_dic setValue:@(self.bulletin_detail_asset.bigImage.size.height) forKey:@"image_height"];
+            
+            [self insert_tb_image:image_dic];
+            
+            NSLog(@"----cover_uri : %@ ---- : ",oss_uri);
             
         } failure:^(NSError * _Nonnull error) {
             
         }];
     }
+    
+    if (self.bulletin_h5_url){ //h5
+        
+        [params setValue:self.bulletin_h5_url forKey:@"h5_url"];
+        [self commitApply:params];
+    }else{
+        NSMutableDictionary *image_dic = @{}.mutableCopy;
+        
+        [image_dic setValue:image_id forKey:@"image_id"];
+        [image_dic setValue:UserEntity.sharedUser.user_id forKey:@"user_id"];
+        
+        [self upload_oss_image:image_dic]; //upload image
+        
+        [self commitApply:params];
+    }
 }
 
--(void)upload_bulletin_detail:(NSMutableDictionary *)params{
+-(void)upload_oss_image:(NSMutableDictionary *)image_dic{
     
     if (_bulletin_detail_asset.videoURL) { //video
         
         [VideoExport exportVideoWithURL:_bulletin_detail_asset.videoURL completion:^(NSURL * _Nonnull outputURL) {
             
             NSData *video_data = [NSData dataWithContentsOfURL:outputURL];
+            video_data = [NSData dataWithContentsOfURL:self.bulletin_detail_asset.videoURL];
             
             [HttpClient uploadData:video_data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 
                 self.bulletin_detail_asset.videoURL = nil;
-                [params setValue:oss_uri forKey:@"bulletin_video_url"];
-                [self upload_bulletin_detail:params];
+                [image_dic setValue:oss_uri forKey:@"video_uri"];
+                
+                UIImage *image = self.bulletin_detail_asset.bigImage;
+                [image_dic setValue:[NSString stringWithFormat:@"%.0f",image.size.width] forKey:@"image_width"];
+                [image_dic setValue:[NSString stringWithFormat:@"%.0f",image.size.height] forKey:@"image_height"];
+                
+                [self upload_oss_image:image_dic];
                 
             } failure:^(NSError * _Nonnull error) {
                 
@@ -247,32 +291,37 @@
         
     }else if (_bulletin_detail_asset.bigImage){ //image
         
-        NSData *webp_data = [SDImageWebPCoder.sharedCoder encodedDataWithImage:_bulletin_detail_asset.bigImage format:(SDImageFormatWebP) options:nil];
+        NSData *image_data = UIImageJPEGRepresentation(_bulletin_detail_asset.bigImage, 0.395);
         
-        [HttpClient uploadData:webp_data file_format:@"webp" success:^(NSString * _Nonnull oss_uri) {
+        [HttpClient uploadData:image_data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
             
-            self.bulletin_detail_asset.bigImage = nil;
-            [params setValue:oss_uri forKey:@"bulletin_image_url"];
-            [self commitApply:params];
+            [image_dic setValue:oss_uri forKey:@"image_uri"];
+            
+            UIImage *image = self.bulletin_detail_asset.bigImage;
+            [image_dic setValue:[NSString stringWithFormat:@"%.0f",image.size.width] forKey:@"image_width"];
+            [image_dic setValue:[NSString stringWithFormat:@"%.0f",image.size.height] forKey:@"image_height"];
+            
+            [self insert_tb_image:image_dic];
             
         } failure:^(NSError * _Nonnull error) {
             
         }];
-        
-    }else if (self.bulletin_h5_url){ //h5
-        
-        [params setValue:self.bulletin_h5_url forKey:@"bulletin_h5_url"];
-        [self commitApply:params];
-    }else{
-        [self commitApply:params];
     }
+}
+
+-(void)insert_tb_image:(NSDictionary *)image_dic{
+    
+    [HttpClient POST:@"image/upload_images" parameters:@{@"body":@[image_dic]} success:^(id  _Nonnull json) {
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
 }
 
 -(void)commitApply:(NSDictionary *)params{
     
     [HttpClient POST:@"shop/insert_shop_bulletin" parameters:params success:^(id  _Nonnull json) {
         
-        [Toast showWithText:@"公告栏设置成功" inView:nil];
         [self.navigationController popViewControllerAnimated:YES];
         
     } failure:^(NSError * _Nonnull error) {

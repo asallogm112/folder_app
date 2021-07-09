@@ -30,6 +30,8 @@
 @property (weak, nonatomic) IBOutlet UIImageView *pin_image;
 @property (nonatomic, strong) BMKUserLocation *user_location;
 
+@property(nonatomic, strong) CLLocationManager *requestManager;
+
 @end
 
 @implementation PoiViewController
@@ -98,9 +100,10 @@
         
     }else if (status == kCLAuthorizationStatusNotDetermined){
         
-        CLLocationManager *manager = [[CLLocationManager alloc]init];
-        manager.delegate = self;
-        [manager requestWhenInUseAuthorization];
+        self.requestManager = [[CLLocationManager alloc]init];
+        self.requestManager.delegate = self;
+        [self.requestManager requestWhenInUseAuthorization];
+        [self.requestManager requestAlwaysAuthorization];
         
     }else{
         UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"提示" message:@"未打开相册权限,请授权" preferredStyle:(UIAlertControllerStyleAlert)];

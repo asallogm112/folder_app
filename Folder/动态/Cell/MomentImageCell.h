@@ -17,7 +17,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak, nonatomic) IBOutlet UIButton *comment_btn;
 @property (weak, nonatomic) IBOutlet UIButton *like_btn;
 
--(void)fill_view:(NSDictionary *)model;
+-(void)fill_view:(NSDictionary *)dic;
 
 @end
 

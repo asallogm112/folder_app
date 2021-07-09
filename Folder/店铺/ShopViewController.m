@@ -28,7 +28,7 @@
 #import "VideoPlayerView.h"
 #import "ImagePreview.h"
 #import "H5ViewController.h"
-
+#import "LocationController.h"
 
 typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     LabelRenderModeHalf = 0,
@@ -42,6 +42,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 @property (weak, nonatomic) IBOutlet UIView *navi_view;
 @property (weak, nonatomic) IBOutlet UIButton *back_btn; //用于顶部 alpha 变换
 @property (weak, nonatomic) IBOutlet UIButton *locate_btn;
+@property (weak, nonatomic) IBOutlet UIButton *phone_btn;
 
 
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
@@ -91,9 +92,11 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         self.title_label.text = self.shop_dic[@"shop_name"];
         [self.collectionview reloadData];
         
-        UIColor *theme_color = [Utils hexColor:self.shop_dic[@"theme_color"]];
-        self.view.backgroundColor = theme_color;
-        self.navi_view.backgroundColor = theme_color;
+        if (self.shop_dic[@"theme_color"]) {
+            UIColor *theme_color = [Utils hexColor:self.shop_dic[@"theme_color"]];
+            self.view.backgroundColor = theme_color;
+            self.navi_view.backgroundColor = theme_color;
+        }
         
         NSString *bulletin_text = self.shop_dic[@"bulletin_text"];
         
@@ -121,12 +124,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
     }else if (section == 1){ //bulletin_board image
         
-        NSDictionary *bulletin = self.shop_dic[@"bulletin"];
-        
-        if (bulletin != nil) {
-            return 1;
-        }
-        return 0;
+        return 1;
         
     }else if (section == 2){ //bulletin_board text
         
@@ -180,13 +178,6 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         return CGSizeMake(screen_width, screen_width * 1/2 + 15 + ceilf(size.height) + 15 + 15 + 25 + 10 + 18 + 15 + 10);
         
     }else if (section == 1){ //bulletin board image
-        
-        NSDictionary *bulletin = self.shop_dic[@"bulletin"];
-        NSString *bulletin_image_url = bulletin[@"bulletin_image_url"];
-        
-        if (bulletin_image_url.length == 0) {
-            return CGSizeZero;
-        }
         
         return CGSizeMake(screen_width, 70 + 10 + 10); //padd-top: 10, padd-btm: 10
         
@@ -339,12 +330,12 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
         cell.dataSource = self.shop_dic[@"category_list"];
         cell.delegate = self;
+        cell.scrollDirection = self.scrollDirection;
+        cell.selectIndex = _selected_category_index;
         [cell.pull_btn addTarget:self action:@selector(pull_updown:) forControlEvents:(UIControlEventTouchUpInside)];
         
         return cell;
     }else{
-        
-        ShopGoodsCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ShopGoodsCell" forIndexPath:indexPath];
         
         NSArray *category_list = self.shop_dic[@"category_list"];
         
@@ -353,6 +344,8 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         NSArray *goods_list = category_dic[@"goods_list"];
         
         NSDictionary *dic = goods_list[indexPath.row];
+        
+        ShopGoodsCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ShopGoodsCell" forIndexPath:indexPath];
         
         [cell fill_view:dic];
         
@@ -373,20 +366,38 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
          
         NSDictionary *bulletin = self.shop_dic[@"bulletin"];
         
-        if (bulletin[@"bulletin_video_url"]) {
+        if (bulletin[@"detail_video"]) {
             
-            [VideoPlayerView showWithWeb:@{@"image_url_large":bulletin[@"bulletin_image_url"],@"video_url":bulletin[@"bulletin_video_url"]} animateFrame:CGRectZero];
+            NSDictionary *cover_dic = bulletin[@"cover_image"];
+            NSDictionary *image_dic = bulletin[@"detail_video"];
             
-        }else if (bulletin[@"bulletin_image_url"]) {
+            NSMutableDictionary *mutable_dic = image_dic.mutableCopy; //组装cover
+            [mutable_dic setValue:cover_dic[@"image_url_small"] forKey:@"image_url_small"];
+            [mutable_dic setValue:cover_dic[@"image_url_large"] forKey:@"image_url_large"];
             
-            NSDictionary *image_dic = @{@"image_url_large":bulletin[@"bulletin_image_url"],@"image_url_small":bulletin[@"bulletin_image_url"]};
+            NoticeBoardImageCell *cell = (id)[collectionView cellForItemAtIndexPath:indexPath];
             
-            [ImagePreview showImageDicArray:@[image_dic] animateFrame:CGRectZero index:0];
+            CGRect originalAnimationFrame = [self.view convertRect:cell.image_view.frame fromView:cell];
             
-        }else if (bulletin[@"bulletin_h5_url"]) {
+            [VideoPlayerView showWithWeb:mutable_dic originalAnimationFrame:originalAnimationFrame];
+            
+        }else if (bulletin[@"detail_image"]) {
+            
+            NSDictionary *image_dic = bulletin[@"detail_image"];
+            
+            if (image_dic == nil) {
+                return;
+            }
+            
+            NoticeBoardImageCell *cell = (id)[collectionView cellForItemAtIndexPath:indexPath];
+            CGRect originalAnimationFrame = [self.view convertRect:cell.image_view.frame fromView:cell];
+            
+            [ImagePreview showImageDicArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
+            
+        }else if (bulletin[@"h5_url"]) {
             
             H5ViewController *vc = [[H5ViewController alloc]init];
-            vc.url = bulletin[@"bulletin_h5_url"];
+            vc.url = bulletin[@"h5_url"];
             [self.navigationController pushViewController:vc animated:YES];
         }
         
@@ -397,12 +408,12 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         }else{
             self.labelDisplay = LabelRenderModeHalf;
         }
-        [self.collectionview reloadData];
+        [self.collectionview reloadSections:[NSIndexSet indexSetWithIndex:indexPath.section]];
         
     }else if(indexPath.section == 3){ //点击 category_list
         
         _selected_category_index = indexPath.row;
-        [self.collectionview reloadData];
+        [self.collectionview reloadSections:[NSIndexSet indexSetWithIndex:indexPath.section + 1]];
         
     }else if(indexPath.section == [self numberOfSectionsInCollectionView:collectionView] - 1){ //商品 list_item
         
@@ -445,7 +456,9 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     }else{
         self.scrollDirection = UICollectionViewScrollDirectionHorizontal;
     }
-    [self.collectionview reloadData];
+    
+    NSInteger sections = [self numberOfSectionsInCollectionView:self.collectionview];
+    [self.collectionview reloadSections:[NSIndexSet indexSetWithIndex:sections - 2]];
 }
 
 -(void)follow_shop:(UIButton *)sender{
@@ -462,9 +475,13 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 -(void)send_msg:(UIButton *)sender{
     
     ChatViewController *vc = [[ChatViewController alloc]init];
+     
+    NSDictionary *avatar_dic = self.shop_dic[@"avatar_image"];
+    
     vc.receiver_id = self.shop_dic[@"shop_id"];
     vc.receiver_name = self.shop_dic[@"shop_name"];
-    vc.receiver_avatar = self.shop_dic[@"avatar_url_small"];
+    vc.receiver_avatar = avatar_dic[@"image_url_small"];
+    
     [self.navigationController pushViewController:vc animated:YES];
 }
 
@@ -481,8 +498,9 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     CGFloat alpha = (y - 120 - 10)/10.0;
     self.navi_view.alpha = alpha;
     self.back_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
+    self.phone_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
     self.locate_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
-    
+
     if (alpha >= 1) {
         [self.back_btn setImage:[UIImage imageNamed:@"close_white_24"] forState:(UIControlStateNormal)];
     }else{
@@ -490,13 +508,22 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     }
 }
 
--(void)sendMsg{
-    ChatViewController *vc=[[ChatViewController alloc]init];
-     
-    vc.receiver_id = self.shop_dic[@"shop_id"];
-    vc.receiver_avatar = self.shop_dic[@"avatar_url_small"];
-    vc.receiver_name = self.shop_dic[@"shop_name"];
+- (IBAction)phone_call:(id)sender {
+    NSString *phone = self.shop_dic[@"phone"];
+    phone = [phone stringByReplacingOccurrencesOfString:@" " withString:@""];
+    if (phone.length >= 11) {
+        [[UIApplication sharedApplication] openURL:[NSURL URLWithString:[NSString stringWithFormat:@"tel:%@",phone]] options:@{} completionHandler:nil];
+    }
+}
+
+- (IBAction)shop_map:(id)sender {
+    LocationController *vc = [[LocationController alloc]init];
     
+    vc.latitude = [_shop_dic[@"latitude"] doubleValue];
+    vc.longitude = [_shop_dic[@"longitude"] doubleValue];
+    
+    vc.name = self.shop_dic[@"shop_name"];
+    vc.address = self.shop_dic[@"address"];
     [self.navigationController pushViewController:vc animated:YES];
 }
 

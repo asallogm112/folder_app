@@ -14,7 +14,6 @@
 @interface ShopCategoryCell ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
-@property (nonatomic, assign) NSInteger selectIndex;
 @property (nonatomic, assign) CGPoint offset;
 @property (nonatomic, assign) BOOL needScrollToOffset;
 
@@ -37,6 +36,12 @@
     self.collectionview.collectionViewLayout = layout;
 }
 
+-(void)setScrollDirection:(UICollectionViewScrollDirection)scrollDirection{
+    AlignLeftFlowLayout *layout = (id)self.collectionview.collectionViewLayout;
+    layout.scrollDirection = scrollDirection;
+    [self.collectionview reloadData];
+}
+
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
     return self.dataSource.count;
 }
@@ -56,7 +61,7 @@
     
     cell.title_label.text = dic[@"name"];
     
-    if (indexPath.row == self.selectIndex) {
+    if (indexPath.row == _selectIndex) {
         
         cell.layer.borderWidth = 0;
         cell.title_label.font = [UIFont boldSystemFontOfSize:15];
@@ -80,25 +85,23 @@
 }
 
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
-    self.selectIndex = indexPath.row;
+    _selectIndex = indexPath.row;
     [collectionView reloadData];
     
     if (self.delegate && [self.delegate respondsToSelector:@selector(collectionView:didSelectItemAtIndexPath:)]) {
-        [self.delegate collectionView:collectionView didSelectItemAtIndexPath:[NSIndexPath indexPathForRow:indexPath.row inSection:3]];
+        [self.delegate collectionView:collectionView didSelectItemAtIndexPath:[NSIndexPath indexPathForRow:indexPath.row inSection:3]];//todo
     }
 }
 
 - (IBAction)pull_updown:(UIButton *)sender {
     
     AlignLeftFlowLayout *layout = (id)self.collectionview.collectionViewLayout;
-    
+
     if (layout.scrollDirection == UICollectionViewScrollDirectionHorizontal) {
         _offset = self.collectionview.contentOffset;
-        layout.scrollDirection = UICollectionViewScrollDirectionVertical;
         [sender setImage:[UIImage imageNamed:@"droplet_up_11"] forState:(UIControlStateNormal)];
     }else{
         self.needScrollToOffset = YES;
-        layout.scrollDirection = UICollectionViewScrollDirectionHorizontal;
         [sender setImage:[UIImage imageNamed:@"droplet_down_11"] forState:(UIControlStateNormal)];
     }
 }

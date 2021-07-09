@@ -22,8 +22,11 @@
 
 -(void)fill_view:(NSDictionary *)dic{
     
-    [self.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"avatar_url_small"]]];
-    self.name_label.text = dic[@"shop_name"];
+    NSDictionary *shop_dic = dic[@"shop"];
+    NSDictionary *avatar_dic = shop_dic[@"avatar_image"];
+    
+    [self.cover_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]]];
+    self.name_label.text = shop_dic[@"shop_name"];
     
     if (dic[@"order_status"] || dic[@"status_code"]) {
         self.status_label.hidden = NO;

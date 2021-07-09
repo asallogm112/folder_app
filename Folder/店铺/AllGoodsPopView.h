@@ -13,7 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface AllGoodsPopView : UIView
 
 @property (nonatomic, strong) NSString *category_id;
-@property (nonatomic, strong) NSArray *goods_list;
+@property (nonatomic, strong) NSArray *all_goods_list;
 
 @property (nonatomic, copy) void (^callback) (void);
 

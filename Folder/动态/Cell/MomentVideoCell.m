@@ -11,7 +11,7 @@
 #import "VideoPlayerView.h"
 
 @interface MomentVideoCell ()
-@property (nonatomic, strong) NSDictionary *model;
+@property (nonatomic, strong) NSDictionary *dic;
  
 @property (weak, nonatomic) IBOutlet UILabel *name_label;
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
@@ -33,17 +33,25 @@
     [self.image_view addGestureRecognizer:tap];
 }
 
--(void)fill_view:(NSDictionary *)model{
-    _model = model;
+-(void)fill_view:(NSDictionary *)dic{
+    _dic = dic;
     
-    self.name_label.text = _model[@"shop_name"];
-    self.title_label.text = _model[@"title"];
+    NSDictionary *user_dic = dic[@"shop"];
     
-    [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:model[@"avatar_large"]] forState:(UIControlStateNormal) placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
+    if (user_dic == nil) {
+        user_dic = dic[@"user"];
+    }
+    NSDictionary *avatar_dic = user_dic[@"avatar_image"];
     
-    if ([_model[@"comment_count"] intValue] > 0) {
+    [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] forState:(UIControlStateNormal) placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
+    
+    self.name_label.text = user_dic[@"shop_name"] ? : user_dic[@"nickname"];
+    
+    self.title_label.text = _dic[@"moment_title"];
+    
+    if ([_dic[@"comments_count"] intValue] > 0) {
         
-        NSString *title = [NSString stringWithFormat:@"%@",_model[@"comment_count"]];
+        NSString *title = [NSString stringWithFormat:@"%@",_dic[@"comments_count"]];
         self.comment_btn.titleLabel.text = title;
         [self.comment_btn setTitle:title forState:(UIControlStateNormal)];
         
@@ -52,9 +60,9 @@
         [self.comment_btn setTitle:@"评论" forState:(UIControlStateNormal)];
     }
     
-    if ([_model[@"like_count"] intValue]> 0) {
+    if ([_dic[@"like_count"] intValue]> 0) {
         
-        NSString *title = [NSString stringWithFormat:@"%@",_model[@"like_count"]];
+        NSString *title = [NSString stringWithFormat:@"%@",_dic[@"like_count"]];
         self.like_btn.titleLabel.text = title;
         [self.like_btn setTitle:title forState:(UIControlStateNormal)];
     }else{
@@ -62,10 +70,10 @@
         [self.like_btn setTitle:@"赞" forState:(UIControlStateNormal)];
     }
      
-    int create_time = [_model[@"create_time"] intValue];
+    int create_timestamp = [_dic[@"create_timestamp"] intValue];
     int now = [[NSDate date] timeIntervalSince1970];
     
-    int delta = now - create_time;
+    int delta = now - create_timestamp;
     if (delta < 60 * 60 * 24){ //1天之内
         self.time_label.text = @"今天";
     }else if (delta < 60 * 60 * 24 * 2){ //昨天
@@ -79,10 +87,9 @@
 
 -(void)calculate_size{
     
-    NSArray *images = _model[@"image_list"];
-    NSDictionary *model = images.firstObject;
+    NSDictionary *video_dic = _dic[@"video"];
     
-    [self.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"image_url_small"]]];
+    [self.image_view sd_setImageWithURL:[NSURL URLWithString:video_dic[@"image_url_large"]]];
      
     CGFloat max_width = UIScreen.mainScreen.bounds.size.width - 70 - 40;
     
@@ -119,11 +126,11 @@
 -(void)preview_video:(UIGestureRecognizer *)gesture{
     UIView *view = gesture.view;
     
-    NSArray *image_list = _model[@"image_list"];
-    NSDictionary *model = image_list.firstObject;
-    CGRect animateFrame = [UIApplication.sharedApplication.keyWindow convertRect:view.frame fromView:self];
+    NSDictionary *video_dic = _dic[@"video"];
     
-    [VideoPlayerView showWithWeb:model animateFrame:animateFrame];
+    CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:view.frame fromView:self];
+    
+    [VideoPlayerView showWithWeb:video_dic originalAnimationFrame:originalAnimationFrame];
 }
 
 @end

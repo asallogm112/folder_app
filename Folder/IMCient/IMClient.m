@@ -23,6 +23,7 @@
 @property (nonatomic, assign) uint16_t port;
 @property (nonatomic, strong) NSMutableArray *delegates;//delegates
 @property (nonatomic, strong) NSTimer *beatTimer;//心跳定时器
+@property (nonatomic, strong) NSTimer *connectTimer;//断开之后, 重连定时器
 @property (nonatomic, strong) NSMutableData *bufferData; //todo 处理->半包,粘包
 
 @end
@@ -98,28 +99,32 @@
 
 - (void)socket:(GCDAsyncSocket *)sock didConnectToHost:(NSString *)host port:(uint16_t)port{
     
-    NSLog(@"   ---   :   %@ ---   ",@"didConnectToHost");
     self.connectionState = ConnectionState_Connected;
     
     if (self.beatTimer) {
         [self.beatTimer invalidate];
         self.beatTimer = nil;
     }
+    if (self.connectTimer) {
+        [self.connectTimer invalidate];
+        self.connectTimer = nil;
+    }
+    
     self.beatTimer = [NSTimer scheduledTimerWithTimeInterval:HeartBeatTimeInterval target:self selector:@selector(sendHeartBeatPacket) userInfo:nil repeats:YES];
      
-    [self loginIM]; //登录,保存user到map里
+    [self loginIM]; //登录, 保存user到map里
     [self.socket readDataWithTimeout:-1 tag:-1];
 }
 
 - (void)socketDidDisconnect:(GCDAsyncSocket *)sock withError:(nullable NSError *)err{
     
-//    NSLog(@"   ---   :   %@ ---   ",@"didDisconnect");
     self.connectionState = ConnectionState_Disconnect;
     
     if (self.beatTimer) {
         [self.beatTimer invalidate];
         self.beatTimer = nil;
     }
+    self.connectTimer = [NSTimer scheduledTimerWithTimeInterval:HeartBeatTimeInterval target:self selector:@selector(connectToServer) userInfo:nil repeats:YES];
 }
 
 - (void)socket:(GCDAsyncSocket *)socket didReadData:(NSData *)data withTag:(long)tag{
@@ -127,21 +132,21 @@
     int sizeOfInt = sizeof(uint32_t); //int 4个字节
     NSMutableArray *msgArray = [NSMutableArray new];
     
-    [self.bufferData appendData:data];
+    [_bufferData appendData:data];
     
     while (self.bufferData.length > 8) { //packet_type + body_length
           
         NSData *packetType_data = [self.bufferData subdataWithRange:NSMakeRange(0, sizeOfInt)];
         PacketType packetType = [Utils dataToInt:packetType_data];
         
-        NSData *body_length_data = [data subdataWithRange:NSMakeRange(4, sizeOfInt)];
-        uint32_t bodyLength = [Utils dataToInt:body_length_data];
+        NSData *body_length_byte = [data subdataWithRange:NSMakeRange(4, sizeOfInt)];
+        uint32_t bodyLength = [Utils dataToInt:body_length_byte];
            
         if (self.bufferData.length >= bodyLength + sizeOfInt * 2) {
             
-            [self.bufferData replaceBytesInRange:NSMakeRange(0, 8) withBytes:NULL length:0];
+            [self.bufferData replaceBytesInRange:NSMakeRange(0, sizeOfInt * 2) withBytes:NULL length:0];
             
-            NSData *bodyData=[data subdataWithRange:NSMakeRange(0, bodyLength)];
+            NSData *bodyData = [self.bufferData subdataWithRange:NSMakeRange(0, bodyLength)];
             
             [self.bufferData replaceBytesInRange:NSMakeRange(0, bodyLength) withBytes:NULL length:0];
              
@@ -215,10 +220,6 @@
     [mutableData appendData:[Utils intToData:body.length]]; //body length
     [mutableData appendData:body]; //body
     
-    if (packet.getPacketType == PacketType_HeartBeat) {
-        NSLog(@"   ---   HeartBeat:   %lu ---   ",mutableData.length);
-    }
-    
     [self.socket writeData:mutableData withTimeout:ConnectingTimeoutInterval tag:packet.msg_id];
     [self.socket readDataWithTimeout:-1 tag:-1]; // <=-1 一直监听TCP端口
 }
@@ -249,14 +250,14 @@
         }
         
         ChatSession *last_msg = [DBTool latest_session:dui_fang_id];
-        int interval = msg.create_time - last_msg.create_time;
+        int interval = msg.create_timestamp - last_msg.create_timestamp;
         
         if (interval > 60 * 5 || last_msg == nil) { //超过 5 分钟 或者 是第一条消息 => 插入时间cell
             ChatMsgPacket *time_msg = [[ChatMsgPacket alloc]init];
             time_msg.msg_type = MsgType_Time;
             time_msg.sender_id = msg.sender_id;
             time_msg.receiver_id = msg.receiver_id;
-            time_msg.create_time = msg.create_time;
+            time_msg.create_timestamp = msg.create_timestamp;
             [DBTool insertMsg:time_msg];
         }
         

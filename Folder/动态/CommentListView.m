@@ -85,10 +85,11 @@
     
     CommentListCell *cell = [tableView dequeueReusableCellWithIdentifier:@"CommentListCell"];
      
-    NSDictionary *model = self.data_array[indexPath.section];
+    NSDictionary *dic = self.data_array[indexPath.section];
     
     cell.publisher_id = self.publisher_id;
-    [cell fill_view:model];
+    [cell fill_view:dic];
+    
     return cell;
 }
 
@@ -137,8 +138,10 @@
     }else{
         view.reply_to_cid = model[@"comment_id"];
     }
-    view.reply_to_userid = model[@"user_id"];
-    view.reply_to_nickname = model[@"nickname"];
+    view.reply_to_uid = model[@"user_id"];
+    
+    NSDictionary *user_dic = model[@"shop"] ? : model[@"user"];
+    view.reply_to_nickname = user_dic[@"nickname"] ? : user_dic[@"shop_name"];
     view.moment_id = self.moment_id;
 }
 
@@ -273,7 +276,7 @@
                 ChatViewController *vc = [[ChatViewController alloc]init];
                 vc.receiver_id = dic[@"user_id"];
                 vc.receiver_name = dic[@"nickname"];
-                vc.receiver_avatar = dic[@"user_avatar"];
+                vc.receiver_avatar = dic[@"avatar_image"][@"image_url_small"];
                  
                 UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
                 [navi pushViewController:vc animated:YES];;
@@ -300,7 +303,7 @@
     CGRect frame = self.main_view.frame;
     frame.origin.y = self.main_view.frame.size.height + self.beginPoint.y;
     
-    [UIView animateWithDuration:0.15 animations:^{
+    [UIView animateWithDuration:0.20 animations:^{
         self.main_view.frame = frame;
         self.backgroundColor = [UIColor clearColor];
     } completion:^(BOOL finished) {
@@ -333,22 +336,24 @@
      
     view.inputted_content = self.inputted_label.text;
     
-    view.inputted = ^(NSString * _Nonnull inputted) {
+    view.inputtedBlock = ^(NSString * _Nonnull inputted_text) {
         
         NSString *title = @"";
-        if (inputted.length == 0) {
+        if (inputted_text.length == 0) {
             title = @"发表评论";
         }
         
-        self.inputted_label.text = inputted;
+        self.inputted_label.text = inputted_text;
         
         sender.titleLabel.text = title;
         [sender setTitle:title forState:(UIControlStateNormal)];
     };
     
-    view.success = ^(NSDictionary * _Nonnull comment) {
-        [self.data_array insertObject:comment atIndex:0];
-        [self.tableview reloadData];
+    view.completionBlock = ^(NSDictionary * _Nonnull comment_dic) {
+        if ([comment_dic isKindOfClass:[NSDictionary class]]) {
+            [self.data_array insertObject:comment_dic atIndex:0];
+            [self.tableview reloadData];
+        }
     };
 }
  

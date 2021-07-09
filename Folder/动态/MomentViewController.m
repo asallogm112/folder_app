@@ -20,6 +20,8 @@
 #import "CommentListView.h"
 #import "MomentVRCell.h"
 #import "HtmlViewController.h"
+#import "MomentPageController.h"
+
 
 @interface MomentViewController ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -79,13 +81,13 @@
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
     
-    NSDictionary *model = self.data_array[indexPath.row];
+    NSDictionary *dic = self.data_array[indexPath.row];
     
-    if (model[@"video_url"]) {
+    if (dic[@"video"]) {
         
         MomentVideoCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentVideoCell"];
         
-        [cell fill_view:model];
+        [cell fill_view:dic];
         
         cell.avatar_btn.tag = indexPath.row;
         cell.comment_btn.tag = indexPath.row;
@@ -99,11 +101,11 @@
         
         return cell;
         
-    }else if ([model[@"is_vr"] boolValue]){
+    }else if ([dic[@"vr_id"] boolValue]){
         
         MomentVRCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentVRCell"];
          
-        [cell fill_view:model];
+        [cell fill_view:dic];
         
         cell.avatar_btn.tag = indexPath.row;
         cell.comment_btn.tag = indexPath.row;
@@ -121,7 +123,7 @@
     }else{
         MomentImageCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentImageCell"];
         
-        [cell fill_view:model];
+        [cell fill_view:dic];
         
         cell.avatar_btn.tag = indexPath.row;
         cell.comment_btn.tag = indexPath.row;
@@ -140,13 +142,20 @@
 -(void)to_shop_info:(UIButton *)sender{
     
     NSInteger row = sender.tag;
-    NSDictionary *shop_dic = self.data_array[row];
-    
-    ShopViewController *vc = [[ShopViewController alloc]init];
-    vc.shop_id = shop_dic[@"shop_id"];
-    
-    InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
-    [self presentViewController:navi animated:YES completion:nil];
+    NSDictionary *dic = self.data_array[row];
+
+    if (dic[@"shop"]) {
+        
+        ShopViewController *vc = [[ShopViewController alloc]init];
+        vc.shop_id = dic[@"shop"][@"shop_id"];
+        
+        InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+        [self presentViewController:navi animated:YES completion:nil];
+    }else{
+        MomentPageController *vc = [[MomentPageController alloc]init];
+        vc.user_id = dic[@"user"][@"user_id"];
+        [self.navigationController pushViewController:vc animated:YES];
+    }
 }
 
 -(void)show_vr:(UIButton *)sender{

@@ -71,7 +71,7 @@
 
     NSDictionary *dic = self.data_array[indexPath.row];
     
-    if (dic[@"video_url"]) { // video_url
+    if (dic[@"video"]) { // video_id
         
         MomentVideoCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentVideoCell"];
         

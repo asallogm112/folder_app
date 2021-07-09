@@ -13,7 +13,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ShopCategoryController">
             <connections>
                 <outlet property="collectionview" destination="gfF-iu-C7d" id="w16-7b-YwG"/>
-                <outlet property="tableview" destination="Ei5-xw-PYj" id="gAS-g2-3Jx"/>
+                <outlet property="tableview" destination="Ei5-xw-PYj" id="rHn-Dn-26X"/>
                 <outlet property="view" destination="95S-Lu-Usb" id="Z2Y-JD-Uhl"/>
             </connections>
         </placeholder>
@@ -128,7 +128,7 @@
     <resources>
         <image name="back_black_12_24" width="12" height="24"/>
         <namedColor name="bg_234_111">
-            <color red="0.94900000095367432" green="0.94900000095367432" blue="0.96899998188018799" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.97299998998641968" green="0.97299998998641968" blue="0.97299998998641968" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

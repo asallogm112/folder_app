@@ -434,6 +434,19 @@
     }];
 }
 
+- (IBAction)scroll_to_btm:(id)sender {
+   
+    CGRect frame = self.frame;
+    if (frame.origin.y == _bottomPoint.y) {
+        return;
+    }
+    frame.origin = _bottomPoint;
+    
+    [UIView animateWithDuration:0.25 animations:^{
+        self.frame = frame;
+    }];
+}
+
 
 -(SkuListPopView *)sku_pop_view{
     if (_sku_pop_view == nil) {

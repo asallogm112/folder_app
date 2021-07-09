@@ -55,18 +55,6 @@
                                         <action selector="cancel:" destination="iN0-l3-epB" eventType="touchUpInside" id="Dlv-bl-ZNd"/>
                                     </connections>
                                 </button>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Iy9-7i-2J7">
-                                    <rect key="frame" x="244" y="12" width="104" height="22"/>
-                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
-                                    <inset key="contentEdgeInsets" minX="15" minY="0.0" maxX="5" maxY="0.0"/>
-                                    <inset key="imageEdgeInsets" minX="-10" minY="0.0" maxX="0.0" maxY="0.0"/>
-                                    <state key="normal" title="所有商品" image="check_circle_n">
-                                        <color key="titleColor" red="0.91372549020000005" green="0.27058823529999998" blue="0.35294117650000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                    </state>
-                                    <connections>
-                                        <action selector="filter_goods:" destination="iN0-l3-epB" eventType="touchUpInside" id="OPd-Rw-72V"/>
-                                    </connections>
-                                </button>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="g2j-OD-mH2" userLabel="line_view">
                                     <rect key="frame" x="0.0" y="45.5" width="414" height="0.5"/>
                                     <color key="backgroundColor" red="0.91764705882352937" green="0.91764705882352937" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -74,17 +62,27 @@
                                         <constraint firstAttribute="height" constant="0.59999999999999998" id="yHg-yz-gl6"/>
                                     </constraints>
                                 </view>
+                                <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="4jo-iM-a2L">
+                                    <rect key="frame" x="121.5" y="7.5" width="171" height="32"/>
+                                    <segments>
+                                        <segment title="所有商品"/>
+                                        <segment title="未分类商品"/>
+                                    </segments>
+                                    <connections>
+                                        <action selector="segment_changed:" destination="iN0-l3-epB" eventType="valueChanged" id="1DE-XK-OjR"/>
+                                    </connections>
+                                </segmentedControl>
                             </subviews>
                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             <constraints>
                                 <constraint firstItem="g2j-OD-mH2" firstAttribute="leading" secondItem="JO2-O7-aAQ" secondAttribute="leading" id="2g9-iM-BU7"/>
+                                <constraint firstItem="4jo-iM-a2L" firstAttribute="centerY" secondItem="JO2-O7-aAQ" secondAttribute="centerY" id="4Wy-OX-nFE"/>
                                 <constraint firstAttribute="bottom" secondItem="g2j-OD-mH2" secondAttribute="bottom" id="5TH-qB-v2u"/>
                                 <constraint firstItem="CYp-Wd-nmJ" firstAttribute="leading" secondItem="JO2-O7-aAQ" secondAttribute="leading" id="GxX-vQ-xyL"/>
-                                <constraint firstItem="Iy9-7i-2J7" firstAttribute="centerY" secondItem="JO2-O7-aAQ" secondAttribute="centerY" id="HiZ-g2-fi4"/>
                                 <constraint firstAttribute="height" constant="46" id="J78-wz-Wdd"/>
-                                <constraint firstItem="TDy-Lu-boi" firstAttribute="leading" secondItem="Iy9-7i-2J7" secondAttribute="trailing" constant="15" id="LzY-rC-Mlw"/>
                                 <constraint firstAttribute="bottom" secondItem="TDy-Lu-boi" secondAttribute="bottom" id="Ua5-bQ-Kab"/>
                                 <constraint firstAttribute="trailing" secondItem="g2j-OD-mH2" secondAttribute="trailing" id="YRt-gm-YIe"/>
+                                <constraint firstItem="4jo-iM-a2L" firstAttribute="centerX" secondItem="JO2-O7-aAQ" secondAttribute="centerX" id="ddZ-TD-jWa"/>
                                 <constraint firstItem="TDy-Lu-boi" firstAttribute="top" secondItem="JO2-O7-aAQ" secondAttribute="top" id="eB8-bV-Hxy"/>
                                 <constraint firstAttribute="trailing" secondItem="TDy-Lu-boi" secondAttribute="trailing" id="fG2-8d-Sn0"/>
                                 <constraint firstAttribute="bottom" secondItem="CYp-Wd-nmJ" secondAttribute="bottom" id="uIz-zS-eXN"/>
@@ -126,12 +124,12 @@
             <connections>
                 <outlet property="collectionview" destination="wVw-zQ-T5X" id="wmG-4l-VMB"/>
                 <outlet property="main_view" destination="lWY-4e-Jf0" id="60E-St-YC8"/>
+                <outlet property="segment_btn" destination="4jo-iM-a2L" id="NeJ-CE-hVZ"/>
             </connections>
             <point key="canvasLocation" x="108.69565217391305" y="-3776.1160714285711"/>
         </view>
     </objects>
     <resources>
-        <image name="check_circle_n" width="22" height="22"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

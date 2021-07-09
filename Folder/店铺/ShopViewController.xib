@@ -14,6 +14,7 @@
                 <outlet property="collectionview" destination="dUV-PY-od0" id="f6y-8a-ubl"/>
                 <outlet property="locate_btn" destination="jtY-hq-ylg" id="eb4-3h-4I7"/>
                 <outlet property="navi_view" destination="qJB-oT-NRX" id="FYp-pT-qL6"/>
+                <outlet property="phone_btn" destination="let-YA-lcX" id="FdN-dK-lTb"/>
                 <outlet property="title_label" destination="KkG-mr-c9g" id="FET-Fi-8Gm"/>
                 <outlet property="view" destination="cbL-eg-MsT" id="nJt-1Q-9xH"/>
             </connections>
@@ -41,7 +42,7 @@
                     <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="主页" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KkG-mr-c9g">
-                            <rect key="frame" x="60" y="44" width="294" height="44"/>
+                            <rect key="frame" x="100" y="44" width="214" height="44"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="44" id="lCR-Tn-4Ou"/>
                             </constraints>
@@ -53,8 +54,8 @@
                     <viewLayoutGuide key="safeArea" id="J10-1U-p5W"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
-                        <constraint firstItem="KkG-mr-c9g" firstAttribute="centerX" secondItem="qJB-oT-NRX" secondAttribute="centerX" id="7JD-gd-XVk"/>
-                        <constraint firstAttribute="trailing" secondItem="KkG-mr-c9g" secondAttribute="trailing" constant="60" id="CZt-YJ-xbo"/>
+                        <constraint firstItem="KkG-mr-c9g" firstAttribute="centerX" secondItem="qJB-oT-NRX" secondAttribute="centerX" id="8L5-h6-2Rw"/>
+                        <constraint firstAttribute="trailing" secondItem="KkG-mr-c9g" secondAttribute="trailing" constant="100" id="CZt-YJ-xbo"/>
                         <constraint firstItem="KkG-mr-c9g" firstAttribute="top" secondItem="J10-1U-p5W" secondAttribute="top" id="J4z-DC-DIN"/>
                         <constraint firstAttribute="bottom" secondItem="KkG-mr-c9g" secondAttribute="bottom" id="uop-Tw-cQH"/>
                     </constraints>
@@ -76,6 +77,23 @@
                         <action selector="popVC:" destination="-1" eventType="touchUpInside" id="DIt-Kl-IPr"/>
                     </connections>
                 </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="let-YA-lcX" userLabel="phone_btn">
+                    <rect key="frame" x="326" y="50" width="32" height="32"/>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="32" id="7VK-hQ-fYx"/>
+                        <constraint firstAttribute="width" secondItem="let-YA-lcX" secondAttribute="height" id="IsQ-hZ-9ov"/>
+                    </constraints>
+                    <state key="normal" image="location_icon"/>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                            <integer key="value" value="16"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                    <connections>
+                        <action selector="phone_call:" destination="-1" eventType="touchUpInside" id="1ro-xB-5qr"/>
+                    </connections>
+                </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jtY-hq-ylg" userLabel="locate_btn">
                     <rect key="frame" x="370" y="50" width="32" height="32"/>
                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -89,6 +107,9 @@
                             <integer key="value" value="16"/>
                         </userDefinedRuntimeAttribute>
                     </userDefinedRuntimeAttributes>
+                    <connections>
+                        <action selector="shop_map:" destination="-1" eventType="touchUpInside" id="ldx-q7-TXc"/>
+                    </connections>
                 </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="byw-0k-GF9"/>
@@ -97,7 +118,9 @@
                 <constraint firstItem="qzR-MY-UQx" firstAttribute="centerY" secondItem="KkG-mr-c9g" secondAttribute="centerY" id="00I-We-Ufi"/>
                 <constraint firstItem="qzR-MY-UQx" firstAttribute="leading" secondItem="byw-0k-GF9" secondAttribute="leading" constant="12" id="134-A6-SIV"/>
                 <constraint firstItem="dUV-PY-od0" firstAttribute="trailing" secondItem="byw-0k-GF9" secondAttribute="trailing" id="SnG-1O-Dcw"/>
+                <constraint firstItem="let-YA-lcX" firstAttribute="centerY" secondItem="jtY-hq-ylg" secondAttribute="centerY" id="Sqj-3W-VKS"/>
                 <constraint firstAttribute="bottom" secondItem="dUV-PY-od0" secondAttribute="bottom" id="XvI-1l-34X"/>
+                <constraint firstItem="jtY-hq-ylg" firstAttribute="leading" secondItem="let-YA-lcX" secondAttribute="trailing" constant="12" id="YKr-Vq-b2o"/>
                 <constraint firstItem="qJB-oT-NRX" firstAttribute="top" secondItem="cbL-eg-MsT" secondAttribute="top" id="bnH-8d-nhz"/>
                 <constraint firstItem="qJB-oT-NRX" firstAttribute="trailing" secondItem="byw-0k-GF9" secondAttribute="trailing" id="fei-8d-3tX"/>
                 <constraint firstItem="dUV-PY-od0" firstAttribute="leading" secondItem="byw-0k-GF9" secondAttribute="leading" id="gfQ-fY-Wqg"/>

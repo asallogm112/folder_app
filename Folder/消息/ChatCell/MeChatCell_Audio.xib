@@ -6,7 +6,6 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -79,9 +78,9 @@
                         <state key="normal" image="msg_send_failed"/>
                     </button>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="已发送" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="l1n-fP-q1B">
-                        <rect key="frame" x="139" y="42.5" width="34" height="13.5"/>
+                        <rect key="frame" x="139" y="41.5" width="34" height="13.5"/>
                         <fontDescription key="fontDescription" type="system" pointSize="11"/>
-                        <color key="textColor" systemColor="systemGrayColor"/>
+                        <color key="textColor" red="0.37254901960784315" green="0.7803921568627451" blue="0.59607843137254901" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <nil key="highlightedColor"/>
                     </label>
                 </subviews>
@@ -90,7 +89,7 @@
                     <constraint firstItem="7R3-jB-3lY" firstAttribute="leading" secondItem="m6Q-6p-EzN" secondAttribute="trailing" constant="12" id="6Xd-3y-l3L"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="leading" secondItem="V5Q-rw-e7W" secondAttribute="trailing" constant="8" id="9gf-iS-DuZ"/>
                     <constraint firstItem="7R3-jB-3lY" firstAttribute="top" secondItem="JNa-Ds-cJy" secondAttribute="top" constant="12" id="BRp-KN-wiD"/>
-                    <constraint firstItem="l1n-fP-q1B" firstAttribute="bottom" secondItem="ZHc-gu-Op1" secondAttribute="bottom" id="HUD-kV-6Ml"/>
+                    <constraint firstItem="l1n-fP-q1B" firstAttribute="bottom" secondItem="ZHc-gu-Op1" secondAttribute="bottom" constant="-1" id="HUD-kV-6Ml"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="leading" secondItem="Z97-5h-3g7" secondAttribute="trailing" constant="8" id="I1V-pe-tNK"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="leading" secondItem="l1n-fP-q1B" secondAttribute="trailing" constant="5" id="S1x-0E-IbI"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="bottom" secondItem="7R3-jB-3lY" secondAttribute="bottom" id="Ttc-0h-tIc"/>
@@ -119,13 +118,10 @@
         <image name="msg_send_failed" width="22" height="22"/>
         <image name="sender_voice_playing_03" width="24" height="24"/>
         <namedColor name="chat_bg_236_111">
-            <color red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.92500001192092896" green="0.92900002002716064" blue="0.93300002813339233" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="groupTableViewBackgroundColor">
             <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
-        <systemColor name="systemGrayColor">
-            <color red="0.55686274509803924" green="0.55686274509803924" blue="0.57647058823529407" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

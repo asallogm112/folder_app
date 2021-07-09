@@ -14,8 +14,9 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5ig-dQ-zzX" userLabel="player_layer_view" customClass="PlayerLayerView">
+                <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5ig-dQ-zzX" userLabel="player_layer_view" customClass="PlayerLayerView">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 </view>
                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" id="e89-Wg-CTJ" userLabel="cover_image">
@@ -105,13 +106,9 @@
             <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
                 <constraint firstAttribute="trailing" secondItem="LJ3-pp-Pr7" secondAttribute="trailing" id="3wa-sm-JWa"/>
-                <constraint firstAttribute="bottom" secondItem="5ig-dQ-zzX" secondAttribute="bottom" id="4mL-Mf-cPo"/>
-                <constraint firstItem="5ig-dQ-zzX" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="Aag-Ay-Tdr"/>
                 <constraint firstAttribute="bottom" secondItem="LJ3-pp-Pr7" secondAttribute="bottom" id="DHj-Bl-oN9"/>
                 <constraint firstItem="LJ3-pp-Pr7" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="TTI-Ox-yYI"/>
-                <constraint firstItem="5ig-dQ-zzX" firstAttribute="trailing" secondItem="vUN-kp-3ea" secondAttribute="trailing" id="igl-l0-RMo"/>
                 <constraint firstItem="LJ3-pp-Pr7" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="j3a-ag-gHx"/>
-                <constraint firstItem="5ig-dQ-zzX" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="yc5-OH-d1v"/>
             </constraints>
             <connections>
                 <outlet property="back_btn" destination="7gS-sQ-jc5" id="2dp-AS-ZEK"/>

@@ -17,10 +17,15 @@
     // Initialization code
 }
 
--(void)fill_view:(NSDictionary *)model{
+-(void)fill_view:(NSDictionary *)dic{
+    
+    NSDictionary *user_dic = dic[@"shop"];
+    if (user_dic == nil) {
+        user_dic = dic[@"user"];
+    }
     
     self.tag_label.text = @"发布者";
-    self.nickname_label.text = model[@"nickname"];
+    self.nickname_label.text = user_dic[@"nickname"] ? : user_dic[@"shop_name"];
     
     if ([UserEntity.sharedUser.user_id isEqualToString:self.publisher_id]) {
         self.tag_label.hidden = NO;
@@ -28,16 +33,18 @@
         self.tag_label.hidden = YES;
     }
      
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:model[@"user_avatar"]] forState:(UIControlStateNormal)];
+    NSDictionary *avatar_dic = user_dic[@"avatar_image"];
     
-    if (model[@"reply_to_userid"] && model[@"reply_to_nickname"]) {
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] forState:(UIControlStateNormal)];
+    
+    if (dic[@"reply_to_uid"] && dic[@"reply_to_nickname"]) {
         
         NSMutableAttributedString *attribute_text = [NSMutableAttributedString new];
          
         NSAttributedString *reply = [[NSAttributedString alloc]initWithString:@"回复 "];
-        NSAttributedString *nickname = [[NSAttributedString alloc]initWithString:model[@"reply_to_nickname"] attributes:@{NSForegroundColorAttributeName:[UIColor lightGrayColor]}];
+        NSAttributedString *nickname = [[NSAttributedString alloc]initWithString:dic[@"reply_to_nickname"] attributes:@{NSForegroundColorAttributeName:[UIColor lightGrayColor]}];
         
-        NSAttributedString *comment = [[NSAttributedString alloc]initWithString:[NSString stringWithFormat:@" : %@",model[@"comment"]]];
+        NSAttributedString *comment = [[NSAttributedString alloc]initWithString:[NSString stringWithFormat:@" : %@",dic[@"comment"]]];
         
         [attribute_text appendAttributedString:reply];
         [attribute_text appendAttributedString:nickname];
@@ -45,9 +52,8 @@
         
         self.comment_label.attributedText = attribute_text;
     }else{
-        self.comment_label.text = model[@"comment"];
+        self.comment_label.text = dic[@"comment"];
     }
-    
     
 }
 @end

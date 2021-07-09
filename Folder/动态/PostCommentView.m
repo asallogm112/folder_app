@@ -95,9 +95,10 @@
 }
 
 -(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
+    
     NSString *comment = self.text_view.text;
-    if (self.inputted) {
-        self.inputted(comment);
+    if (self.inputtedBlock) {
+        self.inputtedBlock(comment);
     }
     [self endEditing:YES];
     [self removeFromSuperview];
@@ -117,6 +118,8 @@
     }
     
     NSMutableDictionary *params = [NSMutableDictionary new];
+    
+    [params setValue:UserEntity.sharedUser.user_id forKey:@"user_id"];
     [params setValue:comment forKey:@"comment"];
     [params setValue:self.moment_id forKey:@"moment_id"];
     
@@ -126,31 +129,20 @@
     }
     
     //回复下 评论 ->评论
-    if (self.reply_to_userid) {
-        [params setValue:self.reply_to_userid forKey:@"reply_to_userid"];
+    if (self.reply_to_uid) {
+        [params setValue:self.reply_to_uid forKey:@"reply_to_uid"];
     }
-    if (self.reply_to_nickname) {
-        [params setValue:self.reply_to_nickname forKey:@"reply_to_nickname"];
-    }
-    
-    [params setValue:UserEntity.sharedUser.user_id forKey:@"user_id"];
-    [params setValue:UserEntity.sharedUser.nickname forKey:@"nickname"];
-    [params setValue:UserEntity.sharedUser.avatar_small forKey:@"user_avatar"];
-    
-    int timestamp = [[NSDate date]timeIntervalSince1970];
-    [params setValue:@(timestamp) forKey:@"create_timestamp"];
     
     [HttpClient POST:@"moment/post_comment" parameters:params success:^(id  _Nonnull json) {
         
-        if ([json[@"success"] boolValue] == YES) {
-            [self endEditing:YES];
-            [self removeFromSuperview];
-            if (self.inputted) {
-                self.inputted(@"");
-            }
-            if (self.success) {
-                self.success(params);
-            }
+        [self endEditing:YES];
+        [self removeFromSuperview];
+        
+        if (self.inputtedBlock) {
+            self.inputtedBlock(@"");
+        }
+        if (self.completionBlock) {
+            self.completionBlock(json[@"data"]);
         }
         
     } failure:^(NSError * _Nonnull error) {

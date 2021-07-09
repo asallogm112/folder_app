@@ -22,7 +22,7 @@
  
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *height_constraint; //collectionview height约束
 
-@property (nonatomic, strong) NSDictionary *model;
+@property (nonatomic, strong) NSDictionary *dic;
 @end
 
 @implementation MomentImageCell
@@ -39,16 +39,25 @@
     self.collectionview.collectionViewLayout = layout;
 }
 
--(void)fill_view:(NSDictionary *)model{
-    _model = model;
+-(void)fill_view:(NSDictionary *)dic{
+    _dic = dic;
     
-    [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:model[@"avatar_large"]] forState:(UIControlStateNormal) placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
+    NSDictionary *user_dic = dic[@"shop"];
     
-    self.name_label.text = _model[@"shop_name"];
-    self.title_label.text = _model[@"title"];
+    if (user_dic == nil) {
+        user_dic = dic[@"user"];
+    }
+    NSDictionary *avatar_dic = user_dic[@"avatar_image"];
     
-    if ([_model[@"comments_count"] intValue]> 0) {
-        NSString *title = [NSString stringWithFormat:@"%@",_model[@"comments_count"]];
+    [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] forState:(UIControlStateNormal) placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
+    
+    self.name_label.text = user_dic[@"shop_name"] ? : user_dic[@"nickname"];
+    
+    self.title_label.text = _dic[@"moment_title"];
+    
+    if ([_dic[@"comments_count"] intValue]> 0) {
+        
+        NSString *title = [NSString stringWithFormat:@"%@",_dic[@"comments_count"]];
         self.comment_btn.titleLabel.text = title;
         [self.comment_btn setTitle:title forState:(UIControlStateNormal)];
     }else{
@@ -56,8 +65,8 @@
         [self.comment_btn setTitle:@"评论" forState:(UIControlStateNormal)];
     }
     
-    if ([_model[@"like_count"] intValue]> 0) {
-        NSString *title = [NSString stringWithFormat:@"%@",_model[@"like_count"]];
+    if ([_dic[@"like_count"] intValue]> 0) {
+        NSString *title = [NSString stringWithFormat:@"%@",_dic[@"like_count"]];
         self.like_btn.titleLabel.text = title;
         [self.like_btn setTitle:title forState:(UIControlStateNormal)];
     }else{
@@ -65,10 +74,10 @@
         [self.like_btn setTitle:@"赞" forState:(UIControlStateNormal)];
     }
      
-    int create_time = [_model[@"create_timestamp"] intValue];
+    int create_timestamp = [_dic[@"create_timestamp"] intValue];
     int now = [[NSDate date] timeIntervalSince1970];
     
-    int delta = now - create_time;
+    int delta = now - create_timestamp;
     if (delta < 60 * 60 * 24){ //1天之内
         self.time_label.text = @"今天";
     }else if (delta < 60 * 60 * 24 * 2){ //昨天
@@ -83,44 +92,44 @@
 }
   
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
-    NSArray *images = _model[@"image_list"];
-    return images.count;
+    NSArray *image_list = _dic[@"image_list"];
+    return image_list.count;
 }
 
 -(UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
     
-    NSArray *images = _model[@"image_list"];
-    NSDictionary *model = images[indexPath.row];
-    ImageCollectionCell *cell=[collectionView dequeueReusableCellWithReuseIdentifier:@"ImageCollectionCell" forIndexPath:indexPath];
+    NSArray *image_list = _dic[@"image_list"];
+    NSDictionary *dic = image_list[indexPath.row];
+    ImageCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImageCollectionCell" forIndexPath:indexPath];
      
-    [cell.image_view sd_setImageWithURL:[NSURL URLWithString:model[@"image_url_small"]]];
+    [cell.image_view sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_small"]]];
     
     return cell;
 }
 
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     
-    NSArray *image_list = _model[@"image_list"];
+    NSArray *image_list = _dic[@"image_list"];
     UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
     
     UIViewController *vc = UIApplication.sharedApplication.keyWindow.rootViewController;
     
     CGRect cellFrame = [vc.view convertRect:cell.frame fromView:cell.superview];
-    
-    ImagePreview *preview_view = [ImagePreview showImageDicArray:image_list animateFrame:cellFrame index:indexPath.row];
+
+    ImagePreview *preview_view = [ImagePreview showImageDicArray:image_list originalAnimationFrame:cellFrame index:indexPath.row];
     preview_view.superCollectionview = self.collectionview;
 }
 
 -(CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath{
     
-    NSArray *images = _model[@"image_list"];
+    NSArray *images = _dic[@"image_list"];
     CGFloat max_width = CGRectGetWidth(collectionView.frame); //padding-left : 15 + 44 + 12 + 30 = 71 + 30
     
     if (images.count == 1) {
         
-        NSDictionary *model = images.firstObject;
-        float image_width = [model[@"image_width"] floatValue];
-        float image_height = [model[@"image_height"] floatValue];
+        NSDictionary *dic = images.firstObject;
+        float image_width = [dic[@"image_width"] floatValue];
+        float image_height = [dic[@"image_height"] floatValue];
         
         float aspect_ratio = image_width / image_height;
         int new_width = 0;
@@ -156,15 +165,15 @@
 
 //计算collectionview 高度
 -(void)calculate_height{
-    NSArray *images = _model[@"image_list"];
+    NSArray *images = _dic[@"image_list"];
      
     CGFloat max_width = UIScreen.mainScreen.bounds.size.width - 70 - 30;
     
     if (images.count == 1) {
         
-        NSDictionary *model = images.firstObject;
-        float image_width = [model[@"image_width"] floatValue];
-        float image_height = [model[@"image_height"] floatValue];
+        NSDictionary *dic = images.firstObject;
+        float image_width = [dic[@"image_width"] floatValue];
+        float image_height = [dic[@"image_height"] floatValue];
         
         float aspect_ratio = image_width / image_height;
         int new_width = 0;

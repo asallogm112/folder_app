@@ -14,7 +14,6 @@
 
 @interface NoticeBoardImageCell ()
 
-@property (weak, nonatomic) IBOutlet UIImageView *image_view;
 @property (weak, nonatomic) IBOutlet MarqueeLabel *marquee_label;
 @property (weak, nonatomic) IBOutlet UILabel *update_label;
 
@@ -41,7 +40,10 @@
     }
     else{
         self.marquee_label.hidden = YES;
-        [self.image_view sd_setImageWithURL:[NSURL URLWithString:bulletin[@"bulletin_cover_url"]]];
+        
+        NSDictionary *detail_image = bulletin[@"cover_image"];
+        
+        [self.image_view sd_setImageWithURL:[NSURL URLWithString:detail_image[@"image_url_large"]]];
     }
     
     NSTimeInterval update_time = [bulletin[@"create_timestamp"] doubleValue];

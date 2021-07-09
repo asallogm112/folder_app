@@ -344,14 +344,14 @@
 
 - (IBAction)previewCoverImage:(UIButton *)sender {
     
-    CGRect animateFrame = [self convertRect:sender.frame fromView:self.main_view];
+    CGRect originalAnimationFrame = [self convertRect:sender.frame fromView:self.main_view];
     
     NSString *cover_url = self.goods_dic[@"cover_url"];
     
     NSMutableDictionary *image = @{}.mutableCopy;
     [image setValue:cover_url forKey:@"image_url_large"];
     
-    [ImagePreview showImageDicArray:@[image] animateFrame:animateFrame  index:0];
+    [ImagePreview showImageDicArray:@[image] originalAnimationFrame:originalAnimationFrame  index:0];
 }
 
 -(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{

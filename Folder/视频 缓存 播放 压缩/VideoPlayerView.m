@@ -30,7 +30,7 @@
 
 @property (nonatomic, strong) id observer;
 @property (nonatomic, strong) AVPlayer *player;
-@property (nonatomic, assign) CGRect animateFrame;
+@property (nonatomic, assign) CGRect originalAnimationFrame;
 @property (nonatomic, strong) ProgressView *progress_view;
 @property (nonatomic, strong) VideoResourceLoader *video_loader;
 
@@ -52,47 +52,59 @@
     [self addGestures];
 }
 
-+(instancetype)showWithWeb:(NSDictionary *)dic animateFrame:(CGRect)animateFrame{
++(instancetype)showWithWeb:(NSDictionary *)dic originalAnimationFrame:(CGRect)originalAnimationFrame{
    
     VideoPlayerView *view = [[UINib nibWithNibName:@"VideoPlayerView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     
     UIImage *cacheImage = [[SDImageCache sharedImageCache] imageFromCacheForKey:dic[@"image_url_large"]];
     if (cacheImage) {
         view.cover_image.image = cacheImage;
+        [view layout_cover_image:cacheImage.size];
     }else{
         //可能大图先加载完, so 判断一下
         [view.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_small"]] completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
             
             if (view.cover_image.image == nil) {
                 view.cover_image.image = image;
+                [view layout_cover_image:image.size];
             }
         }];
         
-        [view.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_large"]]];
+        [view.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_large"]] completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
+            
+            view.cover_image.image = image;
+            [view layout_cover_image:image.size];
+        }];
     }
     
     CGFloat width = [dic[@"image_width"] floatValue];
     CGFloat height = [dic[@"image_height"] floatValue];
     
-    [view layout_cover_image:CGSizeMake(width, height)];
-    [view initializeWithURL:[NSURL URLWithString:dic[@"video_url"]]];
-    [view showAnimated:animateFrame];
+    if (width == 0 || height == 0) {
+        view.player_layer_view.frame = UIScreen.mainScreen.bounds;
+    }
+    else{
+        [view layout_cover_image:CGSizeMake(width, height)];
+    }
+    
+    [view initializeWithURL:[NSURL URLWithString:dic[@"video_url_fhd"]]];
+    [view showAnimated:originalAnimationFrame];
     
     return view;
 }
 
-+(instancetype)showWithImage:(UIImage *)cover_image videoURL:(NSURL *)videoURL animateFrame:(CGRect)animateFrame{
++(instancetype)showWithImage:(UIImage *)cover_image videoURL:(NSURL *)videoURL originalAnimationFrame:(CGRect)originalAnimationFrame{
    
     VideoPlayerView *view = [[UINib nibWithNibName:@"VideoPlayerView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     view.cover_image.image = cover_image;
     [view layout_cover_image:cover_image.size];
     [view initializeWithURL:videoURL];
-    [view showAnimated:animateFrame];
+    [view showAnimated:originalAnimationFrame];
     
     return view;
 }
 
-+(instancetype)showWithAsset:(AssetPhotoModel *)model animateFrame:(CGRect)animateFrame{
++(instancetype)showWithAsset:(AssetPhotoModel *)model originalAnimationFrame:(CGRect)originalAnimationFrame{
     
     UIImage *image = model.thumbImage;
     if (model.bigImage) {
@@ -101,9 +113,9 @@
     
     if (model.videoURL) {
         
-        return [self showWithImage:image videoURL:model.videoURL animateFrame:animateFrame];
+        return [self showWithImage:image videoURL:model.videoURL originalAnimationFrame:originalAnimationFrame];
     }else{
-        VideoPlayerView *view = [self showWithImage:image videoURL:nil animateFrame:animateFrame];
+        VideoPlayerView *view = [self showWithImage:image videoURL:nil originalAnimationFrame:originalAnimationFrame];
         
         __weak typeof(VideoPlayerView) *weak_self = view;
         
@@ -152,10 +164,6 @@
        
     AVPlayerLayer *player_layer = (AVPlayerLayer *)self.player_layer_view.layer;
     [player_layer setPlayer:self.player];
-    
-    if (self.cover_image.image) {
-        player_layer.frame = self.cover_image.frame; // url 为空时,showAnimted player_layer = nil ,此处再设置一遍frame
-    }
      
     [self.slider_view addTarget:self action:@selector(handleSlide:) forControlEvents:UIControlEventValueChanged];
     [self.slider_view addTarget:self action:@selector(handleSlideUp:) forControlEvents:UIControlEventTouchUpInside | UIControlEventTouchUpOutside];
@@ -192,6 +200,8 @@
     
     self.cover_image.frame = CGRectMake(0, 0, screen_size.width, height);
     self.cover_image.center = CGPointMake(screen_size.width/2, screen_size.height/2);
+    
+    self.player_layer_view.frame = self.cover_image.frame;
 }
 
 -(void)addObserver{
@@ -358,6 +368,7 @@
             [UIView animateWithDuration:0.2 animations:^{
                 self.main_view.hidden = NO;
                 self.backgroundColor = [UIColor blackColor];
+                self.cover_image.transform = CGAffineTransformIdentity;
                 self.player_layer_view.transform = CGAffineTransformIdentity;
             }];
         }
@@ -373,13 +384,13 @@
     return NO;
 }
 
--(void)showAnimated:(CGRect)animateFrame{
-    self.animateFrame = animateFrame;
+-(void)showAnimated:(CGRect)originalAnimationFrame{
+    self.originalAnimationFrame = originalAnimationFrame;
     
     CGRect layoutFrame = self.cover_image.frame;
     
-    self.cover_image.frame = self.animateFrame;
-    self.player_layer_view.frame = self.animateFrame;
+    self.cover_image.frame = self.originalAnimationFrame;
+    self.player_layer_view.frame = self.originalAnimationFrame;
     
     self.player_layer_view.alpha = 0;
     
@@ -393,12 +404,14 @@
 
 - (IBAction)hideAnimated:(id)sender {
  
+    self.main_view.hidden = YES;
+    
     [UIView animateWithDuration:0.2 animations:^{
 
         self.cover_image.alpha = 1;
         self.player_layer_view.alpha = 0;
-        self.cover_image.frame = self.animateFrame;
-        self.player_layer_view.frame = self.animateFrame;
+        self.cover_image.frame = self.originalAnimationFrame;
+        self.player_layer_view.frame = self.originalAnimationFrame;
 
         self.backgroundColor = [UIColor clearColor];
 

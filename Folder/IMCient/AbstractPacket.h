@@ -51,7 +51,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) int msg_id;
 @property (nonatomic, assign) int msg_type;
 @property (nonatomic, assign) int msg_status;
-@property (nonatomic, assign) int create_time;
+@property (nonatomic, assign) int create_timestamp;
 @property (nonatomic, strong) NSString *token;
 
 @end
@@ -66,7 +66,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSString *avatar_small;
 @property (nonatomic, strong) NSString *nickname;
 @property (nonatomic, strong) NSString *open_id;
-@property (nonatomic, strong) NSString *union_id;
+@property (nonatomic, strong) NSString *alipay_id;
 @property (nonatomic, strong) NSString *gender;
 
 @end

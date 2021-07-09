@@ -22,7 +22,7 @@
     
     [self.recording_bg.layer addAnimation:self.animation forKey:@"backgroundColor"];
     
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:UserEntity.sharedUser.avatar_small] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:UserEntity.sharedUser.avatar[@"image_url_small"]] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
 }
  
 -(void)prepareForReuse{

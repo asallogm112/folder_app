@@ -111,7 +111,7 @@
         
         [cell.btn_1 addTarget:self action:@selector(pushToMomentVC:) forControlEvents:(UIControlEventTouchUpInside)];
         [cell.btn_2 addTarget:self action:@selector(pushToFollowingVC:) forControlEvents:(UIControlEventTouchUpInside)];
-        [cell.btn_3 addTarget:self action:@selector(pushToFollowerVC:) forControlEvents:(UIControlEventTouchUpInside)];
+        [cell.btn_3 addTarget:self action:@selector(pushToFansVC:) forControlEvents:(UIControlEventTouchUpInside)];
         
         return cell;
         
@@ -181,7 +181,7 @@
     [self.navigationController pushViewController:vc animated:YES];
 }
 
--(void)pushToFollowerVC:(UIButton *)sender{
+-(void)pushToFansVC:(UIButton *)sender{
     
     FollowersListController *vc = [[FollowersListController alloc]init];
     vc.following_id = UserEntity.sharedUser.user_id;

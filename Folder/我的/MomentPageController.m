@@ -57,7 +57,7 @@
     
     NSMutableDictionary *params = @{}.mutableCopy;
     [params setValue:@"0" forKey:@"cursor_id"];
-    [params setValue:self.user_id forKey:@"user_id"];
+    [params setValue:self.user_id forKey:@"uid"];
     
     [HttpClient GET:@"moment/user_moment_list" parameters:params success:^(id json) {
         
@@ -98,7 +98,7 @@
         
         NSDictionary *dic = self.data_array[indexPath.row];
         
-        if (dic[@"video_url"]) { // video_url
+        if (dic[@"video"]) { // video_id
             
             MomentVideoCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentVideoCell"];
             
@@ -107,8 +107,6 @@
             cell.avatar_btn.tag = indexPath.row;
             cell.comment_btn.tag = indexPath.row;
             cell.like_btn.tag = indexPath.row;
-            
-            [cell.avatar_btn addTarget:self action:@selector(to_shop_info:) forControlEvents:(UIControlEventTouchUpInside)];
             
             [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
              
@@ -125,8 +123,6 @@
             cell.avatar_btn.tag = indexPath.row;
             cell.comment_btn.tag = indexPath.row;
             cell.like_btn.tag = indexPath.row;
-            
-            [cell.avatar_btn addTarget:self action:@selector(to_shop_info:) forControlEvents:(UIControlEventTouchUpInside)];
             
             [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
              
@@ -145,8 +141,6 @@
             cell.comment_btn.tag = indexPath.row;
             cell.like_btn.tag = indexPath.row;
             
-            [cell.avatar_btn addTarget:self action:@selector(to_shop_info:) forControlEvents:(UIControlEventTouchUpInside)];
-            
             [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
              
             [cell.like_btn addTarget:self action:@selector(like:) forControlEvents:(UIControlEventTouchUpInside)];
@@ -154,18 +148,6 @@
             return cell;
         }
     }
-}
-
--(void)to_shop_info:(UIButton *)sender{
-    
-    NSInteger row = sender.tag;
-    NSDictionary *shop_dic = self.data_array[row];
-    
-    ShopViewController *vc = [[ShopViewController alloc]init];
-    vc.shop_id = shop_dic[@"shop_id"];
-    
-    InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
-    [self presentViewController:navi animated:YES completion:nil];
 }
 
 -(void)show_vr:(UIButton *)sender{

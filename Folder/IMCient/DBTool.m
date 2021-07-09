@@ -193,7 +193,7 @@ const NSUInteger kChatPageSize = 16;
 
 -(ChatSession *)latest_session:(NSString *)sender_id { //最后一个会话
     
-    NSString *querySql=[NSString stringWithFormat:@"select * from ChatSession where _sender_id = %@ or _receiver_id = %@ order by _create_time desc",sender_id,sender_id];
+    NSString *querySql=[NSString stringWithFormat:@"select * from ChatSession where _sender_id = %@ or _receiver_id = %@ order by _create_timestamp desc",sender_id,sender_id];
      
     FMResultSet *set = [self.db executeQuery:querySql];
     NSMutableDictionary *tempDic = [NSMutableDictionary new];
@@ -212,7 +212,7 @@ const NSUInteger kChatPageSize = 16;
 
 -(NSMutableArray *)allSessions{
     
-    NSString *querySql = @"select * from ChatSession order by _sticky_on_top desc , _sort_weight desc , _create_time desc";
+    NSString *querySql = @"select * from ChatSession order by _sticky_on_top desc , _sort_weight desc , _create_timestamp desc";
     
     FMResultSet *set = [self.db executeQuery:querySql];
     
@@ -287,7 +287,7 @@ const NSUInteger kChatPageSize = 16;
     if (top_msg.msg_type != MsgType_Time) { //如果第一条不是time cell , 动态拼接一个
         ChatMsgPacket *time_msg = [[ChatMsgPacket alloc]init];
         time_msg.msg_type = MsgType_Time;
-        time_msg.create_time = top_msg.create_time;
+        time_msg.create_timestamp = top_msg.create_timestamp;
         [result addObject:time_msg];
     }
     ChatMsgPacket *last_msg = array.firstObject; //最下面一条 (reverse)

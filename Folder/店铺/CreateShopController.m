@@ -14,7 +14,6 @@
 #import <Photos/Photos.h>
 #import "PhotoPickerController.h"
 #import "InteractiveNavigationController.h"
-#import <Photos/Photos.h>
 #import "TextFieldController.h"
 #import "EditShopTagController.h"
 #import "Utils.h"
@@ -29,6 +28,7 @@
 #import <SDWebImage.h>
 #import <CoreServices/CoreServices.h>
 #import "SetNoticeBoardController.h"
+#import "UserEntity.h"
 
 
 @interface CreateShopController ()<UITableViewDataSource,UITableViewDelegate,UICollectionViewDelegate,UINavigationControllerDelegate, UIImagePickerControllerDelegate>
@@ -40,7 +40,7 @@
 @property (nonatomic, strong) NSArray *field_array;
 @property (nonatomic, strong) NSMutableDictionary *shop_dic;
 
-@property (nonatomic, strong) NSMutableArray *to_upload_banner;
+@property (nonatomic, strong) NSMutableArray<AssetPhotoModel *> *to_upload_banner_array;
 @property (nonatomic, strong) AssetPhotoModel *to_upload_avatar;
 
 @end
@@ -70,11 +70,14 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"shop/shop_info" parameters:nil success:^(id json) {
+    NSMutableDictionary *params = @{}.mutableCopy;
+    [params setValue:UserEntity.sharedUser.user_id forKey:@"shop_id"];
+    
+    [HttpClient GET:@"shop/shop_info" parameters:params success:^(id json) {
         
         self.shop_dic = json[@"data"];
         
-        if (self.shop_dic[@"shop_id"]) {
+        if (self.shop_dic[@"shop_id"]) { //exsit shop
             self.title_label.text = @"编辑资料";
             self.preview_btn.titleLabel.text = @"预览";
             [self.preview_btn setTitle:@"预览" forState:(UIControlStateNormal)];
@@ -91,7 +94,7 @@
  
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
     if (self.shop_dic[@"shop_id"] != nil) { //已经创建 shop 过了
-        return 12;
+        return 13;
     }
     return 8;
 }
@@ -112,22 +115,24 @@
         cell.dataSource = self.shop_dic[@"banner_list"];
         
         return cell;
-    }else if (indexPath.row == 1) {
+    }
+    else if (indexPath.row == 1) {
         
         AvatarSettingCell *cell = [tableView dequeueReusableCellWithIdentifier:@"AvatarSettingCell"];
         
         cell.title_label.text = @"头像";
         
-        id model = self.shop_dic[@"avatar_url_small"];
+        id model = self.shop_dic[@"avatar_image"];
         
         if ([model isKindOfClass:[AssetPhotoModel class]]) {
             cell.avatar_image.image = ((AssetPhotoModel *)model).bigImage;
-        }else if ([model isKindOfClass:[NSString  class]]){
-            [cell.avatar_image sd_setImageWithURL:[NSURL URLWithString:model]];
+        }else if ([model isKindOfClass:[NSDictionary  class]]){
+            [cell.avatar_image sd_setImageWithURL:[NSURL URLWithString:model[@"image_url_small"]]];
         }
         
         return cell;
-    }else if (indexPath.row == 2) {
+    }
+    else if (indexPath.row == 2) {
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
@@ -135,7 +140,8 @@
         cell.value_label.text = self.shop_dic[@"shop_name"] ? : @"点击设置";
         
         return cell;
-    }else if (indexPath.row == 3) {
+    }
+    else if (indexPath.row == 3) {
          
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         cell.key_label.text = @"标签";
@@ -143,8 +149,8 @@
         cell.value_label.text = self.shop_dic[@"shop_tag"] ? : @"点击设置";
         
         return cell;
-        
-    }else if (indexPath.row == 4) {
+    }
+    else if (indexPath.row == 4) {
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
@@ -161,7 +167,8 @@
         }
         
         return cell;
-    }else if (indexPath.row == 5) {
+    }
+    else if (indexPath.row == 5) {
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
@@ -169,7 +176,8 @@
         cell.value_label.text = self.shop_dic[@"address"] ? : @"点击设置";
         
         return cell;
-    }else if (indexPath.row == 6) {
+    }
+    else if (indexPath.row == 6) {
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
@@ -177,7 +185,8 @@
         cell.value_label.text = self.shop_dic[@"phone"] ? : @"点击设置";
         
         return cell;
-    }else if (indexPath.row == 7) {
+    }
+    else if (indexPath.row == 7) {
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
@@ -185,7 +194,8 @@
         cell.value_label.text = self.shop_dic[@"shop_brand"] ? :@"点击设置";
         
         return cell;
-    }else if (indexPath.row == 8) {
+    }
+    else if (indexPath.row == 8) {
         
         NSDictionary *bulletin = self.shop_dic[@"bulletin"];
         
@@ -194,21 +204,22 @@
         cell.key_label.text = @"公告栏";
         cell.value_label.text = @"点击设置";
         
-        if (self.shop_dic[@"led_text"]) {
+        if (bulletin[@"led_text"]) {
             
-            cell.value_label.text = bulletin[@"bulletin_text"];
+            cell.value_label.text = bulletin[@"led_text"];
         }
-        else if (bulletin[@"bulletin_image_url"]) {
+        else if (bulletin[@"image_id"]) {
             
             cell.value_label.text = @"已设置图片";
         }
-        else if (bulletin[@"bulletin_video_url"]) {
+        else if (bulletin[@"video"]) {
             
             cell.value_label.text = @"已设置视频";
         }
         
         return cell;
-    }else if (indexPath.row == 9) {
+    }
+    else if (indexPath.row == 9) {
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
@@ -216,7 +227,8 @@
         cell.value_label.text = self.shop_dic[@"bulletin_text"] ? :@"点击设置";
         
         return cell;
-    }else if (indexPath.row == 10) {
+    }
+    else if (indexPath.row == 10) {
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
@@ -224,7 +236,8 @@
         cell.value_label.text = @"点击设置";
         
         return cell;
-    }else if (indexPath.row == 11) {
+    }
+    else if (indexPath.row == 11) {
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
@@ -256,16 +269,50 @@
             
             PhotoPickerController *vc = [[PhotoPickerController alloc]init];
             vc.media_type = PHAssetMediaTypeImage;
+            vc.crop_size = CGSizeMake(300, 300);
             
             InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
             [self presentViewController:navi animated:YES completion:nil];
             
             vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
                 
-                AssetPhotoModel *model = assetArray.firstObject;
-                self.to_upload_avatar = model;
+                AssetPhotoModel *photo = assetArray.firstObject;
+                self.to_upload_avatar = photo;
                 
-                [self.shop_dic addEntriesFromDictionary:@{@"avatar_url":model}];
+                if (self.shop_dic[@"shop_id"]) { //upload avatar
+                    
+                    NSString *avatar_id = self.shop_dic[@"avatar_id"];
+                    
+                    if (avatar_id.length == 0) {
+                        avatar_id = [Utils createID];
+                    }
+                    
+                    [HttpClient uploadAssetImages:@[photo] directory:@"web" image_id:avatar_id success:^(NSArray * _Nonnull imageDicArray) {
+
+                        NSDictionary *dic = imageDicArray.firstObject;
+
+                        [HttpClient POST:@"image/upload_images" parameters:@{@"body":@[dic]} success:^(id  _Nonnull json) {
+                            
+                            self.shop_dic[@"avatar"] = self.to_upload_avatar;
+                            [self.tableview reloadData];
+                            
+                        } failure:^(NSError * _Nonnull error) {
+                            
+                        }];
+
+                    } failure:^(NSError * _Nonnull error) {
+
+                    }];
+                    
+                }else{
+                    
+                    
+                    NSMutableDictionary *avatar_dic = @{}.mutableCopy;
+                    [avatar_dic setValue:photo forKey:@"avatar"];
+                    
+                    [self.shop_dic addEntriesFromDictionary:avatar_dic];
+                }
+                
                 [self.tableview reloadData];
             };
         }];
@@ -436,6 +483,7 @@
     }
 }
 
+//banner
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
 
     PhotoPickerController *vc = [[PhotoPickerController alloc]init];
@@ -449,24 +497,26 @@
         if (self.shop_dic[@"shop_id"]) {
             [self update_shop_banner:assetArray];
         }
-        [self.to_upload_banner addObjectsFromArray:assetArray];
+        [self.to_upload_banner_array addObjectsFromArray:assetArray];
         
         NSArray *array = self.shop_dic[@"banner_list"];
         
+        //append
         NSMutableArray *appendArray = [NSMutableArray new];
         [appendArray addObjectsFromArray:array];
         [appendArray addObjectsFromArray:assetArray];
+        
         self.shop_dic[@"banner_list"] = appendArray;
         
         [self.tableview reloadData];
     };
 }
 
--(void)update_shop_banner:(NSArray *)photos{
+-(void)update_shop_banner:(NSArray *)assetArray{
     
-    [HttpClient uploadImages:photos directory:@"web" image_id:self.shop_dic[@"banner_id"] success:^(NSArray * _Nonnull imageDicArray) {
+    [HttpClient uploadAssetImages:assetArray directory:@"web" image_id:self.shop_dic[@"banner_id"] success:^(NSArray * _Nonnull imageDicArray) {
         
-        [HttpClient POST:@"shop/upload_images" parameters:@{@"body":imageDicArray} success:^(id  _Nonnull json) {
+        [HttpClient POST:@"image/upload_images" parameters:@{@"image_list":imageDicArray} success:^(id  _Nonnull json) {
             
             [self fetch_data];
             
@@ -491,10 +541,10 @@
 
 -(void)create_shop{
     
-    if (self.to_upload_banner && _shop_dic[@"banner_list"] == nil) {
+    if (self.to_upload_banner_array && _shop_dic[@"banner_list"] == nil) {
         return;
     }
-    if (self.to_upload_avatar && self.shop_dic[@"avatar_url_small"] == nil) {
+    if (self.to_upload_avatar && self.shop_dic[@"avatar_id"] == nil) {
         return;
     }
     
@@ -509,22 +559,17 @@
 
 -(IBAction)apply:(id)sender{
     
-    if (self.shop_dic[@"shop_id"]) {
+    if (self.shop_dic[@"shop_id"]) { //to shop vc
         [self preview_shop:sender];
         return;
     }
     
-    NSTimeInterval interval = [[NSDate date] timeIntervalSince1970] + arc4random_uniform(100 * 10000);
-    NSString *image_id = [NSString stringWithFormat:@"%f",interval];
-    image_id = [image_id stringByReplacingOccurrencesOfString:@"." withString:@"_"];
+    NSString *banner_id = [Utils createID];
     
-    if (self.shop_dic[@"shop_id"]) {
-        image_id = self.shop_dic[@"banner_id"];
-    }
+    self.shop_dic[@"banner_id"] = banner_id;
     
-    self.shop_dic[@"banner_id"] = image_id;
-    
-    [HttpClient uploadImages:self.to_upload_banner directory:@"web" image_id:image_id success:^(NSArray * _Nonnull imageDicArray) {
+    //upload banner
+    [HttpClient uploadAssetImages:self.to_upload_banner_array directory:@"web" image_id:banner_id success:^(NSArray * _Nonnull imageDicArray) {
         
         self.shop_dic[@"banner_list"] = imageDicArray;
         [self create_shop];
@@ -533,14 +578,20 @@
         [Toast showWithText:@"图片上传失败" inView:self.view];
     }];
     
-    if (self.to_upload_avatar) { //avatar
+    if (self.to_upload_avatar) { //upload avatar
+        
+        NSString *avatar_id = [Utils createID];
         
         NSArray *avatar_image = @[self.to_upload_avatar];
-        [HttpClient uploadImages:avatar_image directory:@"web" image_id:image_id success:^(NSArray * _Nonnull imageDicArray) {
+        [HttpClient uploadAssetImages:avatar_image directory:@"web" image_id:avatar_id success:^(NSArray * _Nonnull imageDicArray) {
             
             NSDictionary *dic = imageDicArray.firstObject;
             
-            self.shop_dic[@"avatar_url_small"] = dic[@"image_url_large"];
+            NSMutableDictionary *avatar_dic = @{}.mutableCopy;
+            
+            [avatar_dic setValue:dic forKey:@"avatar"];
+            
+            self.shop_dic[@"avatar"] = avatar_dic;
             [self create_shop];
             
         } failure:^(NSError * _Nonnull error) {
@@ -565,11 +616,11 @@
     return _shop_dic;
 }
  
--(NSMutableArray *)to_upload_banner{
-    if (_to_upload_banner == nil) {
-        _to_upload_banner = [NSMutableArray new];
+-(NSMutableArray *)to_upload_banner_array{
+    if (_to_upload_banner_array == nil) {
+        _to_upload_banner_array = [NSMutableArray new];
     }
-    return _to_upload_banner;
+    return _to_upload_banner_array;
 }
 
 -(IBAction)popVC:(id)sender{

@@ -7,15 +7,16 @@
 //
 
 #import "GoodsCollectionController.h"
-#import "GoodsCollectionCell.h"
+
 #import "GoodsDetailController.h"
 #import "ImagesDetailController.h"
 #import "VideoDetailController.h"
 #import "HttpClient.h"
+#import "ShopGoodsCell.h"
 
-@interface GoodsCollectionController ()<UITableViewDataSource,UITableViewDelegate>
-@property (weak, nonatomic) IBOutlet UITableView *tableview;
+@interface GoodsCollectionController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 
+@property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 @property (strong, nonatomic) NSMutableArray *dataArray;
 @end
 
@@ -24,7 +25,21 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    [self.tableview registerNib:[UINib nibWithNibName:@"GoodsCollectionCell" bundle:nil] forCellReuseIdentifier:@"GoodsCollectionCell"];
+    [self.collectionview registerNib:[UINib nibWithNibName:@"ShopGoodsCell" bundle:nil] forCellWithReuseIdentifier:@"ShopGoodsCell"];
+    
+    CGFloat screen_width = UIScreen.mainScreen.bounds.size.width;
+    
+    UICollectionViewFlowLayout *layout = [[UICollectionViewFlowLayout alloc]init];
+    
+    layout.minimumLineSpacing = 10;
+    layout.minimumInteritemSpacing = 10;
+    layout.sectionInset = UIEdgeInsetsMake(10, 15, 10, 15);
+
+    CGFloat item_width = (screen_width - layout.sectionInset.left - layout.sectionInset.right - layout.minimumInteritemSpacing) / 2 ;
+    CGFloat item_height = item_width * 3/4 + 8 + 30 + 8 + 21 + 8;//img + pad:8 + title:30 + pad:8 + price:21 + pad:8
+    
+    layout.itemSize = CGSizeMake(item_width, item_height);
+    self.collectionview.collectionViewLayout = layout;
     
     [self fetch_data];
 }
@@ -35,29 +50,29 @@
         
         NSArray *data = json[@"data"];
         [self.dataArray addObjectsFromArray:data];
-        [self.tableview reloadData];
+        [self.collectionview reloadData];
         
     } failure:^(NSError * _Nonnull error) {
         
     }];
 }
 
--(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
+-(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
     return self.dataArray.count;
 }
 
--(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
+-(__kindof UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
     
-    NSDictionary *dic = self.dataArray[indexPath.row];
+    NSDictionary *dic = _dataArray[indexPath.row];
     
-    GoodsCollectionCell *cell = [tableView dequeueReusableCellWithIdentifier:@"GoodsCollectionCell"];
+    ShopGoodsCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ShopGoodsCell" forIndexPath:indexPath];
     
     [cell fill_view:dic];
     
     return cell;
 }
 
--(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
+-(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     
     NSDictionary *dic = self.dataArray[indexPath.row];
     NSDictionary *goods_dic = dic[@"goods"];

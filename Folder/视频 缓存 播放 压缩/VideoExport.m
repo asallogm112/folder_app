@@ -129,7 +129,7 @@
 }
   
    
--(void)FD_Format{ //full definition ->3000/kbps
+-(void)FHD_Format{ //full definition ->3000/kbps
     
 }
 
@@ -142,11 +142,11 @@
     NSMutableDictionary *settings = [NSMutableDictionary new];
        
     NSMutableDictionary *compress = [NSMutableDictionary new];
-    [compress setValue:@(1500 * 1024) forKey:AVVideoAverageBitRateKey]; //bps
-    [compress setValue:@(25) forKey:AVVideoExpectedSourceFrameRateKey]; //fps
-    [compress setValue:(id)kVTProfileLevel_HEVC_Main_AutoLevel forKey:AVVideoProfileLevelKey]; //douyin: HEVC_Main_AutoLevel
+    [compress setValue:@(3000 * 1024) forKey:AVVideoAverageBitRateKey]; //bits per second, H.264 only
+    [compress setValue:@(25) forKey:AVVideoExpectedSourceFrameRateKey]; //frames per second
+    [compress setValue:(id)AVVideoProfileLevelH264HighAutoLevel forKey:AVVideoProfileLevelKey]; //douyin: HEVC_Main_AutoLevel 21/07/13: kVTProfileLevel_HEVC_Main_AutoLevel
     
-    [settings setValue:AVVideoCodecTypeHEVC forKey:AVVideoCodecKey];
+    [settings setValue:AVVideoCodecTypeH264 forKey:AVVideoCodecKey];
     [settings setValue:compress forKey:AVVideoCompressionPropertiesKey];
     
     AVAssetTrack *videoTrack = [self.asset tracksWithMediaType:AVMediaTypeVideo].firstObject;
@@ -168,7 +168,7 @@
     NSData *channelLayoutAsData = [NSData dataWithBytes:&stereoChannelLayout length:offsetof(AudioChannelLayout, mChannelDescriptions)];
     NSDictionary *audioSettings = @{
                                     AVFormatIDKey : @(kAudioFormatMPEG4AAC),
-                                    AVEncoderBitRateKey : @(128000),
+                                    AVEncoderBitRateKey : @(160 * 1024),
                                     AVSampleRateKey : @(44100),
                                     AVNumberOfChannelsKey : @(2),
                                     AVChannelLayoutKey : channelLayoutAsData};

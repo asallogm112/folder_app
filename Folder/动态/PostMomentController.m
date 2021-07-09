@@ -26,7 +26,7 @@
 @interface PostMomentController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
-@property (nonatomic, strong) NSMutableArray *image_array;
+@property (nonatomic, strong) NSMutableArray *selected_asset_array;
 
 @property (nonatomic, strong) UITextView *title_field;
 @property (weak, nonatomic) IBOutlet UIButton *publish_btn;
@@ -73,7 +73,7 @@
         if (self.selected_media_type == PHAssetMediaTypeVideo) { //video
             return 1;
         }
-        return self.image_array.count >= 9 ? 9: self.image_array.count + 1;
+        return self.selected_asset_array.count >= 9 ? 9: self.selected_asset_array.count + 1;
     }
     else if (section == [self numberOfSectionsInCollectionView:collectionView] -1){ //位置 , 置顶
         return 2;
@@ -94,7 +94,7 @@
     }else if (section == 1){ //image + video
         
         if (self.selected_media_type == PHAssetMediaTypeVideo) { //video
-            AssetPhotoModel *model = self.image_array[indexPath.row];
+            AssetPhotoModel *model = self.selected_asset_array[indexPath.row];
             
             CGFloat aspect_ration = model.asset.pixelWidth / (CGFloat)model.asset.pixelHeight;
             CGFloat max_width = width - 30 * 2;
@@ -133,17 +133,17 @@
         cell.delete_btn.hidden = NO;
         
         if (self.selected_media_type == PHAssetMediaTypeVideo) {
-            AssetPhotoModel *model = self.image_array.firstObject;
+            AssetPhotoModel *model = self.selected_asset_array.firstObject;
             cell.image_view.image = model.bigImage ? : [UIImage imageNamed:@"post_add"];
             cell.play_btn.hidden = NO;
             return cell;
         }
         
-        if (self.image_array.count < 9 && row == [collectionView numberOfItemsInSection:section] - 1) {
+        if (self.selected_asset_array.count < 9 && row == [collectionView numberOfItemsInSection:section] - 1) {
              cell.delete_btn.hidden = YES;
              cell.image_view.image = [UIImage imageNamed:@"post_add"];
         }else{
-            AssetPhotoModel *model = self.image_array[row];
+            AssetPhotoModel *model = self.selected_asset_array[row];
             cell.image_view.image = model.bigImage;
         }
         return cell;
@@ -181,17 +181,17 @@
         
         if (self.selected_media_type == PHAssetMediaTypeImage) {
              
-            if (self.image_array.count < 9 && indexPath.row == [collectionView numberOfItemsInSection:1] - 1) { // 点击 +
+            if (self.selected_asset_array.count < 9 && indexPath.row == [collectionView numberOfItemsInSection:1] - 1) { // 点击 +
                 
                 PhotoPickerController *vc = [[PhotoPickerController alloc]init];
-                vc.max_select_count = 9 - self.image_array.count;
+                vc.max_select_count = 9 - self.selected_asset_array.count;
                 vc.media_type = self.selected_media_type;
                 
                 vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
                     
                     AssetPhotoModel *model = assetArray.firstObject;
                     self.selected_media_type = model.asset.mediaType;
-                    [self.image_array addObjectsFromArray:assetArray];
+                    [self.selected_asset_array addObjectsFromArray:assetArray];
                     [self.collectionview reloadData];
                     [self textFieldDidChange];
                 };
@@ -204,7 +204,7 @@
                 
                 CGRect cellFrame =  [self.view convertRect:cell.frame fromView:collectionView];
                 
-                ImagePreview *view = [ImagePreview showImageDicArray:self.image_array animateFrame:cellFrame index:indexPath.row];
+                ImagePreview *view = [ImagePreview showImageDicArray:self.selected_asset_array originalAnimationFrame:cellFrame index:indexPath.row];
                 view.superCollectionview = collectionView;
             }
         }else if (self.selected_media_type == PHAssetMediaTypeVideo){
@@ -213,8 +213,8 @@
              
             CGRect frame = [self.view convertRect:cell.frame fromView:self.collectionview];
             
-            AssetPhotoModel *model = self.image_array.firstObject;
-            [VideoPlayerView showWithImage:model.bigImage videoURL:model.videoURL animateFrame:frame];
+            AssetPhotoModel *model = self.selected_asset_array.firstObject;
+            [VideoPlayerView showWithImage:model.bigImage videoURL:model.videoURL originalAnimationFrame:frame];
             
         }else{
             PhotoPickerController *vc = [[PhotoPickerController alloc]init];
@@ -223,7 +223,7 @@
             AlertActionSheet *view = [AlertActionSheet show];
             [view addAction:@"照片" handler:^{
                 
-                vc.max_select_count = 9 - self.image_array.count;
+                vc.max_select_count = 9 - self.selected_asset_array.count;
                 vc.media_type = PHAssetMediaTypeImage;
                 InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
                 [self presentViewController:navi animated:YES completion:nil];
@@ -250,7 +250,7 @@
                 
                 AssetPhotoModel *model = assetArray.firstObject;
                 self.selected_media_type = model.asset.mediaType;
-                [self.image_array addObjectsFromArray:assetArray];
+                [self.selected_asset_array addObjectsFromArray:assetArray];
                 [self.collectionview reloadData];
                 [self textFieldDidChange];
             };
@@ -272,11 +272,11 @@
 -(void)delete_item:(UIButton *)sender{
     
     NSInteger row = sender.tag;
-    if (self.image_array.count > row) {
-        [self.image_array removeObjectAtIndex:row];
+    if (self.selected_asset_array.count > row) {
+        [self.selected_asset_array removeObjectAtIndex:row];
         [self.collectionview reloadData];
     }
-    if (self.image_array.count == 0) {
+    if (self.selected_asset_array.count == 0) {
         self.selected_media_type = PHAssetMediaTypeUnknown;
     }
 }
@@ -284,63 +284,109 @@
 - (IBAction)publish:(id)sender {
     [self.view endEditing:YES];
     
-    if (self.isRequesting) {
+    if (self.isRequesting || self.selected_asset_array.count == 0) {
         return;
     }
     
     self.publish_btn.enabled = NO;
     [self.publish_btn setBackgroundColor:[UIColor groupTableViewBackgroundColor]];
-     
+    
     NSString *title = self.title_field.text;
     title = [title stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
     
     NSMutableDictionary *params = [NSMutableDictionary new];
-    [params addEntriesFromDictionary:@{@"title":title}];
+    [params addEntriesFromDictionary:@{@"moment_title":title}];
     if (self.poi) {
-        [params addEntriesFromDictionary:@{@"location":[NSString stringWithFormat:@"%@.%@",self.poi.city,self.poi.name]}];
+        [params addEntriesFromDictionary:@{@"location":[NSString stringWithFormat:@"%@·%@",self.poi.city,self.poi.name]}];
         [params addEntriesFromDictionary:@{@"latitude":@(self.poi.pt.latitude)}];
         [params addEntriesFromDictionary:@{@"longitude":@(self.poi.pt.longitude)}];
     }
       
     [params setValue:[NSString stringWithFormat:@"%d",self.sticky_on_top] forKey:@"sticky_on_top"]; //是否置顶
     
-    int timestamp = [[NSDate date] timeIntervalSince1970] + arc4random_uniform(100 * 10000);
-    NSString *image_id = [NSString stringWithFormat:@"%d",timestamp];
-    [params addEntriesFromDictionary:@{@"image_id":image_id}];
+    NSString *image_id = [Utils createID];
+    if (self.selected_media_type == PHAssetMediaTypeImage) { //image moment
+        
+        [params setValue:image_id forKey:@"image_id"];
+        
+        self.isRequesting = YES;
+        [HttpClient uploadAssetImages:self.selected_asset_array directory:@"web" image_id:image_id success:^(NSArray * imageDicArray) {
+            
+            [self insert_tb_image:imageDicArray];
+             
+        } failure:^(NSError * _Nonnull error) {
+            self.isRequesting = NO;
+            [self textFieldDidChange];
+        }];
+        
+    }else{
+        
+        NSMutableDictionary *image_dic = @{}.mutableCopy;
+        [image_dic setValue:image_id forKey:@"image_id"];
+        
+        NSString *user_id = UserEntity.sharedUser.user_id;
+        [image_dic setValue:user_id forKey:@"user_id"];
+        
+        [self upload_oss_image:image_dic];
+        
+        [params setValue:image_id forKey:@"video_id"];
+    }
+    [self post_moment:params];
+}
+
+-(void)upload_oss_image:(NSMutableDictionary *)image_dic{
     
-    self.isRequesting = YES;
-    [HttpClient uploadImages:self.image_array directory:@"web" image_id:image_id success:^(NSArray * imageDicArray) {
+    AssetPhotoModel *asset = self.selected_asset_array.firstObject;
+    
+    if (asset.videoURL) { //video
         
-        AssetPhotoModel *model = self.image_array.firstObject;
-              
-        if (model.videoURL != nil) { //说明是video
+        [VideoExport exportVideoWithURL:asset.videoURL completion:^(NSURL * _Nonnull outputURL) {
             
-            [VideoExport exportVideoWithURL:model.videoURL completion:^(NSURL * _Nonnull outputURL) {
+            NSData *video_data = [NSData dataWithContentsOfURL:outputURL];
+            video_data = [NSData dataWithContentsOfURL:asset.videoURL];
+            
+            [HttpClient uploadData:video_data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 
-                model.videoURL = outputURL; //设置给model , 用于后面本地播放
-                NSData *data = [NSData dataWithContentsOfURL:model.videoURL];
+                asset.videoURL = nil;
+                [image_dic setValue:oss_uri forKey:@"video_uri"];
                 
-                [HttpClient uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
-                    
-                    NSMutableDictionary *model = imageDicArray.firstObject;
-                    model[@"video_url"] = oss_uri;
-                    [params addEntriesFromDictionary:@{@"image_list":imageDicArray}];
-                    [params addEntriesFromDictionary:@{@"video_url":oss_uri}];
-                    [self post_moment:params];
-                    
-                } failure:^(NSError * _Nonnull error) {
-        
-                }];
+                UIImage *image = asset.bigImage;
+                [image_dic setValue:[NSString stringWithFormat:@"%.0f",image.size.width] forKey:@"image_width"];
+                [image_dic setValue:[NSString stringWithFormat:@"%.0f",image.size.height] forKey:@"image_height"];
+                
+                [self upload_oss_image:image_dic];
+                
+            } failure:^(NSError * _Nonnull error) {
+                
             }];
+        }];
+        
+    }else if (asset.bigImage){ //image
+        
+        NSData *image_data = UIImageJPEGRepresentation(asset.bigImage, 0.395);
+        
+        [HttpClient uploadData:image_data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
             
-        }else{
-            [params addEntriesFromDictionary:@{@"image_list":imageDicArray}];
-            [self post_moment:params];
-        }
-         
+            [image_dic setValue:oss_uri forKey:@"image_uri"];
+            
+            UIImage *image = asset.bigImage;
+            [image_dic setValue:[NSString stringWithFormat:@"%.0f",image.size.width] forKey:@"image_width"];
+            [image_dic setValue:[NSString stringWithFormat:@"%.0f",image.size.height] forKey:@"image_height"];
+            
+            [self insert_tb_image:@[image_dic]];
+            
+        } failure:^(NSError * _Nonnull error) {
+            
+        }];
+    }
+}
+
+-(void)insert_tb_image:(NSArray *)image_dic_array{
+    
+    [HttpClient POST:@"image/upload_images" parameters:@{@"body":image_dic_array} success:^(id  _Nonnull json) {
+        
     } failure:^(NSError * _Nonnull error) {
-        self.isRequesting = NO;
-        [self textFieldDidChange];
+        
     }];
 }
 
@@ -349,7 +395,6 @@
     [HttpClient POST:@"moment/post_moment" parameters:params success:^(id json) {
            
         [self dismissVC:nil];
-        [Toast showWithText:json[@"msg"] inView:self.view];
          
     } failure:^(NSError * _Nonnull error) {
         self.isRequesting = NO;
@@ -359,7 +404,7 @@
 
 -(void)textFieldDidChange{
     
-    if (self.title_field.text.length && self.image_array.count && self.isRequesting == NO) {
+    if (self.title_field.text.length && self.selected_asset_array.count && self.isRequesting == NO) {
         self.publish_btn.enabled = YES;
         [self.publish_btn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)];
         [self.publish_btn setBackgroundColor:[UIColor systemGreenColor]];
@@ -374,11 +419,11 @@
     self.sticky_on_top = sender.on;
 }
 
--(NSMutableArray *)image_array{
-    if (_image_array == nil) {
-        _image_array = [NSMutableArray new];
+-(NSMutableArray *)selected_asset_array{
+    if (_selected_asset_array == nil) {
+        _selected_asset_array = [NSMutableArray new];
     }
-    return _image_array;
+    return _selected_asset_array;
 }
 
 -(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
@@ -394,7 +439,7 @@
         self.selected_media_type = PHAssetMediaTypeImage;
         AssetPhotoModel *model = [[AssetPhotoModel alloc]init];
         model.bigImage = image;
-        [self.image_array addObject:model]; //add model
+        [self.selected_asset_array addObject:model]; //add model
         
     }else if (media_type == (NSString *)kUTTypeVideo || media_type == (NSString *)kUTTypeMovie){
         
@@ -410,7 +455,7 @@
         AssetPhotoModel *model = [[AssetPhotoModel alloc]init];
         model.bigImage = image;
         model.videoURL = videoURL;
-        [self.image_array addObject:model];
+        [self.selected_asset_array addObject:model];
     }
     [self.collectionview reloadData];
     [picker dismissViewControllerAnimated:YES completion:nil];

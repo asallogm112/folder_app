@@ -13,8 +13,10 @@ NS_ASSUME_NONNULL_BEGIN
 @interface ShopCategoryCell : UICollectionViewCell
 
 @property (nonatomic, strong) NSArray *dataSource;
-@property (nonatomic, weak) id<UICollectionViewDelegate> delegate;
+@property (nonatomic, assign) NSInteger selectIndex;
 @property (weak, nonatomic) IBOutlet UIButton *pull_btn;
+@property (nonatomic, weak) id<UICollectionViewDelegate> delegate; //for didSelectItemAtIndexPath
+@property (assign, nonatomic) UICollectionViewScrollDirection scrollDirection;
 
 @end
 

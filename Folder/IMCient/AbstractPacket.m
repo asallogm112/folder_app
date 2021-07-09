@@ -22,8 +22,8 @@
         UInt32 random = arc4random_uniform(100 * 10000); //1千万
         int now = [[NSDate date] timeIntervalSince1970];
         self.msg_id = now + random; //随机数 + 时间戳
-        self.create_time = now;
-        self.token = [Utils token];
+        self.create_timestamp = now;
+        self.token = [Utils createToken];
     }
     return self;
 }
@@ -47,7 +47,7 @@
     if (self) {
         self.sender_id = UserEntity.sharedUser.user_id;
         self.sender_name = UserEntity.sharedUser.nickname;
-        self.sender_avatar = UserEntity.sharedUser.avatar_small;
+        self.sender_avatar = UserEntity.sharedUser.avatar[@"image_url_small"];
     }
     return self;
 }

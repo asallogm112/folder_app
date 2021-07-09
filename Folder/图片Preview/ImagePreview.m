@@ -13,9 +13,10 @@
 @interface ImagePreview ()<UICollectionViewDataSource,UICollectionViewDelegate,UIGestureRecognizerDelegate>
 
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
-@property (nonatomic, assign) CGRect animateFrame;
+@property (nonatomic, assign) CGRect originalAnimationFrame;
 @property (nonatomic, assign) NSInteger index; //初始 index
 
+@property (nonatomic, assign) CGRect imageBeganFrame;
 @property (nonatomic, assign) CGPoint gestureBeganLocation;
 
 @property (nonatomic, assign) BOOL scrolledToGivenIndex; //用于初始化 移动到指定index
@@ -50,13 +51,15 @@
     self.single_tap_gesture = single_tap_gesture;
 }
 
-+(instancetype)showImageDicArray:(NSArray *)imageDicArray animateFrame:(CGRect)animateFrame index:(NSInteger)index{
++(instancetype)showImageDicArray:(NSArray *)imageDicArray originalAnimationFrame:(CGRect)originalAnimationFrame index:(NSInteger)index{
     
     ImagePreview *view = [[UINib nibWithNibName:@"ImagePreview" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+
     view.index = index;
-    view.animateFrame = animateFrame;
+    view.originalAnimationFrame = originalAnimationFrame;
     view.imageDicArray = imageDicArray;
     [UIApplication.sharedApplication.keyWindow addSubview:view];
+
     return view;
 }
 
@@ -76,7 +79,7 @@
     
     ImagePreviewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImagePreviewCell" forIndexPath:indexPath];
      
-    cell.animateFrame = _animateFrame;
+    cell.originalAnimationFrame = _originalAnimationFrame;
     cell.showAnimated = self.index == indexPath.row;
     cell.single_tap_gesture = self.single_tap_gesture;
     
@@ -114,7 +117,7 @@
         
         UICollectionViewCell *cell = [self.superCollectionview cellForItemAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0]];
         if (cell) {
-            self.animateFrame = [self convertRect:cell.frame fromView:self.superCollectionview];
+            self.originalAnimationFrame = [self convertRect:cell.frame fromView:self.superCollectionview];
         }
     }
 }
@@ -124,6 +127,8 @@
         
     if (gesture.state == UIGestureRecognizerStateBegan) {
         
+        ImagePreviewCell *cell = [self currentCell];
+        self.imageBeganFrame = cell.image_view.frame;
         self.gestureBeganLocation = [gesture locationInView:gesture.view];
         
     }else if (gesture.state == UIGestureRecognizerStateChanged){
@@ -131,22 +136,30 @@
         CGPoint location = [gesture locationInView:gesture.view];
         CGFloat horizontalDistance = location.x - self.gestureBeganLocation.x;
         CGFloat verticalDistance = location.y - self.gestureBeganLocation.y;
-          
+        
         if (verticalDistance > 0) {
             self.collectionview.scrollEnabled = NO;
             
             ImagePreviewCell *cell = [self currentCell];
             
             CGFloat ratio = ABS(verticalDistance)/(self.frame.size.height); //ratio
+            
             CGFloat scale = MAX(1 - ratio, 0.45); //scale
             CGFloat alpha = MAX(1 - ratio, 0.35); //alpha
             
-            self.backgroundColor = [UIColor colorWithWhite:0 alpha:alpha];
-              
-            CGAffineTransform transform = CGAffineTransformMakeTranslation(horizontalDistance, verticalDistance);
-            transform = CGAffineTransformScale(transform, scale, scale);
-            cell.image_view.transform = transform;
+            self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:alpha];
+            
+            CGFloat width = self.imageBeganFrame.size.width * scale;
+            CGFloat height = self.imageBeganFrame.size.height * scale;
+            
+            CGFloat x = self.imageBeganFrame.origin.x + horizontalDistance;
+            CGFloat y = self.imageBeganFrame.origin.y + verticalDistance;
+            
+            x += (self.imageBeganFrame.size.width - width) / 2;
+            
+            cell.image_view.frame = CGRectMake(x, y, width, height);
         }
+        
     }else if(gesture.state == UIGestureRecognizerStateEnded){
         
         self.collectionview.scrollEnabled = YES;
@@ -159,7 +172,6 @@
         if (verticalDistance > 120 || velocity.y > 1000) { //大于120 判断成功
             
             [self hideAnimated];
-
         }else{
             [self resetToShow];
         }
@@ -171,8 +183,9 @@
 - (void)resetToShow {
     
     ImagePreviewCell *cell = [self currentCell];
+    
     [UIView animateWithDuration:0.2 animations:^{
-        cell.image_view.transform = CGAffineTransformIdentity;
+        cell.image_view.frame = self.imageBeganFrame;
     }];
     self.backgroundColor = [UIColor blackColor];
 }
@@ -182,14 +195,15 @@
     ImagePreviewCell *cell = [self currentCell];
     [cell.scrollview setZoomScale:1.0 animated:NO]; //当前图片可能被放大
     
-    if (CGRectEqualToRect(CGRectZero, self.animateFrame)) { //没有 animateFrame
+    if (CGRectEqualToRect(CGRectZero, self.originalAnimationFrame)) { //没有设置 originalAnimationFrame
         [self removeFromSuperview];
     }
     else{
         
         [UIView animateWithDuration:0.2 animations:^{
             
-            cell.image_view.frame = self.animateFrame;
+            cell.image_view.frame = self.originalAnimationFrame;
+
             self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.1];
             
         } completion:^(BOOL finished) {

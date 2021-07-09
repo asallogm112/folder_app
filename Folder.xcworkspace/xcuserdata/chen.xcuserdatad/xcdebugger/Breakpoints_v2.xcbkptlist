@@ -7,16 +7,16 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "185A5780-F2FE-497B-8608-7F7A3DC526B6"
+            uuid = "9E4103E7-0707-4F07-9415-E4CAD464169C"
             shouldBeEnabled = "No"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "Folder/&#x6211;&#x7684;/Cell/MomentPageHeaderCell.m"
+            filePath = "Folder/&#x52a8;&#x6001;/PostCommentView.m"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "117"
-            endingLineNumber = "117"
-            landmarkName = "-do_chat:"
+            startingLineNumber = "144"
+            endingLineNumber = "144"
+            landmarkName = "-post_comment"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

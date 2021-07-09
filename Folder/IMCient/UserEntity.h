@@ -25,10 +25,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) NSDate *update_time;
 
-@property (nonatomic, strong) NSString *avatar_large;
-
-@property (nonatomic, strong) NSString *avatar_small;
-
 @property (nonatomic, assign) NSInteger gender;
 
 @property (nonatomic, strong) NSDate *birthday;
@@ -50,6 +46,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSString *register_ip;
   
 @property (nonatomic, strong) NSString *push_token;
+
+@property (nonatomic, strong) NSDictionary *avatar;
 
 +(instancetype)sharedUser;
 

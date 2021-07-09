@@ -7,19 +7,21 @@
 //
 
 #import "AllGoodsPopView.h"
-#import "CategoryGoodsCell.h"
 #import "AlignLeftFlowLayout.h"
 #import "HttpClient.h"
 #import <MJExtension.h>
+#import "CategoryGoodsCell.h"
 
 @interface AllGoodsPopView ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 
 @property (weak, nonatomic) IBOutlet UIView *main_view;
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
-@property (nonatomic, strong) NSArray *dataSource;
+@property (nonatomic, strong) NSArray *dataSource; //选择所有商品 切换
 
 @property (nonatomic, strong) NSMutableArray *selected_array;
  
+@property (weak, nonatomic) IBOutlet UISegmentedControl *segment_btn;
+
 
 @end
 
@@ -42,12 +44,10 @@
     self.collectionview.collectionViewLayout = layout;
 }
 
--(void)setGoods_list:(NSArray *)goods_list{
-    _goods_list = goods_list;
-    _dataSource = goods_list;
-    [self.collectionview reloadData];
+-(void)setAll_goods_list:(NSArray *)all_goods_list{
+    _all_goods_list = all_goods_list;
     
-    [self filter_goods:nil];
+    [self segment_changed:nil];
 }
 
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
@@ -67,6 +67,7 @@
         [cell.check_btn setImage:[UIImage imageNamed:@"check_circle_n"] forState:(UIControlStateNormal)];
     } 
     cell.check_btn.hidden = NO;
+    
     return cell;
 }
 
@@ -88,6 +89,7 @@
     
     self.main_view.transform = CGAffineTransformMakeTranslation(0, height);
     self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0];
+    
     [UIView animateWithDuration:0.2 animations:^{
         self.main_view.transform = CGAffineTransformIdentity;
         self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.50];
@@ -98,6 +100,7 @@
     CGFloat height = self.main_view.frame.size.height;
     
     self.main_view.transform = CGAffineTransformIdentity;
+    
     [UIView animateWithDuration:0.2 animations:^{
         self.main_view.transform = CGAffineTransformMakeTranslation(0, height);
         self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0];
@@ -106,34 +109,25 @@
     }];
 }
 
-
-- (IBAction)filter_goods:(UIButton *)sender {
+- (IBAction)segment_changed:(id)sender {
     
-    sender.selected = !sender.selected;
-    
-    if (sender.selected) {
-        
-        [sender setImage:[UIImage imageNamed:@"check_circle_s"] forState:(UIControlStateNormal)];
-        self.dataSource = self.goods_list;
-        
+    if (self.segment_btn.selectedSegmentIndex == 0) {
+        _dataSource = self.all_goods_list;
     }else{
-        
-        [sender setImage:[UIImage imageNamed:@"check_circle_n"] forState:(UIControlStateNormal)];
-        
         NSMutableArray *array = [NSMutableArray new];
-        
-        for (NSDictionary *dic in self.goods_list) {
+        _dataSource = array;
+
+        for (NSDictionary *dic in self.all_goods_list) {
             NSString *category_id = dic[@"category_id"];
             
             if (category_id.length == 0) {
                 [array addObject:dic];
             }
         }
-        self.dataSource = array;
     }
-    
     [self.collectionview reloadData];
 }
+
 
 - (IBAction)confirm:(UIButton *)sender {
      

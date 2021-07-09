@@ -26,7 +26,7 @@
 @property (weak, nonatomic) IBOutlet UIButton *follow_btn;
 @property (weak, nonatomic) IBOutlet UIButton *msg_btn;
 
-@property(nonatomic, strong) NSDictionary *data_dic;
+@property(nonatomic, strong) NSDictionary *user_dic;
 
 @end
 
@@ -44,35 +44,37 @@
 
 }
 
--(void)fill_view:(NSDictionary *)dic{
+-(void)fill_view:(NSDictionary *)user_dic{
     
-    _data_dic = dic;
+    _user_dic = user_dic;
     
     [self.header_bg_image sd_setImageWithURL:[NSURL URLWithString:@"https://z1.muscache.cn/pictures/carson/carson-1580700791270/original/1e054f70-2ed1-49b8-a109-e56ec5c52041.jpg"]];
     
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:dic[@"avatar_url_small"]] forState:(UIControlStateNormal)];
+    NSDictionary *avatar_dic = _user_dic[@"avatar_image"];
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] forState:(UIControlStateNormal)];
     
-    [self fill_follow_btn:dic];
+    [self fill_follow_btn:_user_dic];
     
 }
 
 - (IBAction)show_avatar:(UIButton *)sender {
     
-    NSMutableDictionary *dic = @{}.mutableCopy;
-    [dic setValue:_data_dic[@"avatar_url_small"] forKey:@"image_url_small"];
-    [dic setValue:_data_dic[@"avatar_url_large"] forKey:@"image_url_large"];
+    NSDictionary *avatar_dic = _user_dic[@"avatar_image"];
+    if (avatar_dic == nil) {
+        return;
+    }
     
     UIView *view = UIApplication.sharedApplication.keyWindow;
     
-    CGRect animateFrame = [view convertRect:sender.frame fromView:self.superview];
+    CGRect originalAnimationFrame = [view convertRect:sender.frame fromView:self.superview];
     
-    [ImagePreview showImageDicArray:@[dic] animateFrame:animateFrame index:0];
+    [ImagePreview showImageDicArray:@[avatar_dic] originalAnimationFrame:originalAnimationFrame index:0];
 }
 
 - (IBAction)do_follow:(UIButton *)sender {
     
     sender.enabled = NO;
-    [HttpClient POST:@"user/follow_user" parameters:@{@"follow_id":self.data_dic[@""]} success:^(id  _Nonnull json) {
+    [HttpClient POST:@"user/follow_user" parameters:@{@"follow_id":self.user_dic[@"user_id"]} success:^(id  _Nonnull json) {
         
         sender.enabled = YES;
         
@@ -110,9 +112,9 @@
     
     ChatViewController *vc = [[ChatViewController alloc]init];
     
-    vc.receiver_id = self.data_dic[@"user_id"];
-    vc.receiver_name = self.data_dic[@"nickname"];
-    vc.receiver_avatar = self.data_dic[@"avatar_url_small"];
+    vc.receiver_id = self.user_dic[@"user_id"];
+    vc.receiver_name = self.user_dic[@"nickname"];
+    vc.receiver_avatar = self.user_dic[@"avatar_url_small"];
 
     if ([current_navi isKindOfClass:[UINavigationController class]]) {
         [current_navi pushViewController:vc animated:YES];

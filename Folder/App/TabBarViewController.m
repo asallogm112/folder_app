@@ -158,11 +158,11 @@
         CGFloat height = 20;
         CGFloat average = screen_width / self.viewControllers.count;
         CGFloat x = average * 3 - width - 10;
-        CGFloat y = 2 ;
+        CGFloat y = 4 ;
         _badge_label = [[UILabel alloc]initWithFrame:CGRectMake(x, y, width, height)];
         _badge_label.backgroundColor = [UIColor colorWithRed:247/255.f green:94/255.f blue:88/255.f alpha:1];
         _badge_label.textColor = [UIColor whiteColor];
-        _badge_label.font = [UIFont systemFontOfSize:12];
+        _badge_label.font = [UIFont systemFontOfSize:10];
         _badge_label.layer.masksToBounds = YES;
         _badge_label.layer.cornerRadius = width / 2 ;
         _badge_label.textAlignment = NSTextAlignmentCenter;

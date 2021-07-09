@@ -82,7 +82,7 @@
     
     CartSectionHeaderView *view = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CartSectionHeaderView"];
     
-    [view fill_view:section_dic[@"shop"]];
+    [view fill_view:section_dic];
     
     view.shop_btn.tag = section;
     [view.shop_btn addTarget:self action:@selector(to_shop_vc:) forControlEvents:(UIControlEventTouchUpInside)];

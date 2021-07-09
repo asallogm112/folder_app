@@ -27,16 +27,25 @@
 
 -(void)fill_view:(NSDictionary *)dic{
     
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:dic[@"avatar_url_small"]]];
+    NSDictionary *user_dic = dic[@"shop"];
     
-    self.nickname_label.text = dic[@"nickname"];
-    self.sub_label.text = dic[@"signature"];
+    if (user_dic == nil) {
+        user_dic = dic[@"user"];
+    }
+    NSDictionary *avatar_dic = user_dic[@"avatar_image"];
     
-    if ([dic[@"gender"] intValue] == 0) {
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]]];
+    
+    self.nickname_label.text = user_dic[@"nickname"] ? : user_dic[@"shop_name"];
+    self.sub_label.text = user_dic[@"signature"] ? : user_dic[@"shop_profile"];
+    
+    if (dic[@"shop"]) {
+        self.icon_image.image = [UIImage imageNamed:@"gender_male"]; //shop
+    }
+    else if ([user_dic[@"gender"] intValue] == 0) {
         self.icon_image.image = [UIImage imageNamed:@"gender_male"];
-    }else if ([dic[@"gender"] intValue] == 1) {
-        self.icon_image.image = [UIImage imageNamed:@"gender_female"];
-    }else if ([dic[@"gender"] intValue] == 1) {
+    }
+    else if ([user_dic[@"gender"] intValue] == 1) {
         self.icon_image.image = [UIImage imageNamed:@"gender_female"];
     }
     
@@ -44,12 +53,11 @@
         
         [self.follow_btn setBackgroundColor:[UIColor redColor]];
         [self.follow_btn setTitle:@"关注" forState:(UIControlStateNormal)];
-        
-    }else if ([dic[@"following_status"] intValue] == 1) {
+    }
+    else if ([dic[@"following_status"] intValue] == 1) {
         
         [self.follow_btn setBackgroundColor:[UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1]];
         [self.follow_btn setTitle:@"已关注" forState:(UIControlStateNormal)];
-        
     }else{
         [self.follow_btn setBackgroundColor:[UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1]];
         [self.follow_btn setTitle:@"互相关注" forState:(UIControlStateNormal)];

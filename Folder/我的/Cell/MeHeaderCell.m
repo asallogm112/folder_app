@@ -30,27 +30,33 @@
     
 }
 
--(void)fill_view:(NSDictionary *)dic{
+-(void)layoutSubviews{
+    [super layoutSubviews];
+    self.avatar_image.layer.cornerRadius = self.avatar_image.frame.size.width / 2;
+}
+
+-(void)fill_view:(NSDictionary *)user_dic{
     
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:dic[@"avatar_small"]]];
+    NSDictionary *avatar_dic = user_dic[@"avatar_image"];
+    //http://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTLK0IuVIic9bFCO4TibhWyibUURrAm9w2m32yicotjq2R2Yfpq9bdicbGKKWiakUZ306p5TvQOjFr13UHvQ/132
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]]];
     
-    self.nickname_label.text = [NSString stringWithFormat:@"%@",dic[@"nickname"]];
+    self.nickname_label.text = user_dic[@"nickname"] ? : user_dic[@"shop_name"];
     
-    if ([dic[@"gender"] intValue] == 0) {
+    if ([user_dic[@"gender"] intValue] == 0) {
 
         self.gender_image.image = [UIImage imageNamed:@"gender_male_18"];
         
-    }else if ([dic[@"gender"] intValue] == 1) {
+    }else if ([user_dic[@"gender"] intValue] == 1) {
 
         self.gender_image.image = [UIImage imageNamed:@"gender_female_18"];
     }
     
-    self.signature_label.text = [NSString stringWithFormat:@"%@",dic[@"signature"]];
-    self.signature_label.text = @"简介: 这是什么地方的健康路径开了家附近SDK联合国灵魂收割是多少苟富贵";
+    self.signature_label.text = [NSString stringWithFormat:@"%@",user_dic[@"signature"] ? : user_dic[@"shop_profile"]];
     
-    self.moments_count_label.text = [NSString stringWithFormat:@"%@",dic[@"moments_count"]];
-    self.following_count_label.text = [NSString stringWithFormat:@"%@",dic[@"following_count"]];
-    self.followers_count_label.text = [NSString stringWithFormat:@"%@",dic[@"followers_count"]];
+    self.moments_count_label.text = [NSString stringWithFormat:@"%@",user_dic[@"moments_count"]];
+    self.following_count_label.text = [NSString stringWithFormat:@"%@",user_dic[@"following_count"]];
+    self.followers_count_label.text = [NSString stringWithFormat:@"%@",user_dic[@"fans_count"]];
 }
 
 @end

@@ -59,7 +59,7 @@
     if (photoModel.bigImage) { //存在大图
         if (self.showAnimated) {
             self.showAnimated = NO;
-            self.image_view.frame = _animateFrame;
+            self.image_view.frame = _originalAnimationFrame;
             [UIView animateWithDuration:0.2 animations:^{
                 [self layoutImageview:photoModel.bigImage]; 
             }];
@@ -73,7 +73,7 @@
     }else{
         if (self.showAnimated) {
             self.showAnimated = NO;
-            self.image_view.frame = self.animateFrame;
+            self.image_view.frame = self.originalAnimationFrame;
             [UIView animateWithDuration:0.2 animations:^{
                [self layoutImageview:photoModel.thumbImage];
             }];
@@ -97,15 +97,16 @@
 
 -(void)webImage:(NSDictionary *)image_dic{ //是网络图片
     
-    UIImage *image_large = [[SDImageCache sharedImageCache] imageFromCacheForKey:image_dic[@"image_url_large"]];
+    UIImage *image_large = [[SDImageCache sharedImageCache] imageFromMemoryCacheForKey:image_dic[@"image_url_large"]];
     
     [self resetZoomScale]; //cell复用 - scroll_view重置为初始状态
     [self.progress_view removeFromSuperview];
     
     if (image_large) { //在缓存中
-        if (self.showAnimated && CGRectEqualToRect(CGRectZero, self.animateFrame) == NO) {
+        if (self.showAnimated && CGRectEqualToRect(CGRectZero, self.originalAnimationFrame) == NO) {
             self.showAnimated = NO; //左右来回切换,防止动画
-            self.image_view.frame = self.animateFrame;
+            self.image_view.frame = self.originalAnimationFrame;
+            
             [UIView animateWithDuration:0.2 animations:^{
                 [self layoutImageview:image_large];
             }];
@@ -115,13 +116,13 @@
     }else{
         self.progress_view = [ProgressView showInView:self];
         
-        UIImage *image_small = [[SDImageCache sharedImageCache] imageFromCacheForKey:image_dic[@"image_url_small"]];
+        UIImage *image_small = [[SDImageCache sharedImageCache] imageFromMemoryCacheForKey:image_dic[@"image_url_small"]];
         
         if (image_small) {
             
-            if (self.showAnimated && CGRectEqualToRect(CGRectZero, self.animateFrame) == NO) {
-                self.showAnimated = NO; //左右来回切换,防止动画
-                self.image_view.frame = self.animateFrame;
+            if (self.showAnimated && CGRectEqualToRect(CGRectZero, self.originalAnimationFrame) == NO) {
+                self.showAnimated = NO; //左右来回切换, 防止动画
+                self.image_view.frame = self.originalAnimationFrame;
                 [UIView animateWithDuration:0.2 animations:^{
                     [self layoutImageview:image_small];
                 }];
@@ -132,7 +133,7 @@
         }else{
             [self.image_view sd_setImageWithURL:[NSURL URLWithString:image_dic[@"image_url_small"]] placeholderImage:nil options:SDWebImageDelayPlaceholder | SDWebImageAvoidAutoSetImage completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
                 
-                if (image && self.image_view.image == nil) { //图片链接不存在 ,死循环, = nil 有可能大图先加载完
+                if (image && self.image_view.image == nil) { //图片链接不存在, 死循环, == nil 有可能大图先加载完, 反而显示了small
                     [self webImage:image_dic];
                 }
             }];
@@ -140,17 +141,21 @@
         
         [self.image_view sd_setImageWithURL:[NSURL URLWithString:image_dic[@"image_url_large"]] placeholderImage:nil options:SDWebImageDelayPlaceholder | SDWebImageAvoidAutoSetImage completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
             
-            if (error == nil || image) { //图片链接不存在 ,死循环
+            if (error == nil || image) { //图片链接不存在, 死循环
                 [self webImage:image_dic];
             }
         }];
     }
 }
 
--(void)layoutImageview:(UIImage *)image{ //摆放image view
+-(void)layoutImageview:(UIImage *)image{ //摆放image view frame
     
     [self.progress_view removeFromSuperview];
     if (image == nil) {
+        return;
+    }
+    if (self.image_view.image) { //说明已经 setted frame, just .image = image
+        self.image_view.image = image;
         return;
     }
     self.image_view.image = image;

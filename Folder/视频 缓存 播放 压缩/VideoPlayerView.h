@@ -15,9 +15,9 @@ NS_ASSUME_NONNULL_END
 
 @interface VideoPlayerView : UIView
 
-+(instancetype)showWithWeb:(NSDictionary *)dic animateFrame:(CGRect)animateFrame;
-+(instancetype)showWithImage:(UIImage *)cover_image videoURL:(NSURL *)videoURL animateFrame:(CGRect)animateFrame;
-+(instancetype)showWithAsset:(AssetPhotoModel *)model animateFrame:(CGRect)animateFrame;
++(instancetype)showWithWeb:(NSDictionary *)dic originalAnimationFrame:(CGRect)originalAnimationFrame;
++(instancetype)showWithImage:(UIImage *)cover_image videoURL:(NSURL *)videoURL originalAnimationFrame:(CGRect)originalAnimationFrame;
++(instancetype)showWithAsset:(AssetPhotoModel *)model originalAnimationFrame:(CGRect)originalAnimationFrame;
   
 @end
 

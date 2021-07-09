@@ -68,7 +68,7 @@
     
     NSDictionary *dic = _dataArray[indexPath.row];
     
-    if ([dic[@"gender"] intValue] >= 2) {
+    if (dic[@"shop"]) {
         ShopViewController *vc = [[ShopViewController alloc]init];
         
         vc.shop_id = dic[@"following_id"];

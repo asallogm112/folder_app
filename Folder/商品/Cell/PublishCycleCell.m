@@ -93,7 +93,7 @@
         UIView *view = UIApplication.sharedApplication.keyWindow;
         CGRect frame = [view convertRect:cell.frame fromView:self.collectionview];
         
-        ImagePreview *preview = [ImagePreview showImageDicArray:self.dataSource animateFrame:frame index:indexPath.row];
+        ImagePreview *preview = [ImagePreview showImageDicArray:self.dataSource originalAnimationFrame:frame index:indexPath.row];
         preview.superCollectionview = collectionView;
         
     }else if (self.delegate && [self.delegate respondsToSelector:@selector(collectionView:didSelectItemAtIndexPath:)]) {

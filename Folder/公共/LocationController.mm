@@ -27,6 +27,8 @@
 
 @property (weak, nonatomic) IBOutlet UIButton *back_btn;
 
+@property (nonatomic, strong) CLLocationManager *requestManager;
+
 @end
 
 @implementation LocationController
@@ -86,9 +88,9 @@
         
     }else if (status == kCLAuthorizationStatusNotDetermined){
         
-        CLLocationManager *manager = [[CLLocationManager alloc]init];
-        manager.delegate = self;
-        [manager requestWhenInUseAuthorization];
+        self.requestManager = [[CLLocationManager alloc]init];
+        self.requestManager.delegate = self;
+        [self.requestManager requestWhenInUseAuthorization];
         
     }else{
         UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"提示" message:@"未打开位置权限,请授权" preferredStyle:(UIAlertControllerStyleAlert)];
@@ -230,7 +232,8 @@
     rect.size = BMKMapSizeMake(rightBottom_x - leftTop_x, rightBottom_y - leftTop_y);
     
     UIEdgeInsets padding = UIEdgeInsetsMake(40, 40, 40, 40);
-    [self.map_view fitVisibleMapRect:rect edgePadding:padding withAnimated:YES];
+    
+    [self.map_view setVisibleMapRect:rect edgePadding:padding animated:YES];
 }
 
 - (IBAction)locate_to_myself:(id)sender {
@@ -239,6 +242,10 @@
 }
  
 - (IBAction)popVC:(id)sender {
+    [self.requestManager stopUpdatingLocation];
+
+    [self.locationManager stopUpdatingHeading];
+    [self.locationManager stopUpdatingLocation];
     [self.navigationController popViewControllerAnimated:YES];
 }
 

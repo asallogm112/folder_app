@@ -20,8 +20,9 @@
 
 @interface HttpClient()
 
-@property (nonatomic, strong) AFHTTPSessionManager *manager;
 @property (nonatomic, strong) OSSClient *oss_client;
+@property (nonatomic, strong) AFHTTPSessionManager *manager;
+@property (nonatomic, strong) NSDateFormatter *date_formatter;
 
 @end
 
@@ -86,7 +87,7 @@
     NSMutableDictionary *request_params = [NSMutableDictionary dictionaryWithDictionary:parameters];
     
     NSMutableDictionary *base_params = [NSMutableDictionary dictionary];
-    [base_params setValue:[Utils token] forKey:@"token"];
+    [base_params setValue:[Utils createToken] forKey:@"token"];
     [base_params setValue:[Utils getDeviceID] forKey:@"device_id"];
     [base_params setValue:[UIDevice currentDevice].systemName forKey:@"os"];
     [base_params setValue:[UIDevice currentDevice].name forKey:@"phone_name"];
@@ -125,10 +126,9 @@
                 failure(error);
             }
         }else{
-            UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
-            UIViewController *vc = navi.visibleViewController;
+            UIWindow *keyWindow = (id)UIApplication.sharedApplication.keyWindow;
             
-            [Toast showWithText:json[@"msg"] inView:vc.view];
+            [Toast showWithText:json[@"msg"] inView:keyWindow];
             
             if ([json[@"success"] boolValue] == YES) {
                 if (success) {
@@ -146,11 +146,11 @@
 }
 
 
-+(void)uploadImages:(NSArray *)assetArray directory:(NSString *)directory image_id:(NSString *)image_id success:(void (^)(NSArray * imageDicArray))success failure:(void (^)(NSError *error))failure{
-    [[self sharedClient] uploadImages:assetArray directory:directory image_id:image_id success:success failure:failure];
++(void)uploadAssetImages:(NSArray *)assetArray directory:(NSString *)directory image_id:(NSString *)image_id success:(void (^)(NSArray * imageDicArray))success failure:(void (^)(NSError *error))failure{
+    [[self sharedClient] uploadAssetImages:assetArray directory:directory image_id:image_id success:success failure:failure];
 }
 
--(void)uploadImages:(NSArray *)assetArray directory:(NSString *)directory image_id:(NSString *)image_id success:(void (^)(NSArray *imageDicArray))success failure:(void (^)(NSError *error))failure {
+-(void)uploadAssetImages:(NSArray *)assetArray directory:(NSString *)directory image_id:(NSString *)image_id success:(void (^)(NSArray *imageDicArray))success failure:(void (^)(NSError *error))failure {
    
     if (assetArray.count == 0) {
         return;
@@ -158,7 +158,7 @@
     OSSPutObjectRequest *putObject = [[OSSPutObjectRequest alloc]init];
     putObject.bucketName = @"folder-app";
     
-    NSString *user_id = [Utils md5:UserEntity.sharedUser.user_id]; 
+    NSString *user_id = UserEntity.sharedUser.user_id;
       
     NSMutableArray *imageDicArray = [NSMutableArray new];
     
@@ -167,18 +167,16 @@
         if ([model isKindOfClass:[AssetPhotoModel class]] == NO) {
             continue;
         }
-        uint32_t random = arc4random_uniform(100 * 10000); //uint32_t >0 正数
-        int timestamp = [[NSDate date] timeIntervalSince1970];
-        NSString *filename = [NSString stringWithFormat:@"%d_%d",timestamp ,timestamp + random];
+        NSString *filename = [NSString stringWithFormat:@"%@_%@",[self.date_formatter stringFromDate:[NSDate date]], [Utils createID]];
         
-        //relative_url = web/user_id/filename.jpg
-        NSString *relative_url = [NSString stringWithFormat:@"%@/%@/%@.jpg",directory,user_id,filename];
+        //oss_uri = web/user_id/filename.jpg
+        NSString *oss_uri = [NSString stringWithFormat:@"%@/%@/%@.jpg",directory,user_id,filename];
          
         //start
         NSMutableDictionary *imageJson = [NSMutableDictionary new];
+        imageJson[@"user_id"] = user_id;
         imageJson[@"image_id"] = image_id;
-        imageJson[@"image_url_small"] = [NSString stringWithFormat:@"%@/small",relative_url];
-        imageJson[@"image_url_large"] = [NSString stringWithFormat:@"%@/large",relative_url];
+        imageJson[@"image_uri"] = oss_uri;
         imageJson[@"image_width"] = [NSString stringWithFormat:@"%.0f",model.bigImage.size.width];
         imageJson[@"image_height"] = [NSString stringWithFormat:@"%.0f",model.bigImage.size.height];
         [imageDicArray addObject:imageJson];
@@ -186,7 +184,7 @@
         
         NSData *uploadingData = [SDImageWebPCoder.sharedCoder encodedDataWithImage:model.bigImage format:(SDImageFormatWebP) options:@{}];
         
-        putObject.objectKey = relative_url;
+        putObject.objectKey = oss_uri;
         putObject.uploadingData = uploadingData;
         
         OSSTask * putTask = [self.oss_client putObject:putObject];
@@ -220,16 +218,14 @@
     OSSPutObjectRequest *putObject = [[OSSPutObjectRequest alloc]init];
     putObject.bucketName = @"folder-app";
     
+    NSString *filename = [NSString stringWithFormat:@"%@_%@",[self.date_formatter stringFromDate:[NSDate date]], [Utils createID]];
+    
     NSString *user_id = [Utils md5:UserEntity.sharedUser.user_id];
     
-    uint32_t random = arc4random_uniform(10000 * 10000);
-    int timestamp = [[NSDate date] timeIntervalSince1970];
-    NSString *filename = [NSString stringWithFormat:@"%d_%d",timestamp ,timestamp + random];
-    
     //URL:web/user_id/filename.jpg
-    NSString *relative_url = [NSString stringWithFormat:@"im/%@/%@.%@",user_id,filename,file_format];
+    NSString *oss_uri = [NSString stringWithFormat:@"im/%@/%@.%@",user_id,filename,file_format];
     putObject.uploadingData = data;
-    putObject.objectKey = relative_url;
+    putObject.objectKey = oss_uri;
     
     OSSTask * putTask = [self.oss_client putObject:putObject];
     
@@ -242,7 +238,7 @@
                 [Toast showWithText:task.error.userInfo[@"ErrorMessage"] ? : @"上传失败,请稍后重试" inView:nil];
             }else{
                 if (success) {
-                    success(relative_url);
+                    success(oss_uri);
                 }
             }
         });
@@ -250,13 +246,22 @@
     }];
 }
 
--(OSSClient *)oss_client{
+-(OSSClient *)oss_client{ //todo
     if (_oss_client == nil) {
         OSSStsTokenCredentialProvider *provider = [[OSSStsTokenCredentialProvider alloc] initWithAccessKeyId:@"LTAI4FgdqMaN2A9SEuAXwtdV" secretKeyId:@"PC6iT8Rd8QkflZ3mOh40Is4AJ52m1z" securityToken:@""];
         _oss_client = [[OSSClient alloc]initWithEndpoint:@"oss-cn-shanghai.aliyuncs.com" credentialProvider:provider];
     }
     return _oss_client;
 }
+
+-(NSDateFormatter *)date_formatter{
+    if (_date_formatter == nil) {
+        _date_formatter = [[NSDateFormatter alloc]init];
+        _date_formatter.dateFormat = @"yyMMddhhmmss";
+    }
+    return _date_formatter;
+}
+
 @end
 
 #pragma clang diagnostic pop

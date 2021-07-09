@@ -12,7 +12,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="GoodsCollectionController">
             <connections>
-                <outlet property="tableview" destination="Lhq-ku-YuF" id="DZV-2j-JdN"/>
+                <outlet property="collectionview" destination="e3O-Mf-wzy" id="sZS-1B-vuK"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -62,31 +62,40 @@
                         <constraint firstItem="yWs-Gw-uWj" firstAttribute="leading" secondItem="kd3-iU-dtz" secondAttribute="leading" id="h8h-6U-dUQ"/>
                     </constraints>
                 </view>
-                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="Lhq-ku-YuF">
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="e3O-Mf-wzy">
                     <rect key="frame" x="0.0" y="88" width="414" height="808"/>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <color key="backgroundColor" name="bg_234_111"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="A36-FQ-lS5">
+                        <size key="itemSize" width="50" height="50"/>
+                        <size key="headerReferenceSize" width="50" height="50"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                    </collectionViewFlowLayout>
                     <connections>
-                        <outlet property="dataSource" destination="-1" id="hYd-Fn-jDT"/>
-                        <outlet property="delegate" destination="-1" id="qUw-5o-KFU"/>
+                        <outlet property="dataSource" destination="-1" id="Eb0-Hk-wFS"/>
+                        <outlet property="delegate" destination="-1" id="Tmw-w4-o9F"/>
                     </connections>
-                </tableView>
+                </collectionView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
+                <constraint firstItem="e3O-Mf-wzy" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="1he-Ed-kj2"/>
                 <constraint firstItem="kd3-iU-dtz" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="8cS-DS-xqn"/>
                 <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="kd3-iU-dtz" secondAttribute="trailing" id="9L7-97-HdN"/>
                 <constraint firstItem="kd3-iU-dtz" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="AYe-3N-cfv"/>
-                <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="Lhq-ku-YuF" secondAttribute="trailing" id="CVK-g5-4pM"/>
-                <constraint firstAttribute="bottom" secondItem="Lhq-ku-YuF" secondAttribute="bottom" id="LdV-1j-eve"/>
-                <constraint firstItem="Lhq-ku-YuF" firstAttribute="top" secondItem="kd3-iU-dtz" secondAttribute="bottom" id="U9p-S9-Kym"/>
-                <constraint firstItem="Lhq-ku-YuF" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="a3q-pq-IdC"/>
+                <constraint firstAttribute="bottom" secondItem="e3O-Mf-wzy" secondAttribute="bottom" id="DTz-S8-ucN"/>
+                <constraint firstItem="e3O-Mf-wzy" firstAttribute="top" secondItem="kd3-iU-dtz" secondAttribute="bottom" id="JFa-px-Xxu"/>
+                <constraint firstItem="e3O-Mf-wzy" firstAttribute="trailing" secondItem="Q5M-cg-NOt" secondAttribute="trailing" id="dAA-Dt-XlH"/>
             </constraints>
             <point key="canvasLocation" x="95.652173913043484" y="77.678571428571431"/>
         </view>
     </objects>
     <resources>
         <image name="back_black_12_24" width="12" height="24"/>
+        <namedColor name="bg_234_111">
+            <color red="0.97299998998641968" green="0.97299998998641968" blue="0.97299998998641968" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <namedColor name="font_222_fff">
             <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
