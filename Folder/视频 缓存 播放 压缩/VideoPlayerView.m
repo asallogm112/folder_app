@@ -56,15 +56,16 @@
    
     VideoPlayerView *view = [[UINib nibWithNibName:@"VideoPlayerView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     
-    UIImage *cacheImage = [[SDImageCache sharedImageCache] imageFromCacheForKey:dic[@"image_url_large"]];
+    UIImage *cacheImage = [[SDImageCache sharedImageCache] imageFromMemoryCacheForKey:dic[@"image_url_large"]];
+    
     if (cacheImage) {
         view.cover_image.image = cacheImage;
         [view layout_cover_image:cacheImage.size];
     }else{
-        //可能大图先加载完, so 判断一下
+        
         [view.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_small"]] completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
             
-            if (view.cover_image.image == nil) {
+            if (view.cover_image.image == nil && image) { //可能大图先加载完, so 判断一下
                 view.cover_image.image = image;
                 [view layout_cover_image:image.size];
             }
@@ -72,8 +73,10 @@
         
         [view.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_large"]] completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
             
-            view.cover_image.image = image;
-            [view layout_cover_image:image.size];
+            if (image) {
+                view.cover_image.image = image;
+                [view layout_cover_image:image.size];
+            }
         }];
     }
     
@@ -125,7 +128,9 @@
              
             __strong typeof(VideoPlayerView) *strong_self = weak_self;
             
-            if ([info[PHImageResultRequestIDKey] intValue] == model.request_id && info[PHImageErrorKey] == nil) {
+            BOOL is_in_iCloud = [info[PHImageResultIsInCloudKey] boolValue];
+            
+            if ((is_in_iCloud && [info[PHImageResultRequestIDKey] intValue] == model.request_id) || asset) {
                 
                 [strong_self.progress_view removeFromSuperview];
                 [strong_self initializeWithURL:asset.URL];
@@ -208,22 +213,22 @@
     __weak typeof(self) weak_self = self;
     self.observer = [self.player addPeriodicTimeObserverForInterval:CMTimeMake(1, 1) queue:NULL usingBlock:^(CMTime time) {
         
-        __strong typeof(self) self = weak_self;
+        __strong typeof(self) ss = weak_self;
         double progress = CMTimeGetSeconds(time);
-        double duration = CMTimeGetSeconds(self.player.currentItem.duration);
+        double duration = CMTimeGetSeconds(ss.player.currentItem.duration);
         
         progress = round(progress);
         duration = round(duration);
         
-        [self.slider_view setValue:progress/duration animated:YES];
+        [ss.slider_view setValue:progress/duration animated:YES];
         
         int minute = progress / 60;
         int seconds = (int)progress % 60;
-        self.progress_label.text = [NSString stringWithFormat:@"%02d:%02d",minute,seconds];
+        ss.progress_label.text = [NSString stringWithFormat:@"%02d:%02d",minute,seconds];
         
         minute = duration / 60;
         seconds = (int)duration % 60;
-        self.duration_label.text = [NSString stringWithFormat:@"%02d:%02d",minute,seconds];
+        ss.duration_label.text = [NSString stringWithFormat:@"%02d:%02d",minute,seconds];
     }];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(didEnterBackground) name:UIApplicationDidBecomeActiveNotification object:nil];
@@ -416,8 +421,21 @@
         self.backgroundColor = [UIColor clearColor];
 
     } completion:^(BOOL finished) {
+        [self.player pause];
+        [self.player_layer_view removeFromSuperview];
         [self removeFromSuperview];
     }];
+}
+
+- (IBAction)mute_video:(UIButton *)sender {
+    
+    self.player.muted = !self.player.isMuted;
+    
+    if (self.player.isMuted) {
+        
+    }else{
+        
+    }
 }
 
 -(void)dealloc{
@@ -426,7 +444,6 @@
         self.observer = nil;
     }
     [self.player.currentItem removeObserver:self forKeyPath:@"status"];
-    [self.player pause];
     self.player = nil;
 }
 

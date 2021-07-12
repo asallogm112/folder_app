@@ -33,6 +33,7 @@ PODS:
   - BaiduMapKit/Utils (6.2.0):
     - BaiduMapKit/Base
   - BMKLocationKit (2.0.0)
+  - Bugly (2.5.71)
   - CocoaAsyncSocket (7.6.5)
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
@@ -64,6 +65,7 @@ DEPENDENCIES:
   - AutoScrollLabel
   - BaiduMapKit
   - BMKLocationKit
+  - Bugly
   - CocoaAsyncSocket
   - FMDB
   - JhtMarquee
@@ -82,6 +84,7 @@ SPEC REPOS:
     - AutoScrollLabel
     - BaiduMapKit
     - BMKLocationKit
+    - Bugly
     - CocoaAsyncSocket
     - FMDB
     - JhtMarquee
@@ -101,6 +104,7 @@ SPEC CHECKSUMS:
   AutoScrollLabel: bee53a1d4532569b49cbecaf9b80ca003bed3767
   BaiduMapKit: 907c6d9b74f66c3ff4741fc4b568ae0b339917f8
   BMKLocationKit: 097814ef672b1e57e86e6c1968d7892fb78002bf
+  Bugly: fd066c75c4a0eca1440f9b6a84bd37d51bfc85ac
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   JhtMarquee: 38eb0ceb3d515092e77a88b9005e2179c7cd1b2d
@@ -113,6 +117,6 @@ SPEC CHECKSUMS:
   TXScrollLabelView: 0e1650caf61198bf5dc0938ea6493254aeb80f90
   WechatOpenSDK: 9b15110aba1d502456d8e83677357e6437f2e751
 
-PODFILE CHECKSUM: eeaa852f9425c62b835760c36335c6f430af8054
+PODFILE CHECKSUM: d680827b1e633756cd8098cac7485ce09911bc58
 
 COCOAPODS: 1.10.1

@@ -115,11 +115,13 @@
     CommentFooterView *footer = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommentFooterView"];
     
     footer.replied_btn.tag = section;
-    [footer.replied_btn addTarget:self action:@selector(show_reply_list:) forControlEvents:(UIControlEventTouchUpInside)];
     
     NSString *title = [NSString stringWithFormat:@"共%@条回复",model[@"reply_total"]];
     footer.replied_btn.titleLabel.text = title;
     [footer.replied_btn setTitle:title forState:(UIControlStateNormal)];
+    
+    [footer.replied_btn addTarget:self action:@selector(show_reply_list:) forControlEvents:(UIControlEventTouchUpInside)];
+    
     return footer;
 }
 
@@ -150,14 +152,17 @@
     NSInteger row = sender.tag;
     NSDictionary *item = self.data_array[row];
     
-    CommentListView *view = nil;
+    CommentListView *view = [[UINib nibWithNibName:@"CommentListView" bundle:Nil] instantiateWithOwner:nil options:nil].firstObject;
      
     view.reply_to_cid = item[@"comment_id"];
     view.moment_id = item[@"moment_id"];
     view.title_label.text = [NSString stringWithFormat:@"%@条评论",item[@"reply_total"]];
+    
+    [view showAnimated];
 }
 
 -(void)present{
+    
     UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
     UIViewController *topVC = navi.visibleViewController; //UITabBarController
     [topVC.view addSubview:self];
@@ -165,17 +170,21 @@
     CGFloat height = self.main_view.frame.size.height;
     self.main_view.transform = CGAffineTransformMakeTranslation(0, height);
      
-    [UIView animateWithDuration:0.2 delay:0 options:UIViewAnimationOptionCurveEaseOut animations:^{
+    [UIView animateWithDuration:0.2 animations:^{
         self.main_view.transform = CGAffineTransformIdentity;
-        self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.50];
+        self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.75];
     } completion:nil];
 }
 
 -(void)dismiss{
+    
     CGFloat height = self.main_view.frame.size.height;
-    [UIView animateWithDuration:0.2 delay:0 options:UIViewAnimationOptionCurveEaseOut animations:^{
+    
+    [UIView animateWithDuration:0.2 animations:^{
+        
         self.main_view.transform = CGAffineTransformMakeTranslation(0, height);
-        self.backgroundColor = [UIColor clearColor];
+        self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.15];
+        
     } completion:^(BOOL finished) {
         [self removeFromSuperview];
     }];

@@ -28,7 +28,7 @@
 @property (nonatomic, strong) UIImage *thumbImage;
 @property (nonatomic, strong) UIImage *bigImage;
 @property (nonatomic, assign) BOOL isSelected;
-@property (nonatomic, assign) BOOL showAnimation; //check选中动画 , 只有切换为选择时,显示动画,刷新时,不显示动画
+@property (nonatomic, assign) BOOL showSelectAnimation; //check选中动画 , 只有切换为选择时,显示动画,刷新时,不显示动画
 @property (nonatomic, strong) NSURL *videoURL;
 @property (nonatomic, assign) NSInteger index;
 @property (nonatomic, assign) PHImageRequestID request_id;

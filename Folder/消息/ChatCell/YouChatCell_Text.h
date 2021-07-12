@@ -14,9 +14,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface YouChatCell_Text : UITableViewCell
 
-@property (weak, nonatomic) IBOutlet UILabel *msgLabel; 
-@property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
-
 -(void)fill_view:(ChatMsgPacket *)msg;
 
 @end

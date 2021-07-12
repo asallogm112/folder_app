@@ -64,7 +64,7 @@
     if (indexPath.row == _selectIndex) {
         
         cell.layer.borderWidth = 0;
-        cell.title_label.font = [UIFont boldSystemFontOfSize:15];
+        cell.title_label.font = [UIFont systemFontOfSize:15];
         cell.contentView.backgroundColor = [UIColor colorWithRed:255/255.0 green:126/255.0 blue:33/255.0 alpha:1]; //yellow color
     }else{
         

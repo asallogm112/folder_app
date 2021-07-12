@@ -182,7 +182,8 @@
         [imageDicArray addObject:imageJson];
         //end
         
-        NSData *uploadingData = [SDImageWebPCoder.sharedCoder encodedDataWithImage:model.bigImage format:(SDImageFormatWebP) options:@{}];
+        //sys: 689056  webp: 321260 ratio: 2
+        NSData *uploadingData = UIImageJPEGRepresentation(model.bigImage, 1);
         
         putObject.objectKey = oss_uri;
         putObject.uploadingData = uploadingData;

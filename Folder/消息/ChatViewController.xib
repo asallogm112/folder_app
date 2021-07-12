@@ -71,7 +71,7 @@
                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             <state key="normal" image="more_dot_24"/>
                             <connections>
-                                <action selector="session_setting:" destination="-1" eventType="touchUpInside" id="nGg-yL-Plb"/>
+                                <action selector="to_session_setting:" destination="-1" eventType="touchUpInside" id="Zf0-JX-Ixc"/>
                             </connections>
                         </button>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cgf-OV-Ogf" userLabel="line_view">

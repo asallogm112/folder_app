@@ -14,7 +14,7 @@
     [super awakeFromNib];
     
     self.minimumTrackTintColor = [UIColor whiteColor];
-    self.maximumTrackTintColor = [UIColor groupTableViewBackgroundColor];
+    self.maximumTrackTintColor = [[UIColor lightGrayColor] colorWithAlphaComponent:0.45];
     
     self.thumbTintColor = [UIColor whiteColor];
     
@@ -24,14 +24,14 @@
 
 - (CGRect)trackRectForBounds:(CGRect)bounds{
     CGFloat y = bounds.size.height / 2 ;
-    return CGRectMake(bounds.origin.x, y, bounds.size.width, 1.5);
+    return CGRectMake(bounds.origin.x, y, bounds.size.width, 4);
 }
 
 -(UIImage *)thumbImage{
     
     CGSize size = CGSizeMake(8, 8);
      
-    UIGraphicsBeginImageContextWithOptions(size, NO, 2);
+    UIGraphicsBeginImageContextWithOptions(size, NO, UIScreen.mainScreen.scale);
     
     UIBezierPath *path = [UIBezierPath bezierPathWithRoundedRect:CGRectMake(0, 0, size.width, size.height) cornerRadius:size.width/2];
     

@@ -9,6 +9,7 @@
 #import "MeChatCell_Image.h"
 #import "ImagePreview.h"
 #import <SDWebImage.h>
+#import "UserEntity.h"
 
 @interface MeChatCell_Image ()
 
@@ -27,17 +28,23 @@
 
 -(void)awakeFromNib{
     [super awakeFromNib];
-    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(did_tap)];
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(did_tap_image)];
     [self.image_view addGestureRecognizer:tap];
+    
+    NSDictionary *avatar_dic = UserEntity.sharedUser.avatar;
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
 }
 
--(void)did_tap{
-    NSDictionary *image_dic;
-    if (self.chat_msg.image_url) {
-        image_dic = @{@"image_url_small":self.chat_msg.image_local_url,@"image_url_large":self.chat_msg.image_local_url};
+-(void)did_tap_image{
+    
+    NSMutableDictionary *image_dic = @{}.mutableCopy;
+    
+    if (self.chat_msg.image_local_url) {
+        [image_dic setValue:self.chat_msg.image_local_url forKey:@"image_url_small"];
+        [image_dic setValue:self.chat_msg.image_local_url forKey:@"image_url_large"];
     }else{
-        image_dic = @{@"image_url_small":[NSString stringWithFormat:@"%@/small",self.chat_msg.image_url],
-                      @"image_url_large":[NSString stringWithFormat:@"%@/large",self.chat_msg.image_url]};
+        [image_dic setValue:self.chat_msg.image_url forKey:@"image_url_small"];
+        [image_dic setValue:self.chat_msg.image_url forKey:@"image_url_large"];
     }
      
     CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];

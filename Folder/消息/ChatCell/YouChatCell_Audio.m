@@ -12,6 +12,7 @@
 #import "Utils.h"
 #import <AVKit/AVKit.h>
 #import "UserEntity.h"
+#import <UIImageView+WebCache.h>
 
 @interface YouChatCell_Audio()
 
@@ -20,6 +21,10 @@
 @property (nonatomic, assign) BOOL isPlaying;
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *widthConstraint;
 @property (weak, nonatomic) IBOutlet UIView *redDotView;
+
+@property(weak, nonatomic) IBOutlet UIImageView *avatar_image;
+@property (nonatomic, strong) NSURL *absolute_url;
+@property (nonatomic, strong) ChatMsgPacket *msgPacket; //播放语音, 隐藏红点
 
 @end
 
@@ -34,13 +39,11 @@
 - (IBAction)playAudio:(id)sender {
     
     if (self.msgPacket.msg_status != MsgStatus_Read) { //更新红点 ->·
-        self.msgPacket.msg_status = MsgStatus_Read; //更新本地cell显示
         ReceiptPacket *msg = [ReceiptPacket new];
         msg.msg_status = MsgStatus_Read;
         msg.msg_id = self.msgPacket.msg_id;
-        msg.sender_id = self.msgPacket.sender_id;
-        msg.receiver_id = self.msgPacket.receiver_id;
         [DBTool updateMsgStatus:msg];
+        self.msgPacket.msg_status = MsgStatus_Read; //更新本地cell显示
     }
     
     self.redDotView.hidden = YES;
@@ -70,7 +73,7 @@
     CGFloat min = 74 ;
     width = width - 12 - 44 - 12 - min - 60;
     
-    double ratio = (msg.duration / 30.0);
+    double ratio = (msg.duration / 30.0); //30 秒
     ratio = MIN(ratio, 1);
     width = ratio * width ;
     self.widthConstraint.constant = width + min;
@@ -97,7 +100,7 @@
         relative_url = [relative_url stringByAppendingPathComponent:msg.audio_local_url];
         self.absolute_url = [NSURL fileURLWithPath:relative_url];
     }else{ //别发送过来的 , 从网络url播放
-        self.absolute_url = [NSURL URLWithString:[NSString stringWithFormat:@"https://folder-app.oss-cn-shanghai.aliyuncs.com/%@",msg.audio_url]];
+        self.absolute_url = [NSURL URLWithString:msg.audio_url];
     }
     
     //如果 AudioTool currentUrl == self.absolute_url 显示播放动画

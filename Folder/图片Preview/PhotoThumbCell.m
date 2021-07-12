@@ -54,20 +54,19 @@
     
     if (self.asset_model.isSelected) { //选择
         
+        NSString *title = [NSString stringWithFormat:@"%zd",asset_model.index];
+        self.check_label.text = title;
         [self.check_label setBackgroundColor:[UIColor colorWithRed:110/255.0 green:190/255.0 blue:100/255.0 alpha:1]];
         
-        if (self.asset_model.showAnimation) {
+        if (self.asset_model.showSelectAnimation) {
             CAKeyframeAnimation *anim = [CAKeyframeAnimation animationWithKeyPath:@"transform.scale"];
             anim.values = @[@(1),@(1.2),@(1)];
             anim.duration=0.3;
             anim.removedOnCompletion=YES;
             [self.check_label.layer addAnimation:anim forKey:nil];
-            self.asset_model.showAnimation = NO;
+            self.asset_model.showSelectAnimation = NO;
         }
-        if (self.asset_model.index > 0) {
-            NSString *title = [NSString stringWithFormat:@"%zd",asset_model.index];
-            self.check_label.text = title;
-        }
+
     }else{ //未选择
         self.check_label.text = nil;
         [self.check_label setBackgroundColor:[[UIColor grayColor] colorWithAlphaComponent:0.3]];

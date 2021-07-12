@@ -37,6 +37,9 @@
 #import "LocationController.h"
 #import "AssetAlbumModel.h"
 #import "SessionSettingController.h"
+#import "VideoExport.h"
+#import "MeChatCell_Video.h"
+#import "YouChatCell_Video.h"
 
 
 @interface ChatViewController ()<UITextViewDelegate,UITableViewDataSource,UITableViewDelegate,
@@ -84,14 +87,16 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Text" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Text"];
     [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Image" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Image"];
     [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Audio" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Audio"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Video" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Video"];
     [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Location" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Location"];
       
     //对方cell
     [self.tableview registerNib:[UINib nibWithNibName:@"YouChatCell_Text" bundle:nil] forCellReuseIdentifier:@"YouChatCell_Text"];
     [self.tableview registerNib:[UINib nibWithNibName:@"YouChatCell_Image" bundle:nil] forCellReuseIdentifier:@"YouChatCell_Image"];
     [self.tableview registerNib:[UINib nibWithNibName:@"YouChatCell_Audio" bundle:nil] forCellReuseIdentifier:@"YouChatCell_Audio"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"YouChatCell_Video" bundle:nil] forCellReuseIdentifier:@"YouChatCell_Video"];
     [self.tableview registerNib:[UINib nibWithNibName:@"YouChatCell_Location" bundle:nil] forCellReuseIdentifier:@"YouChatCell_Location"];
-     
+    
     //时间 && recording... cell
     [self.tableview registerNib:[UINib nibWithNibName:@"ChatCell_Recording" bundle:nil] forCellReuseIdentifier:@"ChatCell_Recording"];
     [self.tableview registerNib:[UINib nibWithNibName:@"ChatCell_Time" bundle:nil] forCellReuseIdentifier:@"ChatCell_Time"];
@@ -176,6 +181,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
 
 //didEndDisplayingCell  willDisplayCell
 -(void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath{
+    
     if (self.triggerScrollToBottom == YES) {
         [self scrollToBottom];
         if (indexPath.row == self.msgArray.count - 1){ //if 最后一个cell
@@ -190,20 +196,25 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     if (msg.msg_type == MsgType_Time) { //时间 cell 20 + 10 + 10 高度
         
         return 40;
-    }else if (msg.msg_type == MsgType_Text){ //计算文本消息高度 -动态
+    }
+    else if (msg.msg_type == MsgType_Text){ //计算文本消息高度 -动态
         
         return [MeChatCell_Text calculateHeight:msg];
-        
-    }else if (msg.msg_type == MsgType_Audio){ //语音默认68 高度
+    }
+    else if (msg.msg_type == MsgType_Audio){ //语音默认68 高度
         
         return 68;
-    }else if (msg.msg_type == MsgType_Image){ //图片高度 -动态计算
+    }
+    else if (msg.msg_type == MsgType_Image){ //图片高度 -动态计算
         
         return [MeChatCell_Image calculate_height:msg] + 12 + 12; //pad-top + pad-btm = 12 + 12
+    }
+    else if (msg.msg_type == MsgType_Video){ //视频高度
         
-    }else if (msg.msg_type == MsgType_Video){ //视频高度
+        return [MeChatCell_Video calculate_height:msg] + 12 + 12;
+    }
+    else if (msg.msg_type == MsgType_Location){ //location高度
         
-    }else if (msg.msg_type == MsgType_Location){ //location高度
         return 160 + 12 + 12;
     }
     return 68;
@@ -233,9 +244,11 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) { //我自己发送的消息
         
         if (msg.msg_type == MsgType_Text) { // 我 - 文本
+            
             MeChatCell_Text *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Text"];
              
             [cell fill_view:msg];
+            
             cell.failedBtn.tag = indexPath.row;
             [cell.failedBtn addTarget:self action:@selector(resendMsg:) forControlEvents:(UIControlEventTouchUpInside)];
             
@@ -245,12 +258,14 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             MeChatCell_Audio *cell=[tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Audio"];
               
             [cell fill_view:msg];
+            
             cell.failedBtn.tag = indexPath.row;
             [cell.failedBtn addTarget:self action:@selector(resendMsg:) forControlEvents:(UIControlEventTouchUpInside)];
             
             return cell;
+        }
+        else if(msg.msg_type == MsgType_Image){ // 我 - 图片
             
-        }else if(msg.msg_type == MsgType_Image){ // 我 - 图片
             MeChatCell_Image *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Image"];
             
             [cell fill_view:msg];
@@ -259,39 +274,67 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             [cell.failedBtn addTarget:self action:@selector(resendMsg:) forControlEvents:(UIControlEventTouchUpInside)];
             
             return cell;
-        }else if(msg.msg_type == MsgType_Location){
-            MeChatCell_Location *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Location"];
+        }
+        else if(msg.msg_type == MsgType_Video){ //me video
+            
+            MeChatCell_Video *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Video"];
             
             [cell fill_view:msg];
-            cell.map_btn.tag = indexPath.row;
-            [cell.map_btn addTarget:self action:@selector(location_msg_clicked:) forControlEvents:(UIControlEventTouchUpInside)];
+            
+            cell.failedBtn.tag = indexPath.row;
+            [cell.failedBtn addTarget:self action:@selector(resendMsg:) forControlEvents:(UIControlEventTouchUpInside)];
             
             return cell;
         }
+        else if(msg.msg_type == MsgType_Location){
+            
+            MeChatCell_Location *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Location"];
+            
+            [cell fill_view:msg];
+            
+            cell.map_btn.tag = indexPath.row;
+            [cell.map_btn addTarget:self action:@selector(location_msg_clicked:) forControlEvents:(UIControlEventTouchUpInside)];
+            
+            cell.failedBtn.tag = indexPath.row;
+            [cell.failedBtn addTarget:self action:@selector(resendMsg:) forControlEvents:(UIControlEventTouchUpInside)];
+            
+            return cell;
+        }
+        
         return [UITableViewCell new];
     }else{ //对方
         
-        if (msg.msg_type == MsgType_Text) { // 对方 - 文本
+        if (msg.msg_type == MsgType_Text) { // 对方 - text
             
-            YouChatCell_Text *cell=[tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Text"];
-            
-            [cell fill_view:msg];
-            return cell;
-            
-        }else if (msg.msg_type==MsgType_Audio){ //对方 - 语音
-            
-            YouChatCell_Audio *cell=[tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Audio"];
+            YouChatCell_Text *cell = [tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Text"];
             
             [cell fill_view:msg];
-            return cell;
             
-        }else if (msg.msg_type==MsgType_Image){ //对方 - 图片
+            return cell;
+        }
+        else if (msg.msg_type == MsgType_Audio){ //对方 - audio
+            
+            YouChatCell_Audio *cell = [tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Audio"];
+            
+            [cell fill_view:msg];
+            
+            return cell;
+        }
+        else if (msg.msg_type == MsgType_Image){ //对方 - image
             YouChatCell_Image *cell = [tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Image"];
             
             [cell fill_view:msg];
-            return cell;
             
-        }else if (msg.msg_type == MsgType_Location){
+            return cell;
+        }
+        else if (msg.msg_type == MsgType_Video){ //对方 - video
+            YouChatCell_Video *cell = [tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Video"];
+            
+            [cell fill_view:msg];
+            
+            return cell;
+        }
+        else if (msg.msg_type == MsgType_Location){ //对方 - location
             YouChatCell_Location *cell = [tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Location"];
             
             [cell fill_view:msg];
@@ -307,10 +350,12 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     
     if (indexPath.row == 0) {
-        [self didSelectMenu:PHAssetMediaTypeImage];
-    }else if (indexPath.row == 1){
-        [self didSelectMenu:PHAssetMediaTypeVideo];
-    }else if (indexPath.row == 2){
+        [self didSelectAsset:PHAssetMediaTypeImage];
+    }
+    else if (indexPath.row == 1){
+        [self didSelectAsset:PHAssetMediaTypeVideo];
+    }
+    else if (indexPath.row == 2){
         
     }else if (indexPath.row == 3){
         
@@ -333,7 +378,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             location_msg.sub_text = [NSString stringWithFormat:@"%@",poi.address];
             
             [IMClient.sharedClient sendMsg:location_msg];
-            [IMClient.sharedClient notifyReceivePacket:location_msg packetType:PacketType_Chat];
+
         };
     }
 }
@@ -350,7 +395,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     [self.navigationController pushViewController:vc animated:YES];
 }
  
-#pragma mark --------- 发送消息 (在 UITextView delegate 中触发) ---------
+#pragma mark --------- send msg 发送消息 (在 UITextView delegate 中触发) ---------
 - (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text{
      
     if ([text isEqualToString:@"\n"]) { // \n 代表 ->点击了发送按钮
@@ -379,7 +424,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             msg.text = text;
             msg.msg_type = MsgType_Text;
             
-            [IMClient.sharedClient notifyReceivePacket:msg packetType:PacketType_Chat]; // 因为要插入sqlite, 模拟接收消息,插入数组
+            [self didReceivePacket:msg packetType:msg.getPacketType];
             [IMClient.sharedClient sendMsg:msg];
         }
         return NO;
@@ -511,7 +556,8 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     audio_msg.duration = duration;
     
     audio_msg.audio_local_url = relative_url; //发送给对方时,relative_url 为nil,存入本地再设置
-    [IMClient.sharedClient notifyReceivePacket:audio_msg packetType:PacketType_Chat];
+    
+    [self didReceivePacket:audio_msg packetType:(PacketType_Chat)];
     
     NSString *disk_url = [self.userRootDir stringByAppendingPathComponent:relative_url];
     NSData *data = [NSData dataWithContentsOfFile:disk_url];
@@ -526,50 +572,41 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     }];
 }
 
--(void)didSelectMenu:(PHAssetMediaType)media_type{
+-(void)didSelectAsset:(PHAssetMediaType)media_type{
     
     PhotoPickerController *vc = [[PhotoPickerController alloc]init];
     vc.media_type = media_type;
     
     vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
           
-        for (AssetPhotoModel *photo in assetArray) {
+        for (AssetPhotoModel *asset in assetArray) {
             
-            ChatMsgPacket *image_msg = [[ChatMsgPacket alloc]init];
+            ChatMsgPacket *media_msg = [ChatMsgPacket new];
             
-            image_msg.receiver_id = self.receiver_id;
-            image_msg.receiver_name = self.receiver_name;
-            image_msg.receiver_avatar = self.receiver_avatar;
+            media_msg.receiver_id = self.receiver_id;
+            media_msg.receiver_name = self.receiver_name;
+            media_msg.receiver_avatar = self.receiver_avatar;
              
-            image_msg.image_width = photo.asset.pixelWidth;
-            image_msg.image_height = photo.asset.pixelHeight;
+            media_msg.image_width = asset.asset.pixelWidth;
+            media_msg.image_height = asset.asset.pixelHeight;
+            
+            media_msg.image_local_url = asset.asset.localIdentifier;// localIdentifier
              
-            if (photo.asset.mediaType == PHAssetMediaTypeVideo) { //uploadData video
-                //todo
-                image_msg.msg_type = MsgType_Video;
-                [IMClient.sharedClient sendMsg:image_msg];
+            if (asset.asset.mediaType == PHAssetMediaTypeVideo) { //uploadData video
+
+                media_msg.msg_type = MsgType_Video;
+                media_msg.duration = asset.asset.duration;
+                media_msg.video_local_url = asset.videoURL.absoluteString;
                 
-            }else if (photo.asset.mediaType == PHAssetMediaTypeImage) { //uploadData video
+                [self didReceivePacket:media_msg packetType:media_msg.getPacketType];
+                [self upload_media_to_oss:asset packet:media_msg];
+            }
+            else if (asset.asset.mediaType == PHAssetMediaTypeImage) { //uploadData image
                 
-                NSData *data = UIImageJPEGRepresentation(photo.bigImage, 0.95);
+                media_msg.msg_type = MsgType_Image;
                 
-                [HttpClient uploadData:data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
-                    
-                    image_msg.image_url = oss_uri;
-                     
-                    image_msg.msg_type = MsgType_Image;
-                    [IMClient.sharedClient sendMsg:image_msg];
-                    
-                    image_msg.image_local_url = photo.videoURL.absoluteString; //todo
-                    image_msg.duration = photo.asset.duration;
-                    image_msg.image_local_url = photo.asset.localIdentifier;//absoluteString =? localIdentifier, sendMsg发送之后,再设置
-                    
-                    [IMClient.sharedClient notifyReceivePacket:image_msg packetType:(PacketType_Chat)];
-                    
-                    [[SDImageCache sharedImageCache] storeImage:photo.bigImage forKey:photo.asset.localIdentifier completion:nil];
-                } failure:^(NSError * _Nonnull error) {
-                    
-                }];
+                [self didReceivePacket:media_msg packetType:media_msg.getPacketType];
+                [self upload_media_to_oss:asset packet:media_msg];
             }
         }
     };
@@ -577,7 +614,52 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     [self presentViewController:navi animated:YES completion:nil];
 }
 
-- (IBAction)session_setting:(id)sender {
+-(void)upload_media_to_oss:(AssetPhotoModel *)asset packet:(ChatMsgPacket *)msg{
+    
+    if (asset.videoURL) {
+        [VideoExport exportVideoWithURL:asset.videoURL completion:^(NSURL * _Nonnull outputURL) {
+            
+            NSData *data = [NSData dataWithContentsOfURL:outputURL];
+            
+            [HttpClient uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
+                
+                asset.videoURL = nil;
+                msg.video_url = oss_uri;
+                
+                [self upload_media_to_oss:asset packet:msg];
+                
+            } failure:^(NSError * _Nonnull error) {
+                
+                msg.msg_status = MsgStatus_Failed;
+                [self.tableview reloadData];
+            }];
+        }];
+    }else if (asset.bigImage){
+        
+        NSData *data = UIImageJPEGRepresentation(asset.bigImage, 0.95);
+        
+        [HttpClient uploadData:data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
+            
+            msg.image_url = oss_uri;
+            
+            [[SDImageCache sharedImageCache] storeImage:asset.bigImage forKey:asset.asset.localIdentifier completion:nil];
+            
+            asset.bigImage = nil;
+            
+            [self upload_media_to_oss:asset packet:msg];
+            
+        } failure:^(NSError * _Nonnull error) {
+            msg.msg_status = MsgStatus_Failed;
+            [self.tableview reloadData];
+        }];
+        
+    }else{
+        
+        [IMClient.sharedClient sendMsg:msg];
+    }
+}
+
+- (IBAction)to_session_setting:(id)sender {
     SessionSettingController *vc = [[SessionSettingController alloc]init];
     vc.receiver_id = self.receiver_id;
     vc.receiver_name = self.receiver_name;
@@ -630,26 +712,16 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
         ChatMsgPacket *chat_msg = (ChatMsgPacket *)packet;
         
         NSString *dui_fang_id;
-        BOOL is_from_dui_fang;
         
         if ([chat_msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) {
             dui_fang_id = chat_msg.receiver_id;
-            is_from_dui_fang = NO;
         }
         else{
             dui_fang_id = chat_msg.sender_id;
-            is_from_dui_fang = YES;
         }
         
-        if ([self.receiver_id isEqualToString:dui_fang_id]) { //接受的消息 是当前聊天对象, 再做处理
+        if ([self.receiver_id isEqualToString:dui_fang_id]) { //接受的新消息 是当前聊天对象, 再做处理
             
-            if (is_from_dui_fang) {
-                if (chat_msg.msg_type != MsgType_Audio) { //如果是声音,点击之后,才设为已读
-                    ReceiptPacket *receipt = [ReceiptPacket mj_objectWithKeyValues:chat_msg.mj_keyValues];
-                    receipt.msg_status = MsgStatus_Read;
-                    [DBTool updateMsgStatus:receipt]; //更新为已读
-                }
-            }
             ChatMsgPacket *last_msg = self.msgArray.firstObject;
             int interval = chat_msg.create_timestamp - last_msg.create_timestamp;
              
@@ -669,7 +741,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             if (chat_msg.msg_type == MsgType_Audio) { //音频发送接收 -提示音 - 滴一声
                 [AudioTool.instance audioSentAndReceived];
             }
-        }else{ //别人的消息, 顶部弹 通知栏, todo
+        }else{ //别人的消息, 顶部弹 通知栏, todo (参考微信)
                  
         }
     }else if (packetType == PacketType_Receipt){

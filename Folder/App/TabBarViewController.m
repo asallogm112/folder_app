@@ -41,7 +41,8 @@
     [[UITabBar appearance] setBackgroundImage:img];
     
     UIView *top_line_view = [[UIView alloc]initWithFrame:CGRectMake(0, 0, UIScreen.mainScreen.bounds.size.width, 0.5)]; //tabbar顶部黑线
-    CGFloat rgb = 234/255.0f;
+    
+    //CGFloat rgb = 234/255.0f;
     top_line_view.backgroundColor = [UIColor colorNamed:@"line_234_222"];
     [self.tabBar addSubview:top_line_view];
        
@@ -157,10 +158,10 @@
         CGFloat width = 20;
         CGFloat height = 20;
         CGFloat average = screen_width / self.viewControllers.count;
-        CGFloat x = average * 3 - width - 10;
-        CGFloat y = 4 ;
+        CGFloat x = average * 3 - width - 5;
+        CGFloat y = 3.5 ;
         _badge_label = [[UILabel alloc]initWithFrame:CGRectMake(x, y, width, height)];
-        _badge_label.backgroundColor = [UIColor colorWithRed:247/255.f green:94/255.f blue:88/255.f alpha:1];
+        _badge_label.backgroundColor = [UIColor colorWithRed:247/255.0 green:94/255.0 blue:88/255.0 alpha:1];
         _badge_label.textColor = [UIColor whiteColor];
         _badge_label.font = [UIFont systemFontOfSize:10];
         _badge_label.layer.masksToBounds = YES;

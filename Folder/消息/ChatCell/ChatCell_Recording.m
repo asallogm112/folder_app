@@ -13,7 +13,8 @@
 @interface ChatCell_Recording()
 
 @property (nonatomic, strong) CABasicAnimation *animation;
-
+@property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
+@property (weak, nonatomic) IBOutlet UIView *recording_bg;
 @end
 
 @implementation ChatCell_Recording
@@ -22,13 +23,10 @@
     
     [self.recording_bg.layer addAnimation:self.animation forKey:@"backgroundColor"];
     
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:UserEntity.sharedUser.avatar[@"image_url_small"]] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
+    NSDictionary *avatar_dic = UserEntity.sharedUser.avatar;
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
 }
  
--(void)prepareForReuse{
-    [super prepareForReuse];
-    [self.recording_bg.layer removeAllAnimations];
-}
 
 -(CABasicAnimation *)animation{
     if (_animation == nil) {
@@ -47,4 +45,8 @@
     [self.recording_bg.layer removeAllAnimations];
 }
 
+-(void)prepareForReuse{
+    [super prepareForReuse];
+    [self.recording_bg.layer removeAllAnimations];
+}
 @end

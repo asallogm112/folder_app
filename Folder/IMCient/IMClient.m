@@ -51,7 +51,8 @@
     self.socket = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     self.socket.autoDisconnectOnClosedReadStream = YES;
     self.host = @"175.24.190.65";//eip
-    self.host = @"192.168.1.100";//家
+    self.host = @"192.168.1.100";//company
+//    self.host = @"192.168.0.101";//家
     
     if (TARGET_IPHONE_SIMULATOR) {
         self.host = @"127.0.0.1";
@@ -134,15 +135,15 @@
     
     [_bufferData appendData:data];
     
-    while (self.bufferData.length > 8) { //packet_type + body_length
+    while (self.bufferData.length > sizeOfInt * 2) { //packet_type + body_length
           
         NSData *packetType_data = [self.bufferData subdataWithRange:NSMakeRange(0, sizeOfInt)];
         PacketType packetType = [Utils dataToInt:packetType_data];
         
-        NSData *body_length_byte = [data subdataWithRange:NSMakeRange(4, sizeOfInt)];
+        NSData *body_length_byte = [_bufferData subdataWithRange:NSMakeRange(4, sizeOfInt)];
         uint32_t bodyLength = [Utils dataToInt:body_length_byte];
            
-        if (self.bufferData.length >= bodyLength + sizeOfInt * 2) {
+        if (_bufferData.length >= bodyLength + sizeOfInt * 2) {
             
             [self.bufferData replaceBytesInRange:NSMakeRange(0, sizeOfInt * 2) withBytes:NULL length:0];
             
@@ -155,11 +156,15 @@
             AbstractPacket *packet = nil;
             
             if (packetType == PacketType_Chat) {
+                
                 packet = [ChatMsgPacket mj_objectWithKeyValues:json];
                 [self sendMsgReceivedReceipt:(ChatMsgPacket *)packet]; //发送回执,删除数据库 -缓存 (msg_id + sender_id + receiver_id)
-                packet.msg_status = MsgStatus_Received; //然后 标记为 msg_status => unread
-            }else if (packetType == PacketType_Receipt) {
-                packet = [ReceiptPacket mj_objectWithKeyValues:json]; //更新本地消息 msg_status
+                [self msg_insert_db:(ChatMsgPacket *)packet];
+            }
+            else if (packetType == PacketType_Receipt) {
+                
+                packet = [ReceiptPacket mj_objectWithKeyValues:json];
+                [DBTool updateMsgStatus:packet]; //更新本地消息 msg_status
             }
             if (packet) {
                 [msgArray addObject:packet];
@@ -169,10 +174,12 @@
             break;
         }
     }
-
+    //外部禁止call ->数据库sqlite操作 -所有sqlite全部封装在 -IMClient & DBTool里
     for (AbstractPacket *packet in msgArray) {
-        [self notifyReceivePacket:packet packetType:packet.getPacketType];
+        //先操作sqlite , 后通知代理
+        [self notifyDelegates:packet packetType:packet.getPacketType];
     }
+
     [self.socket readDataWithTimeout:-1 tag:-1]; //开启监听TCP
 }
  
@@ -195,22 +202,23 @@
 -(void)loginIM{
     LoginPacket *login_packet = [[LoginPacket alloc]init];
     login_packet.user_id = UserEntity.sharedUser.user_id;
-    [self writeData:login_packet];
+    [self writeDataToSocket:login_packet];
 }
 
 -(void)sendHeartBeatPacket{
-    [self writeData:[HeartBeatPacket new]];
+    [self writeDataToSocket:[HeartBeatPacket new]];
 }
 
 -(void)sendMsg:(ChatMsgPacket *)msg_packet{
-    [self writeData:msg_packet];
+    [self writeDataToSocket:msg_packet];
+    [self msg_insert_db:msg_packet];
 }
 
--(void)writeData:(AbstractPacket *)packet{
+-(void)writeDataToSocket:(AbstractPacket *)packet{
     
     if (self.connectionState == ConnectionState_Disconnect) {
         packet.msg_status = MsgStatus_Failed;
-        [self notifyReceivePacket:packet packetType:PacketType_Receipt]; //更新本地list
+        [self notifyDelegates:packet packetType:PacketType_Receipt]; //发送失败,更新本地 list
         return;
     }
     
@@ -231,51 +239,45 @@
     receipt.msg_id = msg.msg_id;
     receipt.sender_id = msg.sender_id;
     receipt.receiver_id = msg.receiver_id;
-    [self writeData:receipt];
+    receipt.msg_status = MsgStatus_Received;
+    [self writeDataToSocket:receipt];
 }
- 
-#pragma mark -外部禁止 -数据库sqlite操作 -所有sqlite全部封装在 -IMClient & DBTool里
--(void)notifyReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType{
-      
-    //业务处理 - 操作 - sqlite数据库 -缓存
-    if (packetType == PacketType_Chat) {
-        
-        ChatMsgPacket *msg = (ChatMsgPacket *)packet;
-        NSString *dui_fang_id; //对方ID
-        
-        if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) { //自己发送的
-            dui_fang_id = msg.receiver_id;
-        }else{
-            dui_fang_id = msg.sender_id;
-        }
-        
-        ChatSession *last_msg = [DBTool latest_session:dui_fang_id];
-        int interval = msg.create_timestamp - last_msg.create_timestamp;
-        
-        if (interval > 60 * 5 || last_msg == nil) { //超过 5 分钟 或者 是第一条消息 => 插入时间cell
-            ChatMsgPacket *time_msg = [[ChatMsgPacket alloc]init];
-            time_msg.msg_type = MsgType_Time;
-            time_msg.sender_id = msg.sender_id;
-            time_msg.receiver_id = msg.receiver_id;
-            time_msg.create_timestamp = msg.create_timestamp;
-            [DBTool insertMsg:time_msg];
-        }
-        
-        [DBTool insertMsg:msg];
-        ChatSession *session = [ChatSession mj_objectWithKeyValues:msg.mj_keyValues];
-        [DBTool insertOrUpdateSession:session]; //更新 or 插入 session表 ,最新一条记录
-           
-    }else if (packetType == PacketType_Receipt){
-        ReceiptPacket *msg = (ReceiptPacket *)packet;
-        [DBTool updateMsgStatus:msg];
-    }
-     
-    //先操作sqlite , 后通知代理
+
+-(void)notifyDelegates:(AbstractPacket *)packet packetType:(PacketType)packetType{
+    
     for (id delegate in self.delegates) {
         if (delegate && [delegate respondsToSelector:@selector(didReceivePacket:packetType:)]) {
             [delegate didReceivePacket:packet packetType:packetType]; //外部禁止 -数据库sqlite操作 -所有sqlite全部封装在 -IMClient里
         }
     }
+}
+
+////业务处理 - 操作 - sqlite数据库 -缓存
+-(void)msg_insert_db:(ChatMsgPacket *)msg{
+    
+    NSString *dui_fang_id; //对方ID
+    
+    if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) { //自己发送的
+        dui_fang_id = msg.receiver_id;
+    }else{
+        dui_fang_id = msg.sender_id;
+    }
+    
+    ChatSession *last_msg = [DBTool latest_session:dui_fang_id];
+    int interval = msg.create_timestamp - last_msg.create_timestamp;
+    
+    if (interval > 60 * 5 || last_msg == nil) { //超过 5 分钟 或者 是第一条消息 => 插入时间cell
+        ChatMsgPacket *time_msg = [[ChatMsgPacket alloc]init];
+        time_msg.msg_type = MsgType_Time;
+        time_msg.sender_id = msg.sender_id;
+        time_msg.receiver_id = msg.receiver_id;
+        time_msg.create_timestamp = msg.create_timestamp;
+        [DBTool insertMsg:time_msg]; //插入时间cell
+    }
+    
+    ChatSession *session = [ChatSession mj_objectWithKeyValues:msg.mj_keyValues];
+    [DBTool insertMsg:msg];
+    [DBTool insertOrUpdateSession:session]; //更新 or 插入 session表 ,最新一条记录
 }
 
 -(void)addDelegate:(id<IMClientDelegate>)delegate{

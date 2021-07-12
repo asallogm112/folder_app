@@ -29,8 +29,8 @@ typedef NS_ENUM(NSUInteger, MsgType) {
     MsgType_Image = 1,
     MsgType_Audio = 2,
     MsgType_Video = 3,
+    MsgType_Location = 4,
     MsgType_Product ,
-    MsgType_Location ,
     MsgType_Video_Call ,
     MsgType_Voice_Call ,
     MsgType_RedEnvelope ,
@@ -47,7 +47,7 @@ NS_ASSUME_NONNULL_BEGIN
  
 @interface AbstractPacket : NSObject <AbstractPacket>
  
-@property (nonatomic, assign) int id;
+@property (nonatomic, assign) int id; //for what ?
 @property (nonatomic, assign) int msg_id;
 @property (nonatomic, assign) int msg_type;
 @property (nonatomic, assign) int msg_status;
@@ -89,12 +89,12 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) double latitude; //MsgType_Location
 @property (nonatomic, assign) double longitude; //MsgType_Location
  
-@property (nonatomic, assign) NSInteger image_width; //MsgType_Image && MsgType_Video
-@property (nonatomic, assign) NSInteger image_height; //MsgType_Image && MsgType_Video
+@property (nonatomic, assign) int image_width; //MsgType_Image && MsgType_Video
+@property (nonatomic, assign) int image_height; //MsgType_Image && MsgType_Video
   
 @property (nonatomic, strong) NSString *image_url; //网络图片URL 
  
-@property (nonatomic, assign) NSInteger duration; //MsgType_Video && MsgType_Audio
+@property (nonatomic, assign) int duration; //MsgType_Video && MsgType_Audio
 @property (nonatomic, strong) NSString *audio_url; //MsgType_Video && MsgType_Audio
 @property (nonatomic, strong) NSString *video_url; //MsgType_Video && MsgType_Audio
 

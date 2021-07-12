@@ -58,7 +58,7 @@ const NSUInteger kChatPageSize = 16;
     return [[self sharedInstance] msgFrom_id:last_id dui_fang_id:dui_fang_id];
 }
 
-+(void)updateMsgStatus:(ReceiptPacket *)receipt{
++(void)updateMsgStatus:(AbstractPacket *)receipt{
     [[self sharedInstance] updateMsgStatus:receipt];
 }
 
@@ -297,7 +297,7 @@ const NSUInteger kChatPageSize = 16;
     return result;
 }
  
--(void)updateMsgStatus:(ReceiptPacket *)receipt{
+-(void)updateMsgStatus:(AbstractPacket *)receipt{
     
     NSString *msgSql = [NSString stringWithFormat:@"update ChatMsgPacket set _msg_status = %d where _msg_id = %d",receipt.msg_status,receipt.msg_id];
      
@@ -352,7 +352,11 @@ const NSUInteger kChatPageSize = 16;
         }else{
             NSString *type = [NSString stringWithUTF8String:ivar_getTypeEncoding(ivar)];//数据类型
             type = [self getSqlType:type];
-            [createTableSql appendFormat:@" , %@ %@ ",key,type];
+            if ([@"_msg_id" isEqualToString:key]) {
+                [createTableSql appendFormat:@" , %@ %@ UNIQUE",key,type];
+            }else{
+                [createTableSql appendFormat:@" , %@ %@ ",key,type];
+            }
         }
     }
     free(ivars);

@@ -15,7 +15,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MeChatCell_Text : UITableViewCell
 
-
 @property (weak, nonatomic) IBOutlet UIButton *failedBtn;
 
 -(void)fill_view:(ChatMsgPacket *)msg;

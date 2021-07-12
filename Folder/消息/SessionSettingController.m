@@ -20,7 +20,7 @@
 #import "ShopViewController.h"
 #import "LabelCenterTableCell.h"
 #import "MomentPageController.h"
-
+#import "InteractiveNavigationController.h"
 
 @interface SessionSettingController ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -171,7 +171,9 @@
             
             ShopViewController *vc = [[ShopViewController alloc]init];
             vc.shop_id = self.receiver_id;
-            [self.navigationController pushViewController:vc animated:YES];
+            
+            InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+            [self presentViewController:navi animated:YES completion:nil];
         }else{ //user page
             
             MomentPageController *vc = [[MomentPageController alloc]init];
@@ -190,7 +192,7 @@
             
             vc.callback = ^(NSString * _Nonnull input_text) {
                 
-                [self session_setting:@{@"alias":input_text}];
+                [self update_session_setting:@{@"alias":input_text}];
             };
             
         }else if (indexPath.row == 1){ //report
@@ -207,6 +209,7 @@
         [vc addAction:[UIAlertAction actionWithTitle:@"清空聊天记录" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
             [[NSNotificationCenter defaultCenter] postNotificationName:@"ClearCurrentSession" object:nil];
             [DBTool clearSessionById:self.receiver_id];
+            [Toast showWithText:@"清除成功" inView:self.view];
         }]];
         [vc addAction:[UIAlertAction actionWithTitle:@"取消" style:(UIAlertActionStyleCancel) handler:nil]];
         [self presentViewController:vc animated:YES completion:nil];
@@ -226,10 +229,10 @@
     }else if (tag == 2){
         field = @"is_in_blacklist";
     }
-    [self session_setting:@{field:[NSNumber numberWithInt:enable]}];
+    [self update_session_setting:@{field:[NSNumber numberWithInt:enable]}];
 }
 
--(void)session_setting:(NSDictionary *)params{
+-(void)update_session_setting:(NSDictionary *)params{
     
     NSMutableDictionary *parameters = [[NSMutableDictionary alloc]initWithDictionary:params];
     [parameters addEntriesFromDictionary:@{@"other_id":self.receiver_id}];

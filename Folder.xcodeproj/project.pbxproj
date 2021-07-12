@@ -183,6 +183,10 @@
 		744BB14F24C69F3500B6114C /* VideoDownloader.m in Sources */ = {isa = PBXBuildFile; fileRef = 744BB14E24C69F3500B6114C /* VideoDownloader.m */; };
 		744C805325FB3E35002C3CFE /* GoodsInfoBarCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 744C805125FB3E35002C3CFE /* GoodsInfoBarCell.m */; };
 		744C805425FB3E35002C3CFE /* GoodsInfoBarCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 744C805225FB3E35002C3CFE /* GoodsInfoBarCell.xib */; };
+		744DBABA269BE69800402A27 /* MeChatCell_Video.m in Sources */ = {isa = PBXBuildFile; fileRef = 744DBAB8269BE69800402A27 /* MeChatCell_Video.m */; };
+		744DBABB269BE69800402A27 /* MeChatCell_Video.xib in Resources */ = {isa = PBXBuildFile; fileRef = 744DBAB9269BE69800402A27 /* MeChatCell_Video.xib */; };
+		744DBABF269C0D3900402A27 /* YouChatCell_Video.m in Sources */ = {isa = PBXBuildFile; fileRef = 744DBABD269C0D3900402A27 /* YouChatCell_Video.m */; };
+		744DBAC0269C0D3900402A27 /* YouChatCell_Video.xib in Resources */ = {isa = PBXBuildFile; fileRef = 744DBABE269C0D3900402A27 /* YouChatCell_Video.xib */; };
 		744E61B524B70093001CB1D6 /* VideoExport.m in Sources */ = {isa = PBXBuildFile; fileRef = 744E61B424B70093001CB1D6 /* VideoExport.m */; };
 		744E61B824B9A7FA001CB1D6 /* VideoResourceLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 744E61B724B9A7FA001CB1D6 /* VideoResourceLoader.m */; };
 		745471E22494E37D00ABF870 /* PHAssetUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 745471E12494E37D00ABF870 /* PHAssetUtils.m */; };
@@ -627,6 +631,12 @@
 		744C805025FB3E35002C3CFE /* GoodsInfoBarCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GoodsInfoBarCell.h; sourceTree = "<group>"; };
 		744C805125FB3E35002C3CFE /* GoodsInfoBarCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GoodsInfoBarCell.m; sourceTree = "<group>"; };
 		744C805225FB3E35002C3CFE /* GoodsInfoBarCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GoodsInfoBarCell.xib; sourceTree = "<group>"; };
+		744DBAB7269BE69800402A27 /* MeChatCell_Video.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MeChatCell_Video.h; sourceTree = "<group>"; };
+		744DBAB8269BE69800402A27 /* MeChatCell_Video.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MeChatCell_Video.m; sourceTree = "<group>"; };
+		744DBAB9269BE69800402A27 /* MeChatCell_Video.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MeChatCell_Video.xib; sourceTree = "<group>"; };
+		744DBABC269C0D3900402A27 /* YouChatCell_Video.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YouChatCell_Video.h; sourceTree = "<group>"; };
+		744DBABD269C0D3900402A27 /* YouChatCell_Video.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YouChatCell_Video.m; sourceTree = "<group>"; };
+		744DBABE269C0D3900402A27 /* YouChatCell_Video.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YouChatCell_Video.xib; sourceTree = "<group>"; };
 		744E61B324B70093001CB1D6 /* VideoExport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VideoExport.h; sourceTree = "<group>"; };
 		744E61B424B70093001CB1D6 /* VideoExport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VideoExport.m; sourceTree = "<group>"; };
 		744E61B624B9A7FA001CB1D6 /* VideoResourceLoader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VideoResourceLoader.h; sourceTree = "<group>"; };
@@ -1193,6 +1203,9 @@
 				743D01F72431AF74007A0248 /* MeChatCell_Image.h */,
 				743D01E92431AF74007A0248 /* MeChatCell_Image.m */,
 				743D01F32431AF74007A0248 /* MeChatCell_Image.xib */,
+				744DBAB7269BE69800402A27 /* MeChatCell_Video.h */,
+				744DBAB8269BE69800402A27 /* MeChatCell_Video.m */,
+				744DBAB9269BE69800402A27 /* MeChatCell_Video.xib */,
 				74F1A5E72487CF2B009B6FF4 /* MeChatCell_Location.h */,
 				74F1A5E82487CF2B009B6FF4 /* MeChatCell_Location.m */,
 				74F1A5E92487CF2B009B6FF4 /* MeChatCell_Location.xib */,
@@ -1211,6 +1224,9 @@
 				74AD54042480AA49001A77A9 /* YouChatCell_Image.h */,
 				74AD54052480AA49001A77A9 /* YouChatCell_Image.m */,
 				74AD54062480AA49001A77A9 /* YouChatCell_Image.xib */,
+				744DBABC269C0D3900402A27 /* YouChatCell_Video.h */,
+				744DBABD269C0D3900402A27 /* YouChatCell_Video.m */,
+				744DBABE269C0D3900402A27 /* YouChatCell_Video.xib */,
 				74F1A5F1248933B6009B6FF4 /* YouChatCell_Location.h */,
 				74F1A5F2248933B6009B6FF4 /* YouChatCell_Location.m */,
 				74F1A5F3248933B6009B6FF4 /* YouChatCell_Location.xib */,
@@ -1638,8 +1654,8 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 743D01962431A8C5007A0248 /* Build configuration list for PBXNativeTarget "Folder" */;
 			buildPhases = (
-				12AAD8E6FECEA677FE6D902C /* Assets Catalog Builder */,
 				9505A264C18550E58FB1DE99 /* [CP] Check Pods Manifest.lock */,
+				12AAD8E6FECEA677FE6D902C /* Assets Catalog Builder */,
 				743D01792431A8C0007A0248 /* Sources */,
 				743D017A2431A8C0007A0248 /* Frameworks */,
 				743D017B2431A8C0007A0248 /* Resources */,
@@ -1709,6 +1725,7 @@
 				74C7C177246FE94D00191CC9 /* EditStickerCell.xib in Resources */,
 				748E7D3A264E1C3D0005E871 /* MomentPageHeaderCell.xib in Resources */,
 				743D01C82431AF55007A0248 /* ImageCollectionCell.xib in Resources */,
+				744DBAC0269C0D3900402A27 /* YouChatCell_Video.xib in Resources */,
 				743D02202431AF74007A0248 /* AudioRecorderView.xib in Resources */,
 				74308D1E246E86420063D070 /* CommentFooterView.xib in Resources */,
 				743D02632431AFCF007A0248 /* ImagePreview.xib in Resources */,
@@ -1748,6 +1765,7 @@
 				74E3D66C25B9363A001075BA /* PublishCycleCell.xib in Resources */,
 				7435ABD32634FDCE004B3047 /* ShoppingCartGoodsCell.xib in Resources */,
 				74418D782435BECD00DE44FD /* PostMomentController.xib in Resources */,
+				744DBABB269BE69800402A27 /* MeChatCell_Video.xib in Resources */,
 				741CD54F2654BFA20076C7B4 /* GoodsCollectionController.xib in Resources */,
 				743D025F2431AFCF007A0248 /* AlbumListView.xib in Resources */,
 				7408319026315BF600A4E0F6 /* AddressListCell.xib in Resources */,
@@ -2071,6 +2089,7 @@
 				748FCF75244EE9FA000F2833 /* NewCategoryPopView.m in Sources */,
 				74241BF724B1972D00BCA25A /* SDAVAssetExportSession.m in Sources */,
 				74EC65002671E28900845146 /* SetNoticeBoardController.m in Sources */,
+				744DBABA269BE69800402A27 /* MeChatCell_Video.m in Sources */,
 				743D02602431AFCF007A0248 /* PhotoThumbCell.m in Sources */,
 				743D023D2431AFB8007A0248 /* AbstractPacket.m in Sources */,
 				74F1A5E524875B12009B6FF4 /* ChatMenuPanelCell.m in Sources */,
@@ -2099,6 +2118,7 @@
 				74C7DB8A243F241B00753035 /* TransitioningDelegate.m in Sources */,
 				743D01DE2431AF67007A0248 /* MomentViewController.m in Sources */,
 				748FCF71244ECEA8000F2833 /* ShopCategoryItemCell.m in Sources */,
+				744DBABF269C0D3900402A27 /* YouChatCell_Video.m in Sources */,
 				743D01CA2431AF55007A0248 /* ImageCollectionCell.m in Sources */,
 				743D02192431AF74007A0248 /* MeChatCell_Audio.m in Sources */,
 				74F1A5DC2484B032009B6FF4 /* PostCommentView.m in Sources */,

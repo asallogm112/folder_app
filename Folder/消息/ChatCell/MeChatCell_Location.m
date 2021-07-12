@@ -9,6 +9,7 @@
 #import "MeChatCell_Location.h"
 #import <BaiduMapAPI_Map/BMKMapView.h>
 #import <SDWebImage.h>
+#import "UserEntity.h"
 
 @interface MeChatCell_Location ()
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
@@ -18,7 +19,7 @@
    
 @property (nonatomic, strong) ChatMsgPacket *chat_msg;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator;
-@property (weak, nonatomic) IBOutlet UIButton *failedBtn;
+
 @property (weak, nonatomic) IBOutlet UILabel *msg_status_label;
 
 @end
@@ -30,6 +31,9 @@
      
     self.map_view.zoomLevel = 15;
     self.map_view.userInteractionEnabled = NO;
+    
+    NSDictionary *avatar_dic = UserEntity.sharedUser.avatar;
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
 }
 
 -(void)fill_view:(ChatMsgPacket *)msg{
@@ -38,8 +42,6 @@
     self.subtitle_label.text = msg.sub_text;
     
     [self.map_view setCenterCoordinate:CLLocationCoordinate2DMake(msg.latitude, msg.longitude)];
-    
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:msg.sender_avatar] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
     self.failedBtn.hidden = YES;
     self.indicator.hidden = YES;

@@ -131,25 +131,12 @@
     cell.check_btn.tag = indexPath.row;
     [cell.check_btn addTarget:self action:@selector(checkBtnDidClicked:) forControlEvents:(UIControlEventTouchUpInside)];
     
-    
     return cell;
 }
 
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     
     if (self.media_type == PHAssetMediaTypeImage) { //image
-        
-        if (self.max_select_count <= 1) {
-            
-            [self.selectedAssetArray removeAllObjects];
-            
-            AssetPhotoModel *asset_model = self.currentAlbum.assetArray[indexPath.row];
-            [self.selectedAssetArray addObject:asset_model]; //add
-
-            [self next_step:nil];
-            
-            return;
-        }
         
         UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
         CGRect cellFrame =  [self.view convertRect:cell.frame fromView:collectionView];
@@ -171,29 +158,23 @@
     
     AssetPhotoModel *asset_model = self.currentAlbum.assetArray[index];
     
-    if (self.media_type == PHAssetMediaTypeVideo) {
-        if (self.selectedAssetArray.count && asset_model.isSelected == NO) {
-            [Toast showWithText:@"只能选择1个视频" inView:nil];
-            return;
+    if ([self.selectedAssetArray containsObject:asset_model]) {
+        asset_model.isSelected = NO;
+        [self.selectedAssetArray removeObject:asset_model]; //remove
+    }else{
+        
+        if (self.selectedAssetArray.count < self.max_select_count) {
+            asset_model.showSelectAnimation = YES;
+            asset_model.isSelected = YES;
+            [self.selectedAssetArray addObject:asset_model]; //add
+        }else{
+            asset_model.isSelected = NO;
+            NSString *title = [NSString stringWithFormat:@"只能选择 %zd 个图片",self.max_select_count];
+            [Toast showWithText:title inView:nil];
         }
     }
     
-    if (self.selectedAssetArray.count == 9 && asset_model.isSelected == NO) {
-        [Toast showWithText:@"只能选择9个图片" inView:nil];
-        return;
-    }
-    
-    asset_model.isSelected = !asset_model.isSelected;
-    
-    if (asset_model.isSelected) {
-        asset_model.showAnimation = YES;
-        [self.selectedAssetArray addObject:asset_model]; //add
-    }else{
-        asset_model.index = -1;
-        [self.selectedAssetArray removeObject:asset_model]; //remove
-    }
-    
-    for (AssetPhotoModel *asset_model in self.selectedAssetArray) {
+    for (AssetPhotoModel *asset_model in self.selectedAssetArray) { //设置 index
         asset_model.index = [self.selectedAssetArray indexOfObject:asset_model] + 1 ;
     }
     
@@ -201,16 +182,14 @@
     if (self.selectedAssetArray.count > 0) { //已选择
         
         NSString *title = [NSString stringWithFormat:@"确认(%zd)",self.selectedAssetArray.count];
-        self.sendBtn.titleLabel.text=title;
+        self.sendBtn.titleLabel.text = title;
         [self.sendBtn setTitle:title forState:(UIControlStateNormal)];
         
-        if (self.selectedAssetArray.count == 1) {
-            self.sendBtn.enabled = YES;
-            self.previewBtn.enabled = YES;
-            [self.sendBtn setBackgroundColor:[UIColor systemGreenColor]];
-            [self.sendBtn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)]; //白色
-            [self.previewBtn setTitleColor:[UIColor blackColor] forState:(UIControlStateNormal)];//黑色
-        }
+        self.sendBtn.enabled = YES;
+        self.previewBtn.enabled = YES;
+        [self.sendBtn setBackgroundColor:[UIColor systemGreenColor]];
+        [self.sendBtn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)]; //白色
+        [self.previewBtn setTitleColor:[UIColor blackColor] forState:(UIControlStateNormal)];//黑色
     }else{ //count == 0
         
         self.sendBtn.enabled = NO;
@@ -218,8 +197,9 @@
         NSString *title = @"确认";
         self.sendBtn.titleLabel.text = title;
         [self.sendBtn setTitle:title forState:(UIControlStateNormal)];
-        [self.sendBtn setTitleColor:[UIColor lightGrayColor] forState:(UIControlStateNormal)];
+        
         [self.sendBtn setBackgroundColor:[UIColor groupTableViewBackgroundColor]];
+        [self.sendBtn setTitleColor:[UIColor lightGrayColor] forState:(UIControlStateNormal)];
         [self.previewBtn setTitleColor:[UIColor lightGrayColor] forState:(UIControlStateNormal)];
     }
     [self.collectionview reloadData];

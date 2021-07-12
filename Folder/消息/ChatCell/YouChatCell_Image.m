@@ -15,6 +15,10 @@
 
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *width_constraint;
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *height_constraint;
+
+@property (weak, nonatomic) IBOutlet UIImageView *image_view;
+
+@property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
 @property (nonatomic, strong) ChatMsgPacket *chat_msg;
 
 @end
@@ -23,16 +27,18 @@
 
 -(void)awakeFromNib{
     [super awakeFromNib];
-    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(did_tap)];
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(did_tap_image)];
     [self.image_view addGestureRecognizer:tap];
 }
 
--(void)did_tap{
-    NSDictionary *image_dic = @{@"image_url_small":[NSString stringWithFormat:@"%@/small",self.chat_msg.image_url],
-                                @"image_url_large":[NSString stringWithFormat:@"%@/large",self.chat_msg.image_url]};
-  
-    CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
-    [ImagePreview showImageDicArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
+-(void)did_tap_image{
+    if (self.chat_msg.image_url) {
+        NSDictionary *image_dic = @{@"image_url_small":self.chat_msg.image_url,
+                                    @"image_url_large":self.chat_msg.image_url};
+      
+        CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
+        [ImagePreview showImageDicArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
+    }
 }
 
 -(void)fill_view:(ChatMsgPacket *)msg{

@@ -11,11 +11,11 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="69" id="Rb1-aT-jnL" customClass="MeChatCell_Image">
-            <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="103" id="Rb1-aT-jnL" customClass="MeChatCell_Image">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="103"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
             <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Rb1-aT-jnL" id="OSg-GL-Fbs">
-                <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
+                <rect key="frame" x="0.0" y="0.0" width="320" height="103"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="FNU-0z-5gX">
@@ -32,18 +32,18 @@
                         </userDefinedRuntimeAttributes>
                     </imageView>
                     <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="0oE-BU-1zy">
-                        <rect key="frame" x="176" y="24" width="20" height="20"/>
+                        <rect key="frame" x="160" y="42" width="20" height="20"/>
                     </activityIndicatorView>
                     <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lZn-9w-wut">
-                        <rect key="frame" x="174" y="23" width="22" height="22"/>
+                        <rect key="frame" x="158" y="41" width="22" height="22"/>
                         <state key="normal" image="msg_send_failed"/>
                     </button>
                     <imageView clipsSubviews="YES" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="d3Z-hP-5LP">
-                        <rect key="frame" x="208" y="12" width="44" height="44"/>
-                        <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
+                        <rect key="frame" x="192" y="12" width="60" height="80"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
-                            <constraint firstAttribute="width" constant="44" id="9Zb-rI-c3B"/>
-                            <constraint firstAttribute="height" constant="44" id="VH9-Rd-Hr5"/>
+                            <constraint firstAttribute="width" constant="60" id="9Zb-rI-c3B"/>
+                            <constraint firstAttribute="height" constant="80" id="VH9-Rd-Hr5"/>
                         </constraints>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -52,7 +52,7 @@
                         </userDefinedRuntimeAttributes>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="已发送" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6XA-QB-5wo">
-                        <rect key="frame" x="169" y="41.5" width="34" height="13.5"/>
+                        <rect key="frame" x="153" y="77.5" width="34" height="13.5"/>
                         <fontDescription key="fontDescription" type="system" pointSize="11"/>
                         <color key="textColor" red="0.37254901960784315" green="0.7803921568627451" blue="0.59607843137254901" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <nil key="highlightedColor"/>
@@ -65,11 +65,11 @@
                     <constraint firstAttribute="trailing" secondItem="FNU-0z-5gX" secondAttribute="trailing" constant="12" id="IVR-wr-Sx0"/>
                     <constraint firstItem="6XA-QB-5wo" firstAttribute="bottom" secondItem="d3Z-hP-5LP" secondAttribute="bottom" constant="-1" id="JNF-Xl-qAQ"/>
                     <constraint firstItem="0oE-BU-1zy" firstAttribute="centerY" secondItem="d3Z-hP-5LP" secondAttribute="centerY" id="KGx-Ho-YpU"/>
+                    <constraint firstItem="d3Z-hP-5LP" firstAttribute="top" secondItem="OSg-GL-Fbs" secondAttribute="top" constant="12" id="OvX-uo-Cd8"/>
                     <constraint firstItem="FNU-0z-5gX" firstAttribute="leading" secondItem="d3Z-hP-5LP" secondAttribute="trailing" constant="12" id="iO8-mE-QxD"/>
                     <constraint firstItem="d3Z-hP-5LP" firstAttribute="leading" secondItem="6XA-QB-5wo" secondAttribute="trailing" constant="5" id="jp4-cE-VlM"/>
                     <constraint firstItem="FNU-0z-5gX" firstAttribute="top" secondItem="OSg-GL-Fbs" secondAttribute="top" constant="12" id="m0g-Zz-0ui"/>
                     <constraint firstItem="d3Z-hP-5LP" firstAttribute="leading" secondItem="0oE-BU-1zy" secondAttribute="trailing" constant="12" id="mdJ-3p-mbF"/>
-                    <constraint firstItem="d3Z-hP-5LP" firstAttribute="top" secondItem="FNU-0z-5gX" secondAttribute="top" id="nYq-FM-Fyc"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="ASq-jl-aVZ"/>
@@ -83,7 +83,7 @@
                 <outlet property="msg_status_label" destination="6XA-QB-5wo" id="9m3-0Z-hMe"/>
                 <outlet property="width_constraint" destination="9Zb-rI-c3B" id="aip-Sq-20Q"/>
             </connections>
-            <point key="canvasLocation" x="137.68115942028987" y="106.13839285714285"/>
+            <point key="canvasLocation" x="137.68115942028987" y="117.52232142857142"/>
         </tableViewCell>
     </objects>
     <resources>

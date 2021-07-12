@@ -79,8 +79,10 @@
     
     ImagePreviewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImagePreviewCell" forIndexPath:indexPath];
      
-    cell.originalAnimationFrame = _originalAnimationFrame;
-    cell.showAnimated = self.index == indexPath.row;
+    if (CGRectEqualToRect(CGRectZero, self.originalAnimationFrame) == NO) {
+        cell.originalAnimationFrame = self.originalAnimationFrame;
+        cell.showAnimated = self.index == indexPath.row;
+    }
     cell.single_tap_gesture = self.single_tap_gesture;
     
     id photoModel = self.imageDicArray[indexPath.row];

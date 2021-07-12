@@ -14,7 +14,7 @@
 
 @property (weak, nonatomic) IBOutlet UITextView *text_view;
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *btm_contraint;
-@property (weak, nonatomic) IBOutlet NSLayoutConstraint *height_constraint;
+@property (weak, nonatomic) IBOutlet NSLayoutConstraint *height_constraint; //for calc text
 @property (weak, nonatomic) IBOutlet UILabel *placeholder_label;
 
 @end
@@ -23,6 +23,8 @@
 
 -(void)awakeFromNib{
     [super awakeFromNib];
+    self.frame = UIScreen.mainScreen.bounds;
+    
     [self initialize];
 }
  
@@ -30,14 +32,14 @@
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(KeyboardWillShow:) name:UIKeyboardWillShowNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(KeyboardWillHide:) name:UIKeyboardWillHideNotification object:nil];
       
-    self.frame = UIScreen.mainScreen.bounds;
-    self.userInteractionEnabled = YES;
 //    self.backgroundColor = [[UIColor blackColor]colorWithAlphaComponent:0.2];
 }
 
 -(void)KeyboardWillShow:(NSNotification *)noti{
+    
     CGFloat height = [noti.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue].size.height;
     float duration = [noti.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
+    
     [UIView animateWithDuration:duration animations:^{
         self.btm_contraint.constant = height;
         [self layoutIfNeeded];
@@ -53,6 +55,7 @@
 }
 
 +(instancetype)show{
+    
     PostCommentView *view = [[UINib nibWithNibName:@"PostCommentView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     [view.text_view becomeFirstResponder];
     [UIApplication.sharedApplication.keyWindow addSubview:view];

@@ -10,6 +10,11 @@
 #import <UIImageView+WebCache.h>
 #import "UserEntity.h"
 
+@interface YouChatCell_Text ()
+@property (weak, nonatomic) IBOutlet UILabel *msgLabel;
+@property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
+@end
+
 @implementation YouChatCell_Text
  
 -(void)fill_view:(ChatMsgPacket *)msg{
@@ -22,7 +27,6 @@
         avatar_url = msg.sender_avatar;
     }
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
- 
 }
 
 @end

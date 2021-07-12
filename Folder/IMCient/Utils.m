@@ -135,7 +135,24 @@
 }
 
 +(NSData *)encodeToData:(AbstractPacket *)packet{
-    NSDictionary *json = [packet mj_keyValues];
+    
+    NSMutableDictionary *json = [packet mj_keyValues];
+    [json removeObjectForKey:@"image_local_url"];
+    [json removeObjectForKey:@"audio_local_url"];
+    [json removeObjectForKey:@"video_local_url"];
+    
+    if (packet.msg_type != MsgType_Image && packet.msg_type != MsgType_Video) {
+        [json removeObjectForKey:@"image_width"];
+        [json removeObjectForKey:@"image_height"];
+    }
+    if (packet.msg_type != MsgType_Audio || packet.msg_type != MsgType_Video) {
+        [json removeObjectForKey:@"duration"];
+    }
+    if (packet.msg_type != MsgType_Location) {
+        [json removeObjectForKey:@"latitude"];
+        [json removeObjectForKey:@"longitude"];
+    }
+    
     NSData *data = [NSJSONSerialization dataWithJSONObject:[self removeNullValues:json] options:(NSJSONWritingPrettyPrinted) error:nil];
     return data;
 }
@@ -300,7 +317,7 @@
 + (NSString *)createID{
     
     int length = 22;
-    NSString *randomString = @"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+    NSString *randomString = @"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ12345678909876543210";
     
     NSMutableString *result = [NSMutableString stringWithCapacity:length];
     

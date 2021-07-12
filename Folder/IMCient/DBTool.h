@@ -11,6 +11,7 @@
 FOUNDATION_EXTERN const NSUInteger kChatPageSize;
 
 NS_ASSUME_NONNULL_BEGIN
+@class AbstractPacket;
 @class ChatMsgPacket;
 @class ReceiptPacket;
 @class ChatSession;
@@ -20,7 +21,7 @@ NS_ASSUME_NONNULL_BEGIN
 +(void)insertMsg:(ChatMsgPacket *)msg; 
 +(void)insertOrUpdateSession:(ChatSession *)msg;
 
-+(void)updateMsgStatus:(ReceiptPacket *)receipt;
++(void)updateMsgStatus:(AbstractPacket *)receipt;
 +(NSMutableArray *)allSessions;
 
 +(NSArray *)msgFrom_id:(int)last_id dui_fang_id:(NSString *)dui_fang_id;

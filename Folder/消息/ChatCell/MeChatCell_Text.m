@@ -7,6 +7,7 @@
 //
 
 #import "MeChatCell_Text.h"
+#import "UserEntity.h"
 
 @interface MeChatCell_Text ()
 
@@ -17,11 +18,18 @@
 @end
 
 @implementation MeChatCell_Text
+
+-(void)awakeFromNib{
+    [super awakeFromNib];
+    
+    NSDictionary *avatar_dic = UserEntity.sharedUser.avatar;
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
+}
  
 -(void)fill_view:(ChatMsgPacket *)msg{
     
     self.msgLabel.text = msg.text;
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:msg.sender_avatar] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
+    
     
     self.failedBtn.hidden = YES;
     self.indicator.hidden = YES;
@@ -55,11 +63,12 @@
 }
 
 +(CGFloat)calculateHeight:(ChatMsgPacket *)msg{
+    
     CGFloat height = 12 + 10;
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
     CGSize maxSize = CGSizeMake(width -70 - 12 - 14 - 12 - 44 - 12, MAXFLOAT);
 
-    CGSize size = [msg.text boundingRectWithSize:maxSize options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:17]} context:nil].size;
+    CGSize size = [msg.text boundingRectWithSize:maxSize options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:16]} context:nil].size;
      
     height += ceilf(size.height);
     height += 10 + 12;

@@ -64,7 +64,7 @@
                 [self layoutImageview:photoModel.bigImage]; 
             }];
         }else{
-            if (self.image_view.image) {
+            if (self.image_view.image) { //maybe正在执行动画
                 self.image_view.image = photoModel.bigImage;
             }else{
                 [self layoutImageview:photoModel.bigImage];
@@ -84,7 +84,7 @@
         [PHAssetUtils requestImageForAsset:photoModel.asset completion:^(UIImage * _Nonnull image, NSDictionary * _Nonnull info) {
             
             NSError *error = info[PHImageErrorKey];
-            if (error) {
+            if (error && image == nil) {
                 NSString *msg = error.userInfo[NSLocalizedDescriptionKey];
                 [Toast showWithText:[NSString stringWithFormat:@"下载失败:%@",msg] inView:self];
             }else{
@@ -103,7 +103,7 @@
     [self.progress_view removeFromSuperview];
     
     if (image_large) { //在缓存中
-        if (self.showAnimated && CGRectEqualToRect(CGRectZero, self.originalAnimationFrame) == NO) {
+        if (self.showAnimated) {
             self.showAnimated = NO; //左右来回切换,防止动画
             self.image_view.frame = self.originalAnimationFrame;
             
@@ -120,7 +120,7 @@
         
         if (image_small) {
             
-            if (self.showAnimated && CGRectEqualToRect(CGRectZero, self.originalAnimationFrame) == NO) {
+            if (self.showAnimated) {
                 self.showAnimated = NO; //左右来回切换, 防止动画
                 self.image_view.frame = self.originalAnimationFrame;
                 [UIView animateWithDuration:0.2 animations:^{

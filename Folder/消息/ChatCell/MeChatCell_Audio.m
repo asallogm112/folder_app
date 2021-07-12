@@ -16,7 +16,7 @@
  
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator;
 @property (nonatomic, assign) BOOL isPlaying;
-@property (nonatomic, strong) NSURL *absolute_url;
+@property (nonatomic, strong) NSURL *audio_play_url;
 
 @property (weak, nonatomic) IBOutlet UILabel *durationLabel;
 @property (weak, nonatomic) IBOutlet UILabel *msg_status_label;
@@ -33,12 +33,15 @@
     [super awakeFromNib];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(playerDidPlayToEndTime) name:AVPlayerItemDidPlayToEndTimeNotification object:nil];
+    
+    NSDictionary *avatar_dic = UserEntity.sharedUser.avatar;
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
 }
 
 - (IBAction)playAudio:(id)sender {
        
-    if (![self.absolute_url.absoluteString isEqualToString:AudioTool.instance.currentUrl.absoluteString]) {
-        AudioTool.instance.currentUrl = self.absolute_url;
+    if (![self.audio_play_url.absoluteString isEqualToString:AudioTool.instance.currentUrl.absoluteString]) {
+        AudioTool.instance.currentUrl = self.audio_play_url;
         self.isPlaying = NO; //此时为NO ,执行播放 逻辑
     }
     
@@ -95,27 +98,18 @@
     width = ratio * width;
     self.widthConstraint.constant = width + min;
     
-    //设置头像
-    NSString *avatar_url;
-    if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) { //myself
-        avatar_url = msg.sender_avatar;
-    }else{
-        avatar_url = msg.receiver_avatar;
-    }
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
-    
     //设置 音频=>播放绝对路径 -> URL
     if (msg.audio_local_url) {
         NSString *relative_url = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
         relative_url = [relative_url stringByAppendingPathComponent:[Utils md5:UserEntity.sharedUser.user_id]];
         relative_url = [relative_url stringByAppendingPathComponent:msg.audio_local_url];
-        self.absolute_url = [NSURL fileURLWithPath:relative_url];
+        self.audio_play_url = [NSURL fileURLWithPath:relative_url];
     }else{
-        self.absolute_url = [NSURL URLWithString:[NSString stringWithFormat:@"https://folder-app.oss-cn-shanghai.aliyuncs.com/%@",msg.audio_url]];
+        self.audio_play_url = [NSURL URLWithString:msg.audio_url];
     }
     
-    //如果 AudioTool currentUrl == self.absolute_url 显示播放动画
-    if ([self.absolute_url.absoluteString isEqualToString: AudioTool.instance.currentUrl.absoluteString]) {
+    //如果 AudioTool currentUrl == self.audio_play_url 显示播放动画
+    if ([self.audio_play_url.absoluteString isEqualToString: AudioTool.instance.currentUrl.absoluteString]) {
         self.isPlaying = YES;
         [self.animateImage startAnimating];
     }else{

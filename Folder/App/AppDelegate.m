@@ -16,6 +16,7 @@
 #import <BaiduMapAPI_Map/BMKMapComponent.h>
 #import <UserNotifications/UserNotifications.h>
 #import <UserNotificationsUI/UserNotificationsUI.h>
+#import <Bugly/Bugly.h>
 
 @interface AppDelegate ()<WXApiDelegate>
 
@@ -39,6 +40,14 @@
     
     [[SDImageCodersManager sharedManager] addCoder:[SDImageWebPCoder sharedCoder]];
     [SDImageCacheConfig defaultCacheConfig].maxDiskAge = -1;
+    
+    BuglyConfig *config = [[BuglyConfig alloc] init];
+    config.unexpectedTerminatingDetectionEnable = YES;
+    config.blockMonitorEnable = YES;
+    config.debugMode = YES;
+    config.symbolicateInProcessEnable = YES;
+    
+    [Bugly startWithAppId:@"ba0100d01b" config:config];
     
     return YES;
 }

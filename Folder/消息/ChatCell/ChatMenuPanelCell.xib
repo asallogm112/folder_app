@@ -18,7 +18,7 @@
                 <rect key="frame" x="0.0" y="0.0" width="78" height="111"/>
                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                 <subviews>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chat_panel_photo" translatesAutoresizingMaskIntoConstraints="NO" id="hYs-LW-19Z">
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chat_panel_photo" translatesAutoresizingMaskIntoConstraints="NO" id="hYs-LW-19Z">
                         <rect key="frame" x="0.0" y="0.0" width="78" height="78"/>
                         <constraints>
                             <constraint firstAttribute="width" secondItem="hYs-LW-19Z" secondAttribute="height" id="89U-St-wfo"/>
@@ -53,7 +53,7 @@
     <resources>
         <image name="chat_panel_photo" width="64" height="64"/>
         <namedColor name="chat_bg_236_111">
-            <color red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.92500001192092896" green="0.92900002002716064" blue="0.93300002813339233" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="font_222_fff">
             <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

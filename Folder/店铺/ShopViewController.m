@@ -42,8 +42,6 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 @property (weak, nonatomic) IBOutlet UIView *navi_view;
 @property (weak, nonatomic) IBOutlet UIButton *back_btn; //用于顶部 alpha 变换
 @property (weak, nonatomic) IBOutlet UIButton *locate_btn;
-@property (weak, nonatomic) IBOutlet UIButton *phone_btn;
-
 
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 
@@ -231,13 +229,13 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
                 NSString *text = dic[@"name"];
                 CGSize size = [text sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:15]}];
                 
-                width += size.width + 10 * 2;
+                width += ceilf(size.width) + 10 * 2;
                 
                 height = ceilf(size.height) + 10 * 2;
                 
                 if (ceilf(width) + (index - 1) * 10 > screen_width - 20 - 34) { //left-padding : 20, right : 34
                     lines ++;
-                    width = 0;
+                    width = ceilf(size.width) + 10 * 2;;
                 }
             }
             
@@ -498,7 +496,6 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     CGFloat alpha = (y - 120 - 10)/10.0;
     self.navi_view.alpha = alpha;
     self.back_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
-    self.phone_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
     self.locate_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
 
     if (alpha >= 1) {

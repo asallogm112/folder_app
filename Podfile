@@ -20,6 +20,7 @@ target 'Folder' do
  pod 'AliyunOSSiOS' #阿里云OSS
  pod 'SDWebImageWebPCoder' #webp
  pod 'AlipaySDK-iOS' #alipay
+ pod 'Bugly'
  
  #marquee -----
  pod 'MarqueeLabel' #swift
@@ -27,11 +28,6 @@ target 'Folder' do
  pod 'TXScrollLabelView' #star: 717
  pod 'JhtMarquee' #star: 394
  pod 'SWTableViewCell'
- 
- 
- 
- 
- 
  
  
  

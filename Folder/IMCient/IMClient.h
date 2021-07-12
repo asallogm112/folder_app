@@ -45,7 +45,6 @@ NS_ASSUME_NONNULL_BEGIN
 -(void)addDelegate:(id<IMClientDelegate>)delegate;
 -(void)removeDelegate:(id<IMClientDelegate>)delegate;
 
--(void)notifyReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType;
 
 //please use sharedClient singleton method
 + (instancetype)new  NS_UNAVAILABLE;
