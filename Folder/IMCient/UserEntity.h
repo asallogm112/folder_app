@@ -49,9 +49,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) NSDictionary *avatar;
 
+@property (nonatomic, strong) NSDictionary *push_setting_dic;
+
 +(instancetype)sharedUser;
 
 +(BOOL)isLogin;
+
++(void)update_user_push_setting;
 
 + (instancetype)new  NS_UNAVAILABLE;
 - (instancetype)init NS_UNAVAILABLE;

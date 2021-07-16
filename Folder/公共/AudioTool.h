@@ -15,11 +15,10 @@ NS_ASSUME_NONNULL_BEGIN
 @interface AudioTool : NSObject
 
 @property (nonatomic, strong) AVPlayer *player;
-@property (nonatomic,strong,nullable) NSURL *currentUrl;
+@property (nonatomic,strong,nullable) NSURL *currentAudioURL;
 
 +(instancetype)instance;
-
--(void)audioSentAndReceived;
+-(void)audioSentAndReceivedSound;
 
 + (instancetype)new NS_UNAVAILABLE;
 - (instancetype)init NS_UNAVAILABLE;

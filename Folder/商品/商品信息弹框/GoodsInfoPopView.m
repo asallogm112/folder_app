@@ -300,19 +300,6 @@
     }
 }
 
-- (IBAction)scroll_to_top:(id)sender {
-    
-    CGRect frame = self.frame;
-    if (frame.origin.y == _topPoint.y) {
-        return;
-    }
-    frame.origin = _topPoint;
-    
-    [UIView animateWithDuration:0.25 animations:^{
-        self.frame = frame;
-    }];
-}
-
 - (IBAction)addToCart:(id)sender {
     
     NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
@@ -434,10 +421,24 @@
     }];
 }
 
+- (IBAction)scroll_to_top:(id)sender {
+    
+    CGRect frame = self.frame;
+    if (frame.origin.y == _topPoint.y) {
+        return;
+    }
+    frame.origin = _topPoint;
+    
+    [UIView animateWithDuration:0.25 animations:^{
+        self.frame = frame;
+    }];
+}
+
 - (IBAction)scroll_to_btm:(id)sender {
    
     CGRect frame = self.frame;
     if (frame.origin.y == _bottomPoint.y) {
+        [self scroll_to_top:sender];
         return;
     }
     frame.origin = _bottomPoint;
@@ -446,7 +447,6 @@
         self.frame = frame;
     }];
 }
-
 
 -(SkuListPopView *)sku_pop_view{
     if (_sku_pop_view == nil) {

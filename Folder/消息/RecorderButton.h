@@ -11,7 +11,7 @@
 NS_ASSUME_NONNULL_BEGIN
  @protocol ChatRecorderDelegate <NSObject>
  - (void)audioRecorderStartRecording;
- - (void)audioRecorderDidFinishRecording:(NSString *)relative_url duration:(NSUInteger)duration;
+ - (void)audioRecorderDidFinishRecording:(NSString *)relative_url duration:(int)duration;
  - (void)audioRecorderCancelled;
  @end
 

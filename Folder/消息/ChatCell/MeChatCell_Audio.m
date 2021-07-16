@@ -40,13 +40,13 @@
 
 - (IBAction)playAudio:(id)sender {
        
-    if (![self.audio_play_url.absoluteString isEqualToString:AudioTool.instance.currentUrl.absoluteString]) {
-        AudioTool.instance.currentUrl = self.audio_play_url;
+    if (![self.audio_play_url.absoluteString isEqualToString:AudioTool.instance.currentAudioURL.absoluteString]) {
+        AudioTool.instance.currentAudioURL = self.audio_play_url;
         self.isPlaying = NO; //此时为NO ,执行播放 逻辑
     }
     
     if (self.isPlaying) { //正在播放, 再点击 ->暂停播放
-        AudioTool.instance.currentUrl = nil;
+        AudioTool.instance.currentAudioURL = nil;
     }else{
         [self.animateImage startAnimating];
         [[AudioTool instance].player play];
@@ -56,7 +56,7 @@
 
 -(void)fill_view:(ChatMsgPacket *)msg{
       
-    self.durationLabel.text=[NSString stringWithFormat:@"%zd''",msg.duration];
+    self.durationLabel.text=[NSString stringWithFormat:@"%d''",msg.duration];
     
     self.failedBtn.hidden = YES;
     self.indicator.hidden = YES;
@@ -108,8 +108,8 @@
         self.audio_play_url = [NSURL URLWithString:msg.audio_url];
     }
     
-    //如果 AudioTool currentUrl == self.audio_play_url 显示播放动画
-    if ([self.audio_play_url.absoluteString isEqualToString: AudioTool.instance.currentUrl.absoluteString]) {
+    //如果 AudioTool currentAudioURL == self.audio_play_url 显示播放动画
+    if ([self.audio_play_url.absoluteString isEqualToString: AudioTool.instance.currentAudioURL.absoluteString]) {
         self.isPlaying = YES;
         [self.animateImage startAnimating];
     }else{

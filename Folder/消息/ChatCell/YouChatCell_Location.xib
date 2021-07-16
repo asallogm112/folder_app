@@ -19,37 +19,37 @@
                 <rect key="frame" x="0.0" y="0.0" width="320" height="192"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="8Ql-YJ-fuk">
-                        <rect key="frame" x="12" y="12" width="44" height="44"/>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="8Ql-YJ-fuk">
+                        <rect key="frame" x="12" y="5" width="42" height="42"/>
                         <constraints>
-                            <constraint firstAttribute="height" constant="44" id="FUk-6m-ilT"/>
-                            <constraint firstAttribute="width" constant="44" id="aeh-Us-csu"/>
+                            <constraint firstAttribute="height" constant="42" id="FUk-6m-ilT"/>
+                            <constraint firstAttribute="width" secondItem="8Ql-YJ-fuk" secondAttribute="height" multiplier="1:1" id="eU8-Y0-kki"/>
                         </constraints>
                     </imageView>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Vez-N7-diN" userLabel="container">
-                        <rect key="frame" x="68" y="12" width="182" height="160"/>
+                        <rect key="frame" x="66" y="12" width="184" height="160"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FLX-oK-Pyr">
-                                <rect key="frame" x="0.0" y="0.0" width="182" height="160"/>
+                                <rect key="frame" x="0.0" y="0.0" width="184" height="160"/>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="z7W-7E-2iK">
-                                <rect key="frame" x="8" y="12" width="166" height="19.5"/>
+                                <rect key="frame" x="8" y="12" width="168" height="19.5"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                 <color key="textColor" name="font_222_fff"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Kbw-uS-hpn">
-                                <rect key="frame" x="8" y="35.5" width="166" height="16"/>
+                                <rect key="frame" x="8" y="35.5" width="168" height="16"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                 <color key="textColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8ED-zI-fNY" customClass="BMKMapView">
-                                <rect key="frame" x="3" y="55.5" width="176" height="101.5"/>
+                                <rect key="frame" x="3" y="55.5" width="178" height="101.5"/>
                                 <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                             </view>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="location_pin" translatesAutoresizingMaskIntoConstraints="NO" id="ZTG-u9-lwh">
-                                <rect key="frame" x="82" y="87.5" width="18" height="38"/>
+                                <rect key="frame" x="83" y="87.5" width="18" height="38"/>
                             </imageView>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -85,7 +85,7 @@
                     <constraint firstAttribute="trailing" secondItem="Vez-N7-diN" secondAttribute="trailing" constant="70" id="Ka4-43-NiB"/>
                     <constraint firstItem="Vez-N7-diN" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="hDp-Jm-fOe"/>
                     <constraint firstAttribute="bottom" secondItem="Vez-N7-diN" secondAttribute="bottom" constant="12" id="nrb-3s-bl5"/>
-                    <constraint firstItem="8Ql-YJ-fuk" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="qib-5e-6SB"/>
+                    <constraint firstItem="8Ql-YJ-fuk" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="qib-5e-6SB"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>
@@ -103,7 +103,7 @@
     <resources>
         <image name="location_pin" width="18" height="38"/>
         <namedColor name="chat_bg_236_111">
-            <color red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.92500001192092896" green="0.92900002002716064" blue="0.93300002813339233" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="font_222_fff">
             <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

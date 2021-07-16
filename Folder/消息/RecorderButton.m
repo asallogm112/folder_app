@@ -37,7 +37,7 @@
     NSString *dir = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
     self.user_dir = [dir stringByAppendingPathComponent:[Utils md5:UserEntity.sharedUser.user_id]];
      
-//    self.recorderView = [[UINib nibWithNibName:@"AudioRecorderView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+    self.recorderView = [[UINib nibWithNibName:@"AudioRecorderView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
      
     self.recorderView.frame = CGRectMake(0, 0, 180, 180); //录音 view
     CGSize screenSize = UIScreen.mainScreen.bounds.size;
@@ -128,7 +128,17 @@
         
         return;
     }else if (permission == AVAudioSessionRecordPermissionDenied){
-        //无法录音  请在iPhone设置中, "设置-隐私-麦克风"选项中,允许XX访问你的手机麦克风 //btn1:不用了 btn2:去设置
+        //无法录音  请在iPhone设置中, 设置-隐私-麦克风 选项中,允许访问您的麦克风 //btn1:不用了 btn2:去设置
+        UIAlertController *vc = [UIAlertController alertControllerWithTitle:@"未获取麦克风权限" message:@"请在iPhone设置中, 设置-隐私-麦克风 选项中,允许访问您的麦克风" preferredStyle:(UIAlertControllerStyleAlert)];
+        [vc addAction:[UIAlertAction actionWithTitle:@"关闭" style:(UIAlertActionStyleDestructive) handler:nil]];
+        [vc addAction:[UIAlertAction actionWithTitle:@"去设置" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
+            
+            [UIApplication.sharedApplication openURL:[NSURL URLWithString:UIApplicationOpenSettingsURLString] options:@{} completionHandler:nil];
+        }]];
+        
+        UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
+        
+        [navi presentViewController:vc animated:YES completion:nil];
         return;
     }
      
@@ -137,7 +147,7 @@
     }
     
     self.recorderView.voiceImage.image = [UIImage imageNamed:@"recording_mic"];
-    //[self setBackgroundColor:[UIColor colorNamed:@"bg_220_44"]]; //rgb: 220/255.0
+    [self setBackgroundColor:[UIColor colorWithRed:210/255.0 green:210/255.0 blue:210/255.0 alpha:1]]; //rgb: 220/255.0
 
     self.recorderView.tipLabel.text = @"松手发送";
     self.recorderView.tipLabel.textColor = [UIColor whiteColor];
@@ -221,16 +231,13 @@
 
 -(AVAudioRecorder *)createAudioRecorder{
     
-    [AudioTool instance].currentUrl = nil;
+    [AudioTool instance].currentAudioURL = nil;
     
     if([[NSFileManager defaultManager] fileExistsAtPath:self.user_dir] == NO){
         [[NSFileManager defaultManager] createDirectoryAtPath:self.user_dir withIntermediateDirectories:NO attributes:nil error:NULL];
     }
     
-    uint32_t random = arc4random_uniform(100 * 10000);
-    int date = [[NSDate date] timeIntervalSince1970];
-    
-    self.relative_url = [NSString stringWithFormat:@"%d_%d.caf",date ,(date + random)];
+    self.relative_url = [NSString stringWithFormat:@"%@.caf",[Utils createID]];
     NSString *dir = [self.user_dir stringByAppendingPathComponent:self.relative_url];
   
     // 参数设置 格式、采样率、录音通道、线性采样位数、录音质量
@@ -262,7 +269,7 @@
     return audioRecorder;
 }
  
-//防止系统覆盖
+//防止系统覆盖 (for pressing color changed)
 -(void)setHighlighted:(BOOL)highlighted{
 }
 

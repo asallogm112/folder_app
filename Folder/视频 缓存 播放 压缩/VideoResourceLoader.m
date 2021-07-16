@@ -42,7 +42,7 @@
 }
 
 -(BOOL)resourceLoader:(AVAssetResourceLoader *)resourceLoader shouldWaitForLoadingOfRequestedResource:(AVAssetResourceLoadingRequest *)loadingRequest{
-       
+    
     VideoDownloader *downloader = [VideoDownloader new];
     downloader.loadingRequest = loadingRequest;
     downloader.videoCache = self.videoCache;

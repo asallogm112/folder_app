@@ -8,7 +8,7 @@
 
 #import "UserEntity.h"
 #import <MJExtension.h>
-
+#import "HttpClient.h"
 
 @implementation UserEntity
 
@@ -30,6 +30,18 @@ static UserEntity *_sharedUser;
         return YES;
     }
     return NO;
+}
+
++(void)update_user_push_setting{
+    
+    [HttpClient GET:@"push_setting/global_push_settings" parameters:@{} success:^(id  _Nonnull json) {
+        
+        NSDictionary *dic = json[@"data"];
+        UserEntity.sharedUser.push_setting_dic = dic;
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
 }
 
 @end

@@ -28,7 +28,7 @@ NS_ASSUME_NONNULL_BEGIN
 +(ChatSession *)latest_session:(NSString *)sender_id;
 
 +(int)all_session_unread_count;
-+(void)mark_all_as_read:(NSString *)dui_fang_id;
++(void)mark_all_as_read;
 
 +(void)clearSessionById:dui_fang_id;
 +(void)clearAllHistory;

@@ -152,11 +152,10 @@
     
     BOOL isFileURL = [url isFileURL];
     if (isFileURL) { //本地视频
-        
         player_item = [AVPlayerItem playerItemWithURL:url];
         player = [AVPlayer playerWithPlayerItem:player_item];
-        
-    }else{
+    }
+    else{
         VideoResourceLoader *video_loader = [VideoResourceLoader new];
         self.video_loader = video_loader;
         

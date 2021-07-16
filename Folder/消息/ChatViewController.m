@@ -40,10 +40,10 @@
 #import "VideoExport.h"
 #import "MeChatCell_Video.h"
 #import "YouChatCell_Video.h"
-
+#import <UserNotifications/UserNotifications.h>
 
 @interface ChatViewController ()<UITextViewDelegate,UITableViewDataSource,UITableViewDelegate,
-IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
+                                IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     UIEdgeInsets _safeAreaInsets;
 }
 
@@ -67,6 +67,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
 @property (nonatomic, strong) ChatMenuPanel *menu_panel;
 
 @property (nonatomic, assign) BOOL showingMenuPanel; //消息 置底部
+@property (nonatomic, assign) BOOL isDragging;
 @end
 
 @implementation ChatViewController
@@ -143,7 +144,6 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     self.titleLabel.text = self.receiver_name;
     
     [[IMClient sharedClient] addDelegate:self];
-    [DBTool mark_all_as_read:self.receiver_id];
     
     if (self.menu_panel.superview == nil) { //放后面添加, 因为用到 btm_panel_container.bounds
         [self.btm_panel_container addSubview:self.menu_panel];
@@ -166,8 +166,16 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
 -(void)viewWillDisappear:(BOOL)animated{
     [super viewWillDisappear:animated];
     
+    AudioTool.instance.currentAudioURL = nil;
+    
     [[NSNotificationCenter defaultCenter] removeObserver:self name:UIKeyboardWillShowNotification object:nil];
     [[NSNotificationCenter defaultCenter] removeObserver:self name:UIKeyboardWillHideNotification object:nil];
+}
+
+-(void)viewDidDisappear:(BOOL)animated{
+    [super viewDidDisappear:animated];
+    
+    [[IMClient sharedClient] removeDelegate:self];
 }
 
 -(void)ClearCurrentSession:(id)sender{
@@ -186,6 +194,34 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
         [self scrollToBottom];
         if (indexPath.row == self.msgArray.count - 1){ //if 最后一个cell
             self.triggerScrollToBottom = NO;
+            [self update_msg_status_read];
+        }
+    }
+    if (self.isDragging && self.triggerScrollToBottom == NO) {
+        ChatMsgPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][indexPath.row];
+        
+        if (msg.msg_type != MsgType_Time
+            && msg.msg_status != MsgStatus_Read
+            && [msg.sender_id isEqualToString:self.receiver_id]) {
+            
+            msg.msg_status = MsgStatus_Read;
+            [IMClient.sharedClient sendMsgReceipt:msg];
+        }
+    }
+}
+
+-(void)update_msg_status_read{
+    
+    NSArray *visibleRows = [self.tableview indexPathsForVisibleRows];
+    for (NSIndexPath *indexPath in visibleRows) {
+        ChatMsgPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][indexPath.row];
+        
+        if ([msg.sender_id isEqualToString:self.receiver_id]
+            && msg.msg_status != MsgStatus_Read
+            && msg.msg_type != MsgType_Time) {
+            
+            msg.msg_status = MsgStatus_Read;
+            [IMClient.sharedClient sendMsgReceipt:msg];
         }
     }
 }
@@ -203,21 +239,21 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     }
     else if (msg.msg_type == MsgType_Audio){ //语音默认68 高度
         
-        return 68;
+        return 42 + 5 + 10;
     }
     else if (msg.msg_type == MsgType_Image){ //图片高度 -动态计算
         
-        return [MeChatCell_Image calculate_height:msg] + 12 + 12; //pad-top + pad-btm = 12 + 12
+        return [MeChatCell_Image calculate_height:msg] + 5 + 10; //pad-top + pad-btm
     }
     else if (msg.msg_type == MsgType_Video){ //视频高度
         
-        return [MeChatCell_Video calculate_height:msg] + 12 + 12;
+        return [MeChatCell_Video calculate_height:msg] + 5 + 10;
     }
     else if (msg.msg_type == MsgType_Location){ //location高度
         
-        return 160 + 12 + 12;
+        return 160 + 5 + 10;
     }
-    return 68;
+    return 42 + 5 + 10;
 }
  
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
@@ -253,10 +289,11 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             [cell.failedBtn addTarget:self action:@selector(resendMsg:) forControlEvents:(UIControlEventTouchUpInside)];
             
             return cell;
-        }else if (msg.msg_type == MsgType_Audio){ // 我 - 语音
+        }
+        else if(msg.msg_type == MsgType_Image){ // 我 - 图片
             
-            MeChatCell_Audio *cell=[tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Audio"];
-              
+            MeChatCell_Image *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Image"];
+            
             [cell fill_view:msg];
             
             cell.failedBtn.tag = indexPath.row;
@@ -264,10 +301,10 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             
             return cell;
         }
-        else if(msg.msg_type == MsgType_Image){ // 我 - 图片
+        else if (msg.msg_type == MsgType_Audio){ // 我 - 语音
             
-            MeChatCell_Image *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Image"];
-            
+            MeChatCell_Audio *cell=[tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Audio"];
+              
             [cell fill_view:msg];
             
             cell.failedBtn.tag = indexPath.row;
@@ -375,7 +412,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             location_msg.latitude = poi.pt.latitude;
             location_msg.longitude = poi.pt.longitude;
             location_msg.text = poi.name;
-            location_msg.sub_text = [NSString stringWithFormat:@"%@",poi.address];
+            location_msg.sub_text = poi.address;
             
             [IMClient.sharedClient sendMsg:location_msg];
 
@@ -457,6 +494,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     [UIView animateWithDuration:0.2 animations:^{
         self.input_height_constraint.constant = height;
         [self.view layoutIfNeeded];
+        [self scrollToBottom];
     }];
 }
  
@@ -540,7 +578,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     }
 }
 
-- (void)audioRecorderDidFinishRecording:(NSString *)relative_url duration:(NSUInteger)duration {
+- (void)audioRecorderDidFinishRecording:(NSString *)relative_url duration:(int)duration {
     
     NSPredicate *predicate = [NSPredicate predicateWithFormat:@"self.msg_type = %d", MsgType_AudioRecording];
     NSArray *recording_cell =  [self.msgArray filteredArrayUsingPredicate:predicate];
@@ -562,7 +600,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
     NSString *disk_url = [self.userRootDir stringByAppendingPathComponent:relative_url];
     NSData *data = [NSData dataWithContentsOfFile:disk_url];
     
-    [HttpClient uploadData:data file_format:@"caf" success:^(NSString * _Nonnull oss_uri) {
+    [HttpClient uploadData:data file_format:@"mp3" success:^(NSString * _Nonnull oss_uri) {
           
         audio_msg.audio_url = oss_uri;
         [IMClient.sharedClient sendMsg:audio_msg];
@@ -739,10 +777,29 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
             [self.tableview reloadData];
             
             if (chat_msg.msg_type == MsgType_Audio) { //音频发送接收 -提示音 - 滴一声
-                [AudioTool.instance audioSentAndReceived];
+                [AudioTool.instance audioSentAndReceivedSound];
             }
         }else{ //别人的消息, 顶部弹 通知栏, todo (参考微信)
-                 
+            
+            NSDictionary *push_setting_dic = UserEntity.sharedUser.push_setting_dic;
+            
+            if ([push_setting_dic[@"new_msg_banner_enable"] boolValue]) {
+                ChatMsgPacket *chat_msg = (ChatMsgPacket *)packet;
+                
+                UNMutableNotificationContent *content = [[UNMutableNotificationContent alloc]init];
+                content.title = chat_msg.sender_name;
+                content.body = chat_msg.text;
+                content.userInfo = [chat_msg mj_keyValues];
+                
+                if ([push_setting_dic[@"new_msg_sound_enable"] boolValue]) {
+                    content.sound = [UNNotificationSound defaultSound];
+                }
+            
+                UNTimeIntervalNotificationTrigger *trigger = [UNTimeIntervalNotificationTrigger triggerWithTimeInterval:1 repeats:NO];
+                
+                UNNotificationRequest *request = [UNNotificationRequest requestWithIdentifier:dui_fang_id content:content trigger:trigger];
+                [[UNUserNotificationCenter currentNotificationCenter] addNotificationRequest:request withCompletionHandler:nil];
+            }
         }
     }else if (packetType == PacketType_Receipt){
          
@@ -772,6 +829,7 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
 //解决原生滑动键盘卡顿问题 onDrag
 -(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
     
+    self.isDragging = YES;
     if ([scrollView isKindOfClass:[UITextView class]] == NO) { //有可能是 输入框 滑动
         if (self.input_field.isFirstResponder) {
             [self.view endEditing:YES];
@@ -780,10 +838,12 @@ IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
         }
     }
 }
+
+-(void)scrollViewDidEndDragging:(UIScrollView *)scrollView willDecelerate:(BOOL)decelerate{
+    self.isDragging = NO; //防止点击status bar 返回顶部, msg status = read
+}
  
 - (IBAction)popVC:(id)sender {
-    [[IMClient sharedClient] removeDelegate:self];
-    AudioTool.instance.currentUrl = nil;
     [self.navigationController popViewControllerAnimated:YES];
 }
 

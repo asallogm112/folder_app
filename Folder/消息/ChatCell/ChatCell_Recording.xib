@@ -18,12 +18,12 @@
                 <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="SNU-cX-GD1">
-                        <rect key="frame" x="264" y="12" width="44" height="44"/>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="SNU-cX-GD1">
+                        <rect key="frame" x="266" y="8" width="42" height="42"/>
                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
-                            <constraint firstAttribute="width" constant="44" id="2hj-h1-tWJ"/>
-                            <constraint firstAttribute="width" secondItem="SNU-cX-GD1" secondAttribute="height" id="oY2-nQ-A3w"/>
+                            <constraint firstAttribute="width" secondItem="SNU-cX-GD1" secondAttribute="height" multiplier="1:1" id="8gB-SI-Dai"/>
+                            <constraint firstAttribute="width" constant="42" id="Ta8-Nz-v00"/>
                         </constraints>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -32,10 +32,10 @@
                         </userDefinedRuntimeAttributes>
                     </imageView>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GLa-xP-PMw">
-                        <rect key="frame" x="164" y="12" width="88" height="44"/>
+                        <rect key="frame" x="164" y="8" width="90" height="42"/>
                         <color key="backgroundColor" red="0.66666666666666663" green="0.9137254901960784" blue="0.47843137254901957" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
-                            <constraint firstAttribute="width" constant="88" id="2bL-M6-Ae8"/>
+                            <constraint firstAttribute="width" constant="90" id="2bL-M6-Ae8"/>
                         </constraints>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -46,12 +46,11 @@
                 </subviews>
                 <color key="backgroundColor" name="chat_bg_236_111"/>
                 <constraints>
-                    <constraint firstItem="GLa-xP-PMw" firstAttribute="bottom" secondItem="SNU-cX-GD1" secondAttribute="bottom" id="9Fj-X8-tjR"/>
-                    <constraint firstItem="GLa-xP-PMw" firstAttribute="top" secondItem="SNU-cX-GD1" secondAttribute="top" id="Bnm-FG-o52"/>
-                    <constraint firstItem="SNU-cX-GD1" firstAttribute="leading" secondItem="GLa-xP-PMw" secondAttribute="trailing" constant="12" id="HyF-30-bL3"/>
-                    <constraint firstItem="SNU-cX-GD1" firstAttribute="top" secondItem="cI4-cH-yHu" secondAttribute="top" constant="12" id="Iub-mx-mqV"/>
-                    <constraint firstAttribute="trailing" secondItem="SNU-cX-GD1" secondAttribute="trailing" constant="12" id="Wd0-Dc-aEq"/>
-                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="SNU-cX-GD1" secondAttribute="bottom" constant="12" id="dOO-Xd-eMD"/>
+                    <constraint firstItem="GLa-xP-PMw" firstAttribute="bottom" secondItem="SNU-cX-GD1" secondAttribute="bottom" id="7Uf-Uv-YKI"/>
+                    <constraint firstItem="GLa-xP-PMw" firstAttribute="top" secondItem="SNU-cX-GD1" secondAttribute="top" id="KBp-P2-0Im"/>
+                    <constraint firstAttribute="trailing" secondItem="SNU-cX-GD1" secondAttribute="trailing" constant="12" id="Qk7-VE-n4j"/>
+                    <constraint firstItem="SNU-cX-GD1" firstAttribute="leading" secondItem="GLa-xP-PMw" secondAttribute="trailing" constant="12" id="dVS-XC-yZV"/>
+                    <constraint firstItem="SNU-cX-GD1" firstAttribute="top" secondItem="cI4-cH-yHu" secondAttribute="top" constant="8" id="lKf-eX-g9Q"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="Iwh-V2-C6d"/>
@@ -65,7 +64,7 @@
     <resources>
         <image name="avatar_square_90" width="90" height="90"/>
         <namedColor name="chat_bg_236_111">
-            <color red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.92500001192092896" green="0.92900002002716064" blue="0.93300002813339233" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="groupTableViewBackgroundColor">
             <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

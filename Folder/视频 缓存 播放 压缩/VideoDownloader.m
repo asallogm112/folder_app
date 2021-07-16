@@ -32,12 +32,12 @@
         contentInfo.byteRangeAccessSupported = YES;
     }
     
-    long long offset = self.loadingRequest.dataRequest.currentOffset;
-    NSInteger length = self.loadingRequest.dataRequest.requestedLength;
+    long long offset = self.loadingRequest.dataRequest.requestedOffset;
+    NSInteger length = self.loadingRequest.dataRequest.requestedLength; //requestedLength : 16k
     
     NSRange requestedRange = NSMakeRange(offset, length);
       
-    self.requestedRangeArray = [self.videoCache filterCachedRange:requestedRange];
+    _requestedRangeArray = [self.videoCache filterCachedRange:requestedRange]; //把请求的requestedRange, 过滤掉 cached,拆解成 一段一段 [0-2],[2-100]
     
     [self serialDownload];
 }
@@ -53,6 +53,7 @@
         NSRange range = model.range;
         
         if (model.isLocal) {
+            
             NSData *data = [self.videoCache dataFromOffset:range.location length:range.length];
             [self.loadingRequest.dataRequest respondWithData:data];
             [self serialDownload]; //递归下载
@@ -80,31 +81,37 @@
     if (contentInfo && contentInfo.contentType == nil) {
         NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *)response;
         
-        NSString *contentType = CFBridgingRelease(UTTypeCreatePreferredIdentifierForTag(kUTTagClassMIMEType, (__bridge CFStringRef)httpResponse.MIMEType, NULL));
+        // mime: audio/mpeg public.mp3
+        NSString *mime_type = httpResponse.MIMEType;
+        if ([mime_type isEqualToString:@"text/plain"]) {
+            mime_type = @"audio/mpeg";
+        }
+        //mime:video/mp4 public.mpeg-4
+        NSString *contentType = CFBridgingRelease(UTTypeCreatePreferredIdentifierForTag(kUTTagClassMIMEType, (__bridge CFTypeRef)mime_type, NULL));
         
         long long contentLength = [[[httpResponse.allHeaderFields[@"Content-Range"] componentsSeparatedByString:@"/"] lastObject] longLongValue];
         if (contentLength == 0) {
             contentLength = [httpResponse.allHeaderFields[@"Content-Length"] longLongValue];
         }
-        
+
         contentInfo.contentType = contentType;
         contentInfo.contentLength = contentLength;
         contentInfo.byteRangeAccessSupported = YES;
-        
+
         [self.videoCache addAttributes:@{
                                         @"Content-Type":contentType,
                                         @"Content-Length":@(contentLength)
-                                                }];
+                                        }];
     }
     completionHandler(NSURLSessionResponseAllow);
      
 }
 
 -(void)URLSession:(NSURLSession *)session dataTask:(NSURLSessionDataTask *)dataTask didReceiveData:(NSData *)data{
-    
+
     [self.bufferData appendData:data];
     
-    if (self.bufferData.length > 1024 * 150) {
+    if (_bufferData.length > 1024 * 150) { //150k respondWithData
         NSRange range = NSMakeRange(0, self.bufferData.length);
         NSData *subData = [self.bufferData subdataWithRange:range];
         [self.bufferData replaceBytesInRange:range withBytes:NULL length:0];
@@ -115,8 +122,7 @@
 }
 
 -(void)URLSession:(NSURLSession *)session task:(NSURLSessionTask *)task didCompleteWithError:(NSError *)error{
-    
-    if (self.isCancelled) {
+    if (self.isCancelled || self.loadingRequest.isCancelled) {
         return;
     }
     if (self.bufferData.length) {

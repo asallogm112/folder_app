@@ -30,7 +30,6 @@
     
     self.msgLabel.text = msg.text;
     
-    
     self.failedBtn.hidden = YES;
     self.indicator.hidden = YES;
     [self.indicator stopAnimating];
@@ -64,18 +63,15 @@
 
 +(CGFloat)calculateHeight:(ChatMsgPacket *)msg{
     
-    CGFloat height = 12 + 10;
+    CGFloat height = 5 + 10; //margin top, btm
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
-    CGSize maxSize = CGSizeMake(width -70 - 12 - 14 - 12 - 44 - 12, MAXFLOAT);
+    CGSize maxSize = CGSizeMake(width - 12 - 42 - 12 - 12 - 12 - 70, MAXFLOAT);
 
-    CGSize size = [msg.text boundingRectWithSize:maxSize options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:16]} context:nil].size;
+    CGSize size = [msg.text boundingRectWithSize:maxSize options:NSStringDrawingUsesLineFragmentOrigin | NSStringDrawingTruncatesLastVisibleLine attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:17]} context:nil].size;
      
     height += ceilf(size.height);
-    height += 10 + 12;
+    height += 10 + 10; //label, pad-top & pad-btm
     
-    if (height < 68) {
-        return 68;
-    }
     return height;
 }
 

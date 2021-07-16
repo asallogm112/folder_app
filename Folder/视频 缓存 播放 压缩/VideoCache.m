@@ -92,6 +92,9 @@
         [self.writeHandle seekToFileOffset:location];
         [self.writeHandle writeData:data];
         
+        if (self.contentType == nil) {
+            self.contentType = @"";
+        }
         NSDictionary *attributes = @{@"Content-Type":self.contentType,
                                       @"Content-Length":@(self.contentLength),
                                       @"CachedRange":self.cachedRange
@@ -139,26 +142,26 @@
     return size;
 }
 
--(NSMutableArray *)filterCachedRange:(NSRange)range{
+-(NSMutableArray *)filterCachedRange:(NSRange)requestedRange{
     
     @synchronized (self.cachedRange) {
         NSMutableArray *requestedRangeArray = [NSMutableArray new];
         for (NSValue *value in self.cachedRange) {
             NSRange cached = [value rangeValue];
-            NSRange intersect = NSIntersectionRange(range, cached);
+            NSRange intersect = NSIntersectionRange(requestedRange, cached);
             if (intersect.length) {
                 CacheRangeModel *model = [CacheRangeModel new];
                 model.isLocal = YES;
                 model.range = intersect;
                 NSUInteger location = intersect.location + intersect.length;
-                range = NSMakeRange(location, range.location + range.length - location);
+                requestedRange = NSMakeRange(location, requestedRange.location + requestedRange.length - location);
                 [requestedRangeArray addObject:model];
             }
         }
-        if (requestedRangeArray.count == 0 || (range.location && range.length)) {
+        if (requestedRangeArray.count == 0 || (requestedRange.location && requestedRange.length)) {
             CacheRangeModel *model = [CacheRangeModel new];
             model.isLocal = NO;
-            model.range = range;
+            model.range = requestedRange;
             [requestedRangeArray addObject:model];
         }
         return requestedRangeArray;

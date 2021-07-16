@@ -19,7 +19,7 @@
 
 @property (weak, nonatomic) IBOutlet UILabel *moments_count_label;
 @property (weak, nonatomic) IBOutlet UILabel *following_count_label;
-@property (weak, nonatomic) IBOutlet UILabel *followers_count_label;
+@property (weak, nonatomic) IBOutlet UILabel *fans_count_label;
 
 @end
 
@@ -56,7 +56,7 @@
     
     self.moments_count_label.text = [NSString stringWithFormat:@"%@",user_dic[@"moments_count"]];
     self.following_count_label.text = [NSString stringWithFormat:@"%@",user_dic[@"following_count"]];
-    self.followers_count_label.text = [NSString stringWithFormat:@"%@",user_dic[@"fans_count"]];
+    self.fans_count_label.text = [NSString stringWithFormat:@"%@",user_dic[@"fans_count"]];
 }
 
 @end

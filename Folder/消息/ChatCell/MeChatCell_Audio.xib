@@ -14,16 +14,16 @@
         <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="69" id="VMO-qL-taa" customClass="MeChatCell_Audio">
             <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" ambiguous="YES" tableViewCell="VMO-qL-taa" id="JNa-Ds-cJy">
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="VMO-qL-taa" id="JNa-Ds-cJy">
                 <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="7R3-jB-3lY">
-                        <rect key="frame" x="264" y="12" width="44" height="44"/>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="7R3-jB-3lY">
+                        <rect key="frame" x="266" y="5" width="42" height="42"/>
                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
-                            <constraint firstAttribute="width" constant="44" id="gMU-5B-AVJ"/>
-                            <constraint firstAttribute="height" constant="44" id="v8w-Cx-WA4"/>
+                            <constraint firstAttribute="width" constant="42" id="7bk-u7-3O1"/>
+                            <constraint firstAttribute="width" secondItem="7R3-jB-3lY" secondAttribute="height" multiplier="1:1" id="fSE-zE-S64"/>
                         </constraints>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -31,20 +31,20 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </imageView>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="m6Q-6p-EzN" userLabel="voice_view">
-                        <rect key="frame" x="178" y="12" width="74" height="44"/>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="m6Q-6p-EzN" userLabel="green_view">
+                        <rect key="frame" x="180" y="5" width="74" height="42"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1''" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IlW-DS-KmN">
-                                <rect key="frame" x="15.5" y="13.5" width="14.5" height="17"/>
+                                <rect key="frame" x="15.5" y="12.5" width="14.5" height="17"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sender_voice_playing_03" translatesAutoresizingMaskIntoConstraints="NO" id="Ked-1u-7SC">
-                                <rect key="frame" x="38" y="10" width="24" height="24"/>
+                                <rect key="frame" x="38" y="9" width="24" height="24"/>
                             </imageView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZHc-gu-Op1">
-                                <rect key="frame" x="0.0" y="0.0" width="74" height="44"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZHc-gu-Op1" userLabel="play_btn">
+                                <rect key="frame" x="0.0" y="0.0" width="74" height="42"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="74" id="aG8-fq-HJy"/>
                                 </constraints>
@@ -71,14 +71,14 @@
                         </userDefinedRuntimeAttributes>
                     </view>
                     <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="Z97-5h-3g7">
-                        <rect key="frame" x="150" y="24" width="20" height="20"/>
+                        <rect key="frame" x="152" y="16" width="20" height="20"/>
                     </activityIndicatorView>
                     <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="V5Q-rw-e7W">
-                        <rect key="frame" x="148" y="23" width="22" height="22"/>
+                        <rect key="frame" x="150" y="15" width="22" height="22"/>
                         <state key="normal" image="msg_send_failed"/>
                     </button>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="已发送" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="l1n-fP-q1B">
-                        <rect key="frame" x="139" y="41.5" width="34" height="13.5"/>
+                        <rect key="frame" x="141" y="32.5" width="34" height="13.5"/>
                         <fontDescription key="fontDescription" type="system" pointSize="11"/>
                         <color key="textColor" red="0.37254901960784315" green="0.7803921568627451" blue="0.59607843137254901" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <nil key="highlightedColor"/>
@@ -88,13 +88,12 @@
                 <constraints>
                     <constraint firstItem="7R3-jB-3lY" firstAttribute="leading" secondItem="m6Q-6p-EzN" secondAttribute="trailing" constant="12" id="6Xd-3y-l3L"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="leading" secondItem="V5Q-rw-e7W" secondAttribute="trailing" constant="8" id="9gf-iS-DuZ"/>
-                    <constraint firstItem="7R3-jB-3lY" firstAttribute="top" secondItem="JNa-Ds-cJy" secondAttribute="top" constant="12" id="BRp-KN-wiD"/>
+                    <constraint firstItem="7R3-jB-3lY" firstAttribute="top" secondItem="JNa-Ds-cJy" secondAttribute="top" constant="5" id="BRp-KN-wiD"/>
                     <constraint firstItem="l1n-fP-q1B" firstAttribute="bottom" secondItem="ZHc-gu-Op1" secondAttribute="bottom" constant="-1" id="HUD-kV-6Ml"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="leading" secondItem="Z97-5h-3g7" secondAttribute="trailing" constant="8" id="I1V-pe-tNK"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="leading" secondItem="l1n-fP-q1B" secondAttribute="trailing" constant="5" id="S1x-0E-IbI"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="bottom" secondItem="7R3-jB-3lY" secondAttribute="bottom" id="Ttc-0h-tIc"/>
                     <constraint firstAttribute="trailing" secondItem="7R3-jB-3lY" secondAttribute="trailing" constant="12" id="WV9-rD-l5U"/>
-                    <constraint firstAttribute="bottom" secondItem="7R3-jB-3lY" secondAttribute="bottom" constant="12" id="bnP-eq-f9P"/>
                     <constraint firstItem="Z97-5h-3g7" firstAttribute="centerY" secondItem="m6Q-6p-EzN" secondAttribute="centerY" id="d8D-JF-ZFe"/>
                     <constraint firstItem="V5Q-rw-e7W" firstAttribute="centerY" secondItem="m6Q-6p-EzN" secondAttribute="centerY" id="hlE-Qv-ZfN"/>
                     <constraint firstItem="m6Q-6p-EzN" firstAttribute="top" secondItem="7R3-jB-3lY" secondAttribute="top" id="jjj-qH-Loq"/>

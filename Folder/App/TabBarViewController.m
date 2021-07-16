@@ -16,6 +16,10 @@
 #import "InteractiveNavigationController.h"
 #import "IMClient.h"
 #import "DBTool.h"
+#import "ChatViewController.h"
+#import <UserNotifications/UserNotifications.h>
+#import <MJExtension.h>
+#import "HttpClient.h"
 
 @interface TabBarViewController ()<UITabBarControllerDelegate,IMClientDelegate>
 
@@ -53,6 +57,8 @@
     [self.tabBar addSubview:self.badge_label];
     
     [IMClient.sharedClient addDelegate:self];
+    
+    [UserEntity update_user_push_setting];
 }
 
 -(void)viewWillAppear:(BOOL)animated{
@@ -118,6 +124,33 @@
 -(void)didReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType{
     if (packetType == PacketType_Chat) {
         [self update_badge];
+        
+        UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
+        
+        UIViewController *vc = navi.visibleViewController;
+        
+        if ([vc isKindOfClass:[self class]] == NO && [vc isKindOfClass:[ChatViewController class]] == NO ) {
+            
+            NSDictionary *push_setting_dic = UserEntity.sharedUser.push_setting_dic;
+            
+            if ([push_setting_dic[@"new_msg_banner_enable"] boolValue]) {
+                ChatMsgPacket *chat_msg = (ChatMsgPacket *)packet;
+                
+                UNMutableNotificationContent *content = [[UNMutableNotificationContent alloc]init];
+                content.title = chat_msg.sender_name;
+                content.body = chat_msg.text;
+                content.userInfo = [chat_msg mj_keyValues];
+                
+                if ([push_setting_dic[@"new_msg_sound_enable"] boolValue]) {
+                    content.sound = [UNNotificationSound defaultSound];
+                }
+                
+                UNTimeIntervalNotificationTrigger *trigger = [UNTimeIntervalNotificationTrigger triggerWithTimeInterval:1 repeats:NO];
+                
+                UNNotificationRequest *request = [UNNotificationRequest requestWithIdentifier:chat_msg.sender_id content:content trigger:trigger];
+                [[UNUserNotificationCenter currentNotificationCenter] addNotificationRequest:request withCompletionHandler:nil];
+            }
+        }
     }
 }
 

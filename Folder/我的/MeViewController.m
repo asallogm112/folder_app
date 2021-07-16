@@ -11,7 +11,7 @@
 #import "MeImageTextCell.h"
 #import "HttpClient.h"
 #import "FollowingListController.h"
-#import "FollowersListController.h"
+#import "FansListController.h"
 #import "UserEntity.h"
 #import "ShoppingCartController.h"
 #import "AddressListController.h"
@@ -183,7 +183,7 @@
 
 -(void)pushToFansVC:(UIButton *)sender{
     
-    FollowersListController *vc = [[FollowersListController alloc]init];
+    FansListController *vc = [[FansListController alloc]init];
     vc.following_id = UserEntity.sharedUser.user_id;
     [self.navigationController pushViewController:vc animated:YES];
 }

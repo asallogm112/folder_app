@@ -49,9 +49,6 @@
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xfP-RW-Iyp" userLabel="left_btn">
                                         <rect key="frame" x="0.0" y="0.0" width="100.5" height="83"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <connections>
-                                            <action selector="follow:" destination="gTV-IL-0wX" eventType="touchUpInside" id="xmV-Zw-Q12"/>
-                                        </connections>
                                     </button>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="buttonLike_small" translatesAutoresizingMaskIntoConstraints="NO" id="FCy-L2-nrh">
                                         <rect key="frame" x="37" y="15" width="26" height="25"/>
@@ -85,9 +82,6 @@
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6jO-VR-h21" userLabel="middle_btn">
                                         <rect key="frame" x="0.0" y="0.0" width="100" height="83"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <connections>
-                                            <action selector="sendMsg:" destination="gTV-IL-0wX" eventType="touchUpInside" id="AZf-VL-HuO"/>
-                                        </connections>
                                     </button>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="message_icon_35" translatesAutoresizingMaskIntoConstraints="NO" id="qSk-rs-VAr">
                                         <rect key="frame" x="32.5" y="15" width="35" height="25"/>
@@ -120,9 +114,6 @@
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FPZ-zl-ndB" userLabel="right_btn">
                                         <rect key="frame" x="0.0" y="0.0" width="100.5" height="83"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <connections>
-                                            <action selector="moments:" destination="gTV-IL-0wX" eventType="touchUpInside" id="yV8-vm-tXg"/>
-                                        </connections>
                                     </button>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="moments_icon_25" translatesAutoresizingMaskIntoConstraints="NO" id="Gdu-DM-v8Z">
                                         <rect key="frame" x="38" y="15" width="25" height="25"/>
@@ -168,16 +159,29 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </view>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="22/22" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9r7-dD-ARa">
+                        <rect key="frame" x="148" y="140.5" width="45" height="22"/>
+                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="45" id="KPL-2R-s77"/>
+                            <constraint firstAttribute="height" constant="22" id="hc5-Al-Ajl"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <nil key="highlightedColor"/>
+                    </label>
                 </subviews>
             </view>
             <viewLayoutGuide key="safeArea" id="SEy-5g-ep8"/>
             <constraints>
                 <constraint firstItem="A82-YG-ymP" firstAttribute="top" secondItem="I3c-0z-x9o" secondAttribute="bottom" constant="15" id="1Xc-Ti-S4i"/>
                 <constraint firstItem="nBZ-C7-E4Z" firstAttribute="top" secondItem="A82-YG-ymP" secondAttribute="bottom" constant="15" id="8LF-aj-dOa"/>
+                <constraint firstItem="9r7-dD-ARa" firstAttribute="bottom" secondItem="I3c-0z-x9o" secondAttribute="bottom" constant="-8" id="ELO-a6-N2R"/>
                 <constraint firstItem="I3c-0z-x9o" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="OF3-oD-hp3"/>
                 <constraint firstAttribute="bottom" secondItem="nBZ-C7-E4Z" secondAttribute="bottom" priority="250" constant="10" id="OxJ-uB-klO"/>
                 <constraint firstItem="I3c-0z-x9o" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="dmf-Lp-t57"/>
                 <constraint firstAttribute="trailing" secondItem="nBZ-C7-E4Z" secondAttribute="trailing" constant="20" id="hBk-GR-7W0"/>
+                <constraint firstItem="9r7-dD-ARa" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="iJU-sb-zVb"/>
                 <constraint firstItem="A82-YG-ymP" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="20" id="lXe-Qi-cbk"/>
                 <constraint firstItem="nBZ-C7-E4Z" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="20" id="pGT-2L-OO3"/>
                 <constraint firstAttribute="trailing" secondItem="I3c-0z-x9o" secondAttribute="trailing" id="uBC-L3-sXZ"/>
@@ -189,6 +193,7 @@
                 <outlet property="follow_btn" destination="xfP-RW-Iyp" id="1pu-Pp-8pI"/>
                 <outlet property="moments_btn" destination="FPZ-zl-ndB" id="v8p-pf-KPF"/>
                 <outlet property="msg_btn" destination="6jO-VR-h21" id="ZgA-r8-taC"/>
+                <outlet property="quantity_label" destination="9r7-dD-ARa" id="yh4-bT-wWO"/>
                 <outlet property="title_label" destination="A82-YG-ymP" id="OY5-NH-6th"/>
             </connections>
             <point key="canvasLocation" x="44.20289855072464" y="23.4375"/>

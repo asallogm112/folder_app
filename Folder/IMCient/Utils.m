@@ -137,6 +137,7 @@
 +(NSData *)encodeToData:(AbstractPacket *)packet{
     
     NSMutableDictionary *json = [packet mj_keyValues];
+    [json removeObjectForKey:@"id"];
     [json removeObjectForKey:@"image_local_url"];
     [json removeObjectForKey:@"audio_local_url"];
     [json removeObjectForKey:@"video_local_url"];
@@ -145,7 +146,7 @@
         [json removeObjectForKey:@"image_width"];
         [json removeObjectForKey:@"image_height"];
     }
-    if (packet.msg_type != MsgType_Audio || packet.msg_type != MsgType_Video) {
+    if (packet.msg_type != MsgType_Audio && packet.msg_type != MsgType_Video) {
         [json removeObjectForKey:@"duration"];
     }
     if (packet.msg_type != MsgType_Location) {

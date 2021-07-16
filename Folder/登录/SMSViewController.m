@@ -39,9 +39,12 @@
 }
 
 - (IBAction)doLogin:(id)sender {
+    [self.view endEditing:YES];
+    
     NSString *phone = self.phoneField.text;
     NSString *code = self.codeField.text;
     phone = [phone stringByReplacingOccurrencesOfString:@" " withString:@""];
+    
     [HttpClient GET:@"user/sms_login" parameters:@{@"phone":phone,@"code":code} success:^(id  _Nonnull json) {
         
         NSDictionary *user = json[@"data"];

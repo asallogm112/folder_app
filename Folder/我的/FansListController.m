@@ -1,17 +1,17 @@
 //
-//  FollowersListController.m
+//  FansListController.m
 //  Folder
 //
 //  Created by chen on 2021/4/21.
 //  Copyright © 2021 CJ. All rights reserved.
 //
 
-#import "FollowersListController.h"
+#import "FansListController.h"
 #import "HttpClient.h"
 #import "FollowingListCell.h"
 #import "ShopViewController.h"
 
-@interface FollowersListController ()<UITableViewDataSource,UITableViewDelegate>
+@interface FansListController ()<UITableViewDataSource,UITableViewDelegate>
 
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
@@ -19,7 +19,7 @@
 @property (nonatomic, strong) NSMutableArray *dataArray;
 @end
 
-@implementation FollowersListController
+@implementation FansListController
 
 - (void)viewDidLoad {
     [super viewDidLoad];

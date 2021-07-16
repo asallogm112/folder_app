@@ -57,8 +57,6 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
     
     CGFloat offsetY = self.contentOffset.y;
     
-    NSLog(@"   --- offsetY    :   %.0f ---   ",offsetY);
-    
 //    if (offsetY > 0) {
 //        return;
 //    }
@@ -84,7 +82,7 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
     if (_state == ChatTableStateRefreshing){
         
         if (self.refreshHandler) {
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(02.25 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.25 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 self.state = ChatTableStateIdle;
                 self.refreshHandler();
             });

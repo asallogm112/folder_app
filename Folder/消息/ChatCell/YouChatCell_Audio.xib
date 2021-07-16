@@ -19,11 +19,11 @@
                 <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="NXG-we-CFd">
-                        <rect key="frame" x="12" y="12" width="44" height="44"/>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="NXG-we-CFd">
+                        <rect key="frame" x="12" y="5" width="42" height="42"/>
                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
-                            <constraint firstAttribute="width" constant="44" id="2TZ-p5-m8V"/>
+                            <constraint firstAttribute="width" constant="42" id="2TZ-p5-m8V"/>
                             <constraint firstAttribute="width" secondItem="NXG-we-CFd" secondAttribute="height" id="NeB-nA-FyM"/>
                         </constraints>
                         <userDefinedRuntimeAttributes>
@@ -32,11 +32,11 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </imageView>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2AQ-nM-J9l">
-                        <rect key="frame" x="68" y="12" width="74" height="44"/>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2AQ-nM-J9l" userLabel="white_bg_view">
+                        <rect key="frame" x="66" y="5" width="74" height="42"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NN4-BO-3Yr">
-                                <rect key="frame" x="0.0" y="0.0" width="74" height="44"/>
+                                <rect key="frame" x="0.0" y="0.0" width="74" height="42"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="74" id="SDr-vl-bgP"/>
                                 </constraints>
@@ -45,10 +45,10 @@
                                 </connections>
                             </button>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="receiver_voice_playing_03" translatesAutoresizingMaskIntoConstraints="NO" id="CRT-SN-ElZ">
-                                <rect key="frame" x="8" y="10" width="24" height="24"/>
+                                <rect key="frame" x="8" y="9" width="24" height="24"/>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1''" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jsc-6R-V75">
-                                <rect key="frame" x="40" y="13.5" width="14.5" height="17"/>
+                                <rect key="frame" x="40" y="12.5" width="14.5" height="17"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
@@ -71,8 +71,8 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </view>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jnu-Ms-iut">
-                        <rect key="frame" x="150" y="30" width="8" height="8"/>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jnu-Ms-iut" userLabel="red_dot_view">
+                        <rect key="frame" x="148" y="22" width="8" height="8"/>
                         <color key="backgroundColor" systemColor="systemRedColor"/>
                         <constraints>
                             <constraint firstAttribute="width" secondItem="jnu-Ms-iut" secondAttribute="height" multiplier="1:1" id="C8J-AV-6Xa"/>
@@ -89,10 +89,9 @@
                 <constraints>
                     <constraint firstItem="NXG-we-CFd" firstAttribute="leading" secondItem="shg-54-R1F" secondAttribute="leading" constant="12" id="2ec-Mc-vMa"/>
                     <constraint firstItem="jnu-Ms-iut" firstAttribute="leading" secondItem="2AQ-nM-J9l" secondAttribute="trailing" constant="8" id="9jJ-UF-vJZ"/>
-                    <constraint firstAttribute="bottom" secondItem="NXG-we-CFd" secondAttribute="bottom" priority="750" constant="12" id="L0r-SK-hx6"/>
                     <constraint firstItem="2AQ-nM-J9l" firstAttribute="leading" secondItem="NXG-we-CFd" secondAttribute="trailing" constant="12" id="SJD-gk-3x4"/>
                     <constraint firstItem="jnu-Ms-iut" firstAttribute="centerY" secondItem="NXG-we-CFd" secondAttribute="centerY" id="UMc-C5-6uy"/>
-                    <constraint firstItem="NXG-we-CFd" firstAttribute="top" secondItem="shg-54-R1F" secondAttribute="top" constant="12" id="gFw-ME-0F2"/>
+                    <constraint firstItem="NXG-we-CFd" firstAttribute="top" secondItem="shg-54-R1F" secondAttribute="top" constant="5" id="gFw-ME-0F2"/>
                     <constraint firstItem="2AQ-nM-J9l" firstAttribute="top" secondItem="NXG-we-CFd" secondAttribute="top" id="sIc-oe-X9R"/>
                     <constraint firstItem="2AQ-nM-J9l" firstAttribute="bottom" secondItem="NXG-we-CFd" secondAttribute="bottom" id="sQy-Qn-veB"/>
                 </constraints>
@@ -112,7 +111,7 @@
         <image name="avatar_square_90" width="90" height="90"/>
         <image name="receiver_voice_playing_03" width="24" height="24"/>
         <namedColor name="chat_bg_236_111">
-            <color red="0.92549019607843142" green="0.92941176470588238" blue="0.93333333333333335" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.92500001192092896" green="0.92900002002716064" blue="0.93300002813339233" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="groupTableViewBackgroundColor">
             <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

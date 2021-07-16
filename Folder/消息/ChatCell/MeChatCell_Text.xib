@@ -18,12 +18,12 @@
                 <rect key="frame" x="0.0" y="0.0" width="320" height="69"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="3VP-wI-c9o">
-                        <rect key="frame" x="264" y="12" width="44" height="44"/>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="3VP-wI-c9o">
+                        <rect key="frame" x="266" y="5" width="42" height="42"/>
                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
-                            <constraint firstAttribute="height" constant="44" id="BRQ-nO-lTh"/>
-                            <constraint firstAttribute="width" constant="44" id="fyT-MW-ACk"/>
+                            <constraint firstAttribute="height" constant="42" id="BRQ-nO-lTh"/>
+                            <constraint firstAttribute="width" secondItem="3VP-wI-c9o" secondAttribute="height" multiplier="1:1" id="eYy-0f-Umj"/>
                         </constraints>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -31,12 +31,12 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </imageView>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fGc-mq-7vY" userLabel="text_view">
-                        <rect key="frame" x="186.5" y="12" width="65.5" height="45"/>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fGc-mq-7vY" userLabel="green_view">
+                        <rect key="frame" x="186.5" y="6" width="67.5" height="40.5"/>
                         <subviews>
                             <label opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cOw-WZ-WHL" customClass="CopyLabel">
-                                <rect key="frame" x="12" y="10" width="39.5" height="25"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <rect key="frame" x="12" y="10" width="41.5" height="20.5"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <color key="textColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
@@ -55,16 +55,16 @@
                         </userDefinedRuntimeAttributes>
                     </view>
                     <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="y1M-lG-6fY" userLabel="Indicator_view">
-                        <rect key="frame" x="158.5" y="24.5" width="20" height="20"/>
+                        <rect key="frame" x="158.5" y="16.5" width="20" height="20"/>
                     </activityIndicatorView>
                     <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SYD-PY-Q1o">
-                        <rect key="frame" x="156.5" y="23.5" width="22" height="22"/>
+                        <rect key="frame" x="156.5" y="15.5" width="22" height="22"/>
                         <fontDescription key="fontDescription" type="system" pointSize="15"/>
                         <color key="tintColor" red="0.83137254900000002" green="0.14901960780000001" blue="0.1215686275" alpha="1" colorSpace="calibratedRGB"/>
                         <state key="normal" image="msg_send_failed"/>
                     </button>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="已发送" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dxX-Tc-RSM">
-                        <rect key="frame" x="147.5" y="42.5" width="34" height="13.5"/>
+                        <rect key="frame" x="147.5" y="32" width="34" height="13.5"/>
                         <fontDescription key="fontDescription" type="system" pointSize="11"/>
                         <color key="textColor" red="0.37254901959999998" green="0.78039215689999997" blue="0.59607843140000005" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <nil key="highlightedColor"/>
@@ -72,16 +72,14 @@
                 </subviews>
                 <color key="backgroundColor" name="chat_bg_236_111"/>
                 <constraints>
-                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="3VP-wI-c9o" secondAttribute="bottom" constant="12" id="084-Ls-aJI"/>
+                    <constraint firstItem="fGc-mq-7vY" firstAttribute="top" secondItem="3VP-wI-c9o" secondAttribute="top" constant="1" id="7Su-eM-x0X"/>
                     <constraint firstItem="fGc-mq-7vY" firstAttribute="leading" secondItem="dxX-Tc-RSM" secondAttribute="trailing" constant="5" id="SC7-rS-wFD"/>
                     <constraint firstAttribute="trailing" secondItem="3VP-wI-c9o" secondAttribute="trailing" constant="12" id="SzI-uE-bt3"/>
-                    <constraint firstItem="3VP-wI-c9o" firstAttribute="top" secondItem="NyM-sH-VPA" secondAttribute="top" constant="12" id="ZTW-xq-Nak"/>
-                    <constraint firstItem="fGc-mq-7vY" firstAttribute="top" secondItem="NyM-sH-VPA" secondAttribute="top" constant="12" id="i8C-Rd-dcP"/>
+                    <constraint firstItem="3VP-wI-c9o" firstAttribute="top" secondItem="NyM-sH-VPA" secondAttribute="top" constant="5" id="ZTW-xq-Nak"/>
                     <constraint firstItem="y1M-lG-6fY" firstAttribute="centerY" secondItem="fGc-mq-7vY" secondAttribute="centerY" id="mT5-vc-t01"/>
                     <constraint firstItem="fGc-mq-7vY" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="NyM-sH-VPA" secondAttribute="leading" constant="70" id="nXb-EA-FKY"/>
                     <constraint firstItem="3VP-wI-c9o" firstAttribute="leading" secondItem="fGc-mq-7vY" secondAttribute="trailing" constant="12" id="tUn-HF-4n9"/>
                     <constraint firstItem="fGc-mq-7vY" firstAttribute="leading" secondItem="y1M-lG-6fY" secondAttribute="trailing" constant="8" id="ui5-eC-M8p"/>
-                    <constraint firstAttribute="bottom" secondItem="fGc-mq-7vY" secondAttribute="bottom" constant="12" id="wB0-9Z-Ws0"/>
                     <constraint firstItem="SYD-PY-Q1o" firstAttribute="centerY" secondItem="fGc-mq-7vY" secondAttribute="centerY" id="xnR-Xc-CJF"/>
                     <constraint firstItem="fGc-mq-7vY" firstAttribute="leading" secondItem="SYD-PY-Q1o" secondAttribute="trailing" constant="8" id="xzD-iz-nAA"/>
                     <constraint firstItem="dxX-Tc-RSM" firstAttribute="bottom" secondItem="fGc-mq-7vY" secondAttribute="bottom" constant="-1" id="zsc-wL-SlP"/>

@@ -7,7 +7,6 @@
 //
 
 #import "YouChatCell_Video.h"
-#import "UserEntity.h"
 #import <SDWebImage.h>
 #import "VideoPlayerView.h"
 
@@ -53,13 +52,7 @@
     
     _chat_msg = msg;
     
-    NSString *avatar_url;
-    if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) { //myself
-        avatar_url = msg.receiver_avatar;
-    }else{
-        avatar_url = msg.sender_avatar;
-    }
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:msg.sender_avatar] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
     [self.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_url]];
     

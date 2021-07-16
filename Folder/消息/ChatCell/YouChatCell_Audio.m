@@ -11,7 +11,6 @@
 #import "DBTool.h"
 #import "Utils.h"
 #import <AVKit/AVKit.h>
-#import "UserEntity.h"
 #import <UIImageView+WebCache.h>
 
 @interface YouChatCell_Audio()
@@ -23,7 +22,7 @@
 @property (weak, nonatomic) IBOutlet UIView *redDotView;
 
 @property(weak, nonatomic) IBOutlet UIImageView *avatar_image;
-@property (nonatomic, strong) NSURL *absolute_url;
+@property (nonatomic, strong) NSURL *audio_play_url;
 @property (nonatomic, strong) ChatMsgPacket *msgPacket; //播放语音, 隐藏红点
 
 @end
@@ -48,13 +47,13 @@
     
     self.redDotView.hidden = YES;
      
-    if (![self.absolute_url.absoluteString isEqualToString: AudioTool.instance.currentUrl.absoluteString]) {
-        AudioTool.instance.currentUrl = self.absolute_url;
+    if (![self.audio_play_url.absoluteString isEqualToString: AudioTool.instance.currentAudioURL.absoluteString]) {
+        AudioTool.instance.currentAudioURL = self.audio_play_url;
         self.isPlaying = NO;
     }
     
     if (self.isPlaying) {
-        AudioTool.instance.currentUrl = nil;
+        AudioTool.instance.currentAudioURL = nil;
     }else{
         [self.animateImage startAnimating];
         [[AudioTool instance].player play];
@@ -66,7 +65,7 @@
     
     self.msgPacket = msg; 
     
-    self.durationLabel.text=[NSString stringWithFormat:@"%zd''",msg.duration];
+    self.durationLabel.text=[NSString stringWithFormat:@"%d''",msg.duration];
     
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
     
@@ -85,31 +84,17 @@
     }
     
     //设置头像
-    NSString *avatar_url;
-    if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) { //myself
-        avatar_url = msg.receiver_avatar;
-    }else{
-        avatar_url = msg.sender_avatar;
-    }
-    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_url] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
+    [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:msg.sender_avatar] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
-    //设置 音频=>播放绝对路径 -> URL
-    if (msg.audio_local_url) { // 自己发送的 , 本地有缓存
-        NSString *relative_url = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
-        relative_url = [relative_url stringByAppendingPathComponent:[Utils md5:UserEntity.sharedUser.user_id]];
-        relative_url = [relative_url stringByAppendingPathComponent:msg.audio_local_url];
-        self.absolute_url = [NSURL fileURLWithPath:relative_url];
-    }else{ //别发送过来的 , 从网络url播放
-        self.absolute_url = [NSURL URLWithString:msg.audio_url];
-    }
+    self.audio_play_url = [NSURL URLWithString:msg.audio_url];
     
-    //如果 AudioTool currentUrl == self.absolute_url 显示播放动画
-    if ([self.absolute_url.absoluteString isEqualToString: AudioTool.instance.currentUrl.absoluteString]) {
+    //如果 AudioTool currentAudioURL == self.audio_play_url 显示播放动画
+    if ([self.audio_play_url.absoluteString isEqualToString: AudioTool.instance.currentAudioURL.absoluteString]) {
         self.isPlaying = YES;
         [self.animateImage startAnimating];
     }else{
         self.isPlaying = NO;
-        if (_animateImage.animationImages && _animateImage.isAnimating) { //不能用self.
+        if (_animateImage.animationImages && _animateImage.isAnimating) { //不能用 self.animateImage
             [_animateImage stopAnimating];
         }
     }

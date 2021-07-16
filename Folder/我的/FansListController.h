@@ -1,5 +1,5 @@
 //
-//  FollowersListController.h
+//  FansListController.h
 //  Folder
 //
 //  Created by chen on 2021/4/21.
@@ -10,7 +10,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface FollowersListController : UIViewController
+@interface FansListController : UIViewController
 
 @property (nonatomic, strong) NSString *following_id;
 

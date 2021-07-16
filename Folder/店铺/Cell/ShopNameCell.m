@@ -16,6 +16,7 @@
 
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 
+@property (weak, nonatomic) IBOutlet UILabel *quantity_label;
 
 @end
 
@@ -31,11 +32,16 @@
     layout.minimumLineSpacing = 0;
     layout.minimumInteritemSpacing = 0;
     self.collectionview.collectionViewLayout = layout;
+    
+    self.quantity_label.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.5];
+    self.quantity_label.layer.cornerRadius = self.quantity_label.frame.size.height / 2;
+    self.quantity_label.layer.masksToBounds = YES;
 }
 
 -(void)setDataSource:(NSArray *)dataSource{
     _dataSource = dataSource;
     [self.collectionview reloadData];
+    self.quantity_label.text = [NSString stringWithFormat:@"1/%zd",_dataSource.count];
 }
 
 -(CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath{
@@ -76,14 +82,9 @@
     }
 }
 
-
-- (IBAction)follow:(id)sender {
-}
-
-- (IBAction)sendMsg:(id)sender {
-}
-
-- (IBAction)moments:(id)sender {
+-(void)scrollViewDidScroll:(UIScrollView *)scrollView{
+    int index = scrollView.contentOffset.x / scrollView.frame.size.width + 1;
+    self.quantity_label.text = [NSString stringWithFormat:@"%d/%zd",index,_dataSource.count];
 }
 
 @end

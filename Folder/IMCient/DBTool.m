@@ -70,8 +70,8 @@ const NSUInteger kChatPageSize = 16;
     return [[self sharedInstance] all_session_unread_count];
 }
 
-+(void)mark_all_as_read:(NSString *)dui_fang_id{
-    [[self sharedInstance] mark_all_as_read:dui_fang_id];
++(void)mark_all_as_read{
+    [[self sharedInstance] mark_all_as_read];
 }
 
 +(void)clearSessionById:dui_fang_id{
@@ -127,9 +127,9 @@ const NSUInteger kChatPageSize = 16;
 #pragma mark - 实例方法
 #pragma mark - 更新该聊天对象,所有消息为已读 -> sender_id = 对方id
 
--(int)all_session_unread_count{ //根据 _receiver_id = me , 排除自己发的 && msg_status = MsgStatus_Received
+-(int)all_session_unread_count{ //根据 _receiver_id = me , 排除自己发的 && msg_status < MsgStatus_Read
     
-    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status = %zd and _receiver_id = %@",MsgStatus_Received, UserEntity.sharedUser.user_id];
+    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status < %zd and _receiver_id = %@",MsgStatus_Read, UserEntity.sharedUser.user_id];
      
     FMResultSet *result_set = [self.db executeQuery:sql];
     if (result_set.next) {
@@ -138,9 +138,9 @@ const NSUInteger kChatPageSize = 16;
     return 0;
 }
 
--(void)mark_all_as_read:(NSString *)dui_fang_id { //跟 , exclude audio
+-(void)mark_all_as_read{ //exclude audio, 点击才为已读
     
-    NSString *sql = [NSString stringWithFormat:@"update ChatMsgPacket set _msg_status = %zd where _sender_id = %@ and _msg_type != %zd and _msg_status ==  %zd", MsgStatus_Read, dui_fang_id, MsgType_Audio, MsgStatus_Received];
+    NSString *sql = [NSString stringWithFormat:@"update ChatMsgPacket set _msg_status = %zd where _msg_type != %zd and _id > 0", MsgStatus_Read, MsgType_Audio];
     [self.db executeUpdate:sql];
 }
 
@@ -247,7 +247,7 @@ const NSUInteger kChatPageSize = 16;
 
 -(int)session_unread_count:(NSString *)dui_fang_id{ //sender_id = 对方_id
     
-    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status = %zd and _sender_id = %@", MsgStatus_Received , dui_fang_id];
+    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status < %zd and _sender_id = %@", MsgStatus_Read , dui_fang_id];
     
     FMResultSet *result_set = [self.db executeQuery:sql];
     if (result_set.next) {

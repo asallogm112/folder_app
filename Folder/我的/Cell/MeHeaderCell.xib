@@ -159,7 +159,7 @@
                 <outlet property="btn_2" destination="Jye-IP-X7A" id="Na5-7L-8dn"/>
                 <outlet property="btn_3" destination="HxY-Fh-1U8" id="uEb-hK-z3o"/>
                 <outlet property="edit_btn" destination="r8F-vr-ky7" id="zgO-cA-KIW"/>
-                <outlet property="followers_count_label" destination="Yxy-gH-a1i" id="HQL-z6-ExA"/>
+                <outlet property="fans_count_label" destination="Yxy-gH-a1i" id="HQL-z6-ExA"/>
                 <outlet property="following_count_label" destination="Ppo-7e-CHA" id="KQ0-bq-ejs"/>
                 <outlet property="gender_image" destination="3jp-0L-ZHl" id="nTE-xL-s6I"/>
                 <outlet property="moments_count_label" destination="S4U-24-sR8" id="kEp-Ee-XW1"/>

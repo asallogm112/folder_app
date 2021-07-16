@@ -158,7 +158,9 @@
             if (packetType == PacketType_Chat) {
                 
                 packet = [ChatMsgPacket mj_objectWithKeyValues:json];
-                [self sendMsgReceivedReceipt:(ChatMsgPacket *)packet]; //发送回执,删除数据库 -缓存 (msg_id + sender_id + receiver_id)
+                packet.msg_status = MsgStatus_Received;
+                
+                [self sendMsgReceipt:(ChatMsgPacket *)packet]; //发送回执,删除数据库 -缓存 (msg_id + sender_id + receiver_id)
                 [self msg_insert_db:(ChatMsgPacket *)packet];
             }
             else if (packetType == PacketType_Receipt) {
@@ -192,7 +194,7 @@
 }
 
 - (NSTimeInterval)socket:(GCDAsyncSocket *)sock shouldTimeoutWriteWithTag:(long)tag elapsed:(NSTimeInterval)elapsed bytesDone:(NSUInteger)length{
-    if (elapsed >= 1 * 60) { //1分钟超时
+    if (elapsed >= 1 * 20) { //20s超时
         return -1;
     }
     return ConnectingTimeoutInterval;
@@ -209,9 +211,9 @@
     [self writeDataToSocket:[HeartBeatPacket new]];
 }
 
--(void)sendMsg:(ChatMsgPacket *)msg_packet{
-    [self writeDataToSocket:msg_packet];
-    [self msg_insert_db:msg_packet];
+-(void)sendMsg:(ChatMsgPacket *)msg{
+    [self writeDataToSocket:msg];
+    [self msg_insert_db:msg];
 }
 
 -(void)writeDataToSocket:(AbstractPacket *)packet{
@@ -233,13 +235,13 @@
 }
 
 #pragma mark -methods 发送-已接收-消息回执
--(void)sendMsgReceivedReceipt:(ChatMsgPacket *)msg {
+-(void)sendMsgReceipt:(ChatMsgPacket *)msg {
     
     ReceiptPacket *receipt = [[ReceiptPacket alloc]init];
     receipt.msg_id = msg.msg_id;
     receipt.sender_id = msg.sender_id;
     receipt.receiver_id = msg.receiver_id;
-    receipt.msg_status = MsgStatus_Received;
+    receipt.msg_status = msg.msg_status;
     [self writeDataToSocket:receipt];
 }
 

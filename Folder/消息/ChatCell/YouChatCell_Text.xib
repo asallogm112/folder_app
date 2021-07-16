@@ -18,12 +18,12 @@
                 <rect key="frame" x="0.0" y="0.0" width="320" height="71"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="RNX-gB-Qu8">
-                        <rect key="frame" x="12" y="12" width="44" height="44"/>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="avatar_square_90" translatesAutoresizingMaskIntoConstraints="NO" id="RNX-gB-Qu8">
+                        <rect key="frame" x="12" y="5" width="42" height="42"/>
                         <color key="backgroundColor" systemColor="groupTableViewBackgroundColor"/>
                         <constraints>
+                            <constraint firstAttribute="height" constant="42" id="FBy-xB-C7m"/>
                             <constraint firstAttribute="width" secondItem="RNX-gB-Qu8" secondAttribute="height" id="nZH-Lb-iMR"/>
-                            <constraint firstAttribute="width" constant="44" id="vJI-uv-WHY"/>
                         </constraints>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -31,12 +31,12 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </imageView>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Zry-mg-QXp">
-                        <rect key="frame" x="68" y="12" width="65.5" height="47"/>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Zry-mg-QXp" userLabel="white_bg_view">
+                        <rect key="frame" x="66" y="6" width="65.5" height="40.5"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qOG-0C-Kbl" customClass="CopyLabel">
-                                <rect key="frame" x="14" y="10" width="39.5" height="27"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <rect key="frame" x="12" y="10" width="41.5" height="20.5"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <color key="textColor" name="font_222_fff"/>
                                 <nil key="highlightedColor"/>
                             </label>
@@ -46,7 +46,7 @@
                             <constraint firstItem="qOG-0C-Kbl" firstAttribute="top" secondItem="Zry-mg-QXp" secondAttribute="top" constant="10" id="Fgc-Aw-3sn"/>
                             <constraint firstAttribute="bottom" secondItem="qOG-0C-Kbl" secondAttribute="bottom" constant="10" id="TvB-FF-LWw"/>
                             <constraint firstAttribute="trailing" secondItem="qOG-0C-Kbl" secondAttribute="trailing" constant="12" id="uwx-vd-HTN"/>
-                            <constraint firstItem="qOG-0C-Kbl" firstAttribute="leading" secondItem="Zry-mg-QXp" secondAttribute="leading" constant="14" id="yIO-sd-W3E"/>
+                            <constraint firstItem="qOG-0C-Kbl" firstAttribute="leading" secondItem="Zry-mg-QXp" secondAttribute="leading" constant="12" id="yIO-sd-W3E"/>
                         </constraints>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -59,11 +59,9 @@
                 <constraints>
                     <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Zry-mg-QXp" secondAttribute="trailing" constant="70" id="6kZ-wR-K3u"/>
                     <constraint firstItem="Zry-mg-QXp" firstAttribute="leading" secondItem="RNX-gB-Qu8" secondAttribute="trailing" constant="12" id="Bjo-im-1ur"/>
-                    <constraint firstItem="Zry-mg-QXp" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="G7p-9W-vDh"/>
-                    <constraint firstItem="RNX-gB-Qu8" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="Ozz-oe-WGj"/>
-                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="RNX-gB-Qu8" secondAttribute="bottom" constant="12" id="aRD-Pl-JUr"/>
+                    <constraint firstItem="Zry-mg-QXp" firstAttribute="top" secondItem="RNX-gB-Qu8" secondAttribute="top" constant="1" id="JzT-PP-rDu"/>
+                    <constraint firstItem="RNX-gB-Qu8" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="Ozz-oe-WGj"/>
                     <constraint firstItem="RNX-gB-Qu8" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="12" id="y2d-dY-tm4"/>
-                    <constraint firstAttribute="bottom" secondItem="Zry-mg-QXp" secondAttribute="bottom" constant="12" id="yDh-45-f4b"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>

@@ -15,10 +15,11 @@
 #import <SDWebImageWebPCoder.h>
 #import <BaiduMapAPI_Map/BMKMapComponent.h>
 #import <UserNotifications/UserNotifications.h>
-#import <UserNotificationsUI/UserNotificationsUI.h>
 #import <Bugly/Bugly.h>
+#import "ChatViewController.h"
 
-@interface AppDelegate ()<WXApiDelegate>
+
+@interface AppDelegate ()<WXApiDelegate,UNUserNotificationCenterDelegate>
 
 @end
 
@@ -44,10 +45,13 @@
     BuglyConfig *config = [[BuglyConfig alloc] init];
     config.unexpectedTerminatingDetectionEnable = YES;
     config.blockMonitorEnable = YES;
-    config.debugMode = YES;
     config.symbolicateInProcessEnable = YES;
     
     [Bugly startWithAppId:@"ba0100d01b" config:config];
+    
+//    [[UNUserNotificationCenter currentNotificationCenter] requestAuthorizationWithOptions:(UNAuthorizationOptionAlert) completionHandler:^(BOOL granted, NSError * _Nullable error) {
+//    }];
+    [UNUserNotificationCenter currentNotificationCenter].delegate = self;
     
     return YES;
 }
@@ -76,7 +80,28 @@
 - (void)onResp:(BaseResp*)resp{
     [[NSNotificationCenter defaultCenter] postNotificationName:@"WXAuthCallback" object:resp userInfo:nil];
 }
-  
 
- 
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions options))completionHandler {
+    
+    completionHandler(UNNotificationPresentationOptionAlert | UNNotificationPresentationOptionSound | UNNotificationPresentationOptionBanner);
+}
+
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void(^)(void))completionHandler{
+    completionHandler();
+    
+    UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
+    
+    UIViewController *vc = navi.visibleViewController;
+    
+    UNNotificationContent *content = response.notification.request.content;
+    NSDictionary *userInfo = content.userInfo;
+    
+    ChatViewController *chat = [[ChatViewController alloc]init];
+    
+    chat.receiver_id = userInfo[@"sender_id"];
+    chat.receiver_name = userInfo[@"sender_name"];
+    chat.receiver_avatar = userInfo[@"sender_avatar"];
+    [vc.navigationController pushViewController:chat animated:YES];
+}
+
 @end

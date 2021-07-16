@@ -12,6 +12,7 @@
 #import "HttpClient.h"
 #import "DBTool.h"
 #import "LabelCenterTableCell.h"
+#import "UserEntity.h"
 
 
 @interface GlobalSettingController ()<UITableViewDataSource,UITableViewDelegate>
@@ -41,10 +42,13 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"global_push_setting/section_list" parameters:@{} success:^(id json) {
+    [HttpClient GET:@"push_setting/section_list" parameters:@{} success:^(id json) {
         
-        self.dataArray = json[@"data"];
+        self.dataArray = json[@"data"][@"section_list"];
         [self.tableview reloadData];
+        
+        NSDictionary *push_setting_dic = json[@"data"][@"push_setting"];
+        UserEntity.sharedUser.push_setting_dic = push_setting_dic;
         
     } failure:^(NSError * _Nonnull error) {
         
@@ -75,9 +79,10 @@
         
         cell.switch_btn.tag = indexPath.section * 10 + indexPath.row;
         [cell.switch_btn addTarget:self action:@selector(switch_btn_changed:) forControlEvents:(UIControlEventValueChanged)];
-        return cell;
         
-    }else if (indexPath.section == 1) {
+        return cell;
+    }
+    else if (indexPath.section == 1) {
         
         NSArray *section_list = self.dataArray[indexPath.section];
         NSDictionary *dic = section_list[indexPath.row];
@@ -159,7 +164,7 @@
     
     NSString *field = [NSString stringWithFormat:@"%@", dic[@"field"]];
     
-    [self push_setting:@{field:[NSNumber numberWithInt:enable]}];
+    [self update_push_setting:@{field:[NSNumber numberWithInt:enable]}];
 }
 
 -(void)who_can_chat_me{
@@ -170,27 +175,27 @@
     
     [vc addAction:[UIAlertAction actionWithTitle:@"所有人" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
         
-        [self push_setting:@{@"who_can_chat_me":@"0"}];
+        [self update_push_setting:@{@"who_can_chat_me":@"0"}];
     }]];
     
     [vc addAction:[UIAlertAction actionWithTitle:@"我关注的人" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
         
-        [self push_setting:@{@"who_can_chat_me":@"1"}];
+        [self update_push_setting:@{@"who_can_chat_me":@"1"}];
     }]];
     
     [vc addAction:[UIAlertAction actionWithTitle:@"关注我的人" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
         
-        [self push_setting:@{@"who_can_chat_me":@"2"}];
+        [self update_push_setting:@{@"who_can_chat_me":@"2"}];
     }]];
     
     [vc addAction:[UIAlertAction actionWithTitle:@"互相关注的人" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
         
-        [self push_setting:@{@"who_can_chat_me":@"3"}];
+        [self update_push_setting:@{@"who_can_chat_me":@"3"}];
     }]];
     
     [vc addAction:[UIAlertAction actionWithTitle:@"拒绝所有消息" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
         
-        [self push_setting:@{@"who_can_chat_me":@"4"}];
+        [self update_push_setting:@{@"who_can_chat_me":@"4"}];
     }]];
     
     [self presentViewController:vc animated:YES completion:nil];
@@ -204,22 +209,22 @@
     
     [vc addAction:[UIAlertAction actionWithTitle:@"00:00 - 09:00" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
         
-        [self push_setting:@{@"receive_msg_begin_time":@"00:00",@"receive_msg_end_time":@"09:00"}];
+        [self update_push_setting:@{@"receive_msg_begin_time":@"00:00",@"receive_msg_end_time":@"09:00"}];
     }]];
     
     [vc addAction:[UIAlertAction actionWithTitle:@"09:00 - 18:00" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
         
-        [self push_setting:@{@"receive_msg_begin_time":@"09:00",@"receive_msg_end_time":@"18:00"}];
+        [self update_push_setting:@{@"receive_msg_begin_time":@"09:00",@"receive_msg_end_time":@"18:00"}];
     }]];
     
     [vc addAction:[UIAlertAction actionWithTitle:@"18:00 - 24:00" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
         
-        [self push_setting:@{@"receive_msg_begin_time":@"18:00",@"receive_msg_end_time":@"24:00"}];
+        [self update_push_setting:@{@"receive_msg_begin_time":@"18:00",@"receive_msg_end_time":@"24:00"}];
     }]];
     
     [vc addAction:[UIAlertAction actionWithTitle:@"00:00 - 24:00" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
         
-        [self push_setting:@{@"receive_msg_begin_time":@"00:00",@"receive_msg_end_time":@"24:00"}];
+        [self update_push_setting:@{@"receive_msg_begin_time":@"00:00",@"receive_msg_end_time":@"24:00"}];
     }]];
     
     [self presentViewController:vc animated:YES completion:nil];
@@ -240,14 +245,15 @@
     [self presentViewController:vc animated:YES completion:nil];
 }
 
--(void)push_setting:(NSDictionary *)params{
+-(void)update_push_setting:(NSDictionary *)params{
     
-    [HttpClient POST:@"global_push_setting/update" parameters:params success:^(id  _Nonnull json) {
+    [HttpClient POST:@"push_setting/update" parameters:params success:^(id  _Nonnull json) {
         
         [self fetch_data];
         
     } failure:^(NSError * _Nonnull error) {
         
+        [self fetch_data];
     }];
 }
 

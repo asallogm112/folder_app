@@ -40,7 +40,8 @@ NS_ASSUME_NONNULL_BEGIN
 #pragma mark - methods
 
 -(void)connectToServer;
--(void)sendMsg:(ChatMsgPacket *)msg_packet;
+-(void)sendMsg:(ChatMsgPacket *)msg;
+-(void)sendMsgReceipt:(ChatMsgPacket *)msg;
 
 -(void)addDelegate:(id<IMClientDelegate>)delegate;
 -(void)removeDelegate:(id<IMClientDelegate>)delegate;

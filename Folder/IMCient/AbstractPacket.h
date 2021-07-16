@@ -30,13 +30,13 @@ typedef NS_ENUM(NSUInteger, MsgType) {
     MsgType_Audio = 2,
     MsgType_Video = 3,
     MsgType_Location = 4,
-    MsgType_Product ,
-    MsgType_Video_Call ,
-    MsgType_Voice_Call ,
-    MsgType_RedEnvelope ,
-    MsgType_MiniProgram ,
-    MsgType_AudioRecording ,
-    MsgType_Time ,
+    MsgType_Product = 5,
+    MsgType_Video_Call = 6,
+    MsgType_Voice_Call = 7, //7
+    MsgType_RedEnvelope , //8
+    MsgType_MiniProgram , //9
+    MsgType_AudioRecording , //10
+    MsgType_Time , //11
 };
 
 @protocol AbstractPacket <NSObject>
@@ -89,8 +89,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) double latitude; //MsgType_Location
 @property (nonatomic, assign) double longitude; //MsgType_Location
  
-@property (nonatomic, assign) int image_width; //MsgType_Image && MsgType_Video
-@property (nonatomic, assign) int image_height; //MsgType_Image && MsgType_Video
+@property (nonatomic, assign) NSUInteger image_width; //MsgType_Image && MsgType_Video
+@property (nonatomic, assign) NSUInteger image_height; //MsgType_Image && MsgType_Video
   
 @property (nonatomic, strong) NSString *image_url; //网络图片URL 
  
