@@ -121,7 +121,7 @@
         }
     }];
     
-    dispatch_group_notify(group, dispatch_get_main_queue(), ^{ 
+    dispatch_group_notify(group, dispatch_get_main_queue(), ^{
         [writer finishWritingWithCompletionHandler:^{
             completion(self.outputURL);
         }];
@@ -138,12 +138,13 @@
 }
  
 -(NSDictionary *)video_settings{
-      
+    VTIsHardwareDecodeSupported(kCMVideoCodecType_HEVC);
+    
     NSMutableDictionary *settings = [NSMutableDictionary new];
        
     NSMutableDictionary *compress = [NSMutableDictionary new];
     //150 kbps
-    [compress setValue:@(150 * 1024 * 8) forKey:AVVideoAverageBitRateKey]; //bits per second, H.264 only
+    [compress setValue:@(3000) forKey:AVVideoAverageBitRateKey]; //bits per second, H.264 only
     [compress setValue:@(25) forKey:AVVideoExpectedSourceFrameRateKey]; //frames per second
     
     //douyin: HEVC_Main_AutoLevel my:2021/07/13: kVTProfileLevel_HEVC_Main_AutoLevel
@@ -170,7 +171,7 @@
     };
     NSData *channelLayoutAsData = [NSData dataWithBytes:&stereoChannelLayout length:offsetof(AudioChannelLayout, mChannelDescriptions)];
     NSDictionary *audioSettings = @{
-                                    AVFormatIDKey : @(kAudioFormatMPEG4AAC),
+                                    AVFormatIDKey : @(kAudioFormatMPEGLayer3),
                                     AVEncoderBitRateKey : @(160 * 1024),
                                     AVSampleRateKey : @(44100),
                                     AVNumberOfChannelsKey : @(2),

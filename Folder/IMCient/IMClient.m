@@ -26,6 +26,7 @@
 @property (nonatomic, strong) NSTimer *connectTimer;//断开之后, 重连定时器
 @property (nonatomic, strong) NSMutableData *bufferData; //todo 处理->半包,粘包
 
+@property (nonatomic, strong) NSMutableDictionary *failedMsgDic;
 @end
 
 @implementation IMClient
@@ -90,12 +91,15 @@
     if (UserEntity.isLogin == NO || self.socket.isConnected || self.connectionState == ConnectionState_Connected) { //未登录 || 已经连接 不连接netty
         return;
     }
-     
-    [self.socket disconnect]; //如果是正在连接中.. isDisconnected返回NO, 为防止之前信号不好,处在连接状态, =>切换好的信号状态 ,无法连接服务器,=>手动断开
-    
     self.connectionState = ConnectionState_Connecting;
-    NSError *error;
-    [self.socket connectToHost:self.host onPort:self.port withTimeout:ConnectingTimeoutInterval error:&error];
+    
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        
+        [self.socket disconnect]; //如果是正在连接中.. isDisconnected返回NO, 为防止之前信号不好,处在连接状态, =>切换好的信号状态 ,无法连接服务器,=>手动断开
+
+        NSError *error;
+        [self.socket connectToHost:self.host onPort:self.port withTimeout:ConnectingTimeoutInterval error:&error];
+    });
 }
 
 - (void)socket:(GCDAsyncSocket *)sock didConnectToHost:(NSString *)host port:(uint16_t)port{
@@ -142,7 +146,7 @@
         
         NSData *body_length_byte = [_bufferData subdataWithRange:NSMakeRange(4, sizeOfInt)];
         uint32_t bodyLength = [Utils dataToInt:body_length_byte];
-           
+        
         if (_bufferData.length >= bodyLength + sizeOfInt * 2) {
             
             [self.bufferData replaceBytesInRange:NSMakeRange(0, sizeOfInt * 2) withBytes:NULL length:0];
@@ -187,17 +191,39 @@
  
 #pragma mark -should timeout
 -(NSTimeInterval)socket:(GCDAsyncSocket *)sock shouldTimeoutReadWithTag:(long)tag elapsed:(NSTimeInterval)elapsed bytesDone:(NSUInteger)length{
-    if (elapsed >= 1 * 60) { //1分钟超时
+    
+    if (self.connectionState == ConnectionState_Connected) {
+        if (elapsed >= 2 * ConnectingTimeoutInterval) { //前前后后加起来 > 60s
+            [self.bufferData replaceBytesInRange:NSMakeRange(0, self.bufferData.length) withBytes:NULL length:0];
+            return -1;
+        }
+        return ConnectingTimeoutInterval;
+    }else{
         return -1;
     }
-    return ConnectingTimeoutInterval;
 }
 
 - (NSTimeInterval)socket:(GCDAsyncSocket *)sock shouldTimeoutWriteWithTag:(long)tag elapsed:(NSTimeInterval)elapsed bytesDone:(NSUInteger)length{
-    if (elapsed >= 1 * 20) { //20s超时
+    
+    if (self.connectionState == ConnectionState_Connected) {
+        if (elapsed >= 1 * ConnectingTimeoutInterval) { //前前后后加起来 > 60s
+            
+            NSString *msg_id = [NSString stringWithFormat:@"%ld",tag];
+            AbstractPacket *packet = [self.failedMsgDic objectForKey:msg_id];
+            
+            [self notifyDelegates:packet packetType:packet.getPacketType];
+            return -1;
+        }
+        return ConnectingTimeoutInterval;
+    }else{
         return -1;
     }
-    return ConnectingTimeoutInterval;
+}
+
+- (void)socket:(GCDAsyncSocket *)sock didWriteDataWithTag:(long)tag{
+    
+    NSString *msg_id = [NSString stringWithFormat:@"%ld",tag];
+    [self.failedMsgDic removeObjectForKey:msg_id];
 }
 
 #pragma mark //登录,保存到 netty , 该channel的id id <=> user ,保存user到map里
@@ -212,6 +238,10 @@
 }
 
 -(void)sendMsg:(ChatMsgPacket *)msg{
+    if (msg.getPacketType > PacketType_Login) {
+        NSString *msg_id = [NSString stringWithFormat:@"%d",msg.msg_id];
+        [self.failedMsgDic setValue:msg forKey:msg_id];
+    }
     [self writeDataToSocket:msg];
     [self msg_insert_db:msg];
 }

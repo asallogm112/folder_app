@@ -10,7 +10,7 @@
 #import "AbstractPacket.h"
 
 #define HeartBeatTimeInterval 1 * 20 //心跳
-#define ConnectingTimeoutInterval 30 //timeout 秒
+#define ConnectingTimeoutInterval 10 //timeout 秒
 
 typedef NS_ENUM(NSUInteger, ConnectionState) {
     ConnectionState_Disconnect,

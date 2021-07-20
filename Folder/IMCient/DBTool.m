@@ -54,8 +54,8 @@ const NSUInteger kChatPageSize = 16;
     return [[self sharedInstance] allSessions];
 }
  
-+(NSArray *)msgFrom_id:(int)last_id dui_fang_id:(NSString *)dui_fang_id{
-    return [[self sharedInstance] msgFrom_id:last_id dui_fang_id:dui_fang_id];
++(NSArray *)msgArrayFrom_id:(int)cursor_id dui_fang_id:(NSString *)dui_fang_id{
+    return [[self sharedInstance] msgArrayFrom_id:cursor_id dui_fang_id:dui_fang_id];
 }
 
 +(void)updateMsgStatus:(AbstractPacket *)receipt{
@@ -257,10 +257,10 @@ const NSUInteger kChatPageSize = 16;
     return 0;
 }
   
--(NSArray *)msgFrom_id:(int)last_id dui_fang_id:(NSString *)dui_fang_id{ //一定要传递 对方的 id
+-(NSArray *)msgArrayFrom_id:(int)cursor_id dui_fang_id:(NSString *)dui_fang_id{ //一定要传递 对方的 id
     
     //where (_sender_id = %@ or _receiver_id = %@) and _id < 最上方 id ,因为存在新增数据
-    NSString *querySql = [NSString stringWithFormat:@"select * from ChatMsgPacket where (_receiver_id = %@ or _sender_id = %@ ) and _id < %@ order by _id desc limit 0 , %@", dui_fang_id, dui_fang_id, @(last_id), @(kChatPageSize)]; //limit 0 , 16 ; _id < cursor_id 因为存在新增数据
+    NSString *querySql = [NSString stringWithFormat:@"select * from ChatMsgPacket where (_receiver_id = %@ or _sender_id = %@ ) and _id < %@ order by _id desc limit 0 , %@", dui_fang_id, dui_fang_id, @(cursor_id), @(kChatPageSize)]; //limit 0 , 16 ; _id < cursor_id 因为存在新增数据
      
     FMResultSet *set = [self.db executeQuery:querySql];
     
@@ -277,24 +277,31 @@ const NSUInteger kChatPageSize = 16;
     }
     [set close];
      
-    NSArray *array = [ChatMsgPacket mj_objectArrayWithKeyValuesArray:tempArray];
+    NSMutableArray *msg_array = [ChatMsgPacket mj_objectArrayWithKeyValuesArray:tempArray];
     
-    if (array.count == 0) {
-        return array;
+    if (msg_array.count == 0) {
+        return msg_array;
     }
-    NSMutableArray *result = [NSMutableArray arrayWithArray:array];
-    ChatMsgPacket *top_msg = array.lastObject;
+    
+    ChatMsgPacket *top_msg = msg_array.lastObject;
     if (top_msg.msg_type != MsgType_Time) { //如果第一条不是time cell , 动态拼接一个
         ChatMsgPacket *time_msg = [[ChatMsgPacket alloc]init];
         time_msg.msg_type = MsgType_Time;
         time_msg.create_timestamp = top_msg.create_timestamp;
-        [result addObject:time_msg];
+        [msg_array addObject:time_msg];
     }
-    ChatMsgPacket *last_msg = array.firstObject; //最下面一条 (reverse)
+    
+    ChatMsgPacket *last_msg = msg_array.firstObject; //最下面一条 (reverse)
     if (last_msg.msg_type == MsgType_Time) { //如果是time cell ,remove
-        [result removeObject:last_msg];
+        [msg_array removeObject:last_msg];
     }
-    return result;
+    
+    for (ChatMsgPacket *msg in msg_array) {
+        if (msg.msg_status == MsgStatus_Sending) {
+            msg.msg_status = MsgStatus_Failed;
+        }
+    }
+    return msg_array;
 }
  
 -(void)updateMsgStatus:(AbstractPacket *)receipt{

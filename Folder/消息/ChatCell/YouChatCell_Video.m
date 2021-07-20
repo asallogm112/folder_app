@@ -37,12 +37,7 @@
     [dic setValue:@(self.chat_msg.image_width) forKey:@"image_width"];
     [dic setValue:@(self.chat_msg.image_height) forKey:@"image_height"];
     
-    if (self.chat_msg.video_local_url) {
-        [dic setValue:self.chat_msg.video_local_url forKey:@"video_url_fhd"];
-    }
-    else{
-        [dic setValue:self.chat_msg.video_url forKey:@"video_url_fhd"];
-    }
+    [dic setValue:self.chat_msg.video_url forKey:@"video_url_fhd"];
      
     CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
     [VideoPlayerView showWithWeb:dic originalAnimationFrame:originalAnimationFrame];

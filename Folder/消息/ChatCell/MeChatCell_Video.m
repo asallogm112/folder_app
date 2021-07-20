@@ -39,8 +39,14 @@
 -(void)did_tap_video{
     
     NSMutableDictionary *dic = @{}.mutableCopy;
-    [dic setValue:self.chat_msg.image_url forKey:@"image_url_small"];
-    [dic setValue:self.chat_msg.image_url forKey:@"image_url_large"];
+    
+    if (self.chat_msg.image_local_url) {
+        [dic setValue:self.chat_msg.image_local_url forKey:@"image_url_small"];
+        [dic setValue:self.chat_msg.image_local_url forKey:@"image_url_large"];
+    }else{
+        [dic setValue:self.chat_msg.image_url forKey:@"image_url_small"];
+        [dic setValue:self.chat_msg.image_url forKey:@"image_url_large"];
+    }
     
     [dic setValue:@(self.chat_msg.image_width) forKey:@"image_width"];
     [dic setValue:@(self.chat_msg.image_height) forKey:@"image_height"];

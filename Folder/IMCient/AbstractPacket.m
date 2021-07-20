@@ -19,10 +19,11 @@
 -(instancetype)init{
     self=[super init];
     if (self) {
-        UInt32 random = arc4random_uniform(100 * 10000); //1千万
-        int now = [[NSDate date] timeIntervalSince1970];
-        self.msg_id = now + random; //随机数 + 时间戳
-        self.create_timestamp = now;
+        uint32_t random = arc4random_uniform(1000 * 10000); //1千万
+        int timestamp = [[NSDate date] timeIntervalSince1970];
+        
+        self.msg_id = timestamp + random; //随机数 + 时间戳
+        self.create_timestamp = timestamp;
         self.token = [Utils createToken];
     }
     return self;

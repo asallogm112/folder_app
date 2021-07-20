@@ -6,6 +6,7 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -35,48 +36,17 @@
                         <outlet property="delegate" destination="-1" id="qbB-6i-DA5"/>
                     </connections>
                 </collectionView>
-                <view alpha="0.0" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VxF-Bp-g1l" userLabel="navi_view">
+                <view alpha="0.0" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="VxF-Bp-g1l" userLabel="navi_view">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="文件夹" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="695-Eg-Xdw">
-                            <rect key="frame" x="181" y="44" width="52" height="44"/>
-                            <constraints>
-                                <constraint firstAttribute="height" constant="44" id="bLr-Ez-bWl"/>
-                            </constraints>
-                            <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                            <color key="textColor" name="font_222_fff"/>
-                            <nil key="highlightedColor"/>
-                        </label>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OSd-FO-diM" userLabel="right_btn">
-                            <rect key="frame" x="366" y="44" width="48" height="44"/>
-                            <inset key="contentEdgeInsets" minX="12" minY="12" maxX="12" maxY="8"/>
-                            <state key="normal" image="search_icon_32">
-                                <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                            </state>
-                            <connections>
-                                <action selector="doSearch:" destination="-1" eventType="touchUpInside" id="nmV-i0-qyz"/>
-                            </connections>
-                        </button>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iOf-4Q-YdR" userLabel="line_view">
-                            <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
-                            <color key="backgroundColor" name="line_234_222"/>
-                            <constraints>
-                                <constraint firstAttribute="height" constant="0.5" id="bCH-f6-L9Y"/>
-                            </constraints>
+                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="x70-Bv-MzM">
+                            <rect key="frame" x="102" y="0.0" width="240" height="128"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         </view>
                     </subviews>
                     <viewLayoutGuide key="safeArea" id="mck-4e-N9F"/>
                     <color key="backgroundColor" name="bg_fff_111"/>
-                    <constraints>
-                        <constraint firstItem="OSd-FO-diM" firstAttribute="centerY" secondItem="695-Eg-Xdw" secondAttribute="centerY" id="8Hx-Pe-0vp"/>
-                        <constraint firstItem="mck-4e-N9F" firstAttribute="bottom" secondItem="695-Eg-Xdw" secondAttribute="bottom" id="J7b-yR-cSY"/>
-                        <constraint firstItem="iOf-4Q-YdR" firstAttribute="bottom" secondItem="mck-4e-N9F" secondAttribute="bottom" id="Ooz-0c-VEH"/>
-                        <constraint firstItem="mck-4e-N9F" firstAttribute="trailing" secondItem="OSd-FO-diM" secondAttribute="trailing" id="RpT-dv-use"/>
-                        <constraint firstItem="iOf-4Q-YdR" firstAttribute="trailing" secondItem="mck-4e-N9F" secondAttribute="trailing" id="XU5-7g-uai"/>
-                        <constraint firstItem="695-Eg-Xdw" firstAttribute="top" secondItem="mck-4e-N9F" secondAttribute="top" id="d01-30-N3V"/>
-                        <constraint firstItem="iOf-4Q-YdR" firstAttribute="leading" secondItem="mck-4e-N9F" secondAttribute="leading" id="hK1-PS-9Oi"/>
-                        <constraint firstItem="695-Eg-Xdw" firstAttribute="centerX" secondItem="VxF-Bp-g1l" secondAttribute="centerX" id="qFu-jS-2GF"/>
-                    </constraints>
                 </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
@@ -94,15 +64,11 @@
         </view>
     </objects>
     <resources>
-        <image name="search_icon_32" width="24" height="24"/>
         <namedColor name="bg_fff_111">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <namedColor name="font_222_fff">
-            <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
-        <namedColor name="line_234_222">
-            <color red="0.9179999828338623" green="0.9179999828338623" blue="0.9179999828338623" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>

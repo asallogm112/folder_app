@@ -195,7 +195,7 @@
     }
 }
 
-- (IBAction)sendMsg:(UIButton *)sender {
+- (IBAction)send_msg:(UIButton *)sender {
     ChatViewController *vc = [[ChatViewController alloc]init];
     
     vc.receiver_id = self.goods_dic[@"shop_id"];

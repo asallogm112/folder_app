@@ -113,7 +113,7 @@
         
         ChatMsgPacket *msg = strongSelf.msgArray[strongSelf.msgArray.count - 2]; //-2 : 第一条为 time cell, 第二条, 才是最后一条信息
         
-        NSArray *array = [DBTool msgFrom_id:msg.id dui_fang_id:strongSelf.receiver_id];
+        NSArray *array = [DBTool msgArrayFrom_id:msg.id dui_fang_id:strongSelf.receiver_id];
         [strongSelf.msgArray addObjectsFromArray:array];
         
         CGSize beforeSize = strongSelf.tableview.contentSize;
@@ -129,7 +129,7 @@
         }
     };
     
-    NSArray *history = [DBTool msgFrom_id:10000 * 10000 dui_fang_id:_receiver_id]; //100000 默认的 offset id
+    NSArray *history = [DBTool msgArrayFrom_id:10000 * 10000 dui_fang_id:_receiver_id]; //100000 默认的 offset id
     [self.msgArray addObjectsFromArray:history];
 
     if (history.count >= kChatPageSize) {
@@ -143,8 +143,6 @@
     
     self.titleLabel.text = self.receiver_name;
     
-    [[IMClient sharedClient] addDelegate:self];
-    
     if (self.menu_panel.superview == nil) { //放后面添加, 因为用到 btm_panel_container.bounds
         [self.btm_panel_container addSubview:self.menu_panel];
     }
@@ -157,6 +155,8 @@
 
 -(void)viewDidAppear:(BOOL)animated{
     [super viewDidAppear:animated];
+    
+    [[IMClient sharedClient] addDelegate:self];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillShow:) name:UIKeyboardWillShowNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillHide:) name:UIKeyboardWillHideNotification object:nil];
@@ -654,11 +654,12 @@
 
 -(void)upload_media_to_oss:(AssetPhotoModel *)asset packet:(ChatMsgPacket *)msg{
     
-    if (asset.videoURL) {
+    if (asset.videoURL) { //https://folder-app.oss-cn-shanghai.aliyuncs.com/
         [VideoExport exportVideoWithURL:asset.videoURL completion:^(NSURL * _Nonnull outputURL) {
             
             NSData *data = [NSData dataWithContentsOfURL:outputURL];
             
+            NSLog(@"---- : %@ ---- : ",@"");
             [HttpClient uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 
                 asset.videoURL = nil;
