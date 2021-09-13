@@ -55,6 +55,7 @@
     self.collectionview.collectionViewLayout = layout;
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textFieldDidChange) name:UITextViewTextDidChangeNotification object:nil];
+    
 }
  
 -(CGFloat)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout minimumLineSpacingForSectionAtIndex:(NSInteger)section{
@@ -120,6 +121,10 @@
     if (section == 0) {
         PostInputCell *cell=[collectionView dequeueReusableCellWithReuseIdentifier:@"PostInputCell" forIndexPath:indexPath];
         self.title_field = cell.title_field;
+        
+        NSDateFormatter *fmt= [NSDateFormatter new];
+        fmt.dateFormat = @"yyyy-MM-dd hh:mm:ss";
+        self.title_field.text = [fmt stringFromDate:[NSDate new]];
         
         return cell;
     }
@@ -339,13 +344,22 @@
     AssetPhotoModel *asset = self.selected_asset_array.firstObject;
     
     if (asset.videoURL) { //video
+        //3085522
+        NSData *encodedData = [NSData dataWithContentsOfURL:asset.videoURL]; //13053952
+        NSLog(@"----encodedData : %@ ---- : ",encodedData);
         
-        [VideoExport exportVideoWithURL:asset.videoURL completion:^(NSURL * _Nonnull outputURL) {
+        [VideoExport exportVideoWithURL:asset.videoURL completion:^(NSData * _Nonnull encodedData) {
             
-            NSData *video_data = [NSData dataWithContentsOfURL:outputURL];
-            video_data = [NSData dataWithContentsOfURL:asset.videoURL];
+            NSString *path = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES) firstObject];
             
-            [HttpClient uploadData:video_data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
+            path = [path stringByAppendingPathComponent:@"hddevicectx"];
+//            path = [path stringByAppendingPathComponent:@"mp4"];
+            
+            NSData *data = [NSData dataWithContentsOfFile:path];
+            
+            NSLog(@"----exportVideoWithURL : %lu ---- : ",data.length / 1024 /1024);
+            
+            [HttpClient uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 
                 asset.videoURL = nil;
                 [image_dic setValue:oss_uri forKey:@"video_uri"];

@@ -148,8 +148,8 @@
             
             sender.enabled = YES;
 
-            if (self.callback) {
-                self.callback();
+            if (self.callbackBlock) {
+                self.callbackBlock();
             }
             [self.selected_array removeAllObjects];
             [self hideAnimated];

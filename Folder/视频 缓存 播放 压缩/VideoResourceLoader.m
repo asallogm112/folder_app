@@ -11,11 +11,11 @@
 #import "VideoCache.h"
 #import "VideoDownloader.h"
   
+#define NSLog(FORMAT, ...) printf("%s\n", [[NSString stringWithFormat:FORMAT, ##__VA_ARGS__] UTF8String]);
 
 @interface VideoResourceLoader ()<AVAssetResourceLoaderDelegate,NSURLSessionDataDelegate>
    
 @property (nonatomic, strong) VideoCache *videoCache;
-@property (nonatomic, assign) long bytesReceived;
  
 @property (nonatomic, strong) NSMutableArray *downloaders;
 @end
@@ -24,7 +24,8 @@
 
 -(AVPlayerItem *)playerItemWithURL:(NSURL *)URL{
     
-    AVURLAsset *asset ;
+    AVURLAsset *asset = NULL;
+    
     if (URL.isFileURL) {
         asset = [AVURLAsset assetWithURL:URL];
     }else{
@@ -48,10 +49,9 @@
     downloader.videoCache = self.videoCache;
     [downloader download];
     [self.downloaders addObject:downloader];
-       
+    
     return YES;
 }
- 
 
 -(void)resourceLoader:(AVAssetResourceLoader *)resourceLoader didCancelLoadingRequest:(AVAssetResourceLoadingRequest *)loadingRequest{
        

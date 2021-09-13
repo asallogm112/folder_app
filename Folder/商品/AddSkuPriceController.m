@@ -268,8 +268,8 @@
         }
     }
     
-    if (self.callback) {
-        self.callback(self.sku_spec_array, self.sku_item_array_dic,self.sku_item_price_dic);
+    if (self.callbackBlock) {
+        self.callbackBlock(self.sku_spec_array, self.sku_item_array_dic,self.sku_item_price_dic);
     }
     
     NSMutableArray *vcs = self.navigationController.viewControllers.mutableCopy;

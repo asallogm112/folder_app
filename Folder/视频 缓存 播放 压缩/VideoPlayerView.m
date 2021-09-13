@@ -15,6 +15,8 @@
 #import "Toast.h"
 #import "VideoResourceLoader.h"
 #import <SDWebImage.h>
+#import "VideoCache.h"
+
 
 @interface VideoPlayerView ()<UIGestureRecognizerDelegate>
 
@@ -61,7 +63,8 @@
     if (cacheImage) {
         view.cover_image.image = cacheImage;
         [view layout_cover_image:cacheImage.size];
-    }else{
+    }
+    else{
         
         [view.cover_image sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_small"]] completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
             
@@ -90,7 +93,7 @@
         [view layout_cover_image:CGSizeMake(width, height)];
     }
     
-    [view initializeWithURL:[NSURL URLWithString:dic[@"video_url_fhd"]]];
+    [view initWithURL:[NSURL URLWithString:dic[@"video_url_fhd"]]];
     [view showAnimated:originalAnimationFrame];
     
     return view;
@@ -101,7 +104,7 @@
     VideoPlayerView *view = [[UINib nibWithNibName:@"VideoPlayerView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     view.cover_image.image = cover_image;
     [view layout_cover_image:cover_image.size];
-    [view initializeWithURL:videoURL];
+    [view initWithURL:videoURL];
     [view showAnimated:originalAnimationFrame];
     
     return view;
@@ -133,7 +136,7 @@
             if ((is_in_iCloud && [info[PHImageResultRequestIDKey] intValue] == model.request_id) || asset) {
                 
                 [strong_self.progress_view removeFromSuperview];
-                [strong_self initializeWithURL:asset.URL];
+                [strong_self initWithURL:asset.URL];
                 model.videoURL = asset.URL; //用于再次点击 , 直接play => if (model.URL) { ... }
             }
         }];
@@ -142,24 +145,25 @@
     }
 }
 
--(void)initializeWithURL:(NSURL *)url{
-    if (url == nil) {
+-(void)initWithURL:(NSURL *)URL{
+    if (URL == nil) {
         return;
     }
-     
+
     AVPlayer *player;
     AVPlayerItem *player_item;
     
-    BOOL isFileURL = [url isFileURL];
+    BOOL isFileURL = [URL isFileURL];
+    
     if (isFileURL) { //本地视频
-        player_item = [AVPlayerItem playerItemWithURL:url];
+        player_item = [AVPlayerItem playerItemWithURL:URL];
         player = [AVPlayer playerWithPlayerItem:player_item];
     }
-    else{
+    else{ //web video
         VideoResourceLoader *video_loader = [VideoResourceLoader new];
         self.video_loader = video_loader;
         
-        player_item = [video_loader playerItemWithURL:url];
+        player_item = [video_loader playerItemWithURL:URL];
         player = [AVPlayer playerWithPlayerItem:player_item];
     }
     
@@ -237,7 +241,7 @@
 -(void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context{
     
     if ([keyPath isEqualToString:@"status"]) {
-        if ([change[NSKeyValueChangeNewKey] integerValue] == AVPlayerItemStatusReadyToPlay) { //play
+        if ([change[NSKeyValueChangeNewKey] intValue] == AVPlayerItemStatusReadyToPlay) { //play
             
             self.cover_image.alpha = 0;
             [self.player play];
@@ -246,6 +250,8 @@
                 [self.progress_view removeFromSuperview];
                 self.progress_view = nil;
             }
+        }else{
+            NSLog(@"---- self.player.error: %@ ---- : ",((AVPlayerItem *)object).error);
         }
     }else if ([keyPath isEqualToString:@"timeControlStatus"]){ //control panel changed
         
@@ -427,6 +433,8 @@
 }
 
 - (IBAction)mute_video:(UIButton *)sender {
+    
+    [[[VideoCache alloc] initWithURL:@""] clearAllCache];
     
     self.player.muted = !self.player.isMuted;
     

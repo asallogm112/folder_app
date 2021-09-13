@@ -231,7 +231,7 @@
         _new_category_pop_view.shop_id = self.shop_id;
         
         __weak typeof(self) ws = self;
-        _new_category_pop_view.callback = ^{
+        _new_category_pop_view.callbackBlock = ^{
             __strong typeof(self) self = ws;
             [self fetch_data];
         };
@@ -247,7 +247,7 @@
     _all_goods_pop_view.all_goods_list = self.all_goods_list;
     
     __weak typeof(self) ws = self;
-    _all_goods_pop_view.callback = ^{
+    _all_goods_pop_view.callbackBlock = ^{
         __strong typeof(self) self = ws;
         [self fetch_data];
     };

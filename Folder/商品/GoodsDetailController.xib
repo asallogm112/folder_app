@@ -107,14 +107,10 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0Pc-GD-xT4">
-                            <rect key="frame" x="12" y="17" width="24" height="24"/>
-                            <constraints>
-                                <constraint firstAttribute="width" constant="24" id="9gw-7J-2ra"/>
-                                <constraint firstAttribute="height" constant="24" id="PRF-e4-80m"/>
-                            </constraints>
+                            <rect key="frame" x="12" y="0.5" width="32" height="57.5"/>
                             <state key="normal" image="kefu_icon_32"/>
                             <connections>
-                                <action selector="send_msg:" destination="-1" eventType="touchUpInside" id="SjZ-si-sdO"/>
+                                <action selector="to_chat_vc:" destination="-1" eventType="touchUpInside" id="hZV-iO-aO0"/>
                             </connections>
                         </button>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AZx-E0-qpV" userLabel="line_view">
@@ -129,12 +125,13 @@
                     <constraints>
                         <constraint firstAttribute="bottom" secondItem="eK0-Fq-cgX" secondAttribute="bottom" constant="12" id="8xq-ci-ncx"/>
                         <constraint firstItem="AZx-E0-qpV" firstAttribute="leading" secondItem="4oX-2p-Eze" secondAttribute="leading" id="JAT-pq-fDS"/>
+                        <constraint firstAttribute="bottom" secondItem="0Pc-GD-xT4" secondAttribute="bottom" id="S8a-GE-KLu"/>
                         <constraint firstItem="0Pc-GD-xT4" firstAttribute="leading" secondItem="4oX-2p-Eze" secondAttribute="leading" constant="12" id="VNx-eB-R33"/>
-                        <constraint firstItem="0Pc-GD-xT4" firstAttribute="centerY" secondItem="4oX-2p-Eze" secondAttribute="centerY" id="WaQ-qX-dhB"/>
                         <constraint firstItem="056-Ra-YqE" firstAttribute="centerY" secondItem="eK0-Fq-cgX" secondAttribute="centerY" id="Y7T-IT-AqP"/>
                         <constraint firstItem="eK0-Fq-cgX" firstAttribute="top" secondItem="4oX-2p-Eze" secondAttribute="top" constant="8" id="dgc-em-GfS"/>
                         <constraint firstAttribute="trailing" secondItem="eK0-Fq-cgX" secondAttribute="trailing" constant="15" id="o64-mF-Crs"/>
                         <constraint firstAttribute="trailing" secondItem="AZx-E0-qpV" secondAttribute="trailing" id="r9n-1R-oKp"/>
+                        <constraint firstItem="0Pc-GD-xT4" firstAttribute="top" secondItem="AZx-E0-qpV" secondAttribute="bottom" id="sCX-pz-BRt"/>
                         <constraint firstItem="AZx-E0-qpV" firstAttribute="top" secondItem="4oX-2p-Eze" secondAttribute="top" id="wCk-ni-K4H"/>
                         <constraint firstItem="eK0-Fq-cgX" firstAttribute="leading" secondItem="056-Ra-YqE" secondAttribute="trailing" constant="4" id="yTx-GB-rhy"/>
                     </constraints>

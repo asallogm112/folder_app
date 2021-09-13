@@ -168,7 +168,7 @@
             
             [self.navigationController pushViewController:vc animated:YES];
 
-            vc.callback = ^(NSString * _Nonnull input_text) {
+            vc.callbackBlock = ^(NSString * _Nonnull input_text) {
                 
                 self.bulletin_h5_url = input_text;
                 
@@ -268,12 +268,11 @@
     
     if (_bulletin_detail_asset.videoURL) { //video
         
-        [VideoExport exportVideoWithURL:_bulletin_detail_asset.videoURL completion:^(NSURL * _Nonnull outputURL) {
+        [VideoExport exportVideoWithURL:_bulletin_detail_asset.videoURL completion:^(NSData * _Nonnull encodedData) {
             
-            NSData *video_data = [NSData dataWithContentsOfURL:outputURL];
-            video_data = [NSData dataWithContentsOfURL:self.bulletin_detail_asset.videoURL];
+            encodedData = [NSData dataWithContentsOfURL:self.bulletin_detail_asset.videoURL];
             
-            [HttpClient uploadData:video_data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
+            [HttpClient uploadData:encodedData file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 
                 self.bulletin_detail_asset.videoURL = nil;
                 [image_dic setValue:oss_uri forKey:@"video_uri"];

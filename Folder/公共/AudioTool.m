@@ -76,7 +76,7 @@ static AudioTool *_instance;
     [self.audioPlayer play];
 }
 
--(void)audioSentAndReceivedSound{ //音频发送接收 -提示音 - 滴一声
+-(void)makeAudioSentAndReceivedSound{ //音频发送接收 -提示音 - 滴一声
     [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:nil];
     NSString *path = [[NSBundle mainBundle] pathForResource:@"audio_send_receive" ofType:@"caf"];
     NSURL *url = [NSURL fileURLWithPath:path];

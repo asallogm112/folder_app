@@ -42,8 +42,8 @@
     
     [HttpClient GET:@"shop/create_shop_category" parameters:params success:^(id json) {
         
-        if (self.callback) {
-            self.callback();
+        if (self.callbackBlock) {
+            self.callbackBlock();
         }
         [self cancel:nil];
         

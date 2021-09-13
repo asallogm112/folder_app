@@ -55,8 +55,8 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="Iwh-V2-C6d"/>
             <connections>
-                <outlet property="avatar_image" destination="SNU-cX-GD1" id="4z4-D5-o7W"/>
-                <outlet property="recording_bg" destination="GLa-xP-PMw" id="29H-D9-Vp1"/>
+                <outlet property="avatar_image" destination="SNU-cX-GD1" id="TyD-HH-0kb"/>
+                <outlet property="recording_bg" destination="GLa-xP-PMw" id="hxf-gk-rYQ"/>
             </connections>
             <point key="canvasLocation" x="137.68115942028987" y="106.13839285714285"/>
         </tableViewCell>

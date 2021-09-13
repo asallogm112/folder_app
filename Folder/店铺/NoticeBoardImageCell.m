@@ -28,7 +28,7 @@
     self.marquee_label.layer.cornerRadius = 8;
 }
 
-//https://folder-app.oss-cn-shanghai.aliyuncs.com/im/ff707f801f2199cc9a51db16f1096bb6/1620985116_1657325189.mp4
+//https://folder-app.oss-cn-shanghai.aliyuncs.com/im/ff707f801f2199cc9a51db16f1096bb6/1620985116_1657325189.mp4 //led
 -(void)fill_view:(NSDictionary *)shop_dic{
     
     NSDictionary *bulletin = shop_dic[@"bulletin"];

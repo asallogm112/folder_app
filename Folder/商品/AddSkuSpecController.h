@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface AddSkuSpecController : UIViewController
 
-@property (nonatomic, strong) void(^callback)(NSMutableArray *sku_spec_array,NSMutableDictionary *sku_item_array_dic,NSMutableDictionary *sku_item_price_dic);
+@property (nonatomic, strong) void(^callbackBlock)(NSMutableArray *sku_spec_array,NSMutableDictionary *sku_item_array_dic,NSMutableDictionary *sku_item_price_dic);
 
 @property (nonatomic, strong) NSMutableArray *sku_spec_array;
 @property (nonatomic, strong) NSMutableDictionary *sku_item_array_dic;

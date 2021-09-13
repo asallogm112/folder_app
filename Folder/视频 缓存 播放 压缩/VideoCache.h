@@ -24,6 +24,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(NSMutableArray *)filterCachedRange:(NSRange)range;
 
+-(void)clearAllCache;
 @end
 
 NS_ASSUME_NONNULL_END

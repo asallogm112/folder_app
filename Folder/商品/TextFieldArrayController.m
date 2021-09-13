@@ -72,14 +72,14 @@
 - (IBAction)apply:(id)sender {
     [self.view endEditing:YES];
     
-    if (self.callback) {
+    if (self.callbackBlock) {
         for (NSString *title in self.array) {
             if (title.length == 0) {
                 [Toast showWithText:@"请填写信息" inView:self.view];
                 return;
             }
         }
-        self.callback(self.array);
+        self.callbackBlock(self.array);
     }
     [self popVC:nil];
 }

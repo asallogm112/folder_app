@@ -40,13 +40,8 @@
     
     NSMutableDictionary *dic = @{}.mutableCopy;
     
-    if (self.chat_msg.image_local_url) {
-        [dic setValue:self.chat_msg.image_local_url forKey:@"image_url_small"];
-        [dic setValue:self.chat_msg.image_local_url forKey:@"image_url_large"];
-    }else{
-        [dic setValue:self.chat_msg.image_url forKey:@"image_url_small"];
-        [dic setValue:self.chat_msg.image_url forKey:@"image_url_large"];
-    }
+    [dic setValue:self.chat_msg.image_local_url forKey:@"image_url_small"];
+    [dic setValue:self.chat_msg.image_local_url forKey:@"image_url_large"];
     
     [dic setValue:@(self.chat_msg.image_width) forKey:@"image_width"];
     [dic setValue:@(self.chat_msg.image_height) forKey:@"image_height"];
@@ -70,9 +65,9 @@
     
     [self.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_local_url]];
     
-    float image_width = msg.image_width;
+    float image_width  = msg.image_width;
     float image_height = msg.image_height;
-    float ratio =  image_width/image_height;
+    float ratio        = image_width/image_height;
      
     CGFloat max_value = 140;
     

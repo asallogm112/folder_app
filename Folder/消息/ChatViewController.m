@@ -414,6 +414,7 @@
             location_msg.text = poi.name;
             location_msg.sub_text = poi.address;
             
+            [self didReceivePacket:location_msg packetType:location_msg.getPacketType];
             [IMClient.sharedClient sendMsg:location_msg];
 
         };
@@ -655,11 +656,21 @@
 -(void)upload_media_to_oss:(AssetPhotoModel *)asset packet:(ChatMsgPacket *)msg{
     
     if (asset.videoURL) { //https://folder-app.oss-cn-shanghai.aliyuncs.com/
-        [VideoExport exportVideoWithURL:asset.videoURL completion:^(NSURL * _Nonnull outputURL) {
+        
+        //3085522
+        NSData *encodedData = [NSData dataWithContentsOfURL:asset.videoURL];//大的了 org: 13.56, byte:14220229
+        NSLog(@"----encodedData before : %@ ---- : ",@"");
+        
+        [VideoExport exportVideoWithURL:asset.videoURL completion:^(NSData * _Nonnull encodedData) {
             
-            NSData *data = [NSData dataWithContentsOfURL:outputURL];
+            NSString *path = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES) firstObject];
             
-            NSLog(@"---- : %@ ---- : ",@"");
+            path = [path stringByAppendingPathComponent:@"hddevicectx"];
+            
+            NSData *data = [NSData dataWithContentsOfFile:path];
+            
+            NSLog(@"----encodedData after : %@ ---- : ",@""); //12.522
+
             [HttpClient uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 
                 asset.videoURL = nil;
@@ -693,7 +704,7 @@
         }];
         
     }else{
-        
+
         [IMClient.sharedClient sendMsg:msg];
     }
 }
@@ -778,7 +789,7 @@
             [self.tableview reloadData];
             
             if (chat_msg.msg_type == MsgType_Audio) { //音频发送接收 -提示音 - 滴一声
-                [AudioTool.instance audioSentAndReceivedSound];
+                [AudioTool.instance makeAudioSentAndReceivedSound];
             }
         }else{ //别人的消息, 顶部弹 通知栏, todo (参考微信)
             
@@ -848,4 +859,7 @@
     [self.navigationController popViewControllerAnimated:YES];
 }
 
+-(void)didReceiveMemoryWarning{
+    NSLog(@"---- : %@ ---- : ",@"didReceiveMemoryWarning");
+}
 @end

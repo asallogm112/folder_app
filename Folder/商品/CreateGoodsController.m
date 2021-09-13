@@ -178,7 +178,7 @@
         vc.title_label_text = @"商品名称";
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.callback = ^(NSString * _Nonnull input_text) {
+        vc.callbackBlock = ^(NSString * _Nonnull input_text) {
             
             [self.goods_dic addEntriesFromDictionary:@{@"title":input_text}];
             [self.tableview reloadData];
@@ -190,7 +190,7 @@
         vc.title_array = self.goods_dic[@"promotion_list"];
         [self.navigationController pushViewController:vc animated:YES];
 
-        vc.callback = ^(NSArray * _Nonnull title_array) {
+        vc.callbackBlock = ^(NSArray * _Nonnull title_array) {
             
             [self.goods_dic addEntriesFromDictionary:@{@"promotion_list":title_array}];
             [self.tableview reloadData];
@@ -202,7 +202,7 @@
         vc.title_array = self.goods_dic[@"attention_list"];
         [self.navigationController pushViewController:vc animated:YES];
 
-        vc.callback = ^(NSArray * _Nonnull title_array) {
+        vc.callbackBlock = ^(NSArray * _Nonnull title_array) {
             
             [self.goods_dic addEntriesFromDictionary:@{@"attention_list":title_array}];
             [self.tableview reloadData];
@@ -214,7 +214,7 @@
         vc.sku_item_array_dic = self.sku_item_array_dic;
         [self.navigationController pushViewController:vc animated:YES];
         
-        vc.callback = ^(NSMutableArray * _Nonnull sku_spec_array, NSMutableDictionary * _Nonnull sku_item_array_dic, NSMutableDictionary * _Nonnull sku_item_price_dic) {
+        vc.callbackBlock = ^(NSMutableArray * _Nonnull sku_spec_array, NSMutableDictionary * _Nonnull sku_item_array_dic, NSMutableDictionary * _Nonnull sku_item_price_dic) {
             
             self.sku_spec_array = [sku_spec_array mutableCopy];
             self.sku_item_array_dic = [sku_item_array_dic mutableCopy];
@@ -229,7 +229,7 @@
         vc.keyboardType = UIKeyboardTypeDecimalPad;
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.callback = ^(NSString * _Nonnull input_text) {
+        vc.callbackBlock = ^(NSString * _Nonnull input_text) {
             
             [self.goods_dic addEntriesFromDictionary:@{@"price":input_text}];
             [self.tableview reloadData];
@@ -242,7 +242,7 @@
         vc.keyboardType = UIKeyboardTypeNumberPad;
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.callback = ^(NSString * _Nonnull input_text) {
+        vc.callbackBlock = ^(NSString * _Nonnull input_text) {
             [self.goods_dic addEntriesFromDictionary:@{@"stock":input_text}];
             [self.tableview reloadData];
         };

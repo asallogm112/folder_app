@@ -18,8 +18,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic,strong,nullable) NSURL *currentAudioURL;
 
 +(instancetype)instance;
--(void)audioSentAndReceivedSound;
+-(void)makeAudioSentAndReceivedSound;
 
+//deprecated
 + (instancetype)new NS_UNAVAILABLE;
 - (instancetype)init NS_UNAVAILABLE;
 

@@ -143,10 +143,6 @@
     [tableView reloadData];
 }
 
--(void)locationManager:(CLLocationManager *)manager didChangeAuthorizationStatus:(CLAuthorizationStatus)status{
-    [self authorizationStatus];
-}
-
 - (void)BMKLocationManager:(BMKLocationManager * _Nonnull)manager
           didUpdateHeading:(CLHeading * _Nullable)heading{
     

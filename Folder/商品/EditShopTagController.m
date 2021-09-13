@@ -93,8 +93,8 @@
         [Toast showWithText:@"请添加店铺标签" inView:self.view];
         return;
     }
-    if (self.callback) {
-        self.callback(self.temp_array);
+    if (self.callbackBlock) {
+        self.callbackBlock(self.temp_array);
     }
     [self.navigationController popViewControllerAnimated:YES];
 }

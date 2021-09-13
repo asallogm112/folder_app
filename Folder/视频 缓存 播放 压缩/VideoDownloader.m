@@ -8,6 +8,9 @@
 
 #import "VideoDownloader.h"
 #import "CacheRangeModel.h"
+#import "Toast.h"
+
+#define NSLog(FORMAT, ...) printf("%s\n", [[NSString stringWithFormat:FORMAT, ##__VA_ARGS__] UTF8String]);
 
 @interface VideoDownloader ()<NSURLSessionDataDelegate>
 @property (nonatomic, strong) NSURLSession *session;
@@ -48,7 +51,7 @@
     }
     if (self.requestedRangeArray.count) {
         
-        CacheRangeModel *model = self.requestedRangeArray.firstObject;
+        CacheRangeModel *model = _requestedRangeArray.firstObject;
         [self.requestedRangeArray removeObject:model];
         NSRange range = model.range;
         
@@ -78,22 +81,27 @@
      
     AVAssetResourceLoadingContentInformationRequest *contentInfo = self.loadingRequest.contentInformationRequest;
     
+    NSLog(@"-----didReceiveResponse : %@ ---- : \n: \n",self.loadingRequest.dataRequest);
+    NSLog(@"\n ");
+    
     if (contentInfo && contentInfo.contentType == nil) {
         NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *)response;
         
-        // mime: audio/mpeg public.mp3
+        // MIMEType: audio/mpeg = contentType: public.mp3
         NSString *mime_type = httpResponse.MIMEType;
         if ([mime_type isEqualToString:@"text/plain"]) {
             mime_type = @"audio/mpeg";
         }
-        //mime:video/mp4 public.mpeg-4
+        
+        //mime:video/mp4 = public.mpeg-4
         NSString *contentType = CFBridgingRelease(UTTypeCreatePreferredIdentifierForTag(kUTTagClassMIMEType, (__bridge CFTypeRef)mime_type, NULL));
         
+        //Accept-Ranges:bytes: 0-1/112233
         long long contentLength = [[[httpResponse.allHeaderFields[@"Content-Range"] componentsSeparatedByString:@"/"] lastObject] longLongValue];
         if (contentLength == 0) {
             contentLength = [httpResponse.allHeaderFields[@"Content-Length"] longLongValue];
         }
-
+        
         contentInfo.contentType = contentType;
         contentInfo.contentLength = contentLength;
         contentInfo.byteRangeAccessSupported = YES;
@@ -104,7 +112,6 @@
                                         }];
     }
     completionHandler(NSURLSessionResponseAllow);
-     
 }
 
 -(void)URLSession:(NSURLSession *)session dataTask:(NSURLSessionDataTask *)dataTask didReceiveData:(NSData *)data{
@@ -122,10 +129,13 @@
 }
 
 -(void)URLSession:(NSURLSession *)session task:(NSURLSessionTask *)task didCompleteWithError:(NSError *)error{
+    
+    NSLog(@"----didComplete : %@ ---- : \n",error);
+    
     if (self.isCancelled || self.loadingRequest.isCancelled) {
         return;
     }
-    if (self.bufferData.length) {
+    else if (self.bufferData.length) {
         NSRange range = NSMakeRange(0, self.bufferData.length);
         NSData *subData = [self.bufferData subdataWithRange:range];
         [self.bufferData replaceBytesInRange:range withBytes:NULL length:0];
@@ -139,6 +149,15 @@
 -(void)cancel{
     self.isCancelled = YES;
     [self.session invalidateAndCancel];
+    
+    if (self.bufferData.length > 0) {
+        NSRange range = NSMakeRange(0, self.bufferData.length);
+        NSData *subData = [self.bufferData subdataWithRange:range];
+        [self.bufferData replaceBytesInRange:range withBytes:NULL length:0];
+        [self.videoCache addData:subData location:self.location];
+        self.location += subData.length;
+        [self.loadingRequest.dataRequest respondWithData:subData];
+    }
 }
 
 -(NSURLSession *)session{

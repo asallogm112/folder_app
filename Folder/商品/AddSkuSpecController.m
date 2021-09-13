@@ -233,7 +233,7 @@
     }
     
     AddSkuPriceController *vc = [[AddSkuPriceController alloc]init];
-    vc.callback = self.callback;
+    vc.callbackBlock = self.callbackBlock;
     vc.sku_spec_array = self.sku_spec_array;
     vc.sku_item_array_dic = self.sku_item_array_dic;
       
@@ -241,9 +241,9 @@
 }
  
 - (IBAction)popVC:(id)sender {
-    if (self.callback) {
+    if (self.callbackBlock) {
         NSMutableDictionary *dic;
-        self.callback(self.sku_spec_array, self.sku_item_array_dic, dic);
+        self.callbackBlock(self.sku_spec_array, self.sku_item_array_dic, dic);
     }
     [self.navigationController popViewControllerAnimated:YES];
 }

@@ -38,8 +38,8 @@
     
     NSString *text = self.input_field.text;
     if (text.length > 0) {
-        if (self.callback) {
-            self.callback(text);
+        if (self.callbackBlock) {
+            self.callbackBlock(text);
         }
         [self.navigationController popViewControllerAnimated:YES];
     }

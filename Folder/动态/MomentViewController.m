@@ -49,7 +49,7 @@
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
     
-    if (self.data_array.count == 0) {
+    if (self.data_array.count >= 0) {
         [self fetch_data];
     } 
 }

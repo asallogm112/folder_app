@@ -190,7 +190,7 @@
             
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSString * _Nonnull input_text) {
+            vc.callbackBlock = ^(NSString * _Nonnull input_text) {
                 
                 [self update_session_setting:@{@"alias":input_text}];
             };

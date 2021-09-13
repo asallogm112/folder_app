@@ -32,6 +32,7 @@
         
         self.fileURL = fileURL;
         self.cacheDirectory = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject stringByAppendingPathComponent:@"VideoCache"];
+        
         if ([[NSFileManager defaultManager] fileExistsAtPath:self.cacheDirectory] == NO) {
             [[NSFileManager defaultManager] createDirectoryAtPath:self.cacheDirectory withIntermediateDirectories:YES attributes:nil error:nil];
         }
@@ -179,6 +180,10 @@
 -(NSData *)removeExpiredVideo{
     NSData *data = [self.readHandle availableData];
     return data;
+}
+
+-(void)clearAllCache{
+    [[NSFileManager defaultManager] removeItemAtPath:self.cacheDirectory error:nil];
 }
 
 -(void)dealloc{

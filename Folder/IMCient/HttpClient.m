@@ -42,10 +42,10 @@
     
     NSString *URLString = @"http://124.71.159.95:1111/"; //ecs
     URLString = @"http://192.168.1.100/";
-//    URLString = @"http://192.168.0.101/"; //home
+//    URLString = @"http://192.168.0.101/"; //home WIFI
     
     if (TARGET_IPHONE_SIMULATOR) {
-        URLString = @"http://127.0.0.1/";
+        URLString = @"http://127.0.0.1/"; //loopback
     }
     
     AFHTTPSessionManager *manager = [[AFHTTPSessionManager alloc]initWithBaseURL:[NSURL URLWithString:URLString]];

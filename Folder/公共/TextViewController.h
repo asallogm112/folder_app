@@ -16,7 +16,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) NSString *title_label_text;
 
-@property (nonatomic, copy) void (^callback)(NSString *input_text);
+@property (nonatomic, copy) void (^callbackBlock)(NSString *input_text);
 
 @end
 

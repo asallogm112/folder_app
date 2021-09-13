@@ -339,7 +339,7 @@
             vc.title_label_text = @"店铺名称";
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSString * _Nonnull input_text) {
+            vc.callbackBlock = ^(NSString * _Nonnull input_text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
@@ -357,7 +357,7 @@
             vc.keyboardType = UIKeyboardTypeNumberPad;
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSString * _Nonnull input_text) {
+            vc.callbackBlock = ^(NSString * _Nonnull input_text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
@@ -374,7 +374,7 @@
             vc.title_label_text = @"店铺的品牌(可选项)";
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSString * _Nonnull input_text) {
+            vc.callbackBlock = ^(NSString * _Nonnull input_text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
@@ -390,7 +390,7 @@
             vc.tag_list = [self.shop_dic[@"shop_tag"] componentsSeparatedByString:@" , "];
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSArray * _Nonnull tag_list) {
+            vc.callbackBlock = ^(NSArray * _Nonnull tag_list) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
@@ -406,7 +406,7 @@
             vc.inputted_text = self.shop_dic[@"shop_profile"];
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSString * _Nonnull input_text) {
+            vc.callbackBlock = ^(NSString * _Nonnull input_text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     
@@ -462,7 +462,7 @@
             vc.inputted_text = self.shop_dic[@"bulletin_text"];
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callback = ^(NSString * _Nonnull input_text) {
+            vc.callbackBlock = ^(NSString * _Nonnull input_text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],

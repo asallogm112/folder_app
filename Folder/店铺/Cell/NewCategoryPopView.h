@@ -13,7 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface NewCategoryPopView : UIView
 
 @property (nonatomic, strong) NSString *shop_id;
-@property (nonatomic, copy) void (^callback)(void);
+@property (nonatomic, copy) void (^callbackBlock)(void);
 
 -(void)showAnimated;
 @end

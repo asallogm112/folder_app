@@ -43,14 +43,13 @@
     [SDImageCacheConfig defaultCacheConfig].maxDiskAge = -1;
     
     BuglyConfig *config = [[BuglyConfig alloc] init];
-    config.unexpectedTerminatingDetectionEnable = YES;
-    config.blockMonitorEnable = YES;
-    config.symbolicateInProcessEnable = YES;
+//    config.unexpectedTerminatingDetectionEnable = YES;
+//    config.blockMonitorEnable = YES;
+//    config.symbolicateInProcessEnable = YES;
     
     [Bugly startWithAppId:@"ba0100d01b" config:config];
     
-//    [[UNUserNotificationCenter currentNotificationCenter] requestAuthorizationWithOptions:(UNAuthorizationOptionAlert) completionHandler:^(BOOL granted, NSError * _Nullable error) {
-//    }];
+
     [UNUserNotificationCenter currentNotificationCenter].delegate = self;
     
     return YES;
@@ -83,7 +82,7 @@
 
 - (void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions options))completionHandler {
     
-    completionHandler(UNNotificationPresentationOptionAlert | UNNotificationPresentationOptionSound | UNNotificationPresentationOptionBanner);
+    completionHandler(UNNotificationPresentationOptionAlert | UNNotificationPresentationOptionSound | UNNotificationPresentationOptionBadge);
 }
 
 - (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void(^)(void))completionHandler{
