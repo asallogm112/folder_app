@@ -47,12 +47,12 @@
                         </constraints>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                <integer key="value" value="5"/>
+                                <integer key="value" value="4"/>
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="已发送" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CfZ-VN-u2p">
-                        <rect key="frame" x="155" y="70.5" width="34" height="13.5"/>
+                        <rect key="frame" x="152" y="70.5" width="34" height="13.5"/>
                         <fontDescription key="fontDescription" type="system" pointSize="11"/>
                         <color key="textColor" red="0.37254901959999998" green="0.78039215689999997" blue="0.59607843140000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <nil key="highlightedColor"/>
@@ -67,7 +67,7 @@
                     <constraint firstItem="MXZ-Za-V42" firstAttribute="top" secondItem="A6C-Gf-2Ek" secondAttribute="top" id="Rvu-C2-dFA"/>
                     <constraint firstItem="iJI-xD-XRO" firstAttribute="centerY" secondItem="MXZ-Za-V42" secondAttribute="centerY" id="Uf1-9K-6NO"/>
                     <constraint firstItem="CfZ-VN-u2p" firstAttribute="bottom" secondItem="MXZ-Za-V42" secondAttribute="bottom" constant="-1" id="Xjc-fc-Zm4"/>
-                    <constraint firstItem="MXZ-Za-V42" firstAttribute="leading" secondItem="CfZ-VN-u2p" secondAttribute="trailing" constant="5" id="bQQ-Aq-Sr2"/>
+                    <constraint firstItem="MXZ-Za-V42" firstAttribute="leading" secondItem="CfZ-VN-u2p" secondAttribute="trailing" constant="8" id="bQQ-Aq-Sr2"/>
                     <constraint firstItem="iJI-xD-XRO" firstAttribute="centerX" secondItem="MXZ-Za-V42" secondAttribute="centerX" id="fiz-lP-mgY"/>
                     <constraint firstItem="cTH-Zd-O84" firstAttribute="centerY" secondItem="MXZ-Za-V42" secondAttribute="centerY" id="hFt-PO-ABl"/>
                     <constraint firstItem="A6C-Gf-2Ek" firstAttribute="top" secondItem="Qjh-Fs-24f" secondAttribute="top" constant="5" id="k41-0U-582"/>

@@ -7,7 +7,6 @@
 //
 
 #import <Foundation/Foundation.h>
-#import <AVFoundation/AVFoundation.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -24,9 +23,9 @@ NS_ASSUME_NONNULL_BEGIN
 //led
 //    URL = [NSURL URLWithString:@"https://folder-app.oss-cn-shanghai.aliyuncs.com/im/ff707f801f2199cc9a51db16f1096bb6/1620985116_1657325189.mp4"];
 
-@interface VideoExport : NSObject
+@interface Mp4ExportVT : NSObject
 
-+ (instancetype)exportVideoWithURL:(NSURL *)videoURL completion:(void (^)(NSData *encodedData))completion;
++ (instancetype)exportVideoWithURL:(NSURL *)videoURL completion:(void (^)(NSURL *mp4URL))completion;
 
 @end
 

@@ -17,6 +17,7 @@
 -(void)awakeFromNib{
     [super awakeFromNib];
     
+    self.userInteractionEnabled = YES;
     _numberOfLines = self.numberOfLines;
     
     UILongPressGestureRecognizer *long_press_gesture = [[UILongPressGestureRecognizer alloc]initWithTarget:self action:@selector(long_press_gesture)];

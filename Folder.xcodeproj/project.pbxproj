@@ -157,6 +157,7 @@
 		743DE41925BECD7800CCC614 /* SkuListPopView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 743DE41825BECD7800CCC614 /* SkuListPopView.xib */; };
 		743F21492637F7CA00E5D60F /* ConfirmOrderController.m in Sources */ = {isa = PBXBuildFile; fileRef = 743F21472637F7CA00E5D60F /* ConfirmOrderController.m */; };
 		743F214A2637F7CA00E5D60F /* ConfirmOrderController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 743F21482637F7CA00E5D60F /* ConfirmOrderController.xib */; };
+		74402DF127254F0E00106077 /* Mp4ExportFF.m in Sources */ = {isa = PBXBuildFile; fileRef = 74402DF027254F0E00106077 /* Mp4ExportFF.m */; };
 		74418D6D24342E4600DE44FD /* GoodsDetailController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74418D6B24342E4600DE44FD /* GoodsDetailController.m */; };
 		74418D6E24342E4600DE44FD /* GoodsDetailController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74418D6C24342E4600DE44FD /* GoodsDetailController.xib */; };
 		74418D7224347D2800DE44FD /* ShopViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74418D7024347D2800DE44FD /* ShopViewController.m */; };
@@ -186,7 +187,7 @@
 		744DBABB269BE69800402A27 /* MeChatCell_Video.xib in Resources */ = {isa = PBXBuildFile; fileRef = 744DBAB9269BE69800402A27 /* MeChatCell_Video.xib */; };
 		744DBABF269C0D3900402A27 /* YouChatCell_Video.m in Sources */ = {isa = PBXBuildFile; fileRef = 744DBABD269C0D3900402A27 /* YouChatCell_Video.m */; };
 		744DBAC0269C0D3900402A27 /* YouChatCell_Video.xib in Resources */ = {isa = PBXBuildFile; fileRef = 744DBABE269C0D3900402A27 /* YouChatCell_Video.xib */; };
-		744E61B524B70093001CB1D6 /* VideoExport.m in Sources */ = {isa = PBXBuildFile; fileRef = 744E61B424B70093001CB1D6 /* VideoExport.m */; };
+		744E61B524B70093001CB1D6 /* Mp4ExportVT.mm in Sources */ = {isa = PBXBuildFile; fileRef = 744E61B424B70093001CB1D6 /* Mp4ExportVT.mm */; };
 		744E61B824B9A7FA001CB1D6 /* VideoResourceLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 744E61B724B9A7FA001CB1D6 /* VideoResourceLoader.m */; };
 		745471E22494E37D00ABF870 /* PHAssetUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 745471E12494E37D00ABF870 /* PHAssetUtils.m */; };
 		745471E52496494900ABF870 /* AssetAlbumModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 745471E42496494900ABF870 /* AssetAlbumModel.m */; };
@@ -201,8 +202,11 @@
 		7461DFF525E8D79C000B830D /* GoodsInfoPopView.m in Sources */ = {isa = PBXBuildFile; fileRef = 7461DFF425E8D79C000B830D /* GoodsInfoPopView.m */; };
 		74620CA425CFAFE200616094 /* BuyQuantityCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74620CA225CFAFE200616094 /* BuyQuantityCell.m */; };
 		74620CA525CFAFE200616094 /* BuyQuantityCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74620CA325CFAFE200616094 /* BuyQuantityCell.xib */; };
+		7463F84327128CE3000DF3D3 /* AUAudioCapture.m in Sources */ = {isa = PBXBuildFile; fileRef = 7463F84227128CE3000DF3D3 /* AUAudioCapture.m */; };
+		74721313273251FE00D053EB /* TestMux.m in Sources */ = {isa = PBXBuildFile; fileRef = 74721312273251FE00D053EB /* TestMux.m */; };
 		7476930A2457DA2C00118586 /* EditDescribeCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 747693082457DA2B00118586 /* EditDescribeCell.m */; };
 		7476930B2457DA2C00118586 /* EditDescribeCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 747693092457DA2B00118586 /* EditDescribeCell.xib */; };
+		747E44A1271B0615003A90DD /* libmp4v2.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 747E44A0271B0615003A90DD /* libmp4v2.a */; };
 		748589D824F37AA800F7C42B /* MomentVRCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 748589D624F37AA800F7C42B /* MomentVRCell.m */; };
 		748589D924F37AA800F7C42B /* MomentVRCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 748589D724F37AA800F7C42B /* MomentVRCell.xib */; };
 		748589DB24F38C7600F7C42B /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 748589DA24F38C7600F7C42B /* WebKit.framework */; };
@@ -211,6 +215,7 @@
 		748B572524C9C7F60065AF64 /* CacheRangeModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 748B572424C9C7F60065AF64 /* CacheRangeModel.m */; };
 		748C144D263A42AC0068E073 /* DefaultAddressCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 748C144B263A42AC0068E073 /* DefaultAddressCell.m */; };
 		748C144E263A42AC0068E073 /* DefaultAddressCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 748C144C263A42AC0068E073 /* DefaultAddressCell.xib */; };
+		748E2C012705B7B8002CE355 /* libx264.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 748E2C002705B7B8002CE355 /* libx264.a */; };
 		748E7D39264E1C3D0005E871 /* MomentPageHeaderCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 748E7D37264E1C3D0005E871 /* MomentPageHeaderCell.m */; };
 		748E7D3A264E1C3D0005E871 /* MomentPageHeaderCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 748E7D38264E1C3D0005E871 /* MomentPageHeaderCell.xib */; };
 		748FCF6C244EBE15000F2833 /* ShopCategoryController.m in Sources */ = {isa = PBXBuildFile; fileRef = 748FCF6A244EBE15000F2833 /* ShopCategoryController.m */; };
@@ -221,6 +226,8 @@
 		748FCF77244EEA0C000F2833 /* NewCategoryPopView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 748FCF76244EEA0C000F2833 /* NewCategoryPopView.xib */; };
 		74902264246D450B00908612 /* CommentListView.m in Sources */ = {isa = PBXBuildFile; fileRef = 74902263246D450B00908612 /* CommentListView.m */; };
 		74902266246D473A00908612 /* CommentListView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74902265246D473A00908612 /* CommentListView.xib */; };
+		7493BD6327168B40003B3382 /* qq.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 7493BD6227168B40003B3382 /* qq.mp4 */; };
+		7493BD6727168D63003B3382 /* yan_hua.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 7493BD6627168D63003B3382 /* yan_hua.mp4 */; };
 		74953A4325A82DCE00AC0A28 /* TextFieldController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74953A4125A82DCE00AC0A28 /* TextFieldController.m */; };
 		74953A4425A82DCE00AC0A28 /* TextFieldController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74953A4225A82DCE00AC0A28 /* TextFieldController.xib */; };
 		74953A4825A8454400AC0A28 /* EditShopTagController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74953A4625A8454400AC0A28 /* EditShopTagController.m */; };
@@ -317,10 +324,13 @@
 		74DCA5F825DE463D00F99071 /* VideoDetailController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74DCA5F625DE463D00F99071 /* VideoDetailController.xib */; };
 		74DFE6B825ADA9AA003A1040 /* ShopCategoryCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74DFE6B625ADA9AA003A1040 /* ShopCategoryCell.m */; };
 		74DFE6B925ADA9AA003A1040 /* ShopCategoryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74DFE6B725ADA9AA003A1040 /* ShopCategoryCell.xib */; };
+		74E0DDBB2704491D0053832B /* Mp4ExportX264.mm in Sources */ = {isa = PBXBuildFile; fileRef = 74E0DDBA2704491D0053832B /* Mp4ExportX264.mm */; };
 		74E34FFD262017C100038DAD /* GlobalSettingController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E34FFB262017C100038DAD /* GlobalSettingController.m */; };
 		74E34FFE262017C100038DAD /* GlobalSettingController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74E34FFC262017C100038DAD /* GlobalSettingController.xib */; };
 		74E3500C2622266700038DAD /* SessionListCell_System.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E3500A2622266700038DAD /* SessionListCell_System.m */; };
 		74E3500D2622266700038DAD /* SessionListCell_System.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74E3500B2622266700038DAD /* SessionListCell_System.xib */; };
+		74E3832526FF014D00D7EDDE /* Mp4Muxer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 74E3832326FF014D00D7EDDE /* Mp4Muxer.cpp */; };
+		74E3832827000AAD00D7EDDE /* Mp4Boxes.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 74E3832627000AAD00D7EDDE /* Mp4Boxes.cpp */; };
 		74E3D66525B82172001075BA /* CreateGoodsController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E3D66325B82172001075BA /* CreateGoodsController.m */; };
 		74E3D66625B82172001075BA /* CreateGoodsController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74E3D66425B82172001075BA /* CreateGoodsController.xib */; };
 		74E3D66B25B9363A001075BA /* PublishCycleCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74E3D66925B9363A001075BA /* PublishCycleCell.m */; };
@@ -601,6 +611,8 @@
 		743F21462637F7CA00E5D60F /* ConfirmOrderController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ConfirmOrderController.h; sourceTree = "<group>"; };
 		743F21472637F7CA00E5D60F /* ConfirmOrderController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ConfirmOrderController.m; sourceTree = "<group>"; };
 		743F21482637F7CA00E5D60F /* ConfirmOrderController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ConfirmOrderController.xib; sourceTree = "<group>"; };
+		74402DEF27254F0E00106077 /* Mp4ExportFF.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Mp4ExportFF.h; sourceTree = "<group>"; };
+		74402DF027254F0E00106077 /* Mp4ExportFF.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Mp4ExportFF.m; sourceTree = "<group>"; };
 		74418D6A24342E4600DE44FD /* GoodsDetailController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GoodsDetailController.h; sourceTree = "<group>"; };
 		74418D6B24342E4600DE44FD /* GoodsDetailController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GoodsDetailController.m; sourceTree = "<group>"; };
 		74418D6C24342E4600DE44FD /* GoodsDetailController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GoodsDetailController.xib; sourceTree = "<group>"; };
@@ -645,8 +657,8 @@
 		744DBABC269C0D3900402A27 /* YouChatCell_Video.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YouChatCell_Video.h; sourceTree = "<group>"; };
 		744DBABD269C0D3900402A27 /* YouChatCell_Video.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YouChatCell_Video.m; sourceTree = "<group>"; };
 		744DBABE269C0D3900402A27 /* YouChatCell_Video.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YouChatCell_Video.xib; sourceTree = "<group>"; };
-		744E61B324B70093001CB1D6 /* VideoExport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VideoExport.h; sourceTree = "<group>"; };
-		744E61B424B70093001CB1D6 /* VideoExport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VideoExport.m; sourceTree = "<group>"; };
+		744E61B324B70093001CB1D6 /* Mp4ExportVT.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Mp4ExportVT.h; sourceTree = "<group>"; };
+		744E61B424B70093001CB1D6 /* Mp4ExportVT.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = Mp4ExportVT.mm; sourceTree = "<group>"; };
 		744E61B624B9A7FA001CB1D6 /* VideoResourceLoader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VideoResourceLoader.h; sourceTree = "<group>"; };
 		744E61B724B9A7FA001CB1D6 /* VideoResourceLoader.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VideoResourceLoader.m; sourceTree = "<group>"; };
 		745471E02494E37D00ABF870 /* PHAssetUtils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PHAssetUtils.h; sourceTree = "<group>"; };
@@ -670,9 +682,28 @@
 		74620CA125CFAFE200616094 /* BuyQuantityCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BuyQuantityCell.h; sourceTree = "<group>"; };
 		74620CA225CFAFE200616094 /* BuyQuantityCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BuyQuantityCell.m; sourceTree = "<group>"; };
 		74620CA325CFAFE200616094 /* BuyQuantityCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = BuyQuantityCell.xib; sourceTree = "<group>"; };
+		7463F84127128CE3000DF3D3 /* AUAudioCapture.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AUAudioCapture.h; sourceTree = "<group>"; };
+		7463F84227128CE3000DF3D3 /* AUAudioCapture.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AUAudioCapture.m; sourceTree = "<group>"; };
+		74721311273251FE00D053EB /* TestMux.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TestMux.h; sourceTree = "<group>"; };
+		74721312273251FE00D053EB /* TestMux.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TestMux.m; sourceTree = "<group>"; };
 		747693072457DA2B00118586 /* EditDescribeCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EditDescribeCell.h; sourceTree = "<group>"; };
 		747693082457DA2B00118586 /* EditDescribeCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EditDescribeCell.m; sourceTree = "<group>"; };
 		747693092457DA2B00118586 /* EditDescribeCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EditDescribeCell.xib; sourceTree = "<group>"; };
+		747E44A0271B0615003A90DD /* libmp4v2.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libmp4v2.a; sourceTree = "<group>"; };
+		747E44A3271B062B003A90DD /* streaming.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = streaming.h; sourceTree = "<group>"; };
+		747E44A4271B062B003A90DD /* chapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = chapter.h; sourceTree = "<group>"; };
+		747E44A5271B062B003A90DD /* file_prop.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = file_prop.h; sourceTree = "<group>"; };
+		747E44A6271B062B003A90DD /* general.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = general.h; sourceTree = "<group>"; };
+		747E44A7271B062B003A90DD /* file.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = file.h; sourceTree = "<group>"; };
+		747E44A8271B062B003A90DD /* isma.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = isma.h; sourceTree = "<group>"; };
+		747E44A9271B062B003A90DD /* mp4v2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mp4v2.h; sourceTree = "<group>"; };
+		747E44AA271B062B003A90DD /* track.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = track.h; sourceTree = "<group>"; };
+		747E44AB271B062B003A90DD /* project.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = project.h; sourceTree = "<group>"; };
+		747E44AC271B062B003A90DD /* itmf_tags.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = itmf_tags.h; sourceTree = "<group>"; };
+		747E44AD271B062B003A90DD /* track_prop.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = track_prop.h; sourceTree = "<group>"; };
+		747E44AE271B062B003A90DD /* sample.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sample.h; sourceTree = "<group>"; };
+		747E44AF271B062B003A90DD /* platform.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = platform.h; sourceTree = "<group>"; };
+		747E44B0271B062B003A90DD /* itmf_generic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = itmf_generic.h; sourceTree = "<group>"; };
 		748589D524F37AA800F7C42B /* MomentVRCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MomentVRCell.h; sourceTree = "<group>"; };
 		748589D624F37AA800F7C42B /* MomentVRCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MomentVRCell.m; sourceTree = "<group>"; };
 		748589D724F37AA800F7C42B /* MomentVRCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MomentVRCell.xib; sourceTree = "<group>"; };
@@ -685,6 +716,9 @@
 		748C144A263A42AC0068E073 /* DefaultAddressCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DefaultAddressCell.h; sourceTree = "<group>"; };
 		748C144B263A42AC0068E073 /* DefaultAddressCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DefaultAddressCell.m; sourceTree = "<group>"; };
 		748C144C263A42AC0068E073 /* DefaultAddressCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DefaultAddressCell.xib; sourceTree = "<group>"; };
+		748E2BFE2705B7B8002CE355 /* x264_config.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = x264_config.h; sourceTree = "<group>"; };
+		748E2BFF2705B7B8002CE355 /* x264.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = x264.h; sourceTree = "<group>"; };
+		748E2C002705B7B8002CE355 /* libx264.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libx264.a; sourceTree = "<group>"; };
 		748E7D36264E1C3C0005E871 /* MomentPageHeaderCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MomentPageHeaderCell.h; sourceTree = "<group>"; };
 		748E7D37264E1C3D0005E871 /* MomentPageHeaderCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MomentPageHeaderCell.m; sourceTree = "<group>"; };
 		748E7D38264E1C3D0005E871 /* MomentPageHeaderCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MomentPageHeaderCell.xib; sourceTree = "<group>"; };
@@ -700,6 +734,8 @@
 		74902262246D450B00908612 /* CommentListView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CommentListView.h; sourceTree = "<group>"; };
 		74902263246D450B00908612 /* CommentListView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CommentListView.m; sourceTree = "<group>"; };
 		74902265246D473A00908612 /* CommentListView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CommentListView.xib; sourceTree = "<group>"; };
+		7493BD6227168B40003B3382 /* qq.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = qq.mp4; sourceTree = "<group>"; };
+		7493BD6627168D63003B3382 /* yan_hua.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = yan_hua.mp4; sourceTree = "<group>"; };
 		74953A4025A82DCE00AC0A28 /* TextFieldController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TextFieldController.h; sourceTree = "<group>"; };
 		74953A4125A82DCE00AC0A28 /* TextFieldController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TextFieldController.m; sourceTree = "<group>"; };
 		74953A4225A82DCE00AC0A28 /* TextFieldController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TextFieldController.xib; sourceTree = "<group>"; };
@@ -966,12 +1002,18 @@
 		74DFE6B525ADA9AA003A1040 /* ShopCategoryCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShopCategoryCell.h; sourceTree = "<group>"; };
 		74DFE6B625ADA9AA003A1040 /* ShopCategoryCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShopCategoryCell.m; sourceTree = "<group>"; };
 		74DFE6B725ADA9AA003A1040 /* ShopCategoryCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ShopCategoryCell.xib; sourceTree = "<group>"; };
+		74E0DDB92704491D0053832B /* Mp4ExportX264.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Mp4ExportX264.h; sourceTree = "<group>"; };
+		74E0DDBA2704491D0053832B /* Mp4ExportX264.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = Mp4ExportX264.mm; sourceTree = "<group>"; };
 		74E34FFA262017C100038DAD /* GlobalSettingController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlobalSettingController.h; sourceTree = "<group>"; };
 		74E34FFB262017C100038DAD /* GlobalSettingController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GlobalSettingController.m; sourceTree = "<group>"; };
 		74E34FFC262017C100038DAD /* GlobalSettingController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GlobalSettingController.xib; sourceTree = "<group>"; };
 		74E350092622266700038DAD /* SessionListCell_System.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SessionListCell_System.h; sourceTree = "<group>"; };
 		74E3500A2622266700038DAD /* SessionListCell_System.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SessionListCell_System.m; sourceTree = "<group>"; };
 		74E3500B2622266700038DAD /* SessionListCell_System.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SessionListCell_System.xib; sourceTree = "<group>"; };
+		74E3832326FF014D00D7EDDE /* Mp4Muxer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Mp4Muxer.cpp; sourceTree = "<group>"; };
+		74E3832426FF014D00D7EDDE /* Mp4Muxer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Mp4Muxer.hpp; sourceTree = "<group>"; };
+		74E3832627000AAD00D7EDDE /* Mp4Boxes.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Mp4Boxes.cpp; sourceTree = "<group>"; };
+		74E3832727000AAD00D7EDDE /* Mp4Boxes.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Mp4Boxes.hpp; sourceTree = "<group>"; };
 		74E3D66225B82172001075BA /* CreateGoodsController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CreateGoodsController.h; sourceTree = "<group>"; };
 		74E3D66325B82172001075BA /* CreateGoodsController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CreateGoodsController.m; sourceTree = "<group>"; };
 		74E3D66425B82172001075BA /* CreateGoodsController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CreateGoodsController.xib; sourceTree = "<group>"; };
@@ -1048,9 +1090,11 @@
 				7499E94926C23EAD00E782EA /* libavutil.a in Frameworks */,
 				7499E94B26C23EAD00E782EA /* libavcodec.a in Frameworks */,
 				7499E94C26C23EAD00E782EA /* libavformat.a in Frameworks */,
+				747E44A1271B0615003A90DD /* libmp4v2.a in Frameworks */,
 				7499E94F26C23EAD00E782EA /* libswscale.a in Frameworks */,
 				748589DB24F38C7600F7C42B /* WebKit.framework in Frameworks */,
 				87EDBADE4F420F5BD8580FF5 /* Pods_Folder.framework in Frameworks */,
+				748E2C012705B7B8002CE355 /* libx264.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1114,26 +1158,42 @@
 		7428BCCC2566104F00A97793 /* 视频 缓存 播放 压缩 */ = {
 			isa = PBXGroup;
 			children = (
-				745B1E7326C51DAE007903B1 /* test.mp4 */,
-				7421EFE0249CA3FF00CBEB0C /* VideoPlayerView.h */,
-				7421EFE1249CA3FF00CBEB0C /* VideoPlayerView.m */,
-				7498D48824A5D0F800DA25E5 /* VideoPlayerView.xib */,
+				747E449E271B05B8003A90DD /* mp4v2 */,
+				748E2BFD2705B7B8002CE355 /* x264 */,
+				748B572324C9C7F60065AF64 /* CacheRangeModel.h */,
+				748B572424C9C7F60065AF64 /* CacheRangeModel.m */,
+				74225A3024C091D400E01691 /* VideoCache.h */,
+				74225A3124C091D400E01691 /* VideoCache.m */,
 				7498D48A24A8399000DA25E5 /* ThinSlider.h */,
 				7498D48B24A8399000DA25E5 /* ThinSlider.m */,
 				7498D49024A9D9C000DA25E5 /* PlayerLayerView.h */,
 				7498D49124A9D9C000DA25E5 /* PlayerLayerView.m */,
-				744E61B624B9A7FA001CB1D6 /* VideoResourceLoader.h */,
-				744E61B724B9A7FA001CB1D6 /* VideoResourceLoader.m */,
-				74225A3024C091D400E01691 /* VideoCache.h */,
-				74225A3124C091D400E01691 /* VideoCache.m */,
+				7421EFE0249CA3FF00CBEB0C /* VideoPlayerView.h */,
+				7421EFE1249CA3FF00CBEB0C /* VideoPlayerView.m */,
+				7498D48824A5D0F800DA25E5 /* VideoPlayerView.xib */,
 				744BB14D24C69F3500B6114C /* VideoDownloader.h */,
 				744BB14E24C69F3500B6114C /* VideoDownloader.m */,
-				748B572324C9C7F60065AF64 /* CacheRangeModel.h */,
-				748B572424C9C7F60065AF64 /* CacheRangeModel.m */,
-				744E61B324B70093001CB1D6 /* VideoExport.h */,
-				744E61B424B70093001CB1D6 /* VideoExport.m */,
+				744E61B624B9A7FA001CB1D6 /* VideoResourceLoader.h */,
+				744E61B724B9A7FA001CB1D6 /* VideoResourceLoader.m */,
 				74241BF524B1972C00BCA25A /* SDAVAssetExportSession.h */,
 				74241BF624B1972C00BCA25A /* SDAVAssetExportSession.m */,
+				745B1E7326C51DAE007903B1 /* test.mp4 */,
+				7493BD6227168B40003B3382 /* qq.mp4 */,
+				7493BD6627168D63003B3382 /* yan_hua.mp4 */,
+				744E61B324B70093001CB1D6 /* Mp4ExportVT.h */,
+				744E61B424B70093001CB1D6 /* Mp4ExportVT.mm */,
+				74E0DDB92704491D0053832B /* Mp4ExportX264.h */,
+				74E0DDBA2704491D0053832B /* Mp4ExportX264.mm */,
+				74402DEF27254F0E00106077 /* Mp4ExportFF.h */,
+				74402DF027254F0E00106077 /* Mp4ExportFF.m */,
+				74721311273251FE00D053EB /* TestMux.h */,
+				74721312273251FE00D053EB /* TestMux.m */,
+				74E3832627000AAD00D7EDDE /* Mp4Boxes.cpp */,
+				74E3832727000AAD00D7EDDE /* Mp4Boxes.hpp */,
+				74E3832326FF014D00D7EDDE /* Mp4Muxer.cpp */,
+				74E3832426FF014D00D7EDDE /* Mp4Muxer.hpp */,
+				7463F84127128CE3000DF3D3 /* AUAudioCapture.h */,
+				7463F84227128CE3000DF3D3 /* AUAudioCapture.m */,
 			);
 			path = "视频 缓存 播放 压缩";
 			sourceTree = "<group>";
@@ -1642,6 +1702,54 @@
 			path = "商品信息弹框";
 			sourceTree = "<group>";
 		};
+		747E449E271B05B8003A90DD /* mp4v2 */ = {
+			isa = PBXGroup;
+			children = (
+				747E44A2271B062B003A90DD /* include */,
+				747E449F271B0615003A90DD /* lib */,
+			);
+			path = mp4v2;
+			sourceTree = "<group>";
+		};
+		747E449F271B0615003A90DD /* lib */ = {
+			isa = PBXGroup;
+			children = (
+				747E44A0271B0615003A90DD /* libmp4v2.a */,
+			);
+			path = lib;
+			sourceTree = "<group>";
+		};
+		747E44A2271B062B003A90DD /* include */ = {
+			isa = PBXGroup;
+			children = (
+				747E44A3271B062B003A90DD /* streaming.h */,
+				747E44A4271B062B003A90DD /* chapter.h */,
+				747E44A5271B062B003A90DD /* file_prop.h */,
+				747E44A6271B062B003A90DD /* general.h */,
+				747E44A7271B062B003A90DD /* file.h */,
+				747E44A8271B062B003A90DD /* isma.h */,
+				747E44A9271B062B003A90DD /* mp4v2.h */,
+				747E44AA271B062B003A90DD /* track.h */,
+				747E44AB271B062B003A90DD /* project.h */,
+				747E44AC271B062B003A90DD /* itmf_tags.h */,
+				747E44AD271B062B003A90DD /* track_prop.h */,
+				747E44AE271B062B003A90DD /* sample.h */,
+				747E44AF271B062B003A90DD /* platform.h */,
+				747E44B0271B062B003A90DD /* itmf_generic.h */,
+			);
+			path = include;
+			sourceTree = "<group>";
+		};
+		748E2BFD2705B7B8002CE355 /* x264 */ = {
+			isa = PBXGroup;
+			children = (
+				748E2BFE2705B7B8002CE355 /* x264_config.h */,
+				748E2BFF2705B7B8002CE355 /* x264.h */,
+				748E2C002705B7B8002CE355 /* libx264.a */,
+			);
+			path = x264;
+			sourceTree = "<group>";
+		};
 		7499E8BD26C23EAD00E782EA /* FFmpeg-iOS */ = {
 			isa = PBXGroup;
 			children = (
@@ -2042,7 +2150,7 @@
 		743D01752431A8C0007A0248 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 1130;
+				LastUpgradeCheck = 1250;
 				ORGANIZATIONNAME = CJ;
 				TargetAttributes = {
 					743D017C2431A8C0007A0248 = {
@@ -2126,6 +2234,7 @@
 				74DFE6B925ADA9AA003A1040 /* ShopCategoryCell.xib in Resources */,
 				748589D924F37AA800F7C42B /* MomentVRCell.xib in Resources */,
 				743D02682431AFCF007A0248 /* PhotoThumbCell.xib in Resources */,
+				7493BD6327168B40003B3382 /* qq.mp4 in Resources */,
 				743D01902431A8C5007A0248 /* LaunchScreen.storyboard in Resources */,
 				74E3D66C25B9363A001075BA /* PublishCycleCell.xib in Resources */,
 				7435ABD32634FDCE004B3047 /* ShoppingCartGoodsCell.xib in Resources */,
@@ -2205,6 +2314,7 @@
 				7498D48924A5D0F800DA25E5 /* VideoPlayerView.xib in Resources */,
 				748FCF72244ECEA8000F2833 /* ShopCategoryItemCell.xib in Resources */,
 				74567DD6246681E300C56BBD /* LabelCollectionCell.xib in Resources */,
+				7493BD6727168D63003B3382 /* yan_hua.mp4 in Resources */,
 				74BBC3E02681BA340079421C /* ImageColumnTableCell.xib in Resources */,
 				743D018D2431A8C5007A0248 /* Assets.xcassets in Resources */,
 				743D028C2431C086007A0248 /* ShopNameCell.xib in Resources */,
@@ -2328,12 +2438,14 @@
 				74985EC125B134EC003E653D /* AddSkuGridHeaderCell_4.m in Sources */,
 				74225A3224C091D400E01691 /* VideoCache.m in Sources */,
 				74308D1C246E86350063D070 /* CommentFooterView.m in Sources */,
+				74402DF127254F0E00106077 /* Mp4ExportFF.m in Sources */,
 				74C037D2259DD81400FDED67 /* ReportFeedbackController.m in Sources */,
 				742079F02452A56500FC714F /* DetailDescribeCell.m in Sources */,
 				743D01C72431AF55007A0248 /* HomeNavigateSubCell.m in Sources */,
 				7408318926314D1D00A4E0F6 /* MyOrderListController.m in Sources */,
 				743D021C2431AF74007A0248 /* YouChatCell_Audio.m in Sources */,
 				74E3D66525B82172001075BA /* CreateGoodsController.m in Sources */,
+				74E0DDBB2704491D0053832B /* Mp4ExportX264.mm in Sources */,
 				74308D22246E94650063D070 /* EditStickerController.m in Sources */,
 				74EB26512462798C00169D88 /* CreateStickTopCell.m in Sources */,
 				743D021B2431AF74007A0248 /* MeChatCell_Text.m in Sources */,
@@ -2352,6 +2464,7 @@
 				74006BA825B5469F00919088 /* AddSkuGridCell_3.m in Sources */,
 				74985EB725B0433F003E653D /* AddSkuSpecFieldCell.m in Sources */,
 				743D020B2431AF74007A0248 /* RecorderButton.m in Sources */,
+				74E3832827000AAD00D7EDDE /* Mp4Boxes.cpp in Sources */,
 				743D01E02431AF67007A0248 /* MomentImageCell.m in Sources */,
 				74EB37ED26732F070045F70F /* ImageTextBoardCell.m in Sources */,
 				741CD54E2654BFA20076C7B4 /* GoodsCollectionController.m in Sources */,
@@ -2382,6 +2495,7 @@
 				748589D824F37AA800F7C42B /* MomentVRCell.m in Sources */,
 				74AFDACF262819B800543CA5 /* MeImageTextCell.m in Sources */,
 				743D020D2431AF74007A0248 /* MeChatCell_Image.m in Sources */,
+				7463F84327128CE3000DF3D3 /* AUAudioCapture.m in Sources */,
 				742079E624529E4C00FC714F /* DetailImageCell.m in Sources */,
 				74567DD5246681E300C56BBD /* LabelCollectionCell.m in Sources */,
 				74A8D9EF24989A8100AF3EB6 /* AlignLeftFlowLayout.m in Sources */,
@@ -2413,7 +2527,7 @@
 				743D02392431AFB8007A0248 /* ChatSession.m in Sources */,
 				743D01A32431AF1D007A0248 /* InteractiveNavigationController.m in Sources */,
 				74E3500C2622266700038DAD /* SessionListCell_System.m in Sources */,
-				744E61B524B70093001CB1D6 /* VideoExport.m in Sources */,
+				744E61B524B70093001CB1D6 /* Mp4ExportVT.mm in Sources */,
 				74F5A6A225A9D70C00A50925 /* TextViewController.m in Sources */,
 				743D02652431AFCF007A0248 /* AlbumListView.m in Sources */,
 				743D027C2431AFE9007A0248 /* H5ViewController.m in Sources */,
@@ -2439,11 +2553,13 @@
 				74B5689D25E498C4000FF38B /* ImagesDetailController.m in Sources */,
 				7415A93125F7277D00D58E3B /* GoodsInfoTagsCell.m in Sources */,
 				743D021E2431AF74007A0248 /* AudioRecorderView.m in Sources */,
+				74721313273251FE00D053EB /* TestMux.m in Sources */,
 				741BD9BE265A70D2002DE3C7 /* ReportInputCell.m in Sources */,
 				74F1A5E124875420009B6FF4 /* ChatMenuPanel.m in Sources */,
 				74D948722609D4CC00222941 /* GoodsCommentCell.m in Sources */,
 				74AD54072480AA49001A77A9 /* YouChatCell_Image.m in Sources */,
 				743D028B2431C086007A0248 /* ShopNameCell.m in Sources */,
+				74E3832526FF014D00D7EDDE /* Mp4Muxer.cpp in Sources */,
 				743D01DF2431AF67007A0248 /* MomentTableView.m in Sources */,
 				743D01C32431AF55007A0248 /* HomeHeaderView.m in Sources */,
 				741CD5592654E4A10076C7B4 /* DarkModeController.m in Sources */,
@@ -2554,6 +2670,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -2612,6 +2729,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -2642,11 +2760,14 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = FCEBDCBFF440249400DD36C1 /* Pods-Folder.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "Folder/文件夹.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20200513;
 				DEVELOPMENT_TEAM = SF5R54L86Q;
+				ENABLE_BITCODE = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"${PODS_CONFIGURATION_BUILD_DIR}/AFNetworking/AFNetworking.framework/Headers\"",
@@ -2666,7 +2787,7 @@
 					"$(PROJECT_DIR)/Folder/FFmpeg-iOS/include",
 				);
 				INFOPLIST_FILE = Folder/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2674,6 +2795,9 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/Folder/FFmpeg-iOS/lib",
+					"$(PROJECT_DIR)/Folder/视频\\ 缓存\\ 播放\\ 压缩",
+					"$(PROJECT_DIR)/Folder/视频\\ 缓存\\ 播放\\ 压缩/x264",
+					"$(PROJECT_DIR)/Folder/视频\\ 缓存\\ 播放\\ 压缩/mp4v2/lib",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.chen.folder;
 				PRODUCT_NAME = "文件夹";
@@ -2685,11 +2809,14 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = C4342385398DA46F58056910 /* Pods-Folder.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "Folder/文件夹.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20200513;
 				DEVELOPMENT_TEAM = SF5R54L86Q;
+				ENABLE_BITCODE = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"${PODS_CONFIGURATION_BUILD_DIR}/AFNetworking/AFNetworking.framework/Headers\"",
@@ -2709,7 +2836,7 @@
 					"$(PROJECT_DIR)/Folder/FFmpeg-iOS/include",
 				);
 				INFOPLIST_FILE = Folder/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2717,6 +2844,9 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/Folder/FFmpeg-iOS/lib",
+					"$(PROJECT_DIR)/Folder/视频\\ 缓存\\ 播放\\ 压缩",
+					"$(PROJECT_DIR)/Folder/视频\\ 缓存\\ 播放\\ 压缩/x264",
+					"$(PROJECT_DIR)/Folder/视频\\ 缓存\\ 播放\\ 压缩/mp4v2/lib",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.chen.folder;
 				PRODUCT_NAME = "文件夹";

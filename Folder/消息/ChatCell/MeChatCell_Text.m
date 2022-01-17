@@ -64,8 +64,8 @@
 +(CGFloat)calculateHeight:(ChatMsgPacket *)msg{
     
     CGFloat height = 5 + 10; //margin top, btm
-    CGFloat width = UIScreen.mainScreen.bounds.size.width;
-    CGSize maxSize = CGSizeMake(width - 12 - 42 - 12 - 12 - 12 - 70, MAXFLOAT);
+    CGFloat screen_width = UIScreen.mainScreen.bounds.size.width;
+    CGSize maxSize = CGSizeMake(screen_width - 12 - 42 - 12 - 12 - 12 - 70, MAXFLOAT);
 
     CGSize size = [msg.text boundingRectWithSize:maxSize options:NSStringDrawingUsesLineFragmentOrigin | NSStringDrawingTruncatesLastVisibleLine attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:17]} context:nil].size;
      

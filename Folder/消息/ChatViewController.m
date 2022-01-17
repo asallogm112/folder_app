@@ -37,10 +37,12 @@
 #import "LocationController.h"
 #import "AssetAlbumModel.h"
 #import "SessionSettingController.h"
-#import "VideoExport.h"
+
 #import "MeChatCell_Video.h"
 #import "YouChatCell_Video.h"
 #import <UserNotifications/UserNotifications.h>
+
+#import "Mp4ExportVT.h"
 
 @interface ChatViewController ()<UITextViewDelegate,UITableViewDataSource,UITableViewDelegate,
                                 IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
@@ -67,7 +69,9 @@
 @property (nonatomic, strong) ChatMenuPanel *menu_panel;
 
 @property (nonatomic, assign) BOOL showingMenuPanel; //消息 置底部
-@property (nonatomic, assign) BOOL isDragging;
+@property (nonatomic, assign) BOOL isTableViewDragging;
+
+@property (nonatomic, strong) Mp4ExportVT *muxer;
 @end
 
 @implementation ChatViewController
@@ -189,23 +193,23 @@
 
 //didEndDisplayingCell  willDisplayCell
 -(void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath{
-    
+
     if (self.triggerScrollToBottom == YES) {
         [self scrollToBottom];
         if (indexPath.row == self.msgArray.count - 1){ //if 最后一个cell
             self.triggerScrollToBottom = NO;
-            [self update_msg_status_read];
+            //[self update_msg_status_read]; //todo optimize for performance (cpu:20%)
         }
     }
-    if (self.isDragging && self.triggerScrollToBottom == NO) {
+    if (self.isTableViewDragging && self.triggerScrollToBottom == NO) { //isTableViewDragging 区别点击statusBar
         ChatMsgPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][indexPath.row];
-        
+
         if (msg.msg_type != MsgType_Time
             && msg.msg_status != MsgStatus_Read
             && [msg.sender_id isEqualToString:self.receiver_id]) {
-            
+
             msg.msg_status = MsgStatus_Read;
-            [IMClient.sharedClient sendMsgReceipt:msg];
+            //[IMClient.sharedClient sendMsgReceipt:msg]; //todo optimize for performance (cpu:20%)
         }
     }
 }
@@ -226,6 +230,7 @@
     }
 }
 
+#pragma mark --heightForRowAtIndexPath--
 -(CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath{
     ChatMsgPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][indexPath.row];
     
@@ -655,21 +660,14 @@
 
 -(void)upload_media_to_oss:(AssetPhotoModel *)asset packet:(ChatMsgPacket *)msg{
     
-    if (asset.videoURL) { //https://folder-app.oss-cn-shanghai.aliyuncs.com/
+    if (asset.videoURL) {
         
-        //3085522
-        NSData *encodedData = [NSData dataWithContentsOfURL:asset.videoURL];//大的了 org: 13.56, byte:14220229
-        NSLog(@"----encodedData before : %@ ---- : ",@"");
-        
-        [VideoExport exportVideoWithURL:asset.videoURL completion:^(NSData * _Nonnull encodedData) {
+        Mp4ExportVT *muxer = [Mp4ExportVT exportVideoWithURL:asset.videoURL completion:^(NSURL * _Nonnull mp4URL) {
             
-            NSString *path = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES) firstObject];
-            
-            path = [path stringByAppendingPathComponent:@"hddevicectx"];
-            
-            NSData *data = [NSData dataWithContentsOfFile:path];
-            
-            NSLog(@"----encodedData after : %@ ---- : ",@""); //12.522
+            NSData *data = [NSData dataWithContentsOfURL:mp4URL];
+            if (data || mp4URL) { //fot test
+                return;
+            }
 
             [HttpClient uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 
@@ -684,6 +682,8 @@
                 [self.tableview reloadData];
             }];
         }];
+        self.muxer = muxer;
+        
     }else if (asset.bigImage){
         
         NSData *data = UIImageJPEGRepresentation(asset.bigImage, 0.95);
@@ -841,7 +841,7 @@
 //解决原生滑动键盘卡顿问题 onDrag
 -(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
     
-    self.isDragging = YES;
+    self.isTableViewDragging = YES;
     if ([scrollView isKindOfClass:[UITextView class]] == NO) { //有可能是 输入框 滑动
         if (self.input_field.isFirstResponder) {
             [self.view endEditing:YES];
@@ -852,14 +852,11 @@
 }
 
 -(void)scrollViewDidEndDragging:(UIScrollView *)scrollView willDecelerate:(BOOL)decelerate{
-    self.isDragging = NO; //防止点击status bar 返回顶部, msg status = read
+    self.isTableViewDragging = NO; //防止点击status bar 返回顶部, msg status = read
 }
  
 - (IBAction)popVC:(id)sender {
     [self.navigationController popViewControllerAnimated:YES];
 }
 
--(void)didReceiveMemoryWarning{
-    NSLog(@"---- : %@ ---- : ",@"didReceiveMemoryWarning");
-}
 @end

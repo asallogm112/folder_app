@@ -20,8 +20,9 @@
 #import "PostStickTopCell.h"
 #import "AssetAlbumModel.h"
 #import "AlignLeftFlowLayout.h"
-#import "VideoExport.h"
-#import <CoreServices/CoreServices.h>
+
+#import "Mp4ExportVT.h"
+#import <CoreServices/CoreServices.h> //kUTType
 
 @interface PostMomentController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 
@@ -247,7 +248,7 @@
                 vc.videoQuality = UIImagePickerControllerQualityTypeIFrame1280x720;
                 vc.modalPresentationStyle = UIModalPresentationFullScreen;
                 vc.sourceType = UIImagePickerControllerSourceTypeCamera;
-                vc.mediaTypes = @[(NSString *)kUTTypeImage, (NSString *)kUTTypeMovie];
+//                vc.mediaTypes = @[(NSString *)kUTTypeImage, (NSString *)kUTTypeMovie];
                 [self presentViewController:vc animated:YES completion:nil];
             }];
             
@@ -344,20 +345,10 @@
     AssetPhotoModel *asset = self.selected_asset_array.firstObject;
     
     if (asset.videoURL) { //video
-        //3085522
-        NSData *encodedData = [NSData dataWithContentsOfURL:asset.videoURL]; //13053952
-        NSLog(@"----encodedData : %@ ---- : ",encodedData);
         
-        [VideoExport exportVideoWithURL:asset.videoURL completion:^(NSData * _Nonnull encodedData) {
+        [Mp4ExportVT exportVideoWithURL:asset.videoURL completion:^(NSURL * _Nonnull mp4URL) {
             
-            NSString *path = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES) firstObject];
-            
-            path = [path stringByAppendingPathComponent:@"hddevicectx"];
-//            path = [path stringByAppendingPathComponent:@"mp4"];
-            
-            NSData *data = [NSData dataWithContentsOfFile:path];
-            
-            NSLog(@"----exportVideoWithURL : %lu ---- : ",data.length / 1024 /1024);
+            NSData *data = [NSData dataWithContentsOfURL:mp4URL];
             
             [HttpClient uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 

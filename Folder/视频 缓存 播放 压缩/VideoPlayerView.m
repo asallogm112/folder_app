@@ -123,20 +123,16 @@
     }else{
         VideoPlayerView *view = [self showWithImage:image videoURL:nil originalAnimationFrame:originalAnimationFrame];
         
-        __weak typeof(VideoPlayerView) *weak_self = view;
-        
         view.progress_view = [ProgressView showInView:view];
         
         int request_id = [PHAssetUtils requestVideoURL:model.asset completion:^(AVURLAsset *asset, NSDictionary *info) {
-             
-            __strong typeof(VideoPlayerView) *strong_self = weak_self;
             
             BOOL is_in_iCloud = [info[PHImageResultIsInCloudKey] boolValue];
             
             if ((is_in_iCloud && [info[PHImageResultRequestIDKey] intValue] == model.request_id) || asset) {
                 
-                [strong_self.progress_view removeFromSuperview];
-                [strong_self initWithURL:asset.URL];
+                [view.progress_view removeFromSuperview];
+                [view initWithURL:asset.URL];
                 model.videoURL = asset.URL; //用于再次点击 , 直接play => if (model.URL) { ... }
             }
         }];
@@ -152,6 +148,12 @@
 
     AVPlayer *player;
     AVPlayerItem *player_item;
+    
+    NSString *path = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject;
+    
+    path = [path stringByAppendingPathComponent:@"aa.mp4"];
+    
+    URL = [NSURL fileURLWithPath:path];
     
     BOOL isFileURL = [URL isFileURL];
     
@@ -250,8 +252,6 @@
                 [self.progress_view removeFromSuperview];
                 self.progress_view = nil;
             }
-        }else{
-            NSLog(@"---- self.player.error: %@ ---- : ",((AVPlayerItem *)object).error);
         }
     }else if ([keyPath isEqualToString:@"timeControlStatus"]){ //control panel changed
         

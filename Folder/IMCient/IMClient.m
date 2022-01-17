@@ -87,6 +87,9 @@
   
 #pragma mark --连接netty服务器
 -(void)connectToServer{
+    if (self) {
+        return;
+    }
       
     if (UserEntity.isLogin == NO || self.socket.isConnected || self.connectionState == ConnectionState_Connected) { //未登录 || 已经连接 不连接netty
         return;
@@ -284,7 +287,7 @@
     }
 }
 
-////业务处理 - 操作 - sqlite数据库 -缓存
+//业务处理 - 操作 - sqlite数据库 -缓存
 -(void)msg_insert_db:(ChatMsgPacket *)msg{
     
     NSString *dui_fang_id; //对方ID

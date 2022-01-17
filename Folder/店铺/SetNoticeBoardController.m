@@ -13,10 +13,11 @@
 #import "TextFieldController.h"
 #import "ImageColumnTableCell.h"
 #import "HttpClient.h"
-#import "VideoExport.h"
+
 #import "Utils.h"
 #import "UserEntity.h"
-#import <SDImageWebPCoder.h>
+
+#import "Mp4ExportVT.h"
 
 @interface SetNoticeBoardController ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -268,9 +269,9 @@
     
     if (_bulletin_detail_asset.videoURL) { //video
         
-        [VideoExport exportVideoWithURL:_bulletin_detail_asset.videoURL completion:^(NSData * _Nonnull encodedData) {
+        [Mp4ExportVT exportVideoWithURL:_bulletin_detail_asset.videoURL completion:^(NSURL * _Nonnull mp4URL) {
             
-            encodedData = [NSData dataWithContentsOfURL:self.bulletin_detail_asset.videoURL];
+            NSData *encodedData = [NSData dataWithContentsOfURL:self.bulletin_detail_asset.videoURL];
             
             [HttpClient uploadData:encodedData file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 
