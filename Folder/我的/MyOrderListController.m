@@ -12,10 +12,11 @@
 #import "CartSectionHeaderView.h"
 #import "ShopViewController.h"
 #import "OrderSectionFooterView.h"
-
 #import "ImagesDetailController.h"
 #import "VideoDetailController.h"
 #import "GoodsDetailController.h"
+#import "ShopTabController.h"
+#import "ShopTabController.h"
 
 
 @interface MyOrderListController ()<UITableViewDataSource,UITableViewDelegate>
@@ -225,7 +226,7 @@
     
     NSDictionary *section_dic = _dataArray[sender.tag];
     
-    ShopViewController *vc = [[ShopViewController alloc]init];
+    ShopTabController *vc = [[ShopTabController alloc]init];
     vc.shop_id = section_dic[@"shop_id"];
     
     [self.navigationController pushViewController:vc animated:YES];

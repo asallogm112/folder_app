@@ -27,11 +27,11 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
 -(void)awakeFromNib{
     [super awakeFromNib];
     
-    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(didTap:)];
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(didTapTableView:)];
     [self addGestureRecognizer:tap];
 }
 
--(void)didTap:(id)sender{
+-(void)didTapTableView:(id)sender{
     [self.superview endEditing:YES]; //system 键盘 hide,
     [[NSNotificationCenter defaultCenter] postNotificationName:UIKeyboardWillHideNotification object:nil];
 }

@@ -37,31 +37,34 @@
     _dic = dic;
     
     NSDictionary *user_dic = dic[@"shop"];
-    
+
     if (user_dic == nil) {
         user_dic = dic[@"user"];
     }
     NSDictionary *avatar_dic = user_dic[@"avatar_image"];
-    
-    [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] forState:(UIControlStateNormal) placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
-    
+
+    [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] forState:UIControlStateNormal];
+
+    NSDictionary *video_dic = _dic[@"video"];
+    [self.image_view sd_setImageWithURL:[NSURL URLWithString:video_dic[@"image_url_large"]]];
+
     self.name_label.text = user_dic[@"shop_name"] ? : user_dic[@"nickname"];
-    
+
     self.title_label.text = _dic[@"moment_title"];
     
     if ([_dic[@"comments_count"] intValue] > 0) {
-        
+
         NSString *title = [NSString stringWithFormat:@"%@",_dic[@"comments_count"]];
         self.comment_btn.titleLabel.text = title;
         [self.comment_btn setTitle:title forState:(UIControlStateNormal)];
-        
+
     }else{
         self.comment_btn.titleLabel.text = @"评论";
         [self.comment_btn setTitle:@"评论" forState:(UIControlStateNormal)];
     }
-    
+
     if ([_dic[@"like_count"] intValue]> 0) {
-        
+
         NSString *title = [NSString stringWithFormat:@"%@",_dic[@"like_count"]];
         self.like_btn.titleLabel.text = title;
         [self.like_btn setTitle:title forState:(UIControlStateNormal)];
@@ -72,14 +75,14 @@
      
     int create_timestamp = [_dic[@"create_timestamp"] intValue];
     int now = [[NSDate date] timeIntervalSince1970];
-    
+
     int delta = now - create_timestamp;
-    if (delta < 60 * 60 * 24){ //1天之内
+    if (delta < 3600 * 24){ //1天之内
         self.time_label.text = @"今天";
-    }else if (delta < 60 * 60 * 24 * 2){ //昨天
+    }else if (delta < 3600 * 24 * 2){ //昨天
         self.time_label.text = @"昨天";
     }else{ //n天前
-        delta = delta / 60 / 60 / 24;
+        delta = delta / 3600 / 24;
         self.time_label.text = [NSString stringWithFormat:@"%d天前",delta];
     }
     [self calculate_size];
@@ -87,16 +90,14 @@
 
 -(void)calculate_size{
     
-    NSDictionary *video_dic = _dic[@"video"];
-    
-    [self.image_view sd_setImageWithURL:[NSURL URLWithString:video_dic[@"image_url_large"]]];
      
     CGFloat max_width = UIScreen.mainScreen.bounds.size.width - 70 - 40;
     
 //    if else deprecated ->default ratio 4:3
     
-//    float image_width = [model[@"image_width"] floatValue];
-//    float image_height = [model[@"image_height"] floatValue];
+//    NSDictionary *video_dic = _dic[@"video"];
+//    float image_width = [video_dic[@"image_width"] floatValue];
+//    float image_height = [video_dic[@"image_height"] floatValue];
 //    float aspect_ratio = image_width / image_height;
      
 //    if (aspect_ratio > 1) { //宽 > 高

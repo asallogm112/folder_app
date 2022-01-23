@@ -29,6 +29,7 @@
 #import <CoreServices/CoreServices.h>
 #import "SetNoticeBoardController.h"
 #import "UserEntity.h"
+#import "ShopTabController.h"
 
 
 @interface CreateShopController ()<UITableViewDataSource,UITableViewDelegate,UICollectionViewDelegate,UINavigationControllerDelegate, UIImagePickerControllerDelegate>
@@ -602,7 +603,7 @@
 
 -(void)preview_shop:(id)sender{
     
-    ShopViewController *vc = [[ShopViewController alloc]init];
+    ShopTabController *vc = [[ShopTabController alloc]init];
     vc.shop_id = self.shop_dic[@"shop_id"];
     
     InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];

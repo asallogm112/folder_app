@@ -21,6 +21,7 @@
 #import "LabelCenterTableCell.h"
 #import "MomentPageController.h"
 #import "InteractiveNavigationController.h"
+#import "ShopTabController.h"
 
 @interface SessionSettingController ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -169,7 +170,7 @@
         
         if ([self.data_dic[@"is_shop"] boolValue] == YES) { //to shop vc
             
-            ShopViewController *vc = [[ShopViewController alloc]init];
+            ShopTabController *vc = [[ShopTabController alloc]init];
             vc.shop_id = self.receiver_id;
             
             InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];

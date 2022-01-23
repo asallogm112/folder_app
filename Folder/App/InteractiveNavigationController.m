@@ -24,12 +24,9 @@
     self.modalPresentationStyle = UIModalPresentationFullScreen;
     
     self.interactivePopGestureRecognizer.enabled = NO;
-    id target = self.interactivePopGestureRecognizer.delegate;
-    
-    UIScreenEdgePanGestureRecognizer *screenEdgePanGesture = [[UIScreenEdgePanGestureRecognizer alloc]initWithTarget:target action:@selector(handleNavigationTransition:)];
-    screenEdgePanGesture.edges = UIRectEdgeLeft;
-    screenEdgePanGesture.delegate = self;
-    [self.view addGestureRecognizer:screenEdgePanGesture];
+}
+
+-(void)handleNavigationTransition:(id)sender{ //noop: system implements
 }
 
 -(instancetype)initWithRootViewController:(UIViewController *)rootViewController{
@@ -41,12 +38,20 @@
     return self;
 }
 
-- (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gestureRecognizer{
-//    [self.view endEditing:YES]; //removed at 2021/0607, chat vc input
-    return self.childViewControllers.count > 1;
+-(void)pushViewController:(UIViewController *)viewController animated:(BOOL)animated{
+    [super pushViewController:viewController animated:animated];
+    
+    id target = self.interactivePopGestureRecognizer.delegate;
+    
+    UIScreenEdgePanGestureRecognizer *screenEdgePanGesture = [[UIScreenEdgePanGestureRecognizer alloc]initWithTarget:target action:@selector(handleNavigationTransition:)];
+    screenEdgePanGesture.edges = UIRectEdgeLeft;
+    screenEdgePanGesture.delegate = self;
+    [viewController.view addGestureRecognizer:screenEdgePanGesture];
 }
 
--(void)handleNavigationTransition:(id)sender{
+- (BOOL)gestureRecognizerShouldBegin:(UIPanGestureRecognizer *)gestureRecognizer{
+    //[self.view endEditing:YES]; //removed at 2021/06/07, chat vc input will bug
+    return self.childViewControllers.count > 1;
 }
 
 @end

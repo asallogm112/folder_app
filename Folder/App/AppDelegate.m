@@ -28,28 +28,25 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     
-//    TabBarViewController *root=[[TabBarViewController alloc]init];
-//      
-//    InteractiveNavigationController *navi=[[InteractiveNavigationController alloc]initWithRootViewController:root];
-//
-//    self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
-//    self.window.backgroundColor = [UIColor colorWithWhite:0 alpha:0.6];
-//    self.window.rootViewController=navi;
-//    [self.window makeKeyAndVisible];
+    TabBarViewController *root = [[TabBarViewController alloc]init];
+
+    InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:root];
+
+    self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
+    self.window.rootViewController = navi;
+    [self.window makeKeyAndVisible];
     
     [[BMKMapManager sharedInstance] start:@"ynDlE9VXVWdrxlfinffu6eB2dgMce8LY" generalDelegate:nil];
-    
+
     [[SDImageCodersManager sharedManager] addCoder:[SDImageWebPCoder sharedCoder]];
     [SDImageCacheConfig defaultCacheConfig].maxDiskAge = -1;
-    
+
     BuglyConfig *config = [[BuglyConfig alloc] init];
 //    config.unexpectedTerminatingDetectionEnable = YES;
 //    config.blockMonitorEnable = YES;
 //    config.symbolicateInProcessEnable = YES;
-    
-    [Bugly startWithAppId:@"ba0100d01b" config:config];
-    
 
+    [Bugly startWithAppId:@"ba0100d01b" config:config];
     [UNUserNotificationCenter currentNotificationCenter].delegate = self;
     
     return YES;
@@ -86,6 +83,7 @@
 }
 
 - (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void(^)(void))completionHandler{
+    
     completionHandler();
     
     UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;

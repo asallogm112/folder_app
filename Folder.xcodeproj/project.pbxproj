@@ -64,7 +64,6 @@
 		7435ABD32634FDCE004B3047 /* ShoppingCartGoodsCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7435ABD12634FDCE004B3047 /* ShoppingCartGoodsCell.xib */; };
 		7439758526783B19001F71FD /* ImageCropController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7439758326783B19001F71FD /* ImageCropController.m */; };
 		7439758626783B19001F71FD /* ImageCropController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7439758426783B19001F71FD /* ImageCropController.xib */; };
-		743D018B2431A8C0007A0248 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 743D01892431A8C0007A0248 /* Main.storyboard */; };
 		743D018D2431A8C5007A0248 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 743D018C2431A8C5007A0248 /* Assets.xcassets */; };
 		743D01902431A8C5007A0248 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 743D018E2431A8C5007A0248 /* LaunchScreen.storyboard */; };
 		743D01A32431AF1D007A0248 /* InteractiveNavigationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 743D019A2431AF1D007A0248 /* InteractiveNavigationController.m */; };
@@ -181,6 +180,8 @@
 		744B6066245F02C300F60B24 /* EditPromotionCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 744B6064245F02C300F60B24 /* EditPromotionCell.m */; };
 		744B6067245F02C300F60B24 /* EditPromotionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 744B6065245F02C300F60B24 /* EditPromotionCell.xib */; };
 		744BB14F24C69F3500B6114C /* VideoDownloader.m in Sources */ = {isa = PBXBuildFile; fileRef = 744BB14E24C69F3500B6114C /* VideoDownloader.m */; };
+		744C521027958C3B00366B87 /* ShopTabController.m in Sources */ = {isa = PBXBuildFile; fileRef = 744C520E27958C3B00366B87 /* ShopTabController.m */; };
+		744C521127958C3B00366B87 /* ShopTabController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 744C520F27958C3B00366B87 /* ShopTabController.xib */; };
 		744C805325FB3E35002C3CFE /* GoodsInfoBarCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 744C805125FB3E35002C3CFE /* GoodsInfoBarCell.m */; };
 		744C805425FB3E35002C3CFE /* GoodsInfoBarCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 744C805225FB3E35002C3CFE /* GoodsInfoBarCell.xib */; };
 		744DBABA269BE69800402A27 /* MeChatCell_Video.m in Sources */ = {isa = PBXBuildFile; fileRef = 744DBAB8269BE69800402A27 /* MeChatCell_Video.m */; };
@@ -466,7 +467,6 @@
 		7439758326783B19001F71FD /* ImageCropController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ImageCropController.m; sourceTree = "<group>"; };
 		7439758426783B19001F71FD /* ImageCropController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ImageCropController.xib; sourceTree = "<group>"; };
 		743D017D2431A8C0007A0248 /* 文件夹.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "文件夹.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		743D018A2431A8C0007A0248 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		743D018C2431A8C5007A0248 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		743D018F2431A8C5007A0248 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		743D01912431A8C5007A0248 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -648,6 +648,9 @@
 		744B6065245F02C300F60B24 /* EditPromotionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EditPromotionCell.xib; sourceTree = "<group>"; };
 		744BB14D24C69F3500B6114C /* VideoDownloader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VideoDownloader.h; sourceTree = "<group>"; };
 		744BB14E24C69F3500B6114C /* VideoDownloader.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VideoDownloader.m; sourceTree = "<group>"; };
+		744C520D27958C3B00366B87 /* ShopTabController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShopTabController.h; sourceTree = "<group>"; };
+		744C520E27958C3B00366B87 /* ShopTabController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShopTabController.m; sourceTree = "<group>"; };
+		744C520F27958C3B00366B87 /* ShopTabController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ShopTabController.xib; sourceTree = "<group>"; };
 		744C805025FB3E35002C3CFE /* GoodsInfoBarCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GoodsInfoBarCell.h; sourceTree = "<group>"; };
 		744C805125FB3E35002C3CFE /* GoodsInfoBarCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GoodsInfoBarCell.m; sourceTree = "<group>"; };
 		744C805225FB3E35002C3CFE /* GoodsInfoBarCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GoodsInfoBarCell.xib; sourceTree = "<group>"; };
@@ -1236,8 +1239,6 @@
 				74E89E0C25C2661500D0D0E0 /* 店铺 */,
 				74E3D66725B8217C001075BA /* 商品 */,
 				743D018C2431A8C5007A0248 /* Assets.xcassets */,
-				743D01912431A8C5007A0248 /* Info.plist */,
-				743D01892431A8C0007A0248 /* Main.storyboard */,
 			);
 			path = Folder;
 			sourceTree = "<group>";
@@ -1251,6 +1252,7 @@
 				743D019D2431AF1D007A0248 /* SceneDelegate.m */,
 				743D018E2431A8C5007A0248 /* LaunchScreen.storyboard */,
 				743D019F2431AF1D007A0248 /* main.m */,
+				743D01912431A8C5007A0248 /* Info.plist */,
 				743D019C2431AF1D007A0248 /* TabBarViewController.h */,
 				743D01A22431AF1D007A0248 /* TabBarViewController.m */,
 				74C7DB88243F241B00753035 /* TransitioningDelegate.h */,
@@ -2026,6 +2028,9 @@
 				74AF621425A6A8DD00BACE0F /* CreateShopController.h */,
 				74AF621525A6A8DD00BACE0F /* CreateShopController.m */,
 				74AF621625A6A8DD00BACE0F /* CreateShopController.xib */,
+				744C520D27958C3B00366B87 /* ShopTabController.h */,
+				744C520E27958C3B00366B87 /* ShopTabController.m */,
+				744C520F27958C3B00366B87 /* ShopTabController.xib */,
 				74418D6F24347D2800DE44FD /* ShopViewController.h */,
 				74418D7024347D2800DE44FD /* ShopViewController.m */,
 				74418D7124347D2800DE44FD /* ShopViewController.xib */,
@@ -2208,6 +2213,7 @@
 				7443F1A325F87FC70094723F /* GoodsInfoShopCell.xib in Resources */,
 				74985EAE25B0297D003E653D /* AddSkuSpecController.xib in Resources */,
 				743D02182431AF74007A0248 /* YouChatCell_Text.xib in Resources */,
+				744C521127958C3B00366B87 /* ShopTabController.xib in Resources */,
 				741BD9C4265A7842002DE3C7 /* ReportMediaCell.xib in Resources */,
 				743D02222431AF74007A0248 /* SeesionListController.xib in Resources */,
 				743D02472431AFC3007A0248 /* SMSViewController.xib in Resources */,
@@ -2333,7 +2339,6 @@
 				74EB37E92673264B0045F70F /* LedBoardCell.xib in Resources */,
 				74958C3425FF3BDD00A2207F /* DotLabelTableCell.xib in Resources */,
 				74418D6E24342E4600DE44FD /* GoodsDetailController.xib in Resources */,
-				743D018B2431A8C0007A0248 /* Main.storyboard in Resources */,
 				744B6067245F02C300F60B24 /* EditPromotionCell.xib in Resources */,
 				74EB86E32639473D009984DA /* CartSectionHeaderView.xib in Resources */,
 				743D01C22431AF55007A0248 /* HomeViewController.xib in Resources */,
@@ -2569,6 +2574,7 @@
 				744E61B824B9A7FA001CB1D6 /* VideoResourceLoader.m in Sources */,
 				74D9487E260C7AF000222941 /* SessionSettingController.m in Sources */,
 				74C7C176246FE94D00191CC9 /* EditStickerCell.m in Sources */,
+				744C521027958C3B00366B87 /* ShopTabController.m in Sources */,
 				748FCF75244EE9FA000F2833 /* NewCategoryPopView.m in Sources */,
 				74241BF724B1972D00BCA25A /* SDAVAssetExportSession.m in Sources */,
 				74EC65002671E28900845146 /* SetNoticeBoardController.m in Sources */,
@@ -2625,14 +2631,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
-		743D01892431A8C0007A0248 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				743D018A2431A8C0007A0248 /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
 		743D018E2431A8C5007A0248 /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -2786,7 +2784,7 @@
 					"\"${PODS_ROOT}/Headers/Public/WechatOpenSDK\"",
 					"$(PROJECT_DIR)/Folder/FFmpeg-iOS/include",
 				);
-				INFOPLIST_FILE = Folder/Info.plist;
+				INFOPLIST_FILE = Folder/App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2835,7 +2833,7 @@
 					"\"${PODS_ROOT}/Headers/Public/WechatOpenSDK\"",
 					"$(PROJECT_DIR)/Folder/FFmpeg-iOS/include",
 				);
-				INFOPLIST_FILE = Folder/Info.plist;
+				INFOPLIST_FILE = Folder/App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

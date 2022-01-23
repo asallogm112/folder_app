@@ -12,16 +12,15 @@
 
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions  API_AVAILABLE(ios(13.0)){
       
-//    TabBarViewController *root=[[TabBarViewController alloc]init];
-//      
-//    InteractiveNavigationController *navi=[[InteractiveNavigationController alloc]initWithRootViewController:root];
-//    
-//    UIWindowScene *windowScene = (UIWindowScene *)scene;
-//    self.window = [[UIWindow alloc] initWithWindowScene:windowScene];
-//    self.window.frame = windowScene.coordinateSpace.bounds;
-//    self.window.backgroundColor = [UIColor colorWithWhite:0 alpha:0.6];
-//    self.window.rootViewController=navi;
-//    [self.window makeKeyAndVisible];
+    TabBarViewController *root = [[TabBarViewController alloc]init];
+      
+    InteractiveNavigationController *navi=[[InteractiveNavigationController alloc]initWithRootViewController:root];
+    
+    UIWindowScene *windowScene = (UIWindowScene *)scene;
+    self.window = [[UIWindow alloc] initWithWindowScene:windowScene];
+    self.window.frame = windowScene.coordinateSpace.bounds;
+    self.window.rootViewController = navi;
+    [self.window makeKeyAndVisible];
 }
 
 

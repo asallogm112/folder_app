@@ -13,6 +13,7 @@
 #import "ConfirmOrderController.h"
 #import "CartSectionHeaderView.h"
 #import "ShopViewController.h"
+#import "ShopTabController.h"
 
 
 @interface ShoppingCartController ()<UITableViewDataSource,UITableViewDelegate>
@@ -133,7 +134,7 @@
     
     NSDictionary *section_dic = _section_shop_list[sender.tag];
     
-    ShopViewController *vc = [[ShopViewController alloc]init];
+    ShopTabController *vc = [[ShopTabController alloc]init];
     vc.shop_id = section_dic[@"shop_id"];
     
     [self.navigationController pushViewController:vc animated:YES];

@@ -18,7 +18,7 @@
     BOOL _isPanning; //OR tableview.scrollEnable = NO;
     UITableView *_tableView; //super tableview
     UILongPressGestureRecognizer *_longPress; //super longPress, 会 reset btns show status.
-    UIView *_selectedBackgroundView; //点击 cell dark gray ->改别的颜色
+    UIView *_selectedBackgroundView; //点击 cell, dark gray ->改别的颜色
     CGFloat _fontSize;
 }
 
@@ -30,6 +30,12 @@
     [super awakeFromNib];
     
     _fontSize = 16;
+    
+    _selectedBackgroundView = [[UIView alloc]initWithFrame:self.frame];
+    CGFloat rgb = 230/255.0;
+    _selectedBackgroundView.backgroundColor = [UIColor colorWithRed:rgb green:rgb blue:rgb alpha:1];
+    
+    self.selectedBackgroundView = _selectedBackgroundView;
     
     [self initialize];
 }

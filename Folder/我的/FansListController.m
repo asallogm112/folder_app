@@ -10,6 +10,8 @@
 #import "HttpClient.h"
 #import "FollowingListCell.h"
 #import "ShopViewController.h"
+#import "ShopTabController.h"
+
 
 @interface FansListController ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -69,7 +71,7 @@
     NSDictionary *dic = _dataArray[indexPath.row];
     
     if (dic[@"shop"]) {
-        ShopViewController *vc = [[ShopViewController alloc]init];
+        ShopTabController *vc = [[ShopTabController alloc]init];
         
         vc.shop_id = dic[@"following_id"];
         [self.navigationController pushViewController:vc animated:YES];

@@ -74,6 +74,7 @@
 @property (nonatomic, strong) Mp4ExportVT *muxer;
 @end
 
+static  NSMutableArray *_mdata;
 @implementation ChatViewController
 
 - (void)viewDidLoad {

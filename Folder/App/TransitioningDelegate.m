@@ -30,12 +30,12 @@
 
 -(void)initGesture{
 
-    UIScreenEdgePanGestureRecognizer *gesture = [[UIScreenEdgePanGestureRecognizer alloc]initWithTarget:self action:@selector(handlePan:)];
+    UIScreenEdgePanGestureRecognizer *gesture = [[UIScreenEdgePanGestureRecognizer alloc]initWithTarget:self action:@selector(handleScreenEdgePanDissmiss:)];
     gesture.edges = UIRectEdgeLeft;
     [self.viewController.view addGestureRecognizer:gesture];
 }
 
--(void)handlePan:(UIScreenEdgePanGestureRecognizer *)gesture{
+-(void)handleScreenEdgePanDissmiss:(UIScreenEdgePanGestureRecognizer *)gesture{
     UIGestureRecognizerState state = gesture.state;
     
     CGPoint translation = [gesture translationInView:gesture.view];

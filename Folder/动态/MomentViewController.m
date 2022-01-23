@@ -21,6 +21,7 @@
 #import "MomentVRCell.h"
 #import "HtmlViewController.h"
 #import "MomentPageController.h"
+#import "ShopTabController.h"
 
 
 @interface MomentViewController ()<UITableViewDataSource,UITableViewDelegate>
@@ -56,7 +57,7 @@
 
 -(void)viewDidDisappear:(BOOL)animated {
     [super viewDidDisappear:animated];
-    [self.switch_view hideAnimated];
+    [_switch_view hideAnimated];
 }
 
 -(void)fetch_data{
@@ -87,7 +88,7 @@
         
         MomentVideoCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentVideoCell"];
         
-        [cell fill_view:dic];
+//        [cell fill_view:dic];
         
         cell.avatar_btn.tag = indexPath.row;
         cell.comment_btn.tag = indexPath.row;
@@ -97,7 +98,7 @@
         
         [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
          
-        [cell.like_btn addTarget:self action:@selector(like:) forControlEvents:(UIControlEventTouchUpInside)];
+        [cell.like_btn addTarget:self action:@selector(click_like:) forControlEvents:(UIControlEventTouchUpInside)];
         
         return cell;
         
@@ -110,30 +111,25 @@
         cell.avatar_btn.tag = indexPath.row;
         cell.comment_btn.tag = indexPath.row;
         cell.like_btn.tag = indexPath.row;
-        
-        [cell.avatar_btn addTarget:self action:@selector(to_shop_info:) forControlEvents:(UIControlEventTouchUpInside)];
-        
-        [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
          
-        [cell.like_btn addTarget:self action:@selector(like:) forControlEvents:(UIControlEventTouchUpInside)];
-        
+        [cell.like_btn addTarget:self action:@selector(click_like:) forControlEvents:(UIControlEventTouchUpInside)];
         [cell.vr_btn addTarget:self action:@selector(show_vr:) forControlEvents:(UIControlEventTouchUpInside)];
-        
+        [cell.avatar_btn addTarget:self action:@selector(to_shop_info:) forControlEvents:(UIControlEventTouchUpInside)];
+        [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
+
         return cell;
     }else{
         MomentImageCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentImageCell"];
         
         [cell fill_view:dic];
         
+        cell.like_btn.tag = indexPath.row;
         cell.avatar_btn.tag = indexPath.row;
         cell.comment_btn.tag = indexPath.row;
-        cell.like_btn.tag = indexPath.row;
         
+        [cell.like_btn addTarget:self action:@selector(click_like:) forControlEvents:(UIControlEventTouchUpInside)];
         [cell.avatar_btn addTarget:self action:@selector(to_shop_info:) forControlEvents:(UIControlEventTouchUpInside)];
-        
         [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
-         
-        [cell.like_btn addTarget:self action:@selector(like:) forControlEvents:(UIControlEventTouchUpInside)];
         
         return cell;
     }
@@ -146,7 +142,7 @@
 
     if (dic[@"shop"]) {
         
-        ShopViewController *vc = [[ShopViewController alloc]init];
+        ShopTabController *vc = [[ShopTabController alloc]init];
         vc.shop_id = dic[@"shop"][@"shop_id"];
         
         InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
@@ -186,7 +182,7 @@
     return _comment_list_view;
 }
 
--(void)like:(UIButton *)sender{
+-(void)click_like:(UIButton *)sender{
      
     
 }

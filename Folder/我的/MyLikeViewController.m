@@ -17,6 +17,7 @@
 #import "HttpClient.h"
 #import "InteractiveNavigationController.h"
 #import "HtmlViewController.h"
+#import "ShopTabController.h"
 
 
 @interface MyLikeViewController ()
@@ -132,7 +133,7 @@
     NSInteger row = sender.tag;
     NSDictionary *shop_dic = self.data_array[row];
     
-    ShopViewController *vc = [[ShopViewController alloc]init];
+    ShopTabController *vc = [[ShopTabController alloc]init];
     vc.shop_id = shop_dic[@"shop_id"];
     
     InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];

@@ -15,6 +15,8 @@
 #import "ShopViewController.h"
 #import "ImagesDetailController.h"
 #import "ImageTextTableCell.h"
+#import "ShopTabController.h"
+
 
 @interface ConfirmOrderController ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -195,7 +197,7 @@
     NSArray *section_data_list = self.data_dic[@"section_data_list"];
     NSDictionary *section_shop_dic = section_data_list[sender.tag];
     
-    ShopViewController *vc = [[ShopViewController alloc]init];
+    ShopTabController *vc = [[ShopTabController alloc]init];
     vc.shop_id = section_shop_dic[@"shop_id"];
     
     [self.navigationController pushViewController:vc animated:YES];

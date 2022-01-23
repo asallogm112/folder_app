@@ -44,7 +44,8 @@
     [[UITabBar appearance] setBackgroundColor:[UIColor whiteColor]];
     [[UITabBar appearance] setBackgroundImage:img];
     
-    UIView *top_line_view = [[UIView alloc]initWithFrame:CGRectMake(0, 0, UIScreen.mainScreen.bounds.size.width, 0.5)]; //tabbar顶部黑线
+    //tabbar顶部黑线
+    UIView *top_line_view = [[UIView alloc]initWithFrame:CGRectMake(0, 0, UIScreen.mainScreen.bounds.size.width, 0.5)];
     
     //CGFloat rgb = 234/255.0f;
     top_line_view.backgroundColor = [UIColor colorNamed:@"line_234_222"];

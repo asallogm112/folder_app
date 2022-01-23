@@ -20,9 +20,11 @@
 
 @interface HomeViewController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
-@property (weak, nonatomic) IBOutlet UIView *navi_view;
+@property (weak, nonatomic) IBOutlet UIView *search_view;
 
-@property (nonatomic, strong) NSDictionary *datasource;
+@property (nonatomic, strong) NSDictionary *dataSourceDic;
+
+
 @end
 
 @implementation HomeViewController
@@ -35,7 +37,8 @@
     [self.collectionview registerNib:[UINib nibWithNibName:@"HomeCatalogCell" bundle:nil] forCellWithReuseIdentifier:@"HomeCatalogCell"];
     
     [self.collectionview registerNib:[UINib nibWithNibName:@"HomeHeaderView" bundle:nil] forSupplementaryViewOfKind:UICollectionElementKindSectionHeader withReuseIdentifier:@"HomeHeaderView"];
-      
+    
+    self.search_view.layer.cornerRadius = self.search_view.frame.size.height / 2;
 }
 
 -(void)viewWillAppear:(BOOL)animated{
@@ -45,7 +48,7 @@
 -(void)fetch_data{
     [HttpClient GET:@"home" parameters:nil success:^(id json) {
         
-        self.datasource = json[@"data"];
+        self.dataSourceDic = json[@"data"];
         [self.collectionview reloadData];
         
     } failure:^(NSError * _Nonnull error) { 
@@ -108,7 +111,7 @@
 }
 
 -(NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView{
-    if (!self.datasource || !self.datasource.allKeys.count) {
+    if (!self.dataSourceDic || !self.dataSourceDic.allKeys.count) {
         return 0;
     }
     return 3;
@@ -117,7 +120,7 @@
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
      
     if (section == 2) { // 文件夹目录
-        NSArray *catalogs = self.datasource[@"catalog_list"];
+        NSArray *catalogs = self.dataSourceDic[@"catalog_list"];
         return catalogs.count;
     }
     return 1;
@@ -130,20 +133,20 @@
     if (section == 0) {
         
         BannerCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"BannerCollectionCell" forIndexPath:indexPath];
-        NSArray *banner_list = self.datasource[@"banner_list"];
+        NSArray *banner_list = self.dataSourceDic[@"banner_list"];
         cell.dataSource = banner_list;
         
         return cell;
     }else if (section == 1){
         
-        NSArray *navigate_list = self.datasource[@"navigate_list"];
+        NSArray *navigate_list = self.dataSourceDic[@"navigate_list"];
         HomeNavigateCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"HomeNavigateCell" forIndexPath:indexPath];
 
         cell.data_array = navigate_list;
         cell.delegate = self;
         return cell;
     }else{
-        NSArray *catalog_list = self.datasource[@"catalog_list"];
+        NSArray *catalog_list = self.dataSourceDic[@"catalog_list"];
         NSDictionary *model = catalog_list[row];
         
         HomeCatalogCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"HomeCatalogCell" forIndexPath:indexPath];
@@ -165,7 +168,7 @@
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
 
     if (indexPath.section == 1) {
-        NSArray *navigates = self.datasource[@"navigate_list"];
+        NSArray *navigates = self.dataSourceDic[@"navigate_list"];
         NSDictionary *model = navigates[indexPath.row];
         
         if ([model[@"type"] integerValue]== 1) { //城市
@@ -198,14 +201,7 @@
         }
     }
 }
- 
 
--(void)scrollViewDidScroll:(UIScrollView *)scrollView{
-    CGFloat y = scrollView.contentOffset.y;
-    
-    CGFloat alpha = (y - 190)/10.0;
-    self.navi_view.alpha = alpha;
-}
 
 - (IBAction)doSearch:(id)sender {
     SearchViewController *vc = [[SearchViewController alloc]init];

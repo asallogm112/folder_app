@@ -10,6 +10,7 @@
 #import "HttpClient.h"
 #import "FollowingListCell.h"
 #import "ShopViewController.h"
+#import "ShopTabController.h"
 
 @interface FollowingListController ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -69,7 +70,7 @@
     NSDictionary *dic = _dataArray[indexPath.row];
     
     if ([dic[@"gender"] intValue] >= 2) {
-        ShopViewController *vc = [[ShopViewController alloc]init];
+        ShopTabController *vc = [[ShopTabController alloc]init];
         
         vc.shop_id = dic[@"following_id"];
         [self.navigationController pushViewController:vc animated:YES];
