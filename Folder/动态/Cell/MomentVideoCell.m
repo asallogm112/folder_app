@@ -48,7 +48,7 @@
     NSDictionary *video_dic = _dic[@"video"];
     [self.image_view sd_setImageWithURL:[NSURL URLWithString:video_dic[@"image_url_large"]]];
 
-    self.name_label.text = user_dic[@"shop_name"] ? : user_dic[@"nickname"];
+    self.name_label.text = user_dic[@"name"] ? : user_dic[@"nickname"];
 
     self.title_label.text = _dic[@"moment_title"];
     

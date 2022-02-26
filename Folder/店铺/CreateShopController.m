@@ -58,12 +58,12 @@
     self.field_array = @[
         @{@"title":@"店铺图",@"field":@"banner_id"},
         @{@"title":@"头像",@"field":@"brand_url"},
-        @{@"title":@"店名",@"field":@"shop_name"},
-        @{@"title":@"标签",@"field":@"shop_tag"},
-        @{@"title":@"简介",@"field":@"shop_profile"},
+        @{@"title":@"店名",@"field":@"name"},
+        @{@"title":@"标签",@"field":@"tags"},
+        @{@"title":@"简介",@"field":@"jianjie"},
         @{@"title":@"地址",@"field":@"address"},
         @{@"title":@"电话",@"field":@"phone"},
-        @{@"title":@"品牌",@"field":@"shop_brand"},
+        @{@"title":@"品牌",@"field":@"brand"},
     ];
     
     [self fetch_data];
@@ -138,7 +138,7 @@
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
         cell.key_label.text = @"店名";
-        cell.value_label.text = self.shop_dic[@"shop_name"] ? : @"点击设置";
+        cell.value_label.text = self.shop_dic[@"name"] ? : @"点击设置";
         
         return cell;
     }
@@ -147,7 +147,7 @@
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         cell.key_label.text = @"标签";
         
-        cell.value_label.text = self.shop_dic[@"shop_tag"] ? : @"点击设置";
+        cell.value_label.text = self.shop_dic[@"tags"] ? : @"点击设置";
         
         return cell;
     }
@@ -155,7 +155,7 @@
         
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
-        NSString *profile = self.shop_dic[@"shop_profile"];
+        NSString *profile = self.shop_dic[@"jianjie"];
         cell.key_label.text = @"简介";
         cell.value_label.text = profile ? : @"点击设置";
          
@@ -192,7 +192,7 @@
         KeyValueTableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"KeyValueTableCell"];
         
         cell.key_label.text = @"品牌";
-        cell.value_label.text = self.shop_dic[@"shop_brand"] ? :@"点击设置";
+        cell.value_label.text = self.shop_dic[@"brand"] ? :@"点击设置";
         
         return cell;
     }
@@ -336,7 +336,7 @@
         if ([title containsString:@"店名"]){
             
             TextFieldController *vc = [[TextFieldController alloc]init];
-            vc.inputted_text = self.shop_dic[@"shop_name"];
+            vc.inputted_text = self.shop_dic[@"name"];
             vc.title_label_text = @"店铺名称";
             [self.navigationController pushViewController:vc animated:YES];
             
@@ -344,10 +344,10 @@
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"shop_name":input_text};
+                                               @"name":input_text};
                     [self update_shop_info:shop_dic];
                 }
-                [self.shop_dic addEntriesFromDictionary:@{@"shop_name":input_text}];
+                [self.shop_dic addEntriesFromDictionary:@{@"name":input_text}];
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"电话"]){
@@ -371,7 +371,7 @@
         }else if ([title containsString:@"品牌"]){
             
             TextFieldController *vc = [[TextFieldController alloc]init];
-            vc.inputted_text = self.shop_dic[@"shop_brand"];
+            vc.inputted_text = self.shop_dic[@"brand"];
             vc.title_label_text = @"店铺的品牌(可选项)";
             [self.navigationController pushViewController:vc animated:YES];
             
@@ -379,32 +379,32 @@
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"shop_brand":input_text};
+                                               @"brand":input_text};
                     [self update_shop_info:shop_dic];
                 }
-                [self.shop_dic addEntriesFromDictionary:@{@"shop_brand":input_text}];
+                [self.shop_dic addEntriesFromDictionary:@{@"brand":input_text}];
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"标签"]){
             
             EditShopTagController *vc = [[EditShopTagController alloc]init];
-            vc.tag_list = [self.shop_dic[@"shop_tag"] componentsSeparatedByString:@" , "];
+            vc.tag_list = [self.shop_dic[@"tags"] componentsSeparatedByString:@" , "];
             [self.navigationController pushViewController:vc animated:YES];
             
             vc.callbackBlock = ^(NSArray * _Nonnull tag_list) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"shop_tag":[tag_list componentsJoinedByString:@" , "]};
+                                               @"tags":[tag_list componentsJoinedByString:@" , "]};
                     [self update_shop_info:shop_dic];
                 }
-                self.shop_dic[@"shop_tag"] = [tag_list componentsJoinedByString:@" , "];
+                self.shop_dic[@"tags"] = [tag_list componentsJoinedByString:@" , "];
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"简介"]){
             
             TextViewController *vc = [[TextViewController alloc]init];
-            vc.inputted_text = self.shop_dic[@"shop_profile"];
+            vc.inputted_text = self.shop_dic[@"jianjie"];
             [self.navigationController pushViewController:vc animated:YES];
             
             vc.callbackBlock = ^(NSString * _Nonnull input_text) {
@@ -412,10 +412,10 @@
                 if (self.shop_dic[@"shop_id"]) {
                     
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"shop_profile":input_text};
+                                               @"jianjie":input_text};
                     [self update_shop_info:shop_dic];
                 }
-                self.shop_dic[@"shop_profile"] = input_text;
+                self.shop_dic[@"jianjie"] = input_text;
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"地址"]){

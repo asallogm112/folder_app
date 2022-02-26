@@ -25,7 +25,7 @@
     }
     
     self.tag_label.text = @"发布者";
-    self.nickname_label.text = user_dic[@"nickname"] ? : user_dic[@"shop_name"];
+    self.nickname_label.text = user_dic[@"nickname"] ? : user_dic[@"name"];
     
     if ([UserEntity.sharedUser.user_id isEqualToString:self.publisher_id]) {
         self.tag_label.hidden = NO;

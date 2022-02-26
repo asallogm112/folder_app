@@ -221,7 +221,7 @@
         [order_list addObject:order];
         
         [order setValue:section_shop_dic[@"shop"][@"shop_id"] forKey:@"shop_id"];
-        [order setValue:section_shop_dic[@"shop"][@"shop_name"] forKey:@"shop_name"];
+        [order setValue:section_shop_dic[@"shop"][@"name"] forKey:@"name"];
         [order setValue:section_shop_dic[@"shop"][@"avatar_url"] forKey:@"avatar_url"];
         [order setValue:self.address_dic[@"address_id"] forKey:@"address_id"];
         

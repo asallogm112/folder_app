@@ -36,8 +36,8 @@
     
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]]];
     
-    self.nickname_label.text = user_dic[@"nickname"] ? : user_dic[@"shop_name"];
-    self.sub_label.text = user_dic[@"signature"] ? : user_dic[@"shop_profile"];
+    self.nickname_label.text = user_dic[@"nickname"] ? : user_dic[@"name"];
+    self.sub_label.text = user_dic[@"signature"] ? : user_dic[@"jianjie"];
     
     if (dic[@"shop"]) {
         self.icon_image.image = [UIImage imageNamed:@"gender_male"]; //shop

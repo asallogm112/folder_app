@@ -26,7 +26,7 @@
     NSDictionary *avatar_dic = shop_dic[@"avatar_image"];
     
     [self.cover_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]]];
-    self.name_label.text = shop_dic[@"shop_name"];
+    self.name_label.text = shop_dic[@"name"];
     
     if (dic[@"order_status"] || dic[@"status_code"]) {
         self.status_label.hidden = NO;

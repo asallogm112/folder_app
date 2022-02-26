@@ -395,7 +395,7 @@
     
     ChatViewController *vc = [[ChatViewController alloc]init];
     vc.receiver_id = shop_dic[@"shop_id"];
-    vc.receiver_name = shop_dic[@"shop_name"];
+    vc.receiver_name = shop_dic[@"name"];
     vc.receiver_avatar = shop_dic[@"avatar_url_small"];
     
     UINavigationController *root_navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;

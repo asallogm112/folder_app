@@ -44,7 +44,7 @@
     
     [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] forState:(UIControlStateNormal) placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
-    self.name_label.text = user_dic[@"shop_name"] ? : user_dic[@"nickname"];
+    self.name_label.text = user_dic[@"name"] ? : user_dic[@"nickname"];
     
     
     [self.web_view loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@"http://127.0.0.1:5501/index.html"]]];

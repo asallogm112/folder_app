@@ -143,7 +143,7 @@
     view.reply_to_uid = model[@"user_id"];
     
     NSDictionary *user_dic = model[@"shop"] ? : model[@"user"];
-    view.reply_to_nickname = user_dic[@"nickname"] ? : user_dic[@"shop_name"];
+    view.reply_to_nickname = user_dic[@"nickname"] ? : user_dic[@"name"];
     view.moment_id = self.moment_id;
 }
 

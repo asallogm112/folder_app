@@ -87,7 +87,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     [HttpClient GET:@"shop/shop_info" parameters:params success:^(id json) {
         
         self.shop_dic = json[@"data"];
-        self.title_label.text = self.shop_dic[@"shop_name"];
+        self.title_label.text = self.shop_dic[@"name"];
         [self.collectionview reloadData];
         
         if (self.shop_dic[@"theme_color"]) {
@@ -170,7 +170,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     
     if (section == 0) {
         
-        NSString *text = self.shop_dic[@"shop_name"];
+        NSString *text = self.shop_dic[@"name"];
         CGSize size = [text boundingRectWithSize:CGSizeMake(screen_width - 30, 100) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont boldSystemFontOfSize:25]} context:nil].size;
         
         return CGSizeMake(screen_width, screen_width * 1/2 + 15 + ceilf(size.height) + 15 + 15 + 25 + 10 + 18 + 15 + 10);
@@ -260,7 +260,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         //七天无理由退换货 假一赔十 免运费 退货包运费 粉丝数
         ShopNameCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ShopNameCell" forIndexPath:indexPath];
         
-        cell.title_label.text = self.shop_dic[@"shop_name"];
+        cell.title_label.text = self.shop_dic[@"name"];
         
         cell.delegate = self;
         cell.dataSource = self.shop_dic[@"banner_list"];
@@ -477,7 +477,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     NSDictionary *avatar_dic = self.shop_dic[@"avatar_image"];
     
     vc.receiver_id = self.shop_dic[@"shop_id"];
-    vc.receiver_name = self.shop_dic[@"shop_name"];
+    vc.receiver_name = self.shop_dic[@"name"];
     vc.receiver_avatar = avatar_dic[@"image_url_small"];
     
     [self.navigationController pushViewController:vc animated:YES];
@@ -519,7 +519,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     vc.latitude = [_shop_dic[@"latitude"] doubleValue];
     vc.longitude = [_shop_dic[@"longitude"] doubleValue];
     
-    vc.name = self.shop_dic[@"shop_name"];
+    vc.name = self.shop_dic[@"name"];
     vc.address = self.shop_dic[@"address"];
     [self.navigationController pushViewController:vc animated:YES];
 }

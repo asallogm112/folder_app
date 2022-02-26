@@ -41,7 +41,7 @@
     //http://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTLK0IuVIic9bFCO4TibhWyibUURrAm9w2m32yicotjq2R2Yfpq9bdicbGKKWiakUZ306p5TvQOjFr13UHvQ/132
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]]];
     
-    self.nickname_label.text = user_dic[@"nickname"] ? : user_dic[@"shop_name"];
+    self.nickname_label.text = user_dic[@"nickname"] ? : user_dic[@"name"];
     
     if ([user_dic[@"gender"] intValue] == 0) {
 
@@ -52,7 +52,7 @@
         self.gender_image.image = [UIImage imageNamed:@"gender_female_18"];
     }
     
-    self.signature_label.text = [NSString stringWithFormat:@"%@",user_dic[@"signature"] ? : user_dic[@"shop_profile"]];
+    self.signature_label.text = [NSString stringWithFormat:@"%@",user_dic[@"signature"] ? : user_dic[@"jianjie"]];
     
     self.moments_count_label.text = [NSString stringWithFormat:@"%@",user_dic[@"moments_count"]];
     self.following_count_label.text = [NSString stringWithFormat:@"%@",user_dic[@"following_count"]];

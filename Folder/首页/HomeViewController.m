@@ -18,6 +18,7 @@
 #import "InteractiveNavigationController.h"
 #import "SearchViewController.h"
 
+
 @interface HomeViewController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 @property (weak, nonatomic) IBOutlet UIView *search_view;
