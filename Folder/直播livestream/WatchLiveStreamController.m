@@ -78,33 +78,20 @@ static void VideoAudioCallback(void *userData,int pktType, const PILI_RTMPPacket
     
     WatchLiveStreamController *vc = (__bridge WatchLiveStreamController *)userData;
     
-    if (pktType == RTMP_PACKET_TYPE_AUDIO) {
+    if (pktType == RTMP_PACKET_TYPE_AUDIO)
+    {
         [vc.audioDecoder decode:pkt->m_body size:pkt->m_nBodySize];
     }
-    else if (pktType == RTMP_PACKET_TYPE_VIDEO){
+    else if (pktType == RTMP_PACKET_TYPE_VIDEO)
+    {
         char *body = pkt->m_body;
-        if (body[0] == 0x17 && body[1] == 0x0) {
-            
-            int index = 11;
-            uint16_t sps_len = (body[index] << 8) | body[index + 1];
-            uint8_t *sps = malloc(sps_len);
-            memcpy(sps, body + index + 2, sps_len);
-            
-            index = index + 2 + 1 + sps_len; //0xe1
-            uint16_t pps_len = (body[index] << 8) | body[index + 1];
-            
-            uint8_t *pps = malloc(pps_len);
-            memcpy(pps, body + index + 2, pps_len);
-            
-            const uint8_t *spspps[2] = {sps,pps};
-            
-            size_t size[2] = {0};
-            size[0] = sps_len;
-            size[1] = pps_len;
-            
-            vc.videoDecoder = [[VideoDecoder alloc]initWithData:spspps size:size];
+        if (body[0] == 0x17 && body[1] == 0x0)
+        {
+            vc.videoDecoder = [[VideoDecoder alloc]initWithBytes:body];
             vc.videoDecoder.delegate = vc;
-        }else{
+        }
+        else if (body[1] == 0x1)
+        {
             [vc.videoDecoder decode:pkt->m_body size:pkt->m_nBodySize];
         }
     }

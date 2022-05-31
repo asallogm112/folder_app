@@ -19,24 +19,40 @@
 
 @implementation VideoDecoder
 
--(instancetype)initWithData:(const uint8_t * __nonnull const * __nonnull)data size:(size_t *)size
+-(instancetype)initWithBytes:(char *)bytes
 {
     self = [super init];
     if (self) {
-        [self setup:data size:size];
+        [self setup:bytes];
     }
     return self;
 }
 
--(void)setup:(const uint8_t * __nonnull const * __nonnull)data size:(size_t *)size{
+-(void)setup:(char *)bytes{
     
-    CMVideoFormatDescriptionCreateFromH264ParameterSets(NULL, 2, data, size, 4, &formatDesc);
+    int index = 11;
+    uint16_t sps_len = (bytes[index] << 8) | bytes[index + 1];
+    uint8_t *sps = malloc(sps_len);
+    memcpy(sps, bytes + index + 2, sps_len);
+    
+    index = index + 2 + 1 + sps_len; //0xe1
+    uint16_t pps_len = (bytes[index] << 8) | bytes[index + 1];
+    
+    uint8_t *pps = malloc(pps_len);
+    memcpy(pps, bytes + index + 2, pps_len);
+    
+    const uint8_t *sps_pps[2] = {sps,pps};
+    
+    size_t size[2] = {0};
+    size[0] = sps_len;
+    size[1] = pps_len;
+    
+    CMVideoFormatDescriptionCreateFromH264ParameterSets(NULL, 2, sps_pps, size, 4, &formatDesc);
     
     VTDecompressionOutputCallbackRecord callback;
     callback.decompressionOutputRefCon = (__bridge void *)self;
     callback.decompressionOutputCallback = decompressionOutputCallback;
     VTDecompressionSessionCreate(NULL, formatDesc, NULL, NULL, &callback, &session);
-    
 }
 
 -(void)decode:(void *)data size:(size_t)size{
@@ -54,8 +70,6 @@
     
     VTDecompressionSessionDecodeFrame(session, sample, kVTDecodeFrame_EnableAsynchronousDecompression, sample, NULL);
     
-//    CFRelease(block);
-//    CFRelease(sample);
 }
 
 static void decompressionOutputCallback(void * CM_NULLABLE decompressionOutputRefCon,
