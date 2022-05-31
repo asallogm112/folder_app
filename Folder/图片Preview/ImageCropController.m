@@ -107,7 +107,7 @@
 
 - (IBAction)confirm:(id)sender {
     
-    if (self.selectAssetsBlock) {
+    if (self.pickCompletion) {
         
         [self.hollow_layer removeFromSuperlayer];
         
@@ -133,7 +133,7 @@
         
         AssetPhotoModel *photo = [AssetPhotoModel new];
         photo.bigImage = clip_image;
-        self.selectAssetsBlock(@[photo]);
+        self.pickCompletion(@[photo]);
     }
     [self dismissViewControllerAnimated:YES completion:nil];
 }

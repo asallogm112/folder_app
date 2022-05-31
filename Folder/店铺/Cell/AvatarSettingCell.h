@@ -15,6 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 
 @property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
+@property (weak, nonatomic) IBOutlet UILabel *required_label;
 
 @end
 

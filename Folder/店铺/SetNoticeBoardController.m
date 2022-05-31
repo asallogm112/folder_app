@@ -13,11 +13,11 @@
 #import "TextFieldController.h"
 #import "ImageColumnTableCell.h"
 #import "HttpClient.h"
-
+#import "InteractiveNavigationController.h"
 #import "Utils.h"
 #import "UserEntity.h"
-
 #import "Mp4ExportVT.h"
+#import "AssetAlbumModel.h"
 
 @interface SetNoticeBoardController ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -46,13 +46,13 @@
     return 2;
 }
 
--(CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
-    return 0.1;
-}
-
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
     
     return 1;
+}
+
+-(CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
+    return 0.1;
 }
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
@@ -111,9 +111,9 @@
             InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
             [self presentViewController:navi animated:YES completion:nil];
             
-            vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+            vc.pickCompletion = ^(NSArray<AssetPhotoModel *> *_Nonnull photoArray) {
                 
-                AssetPhotoModel *model = assetArray.firstObject;
+                AssetPhotoModel *model = photoArray.firstObject;
                 self.bulletin_cover_image = model.bigImage;
                 
                 [self.tableview reloadData];
@@ -134,9 +134,9 @@
             InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
             [self presentViewController:navi animated:YES completion:nil];
             
-            vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+            vc.pickCompletion = ^(NSArray * _Nonnull photoArray) {
                 
-                AssetPhotoModel *asset = assetArray.firstObject;
+                AssetPhotoModel *asset = photoArray.firstObject;
  
                 self.bulletin_detail_asset = asset;
                 [self.tableview reloadData];
@@ -153,9 +153,9 @@
             InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
             [self presentViewController:navi animated:YES completion:nil];
             
-            vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+            vc.pickCompletion = ^(NSArray * _Nonnull photoArray) {
                 
-                AssetPhotoModel *asset = assetArray.firstObject;
+                AssetPhotoModel *asset = photoArray.firstObject;
 
                 self.bulletin_detail_asset = asset;
                 [self.tableview reloadData];
@@ -169,7 +169,7 @@
             
             [self.navigationController pushViewController:vc animated:YES];
 
-            vc.callbackBlock = ^(NSString * _Nonnull input_text) {
+            vc.completion = ^(NSString * _Nonnull input_text) {
                 
                 self.bulletin_h5_url = input_text;
                 
@@ -199,8 +199,8 @@
     
     [params setValue:self.shop_id forKey:@"shop_id"];
     
-    NSString *cover_id = [Utils createID];
-    NSString *image_id = [Utils createID];
+    NSString *cover_id = [Utils randomStringId];
+    NSString *image_id = [Utils randomStringId];
     
     [params setValue:cover_id forKey:@"cover_id"];
     if (_bulletin_detail_asset.videoURL) {
@@ -241,8 +241,6 @@
             [image_dic setValue:@(self.bulletin_detail_asset.bigImage.size.height) forKey:@"image_height"];
             
             [self insert_tb_image:image_dic];
-            
-            NSLog(@"----cover_uri : %@ ---- : ",oss_uri);
             
         } failure:^(NSError * _Nonnull error) {
             

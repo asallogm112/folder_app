@@ -15,7 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic, assign) CGSize crop_size;
 @property(nonatomic, strong) AssetPhotoModel *selectedAsset;
-@property (nonatomic, copy) void(^selectAssetsBlock)(NSArray<AssetPhotoModel *> *assetArray);
+@property (nonatomic, copy) void(^pickCompletion)(NSArray<AssetPhotoModel *> *photoArray);
 
 @end
 

@@ -47,7 +47,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (NSArray *)getEachLineText:(NSString *)text width:(CGFloat)width;
 
-+ (NSString *)createID;
++ (NSString *)randomStringId;
 
 @end
 

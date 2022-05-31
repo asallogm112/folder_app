@@ -13,8 +13,8 @@ NS_ASSUME_NONNULL_BEGIN
 @interface ImageSpacingCollectionCell : UICollectionViewCell
 
 @property (weak, nonatomic) IBOutlet UIImageView *image_view;
-@property (weak, nonatomic) IBOutlet UIButton *delete_btn;
-@property (weak, nonatomic) IBOutlet UIImageView *play_btn;
+
+@property (weak, nonatomic) IBOutlet UIView *indicator_view;
 
 @end
 

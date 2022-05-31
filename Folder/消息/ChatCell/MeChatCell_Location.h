@@ -16,7 +16,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak, nonatomic) IBOutlet UIButton *failedBtn;
 @property (weak, nonatomic) IBOutlet UIButton *map_btn;
 
--(void)fill_view:(ChatMsgPacket *)msg;
+-(void)fill_view:(ChatPacket *)msg;
 
 @end
 

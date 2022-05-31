@@ -14,7 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) NSArray *title_array;
 @property (nonatomic, strong) NSString *title_label_text;
-@property (nonatomic, strong) void(^callbackBlock)(NSArray *title_Array);
+@property (nonatomic, strong) void(^completion)(NSArray *title_Array);
 
 @end
 

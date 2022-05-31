@@ -18,7 +18,7 @@
 @property (weak, nonatomic) IBOutlet UIImageView *image_view;
 
 @property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
-@property (nonatomic, strong) ChatMsgPacket *chat_msg;
+@property (nonatomic, strong) ChatPacket *chat_msg;
 
 @end
 
@@ -36,11 +36,11 @@
                                     @"image_url_large":self.chat_msg.image_url};
       
         CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
-        [ImagePreview showImageDicArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
+        [ImagePreview showWithArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
     }
 }
 
--(void)fill_view:(ChatMsgPacket *)msg{
+-(void)fill_view:(ChatPacket *)msg{
     
     _chat_msg = msg;
     

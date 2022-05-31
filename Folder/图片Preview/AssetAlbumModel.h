@@ -14,7 +14,7 @@
 @property (nonatomic, strong) NSString *name;
 @property (nonatomic, strong) UIImage *thumbImage;
 @property (nonatomic, strong) PHFetchResult *result;
-@property (nonatomic, strong) NSArray *assetArray;
+@property (nonatomic, strong) NSArray *photoArray;
 @property (nonatomic, strong) NSArray *selectedAssetsInAlbum;
 @property (nonatomic, assign) BOOL isCameraRoll;
 
@@ -26,7 +26,7 @@
 
 @property (nonatomic, strong) PHAsset *asset;
 @property (nonatomic, strong) UIImage *thumbImage;
-@property (nonatomic, strong) UIImage *bigImage;
+@property (nonatomic, strong) UIImage *bigImage; //todo remove ,memory increase
 @property (nonatomic, assign) BOOL isSelected;
 @property (nonatomic, assign) BOOL showSelectAnimation; //check选中动画 , 只有切换为选择时,显示动画,刷新时,不显示动画
 @property (nonatomic, strong) NSURL *videoURL;

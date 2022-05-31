@@ -54,7 +54,7 @@
     self.isPlaying = !self.isPlaying;
 }
 
--(void)fill_view:(ChatMsgPacket *)msg{
+-(void)fill_view:(ChatPacket *)msg{
       
     self.durationLabel.text=[NSString stringWithFormat:@"%d''",msg.duration];
     

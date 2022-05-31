@@ -92,9 +92,9 @@
 }
 
 - (IBAction)apply:(id)sender {
-    if (self.callbackBlock) {
+    if (self.completion) {
         NSString *title = self.input_field.text;
-        self.callbackBlock(title);
+        self.completion(title);
     }
     [self popVC:nil];
 }

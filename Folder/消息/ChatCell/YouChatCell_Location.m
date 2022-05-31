@@ -18,7 +18,7 @@
 @property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
 @property (weak, nonatomic) IBOutlet BMKMapView *map_view;
  
-@property (nonatomic, strong) ChatMsgPacket *chat_msg;
+@property (nonatomic, strong) ChatPacket *chat_msg;
  
 @end
 
@@ -31,7 +31,7 @@
     self.map_view.userInteractionEnabled = NO;
 }
 
--(void)fill_view:(ChatMsgPacket *)msg{
+-(void)fill_view:(ChatPacket *)msg{
     _chat_msg = msg;
     self.title_label.text = msg.text;
     self.subtitle_label.text = msg.sub_text;

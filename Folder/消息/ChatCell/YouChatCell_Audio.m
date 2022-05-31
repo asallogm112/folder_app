@@ -23,7 +23,7 @@
 
 @property(weak, nonatomic) IBOutlet UIImageView *avatar_image;
 @property (nonatomic, strong) NSURL *audio_play_url;
-@property (nonatomic, strong) ChatMsgPacket *msgPacket; //播放语音, 隐藏红点
+@property (nonatomic, strong) ChatPacket *msgPacket; //播放语音, 隐藏红点
 
 @end
 
@@ -61,7 +61,7 @@
     self.isPlaying = !self.isPlaying;
 }
 
--(void)fill_view:(ChatMsgPacket *)msg{
+-(void)fill_view:(ChatPacket *)msg{
     
     self.msgPacket = msg; 
     

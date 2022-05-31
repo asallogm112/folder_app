@@ -42,11 +42,11 @@
     [SDImageCacheConfig defaultCacheConfig].maxDiskAge = -1;
 
     BuglyConfig *config = [[BuglyConfig alloc] init];
-//    config.unexpectedTerminatingDetectionEnable = YES;
-//    config.blockMonitorEnable = YES;
-//    config.symbolicateInProcessEnable = YES;
+    config.unexpectedTerminatingDetectionEnable = YES;
+    config.blockMonitorEnable = YES;
+    config.symbolicateInProcessEnable = YES;
 
-    [Bugly startWithAppId:@"ba0100d01b" config:config];
+    [Bugly startWithAppId:@"05c8e5f3ae" config:config];
     [UNUserNotificationCenter currentNotificationCenter].delegate = self;
     
     return YES;

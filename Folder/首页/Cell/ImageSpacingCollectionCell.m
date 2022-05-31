@@ -8,11 +8,15 @@
 
 #import "ImageSpacingCollectionCell.h"
 
+@interface ImageSpacingCollectionCell ()
+
+@end
+
 @implementation ImageSpacingCollectionCell
 
 - (void)awakeFromNib {
     [super awakeFromNib];
-    // Initialization code
+    
 }
 
 @end

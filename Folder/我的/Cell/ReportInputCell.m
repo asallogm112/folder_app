@@ -12,13 +12,12 @@
 #import "PhotoPickerController.h"
 #import "ImagePreview.h"
 
-
 @interface ReportInputCell ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout,UITextViewDelegate,UITextFieldDelegate>
 
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 @property (weak, nonatomic) IBOutlet UILabel *placeholder;
 
-@property (strong, nonatomic) NSMutableArray *assetArray;
+@property (strong, nonatomic) NSMutableArray *photoArray;
 @end
 
 @implementation ReportInputCell
@@ -43,21 +42,21 @@
 }
 
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
-    if (self.assetArray.count >= 4) {
+    if (self.photoArray.count >= 4) {
         return 4;
     }
-    return self.assetArray.count + 1;
+    return self.photoArray.count + 1;
 }
 
 -(__kindof UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
     
     ImageCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImageCollectionCell" forIndexPath:indexPath];
     
-    if (indexPath.row == self.assetArray.count) {
+    if (indexPath.row == self.photoArray.count) {
         
         cell.image_view.image = [UIImage imageNamed:@"post_add"];
     }else{
-        AssetPhotoModel *phone = self.assetArray[indexPath.row];
+        AssetPhotoModel *phone = self.photoArray[indexPath.row];
         
         cell.image_view.image = phone.bigImage;
     }
@@ -67,19 +66,19 @@
 
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     
-    if (indexPath.row == self.assetArray.count) {
+    if (indexPath.row == self.photoArray.count) {
         
         PhotoPickerController *vc = [[PhotoPickerController alloc]init];
-        vc.max_select_count = 4 - self.assetArray.count;
+        vc.max_select_count = 4 - self.photoArray.count;
 
-        InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+        UINavigationController *navi = [[UINavigationController alloc]initWithRootViewController:vc];
         
         UIViewController *rootVC = UIApplication.sharedApplication.keyWindow.rootViewController;
         [rootVC presentViewController:navi animated:YES completion:nil];
         
-        vc.selectAssetsBlock = ^(NSArray<AssetPhotoModel *> *assetArray) {
+        vc.pickCompletion = ^(NSArray<AssetPhotoModel *> *photoArray) {
             
-            [self.assetArray addObjectsFromArray:assetArray];
+            [self.photoArray addObjectsFromArray:photoArray];
             [self.collectionview reloadData];
         };
     }else{
@@ -87,7 +86,7 @@
         
         ImageCollectionCell *cell = (id)[collectionView cellForItemAtIndexPath:indexPath];
         CGRect originalAnimationFrame = [vc.view convertRect:cell.image_view.frame fromView:cell];
-        ImagePreview *view = [ImagePreview showImageDicArray:self.assetArray originalAnimationFrame:originalAnimationFrame index:indexPath.row];
+        ImagePreview *view = [ImagePreview showWithArray:self.photoArray originalAnimationFrame:originalAnimationFrame index:indexPath.row];
         view.superCollectionview = self.collectionview;
     }
 }
@@ -120,10 +119,10 @@
     return YES;
 }
 
--(NSMutableArray *)assetArray{
-    if (_assetArray == nil) {
-        _assetArray = [NSMutableArray new];
+-(NSMutableArray *)photoArray{
+    if (_photoArray == nil) {
+        _photoArray = [NSMutableArray new];
     }
-    return _assetArray;
+    return _photoArray;
 }
 @end

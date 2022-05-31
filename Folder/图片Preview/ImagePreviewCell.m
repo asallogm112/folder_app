@@ -24,7 +24,7 @@
 - (void)awakeFromNib {
     [super awakeFromNib];
      
-    ////   webp_url = @"https://p1-dy.byteimg.com/obj/tos-cn-p-0015/ac93ba4839e84778ad06745fd4acec6c_1583920786?from=2563711402_large"
+    //@"https://p1-dy.byteimg.com/obj/tos-cn-p-0015/ac93ba4839e84778ad06745fd4acec6c_1583920786?from=2563711402_large"
     self.scrollview.maximumZoomScale = 2.5;
     self.scrollview.zoomScale = 1;
     self.scrollview.scrollsToTop = NO;
@@ -64,11 +64,7 @@
                 [self layoutImageview:photoModel.bigImage]; 
             }];
         }else{
-            if (self.image_view.image) { //maybe正在执行动画
-                self.image_view.image = photoModel.bigImage;
-            }else{
-                [self layoutImageview:photoModel.bigImage];
-            }
+            [self layoutImageview:photoModel.bigImage];
         }
     }else{
         if (self.showAnimated) {
@@ -152,10 +148,6 @@
     
     [self.progress_view removeFromSuperview];
     if (image == nil) {
-        return;
-    }
-    if (self.image_view.image) { //说明已经 setted frame, just .image = image
-        self.image_view.image = image;
         return;
     }
     self.image_view.image = image;

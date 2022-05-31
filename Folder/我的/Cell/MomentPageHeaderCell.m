@@ -68,7 +68,7 @@
     
     CGRect originalAnimationFrame = [view convertRect:sender.frame fromView:self.superview];
     
-    [ImagePreview showImageDicArray:@[avatar_dic] originalAnimationFrame:originalAnimationFrame index:0];
+    [ImagePreview showWithArray:@[avatar_dic] originalAnimationFrame:originalAnimationFrame index:0];
 }
 
 - (IBAction)do_follow:(UIButton *)sender {

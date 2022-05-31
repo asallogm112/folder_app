@@ -13,7 +13,7 @@
 
 @interface MeChatCell_Video ()
 
-@property (nonatomic, strong) ChatMsgPacket *chat_msg;
+@property (nonatomic, strong) ChatPacket *chat_msg;
 @property (weak, nonatomic) IBOutlet UILabel *msg_status_label;
 
 @property (weak, nonatomic) IBOutlet UIImageView *image_view;
@@ -59,7 +59,7 @@
     [VideoPlayerView showWithWeb:dic originalAnimationFrame:originalAnimationFrame];
 }
 
--(void)fill_view:(ChatMsgPacket *)msg{
+-(void)fill_view:(ChatPacket *)msg{
     
     _chat_msg = msg;
     
@@ -111,7 +111,7 @@
     }
 }
 
-+(CGFloat)calculate_height:(ChatMsgPacket *)msg{
++(CGFloat)calculate_height:(ChatPacket *)msg{
     
     float image_width = msg.image_width;
     float image_height = msg.image_height;

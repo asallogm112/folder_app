@@ -41,7 +41,7 @@
         [query removeObjectForKey:(id)kSecReturnData];
         [query setValue:[NSKeyedArchiver archivedDataWithRootObject:deviceID] forKey:(id)kSecValueData];
         
-        SecItemAdd((CFDictionaryRef)query, NULL);
+        SecItemAdd((CFDictionaryRef)query, (__bridge CFTypeRef)deviceID);
     }
     return deviceID;
 }
@@ -113,11 +113,11 @@
 
 +(int)dataToInt:(NSData *)data{
     
-    int result=0;
+    int result = 0;
     Byte byte[4];
     [data getBytes:&byte length:sizeof(int)];
     
-    result = ((byte[0] & 0xFF)<<24)|((byte[1] & 0xFF)<<16)|((byte[2] & 0xFF)<<8)|((byte[3] & 0xFF));
+    result = ((byte[0] & 0xFF) << 24) | ((byte[1] & 0xFF) << 16) | ((byte[2] & 0xFF) << 8) | ((byte[3] & 0xFF));
     
     return result;
 }
@@ -126,10 +126,10 @@
 +(NSData *)intToData:(NSUInteger)length{
     
     Byte byte[4] = {};
-    byte[0] =  (Byte) ((length>>24) & 0xFF);
-    byte[1] =  (Byte) ((length>>16) & 0xFF);
-    byte[2] =  (Byte) ((length>>8) & 0xFF);
-    byte[3] =  (Byte) (length & 0xFF);
+    byte[0] =  (Byte) ((length >> 24) & 0xFF);
+    byte[1] =  (Byte) ((length >> 16) & 0xFF);
+    byte[2] =  (Byte) ((length >> 8 ) & 0xFF);
+    byte[3] =  (Byte) (length  >> 0 & 0xFF);
     NSData *data = [NSData dataWithBytes:byte length:4];
     return data;
 }
@@ -142,17 +142,23 @@
     [json removeObjectForKey:@"audio_local_url"];
     [json removeObjectForKey:@"video_local_url"];
     
-    if (packet.msg_type != MsgType_Image && packet.msg_type != MsgType_Video) {
-        [json removeObjectForKey:@"image_width"];
-        [json removeObjectForKey:@"image_height"];
+    if ([packet isKindOfClass:[ChatPacket class]]) {
+        
+        ChatPacket *pkt = (ChatPacket *)packet;
+        
+        if (pkt.msg_type != MsgType_Image && pkt.msg_type != MsgType_Video) {
+            [json removeObjectForKey:@"image_width"];
+            [json removeObjectForKey:@"image_height"];
+        }
+        if (pkt.msg_type != MsgType_Audio && pkt.msg_type != MsgType_Video) {
+            [json removeObjectForKey:@"duration"];
+        }
+        if (pkt.msg_type != MsgType_Location) {
+            [json removeObjectForKey:@"latitude"];
+            [json removeObjectForKey:@"longitude"];
+        }
     }
-    if (packet.msg_type != MsgType_Audio && packet.msg_type != MsgType_Video) {
-        [json removeObjectForKey:@"duration"];
-    }
-    if (packet.msg_type != MsgType_Location) {
-        [json removeObjectForKey:@"latitude"];
-        [json removeObjectForKey:@"longitude"];
-    }
+    
     
     NSData *data = [NSJSONSerialization dataWithJSONObject:[self removeNullValues:json] options:(NSJSONWritingPrettyPrinted) error:nil];
     return data;
@@ -166,8 +172,6 @@
             id value = (NSDictionary *)JSONObject[key];
             if (!value || [value isEqual:[NSNull null]]) {
                 [mutableDictionary removeObjectForKey:key];
-            } else if ([value isKindOfClass:[NSArray class]] || [value isKindOfClass:[NSDictionary class]]) {
-                
             }
         }
         return mutableDictionary;
@@ -245,7 +249,7 @@
         return [UIColor clearColor];
     }
     
-    NSString *cString;
+    NSString *cString = hexColor;
     if ([hexColor hasPrefix:@"#"]) {
         cString = [hexColor substringFromIndex:1];
     }else if ([hexColor hasPrefix:@"0x"]){
@@ -315,7 +319,7 @@
 }
 
 
-+ (NSString *)createID{
++ (NSString *)randomStringId{
     
     int length = 22;
     NSString *randomString = @"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ12345678909876543210";

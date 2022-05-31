@@ -7,7 +7,6 @@
 //
 
 #import "AddSkuGridCell_3.h"
-#import "SkuSpecModel.h"
 
 @implementation AddSkuGridCell_3
 
@@ -20,16 +19,15 @@
     
     NSString *white = self.label_1.text;
     NSString *key = [NSString stringWithFormat:@"%@",white];
-    SkuPriceModel *model = self.sku_item_price_dic[key];
+    NSMutableDictionary *model = self.sku_item_price_dic[key];
     
     if (model) {
-        model.price = self.input_1.text;
-        model.stock = self.input_2.text;
+        model[@"price"] = self.input_1.text;
+        model[@"stock"] = self.input_2.text;
     }else{
-        SkuPriceModel *model = [SkuPriceModel new];
-        model.price = self.input_1.text;
-        model.stock = self.input_2.text;
-        model.sku_combine = key;
+        NSMutableDictionary *model = [NSMutableDictionary new];
+        model[@"price"] = self.input_1.text;
+        model[@"stock"] = self.input_2.text;
         [self.sku_item_price_dic addEntriesFromDictionary:@{key:model}];
     }
 }

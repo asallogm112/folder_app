@@ -13,7 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface YouChatCell_Video : UITableViewCell
 
--(void)fill_view:(ChatMsgPacket *)msg;
+-(void)fill_view:(ChatPacket *)msg;
 
 @end
 

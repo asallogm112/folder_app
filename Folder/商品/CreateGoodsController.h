@@ -11,7 +11,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface CreateGoodsController : UIViewController
-@property (nonatomic, strong) NSString *shop_id;
+
 @end
 
 NS_ASSUME_NONNULL_END

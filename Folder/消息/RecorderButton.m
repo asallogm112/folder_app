@@ -237,7 +237,7 @@
         [[NSFileManager defaultManager] createDirectoryAtPath:self.user_dir withIntermediateDirectories:NO attributes:nil error:NULL];
     }
     
-    self.relative_url = [NSString stringWithFormat:@"%@.caf",[Utils createID]];
+    self.relative_url = [NSString stringWithFormat:@"%@.caf",[Utils randomStringId]];
     NSString *dir = [self.user_dir stringByAppendingPathComponent:self.relative_url];
   
     // 参数设置 格式、采样率、录音通道、线性采样位数、录音质量

@@ -16,7 +16,7 @@
 #import <AVKit/AVKit.h>
 #import "Utils.h"
 #import "DBTool.h"
-#import "ChatSession.h"
+
 #import <UserNotifications/UserNotifications.h>
 #import "GlobalSettingController.h"
 #import "SessionListCell_System.h"
@@ -44,11 +44,12 @@
     [self.tableview registerNib:[UINib nibWithNibName:@"SessionListCell_System" bundle:nil] forCellReuseIdentifier:@"SessionListCell_System"];
 
     [IMClient.sharedClient addObserver:self forKeyPath:@"connectionState" options:(NSKeyValueObservingOptionNew) context:nil];
-    [self im_connection_state];
+    [self update_im_state_label];
     [[IMClient sharedClient] addDelegate:self];
       
 }
 
+//这两个方法有啥区别 ? TODO ?
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
     
@@ -60,10 +61,11 @@
 
 -(void)viewDidAppear:(BOOL)animated{
     [super viewDidAppear:animated];
+    
     self.sessionArray = [DBTool allSessions];
     [self.tableview reloadData];
 }
- 
+
 -(NSInteger)numberOfSectionsInTableView:(UITableView *)tableView{
     return 2;
 }
@@ -177,21 +179,23 @@
 }
 
 -(void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context{
-    [self im_connection_state];
+    [self update_im_state_label];
 }
 
 //title状态
--(void)im_connection_state{
+-(void)update_im_state_label{
      
-    [self.indicator_view stopAnimating];
-    if (IMClient.sharedClient.connectionState == ConnectionState_Connecting){
-        self.title_label.text = @"连接中..";
-        [self.indicator_view startAnimating];
-    }else if (IMClient.sharedClient.connectionState == ConnectionState_Connected){
-        self.title_label.text = @"消息";
-    }else{
-        self.title_label.text = @"消息(未连接)";
-    }
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self.indicator_view stopAnimating];
+        if (IMClient.sharedClient.connectionState == ConnectionState_Connecting){
+            self.title_label.text = @"连接中..";
+            [self.indicator_view startAnimating];
+        }else if (IMClient.sharedClient.connectionState == ConnectionState_Connected){
+            self.title_label.text = @"消息";
+        }else{
+            self.title_label.text = @"消息(未连接)";
+        }
+    });
 }
   
 -(void)requestRemoteNotification{

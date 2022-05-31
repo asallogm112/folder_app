@@ -6,6 +6,7 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -45,8 +46,8 @@
                         <constraint firstItem="dZ4-iR-YMH" firstAttribute="leading" secondItem="3WV-xk-iBy" secondAttribute="leading" id="0Fk-SX-IHz"/>
                         <constraint firstItem="lL6-cx-EHr" firstAttribute="centerX" secondItem="3WV-xk-iBy" secondAttribute="centerX" id="4Yl-gL-6hC"/>
                         <constraint firstAttribute="bottom" secondItem="dZ4-iR-YMH" secondAttribute="bottom" id="6jZ-Th-ATK"/>
-                        <constraint firstItem="dZ4-iR-YMH" firstAttribute="top" secondItem="lL6-cx-EHr" secondAttribute="bottom" id="9fU-It-qM2"/>
                         <constraint firstItem="lL6-cx-EHr" firstAttribute="top" secondItem="WBA-Ju-QyY" secondAttribute="top" id="G1s-b3-CBJ"/>
+                        <constraint firstAttribute="bottom" secondItem="lL6-cx-EHr" secondAttribute="bottom" constant="0.5" id="Qps-bA-jh6"/>
                         <constraint firstAttribute="trailing" secondItem="dZ4-iR-YMH" secondAttribute="trailing" id="suq-sm-Pzp"/>
                     </constraints>
                 </view>
@@ -57,9 +58,12 @@
                         <constraint firstAttribute="width" constant="48" id="hFR-xh-Too"/>
                     </constraints>
                     <state key="normal" image="setting_icon_44"/>
+                    <connections>
+                        <action selector="do_setting:" destination="-1" eventType="touchUpInside" id="MmU-QG-NUK"/>
+                    </connections>
                 </button>
-                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="vG4-Kj-V8e">
-                    <rect key="frame" x="0.0" y="88" width="414" height="808"/>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="vG4-Kj-V8e">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                     <color key="backgroundColor" red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <connections>
                         <outlet property="dataSource" destination="-1" id="Aw9-EA-ApP"/>
@@ -68,13 +72,13 @@
                 </tableView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
-            <color key="backgroundColor" name="bg_fff_111"/>
+            <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
             <constraints>
                 <constraint firstItem="1aG-nr-wsO" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" id="0z3-hD-74S"/>
-                <constraint firstItem="vG4-Kj-V8e" firstAttribute="top" secondItem="3WV-xk-iBy" secondAttribute="bottom" id="3yP-A9-q4F"/>
                 <constraint firstAttribute="bottom" secondItem="vG4-Kj-V8e" secondAttribute="bottom" id="FbA-kH-mRy"/>
                 <constraint firstItem="3WV-xk-iBy" firstAttribute="bottom" secondItem="1aG-nr-wsO" secondAttribute="bottom" id="HJz-Z8-CBv"/>
                 <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="vG4-Kj-V8e" secondAttribute="trailing" id="SWH-1h-cfe"/>
+                <constraint firstItem="vG4-Kj-V8e" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="db9-0R-JGN"/>
                 <constraint firstItem="vG4-Kj-V8e" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="eel-Rh-add"/>
                 <constraint firstItem="3WV-xk-iBy" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="h7i-Fy-38O"/>
                 <constraint firstItem="3WV-xk-iBy" firstAttribute="trailing" secondItem="Q5M-cg-NOt" secondAttribute="trailing" id="jMT-4s-vOt"/>
@@ -86,14 +90,14 @@
     </objects>
     <resources>
         <image name="setting_icon_44" width="44" height="44"/>
-        <namedColor name="bg_fff_111">
-            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
         <namedColor name="font_222_fff">
             <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="line_234_222">
             <color red="0.9179999828338623" green="0.9179999828338623" blue="0.9179999828338623" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
     </resources>
 </document>

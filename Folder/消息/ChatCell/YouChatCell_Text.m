@@ -16,7 +16,7 @@
 
 @implementation YouChatCell_Text
  
--(void)fill_view:(ChatMsgPacket *)msg{
+-(void)fill_view:(ChatPacket *)msg{
     
     self.msgLabel.text = msg.text;
     

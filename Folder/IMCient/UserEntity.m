@@ -26,7 +26,7 @@ static UserEntity *_sharedUser;
 
 
 +(BOOL)isLogin{
-    if ([self sharedUser]) {
+    if ([UserEntity sharedUser].user_id) {
         return YES;
     }
     return NO;
@@ -34,7 +34,10 @@ static UserEntity *_sharedUser;
 
 +(void)update_user_push_setting{
     
-    [HttpClient GET:@"push_setting/global_push_settings" parameters:@{} success:^(id  _Nonnull json) {
+    if ([self isLogin] == NO) {
+        return;
+    }
+    [HttpClient GET:@"msg/get_global_push_settings" parameters:nil success:^(id  _Nonnull json) {
         
         NSDictionary *dic = json[@"data"];
         UserEntity.sharedUser.push_setting_dic = dic;

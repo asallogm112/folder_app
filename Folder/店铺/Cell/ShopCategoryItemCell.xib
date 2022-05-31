@@ -12,60 +12,59 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="66" id="KGk-i7-Jjw" customClass="ShopCategoryItemCell">
-            <rect key="frame" x="0.0" y="0.0" width="150" height="66"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="59" id="KGk-i7-Jjw" customClass="ShopCategoryItemCell">
+            <rect key="frame" x="0.0" y="0.0" width="150" height="59"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
             <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
-                <rect key="frame" x="0.0" y="0.0" width="150" height="66"/>
+                <rect key="frame" x="0.0" y="0.0" width="150" height="59"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JWT-JP-Mxp" userLabel="corner_view">
+                        <rect key="frame" x="0.0" y="0.0" width="150" height="59"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="azh-x9-k46">
-                        <rect key="frame" x="7" y="12" width="136" height="17"/>
+                        <rect key="frame" x="57" y="10" width="36" height="17"/>
                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
                         <color key="textColor" name="font_222_fff"/>
                         <nil key="highlightedColor"/>
                     </label>
-                    <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RMc-6m-CKu" userLabel="Indicator_view">
-                        <rect key="frame" x="147" y="15" width="3" height="36"/>
-                        <color key="backgroundColor" systemColor="systemRedColor"/>
-                        <constraints>
-                            <constraint firstAttribute="width" constant="3" id="F19-pV-dLf"/>
-                        </constraints>
-                    </view>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="(0)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Q8a-gC-pEa">
-                        <rect key="frame" x="65.5" y="34" width="19" height="22"/>
+                        <rect key="frame" x="65.5" y="32" width="19" height="19"/>
                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
                         <color key="textColor" red="0.91372549020000005" green="0.27058823529999998" blue="0.35294117650000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <nil key="highlightedColor"/>
                     </label>
                 </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 <constraints>
                     <constraint firstItem="azh-x9-k46" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="7Jc-A1-u7A"/>
-                    <constraint firstItem="RMc-6m-CKu" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="O0P-V3-fYr"/>
+                    <constraint firstItem="JWT-JP-Mxp" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="R2U-oD-AhC"/>
+                    <constraint firstAttribute="bottom" secondItem="JWT-JP-Mxp" secondAttribute="bottom" id="TH9-d0-c0C"/>
                     <constraint firstItem="Q8a-gC-pEa" firstAttribute="top" secondItem="azh-x9-k46" secondAttribute="bottom" constant="5" id="Yc6-dI-4eB"/>
-                    <constraint firstItem="azh-x9-k46" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="fq6-GE-7G0"/>
+                    <constraint firstItem="azh-x9-k46" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="fq6-GE-7G0"/>
                     <constraint firstItem="Q8a-gC-pEa" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="gLk-hC-BO8"/>
-                    <constraint firstAttribute="trailing" secondItem="RMc-6m-CKu" secondAttribute="trailing" id="gtH-Rq-Y7R"/>
-                    <constraint firstItem="RMc-6m-CKu" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="15" id="m5z-cM-7cG"/>
-                    <constraint firstItem="RMc-6m-CKu" firstAttribute="leading" secondItem="azh-x9-k46" secondAttribute="trailing" constant="4" id="nWJ-tb-UuL"/>
-                    <constraint firstAttribute="bottom" secondItem="Q8a-gC-pEa" secondAttribute="bottom" constant="10" id="yXp-NY-3bX"/>
+                    <constraint firstAttribute="trailing" secondItem="JWT-JP-Mxp" secondAttribute="trailing" id="vSG-ab-tgl"/>
+                    <constraint firstItem="JWT-JP-Mxp" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="wwn-6a-rWH"/>
+                    <constraint firstAttribute="bottom" secondItem="Q8a-gC-pEa" secondAttribute="bottom" constant="8" id="yXp-NY-3bX"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
-                <outlet property="indicator_view" destination="RMc-6m-CKu" id="X9F-rW-Meh"/>
+                <outlet property="corner_view" destination="JWT-JP-Mxp" id="PeA-Kh-FAq"/>
                 <outlet property="sub_label" destination="Q8a-gC-pEa" id="1zj-GS-xik"/>
                 <outlet property="title_label" destination="azh-x9-k46" id="ClY-Gl-1A7"/>
             </connections>
-            <point key="canvasLocation" x="14.492753623188406" y="101.11607142857143"/>
+            <point key="canvasLocation" x="14.492753623188406" y="98.772321428571431"/>
         </tableViewCell>
     </objects>
     <resources>
         <namedColor name="font_222_fff">
             <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <systemColor name="systemRedColor">
-            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
     </resources>
 </document>

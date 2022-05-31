@@ -23,12 +23,12 @@
 #import "NoticeBoardTextCell.h"
 #import "ImagesDetailController.h"
 #import "ShopCategoryCell.h"
-#import "MomentPageController.h"
+#import "UserPageController.h"
 #import "VideoDetailController.h"
 #import "VideoPlayerView.h"
 #import "ImagePreview.h"
 #import "H5ViewController.h"
-#import "LocationController.h"
+#import "LocationRouteController.h"
 
 typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     LabelRenderModeHalf = 0,
@@ -75,6 +75,8 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     layout.minimumLineSpacing = 10;
     layout.minimumInteritemSpacing = 10;
     self.collectionview.collectionViewLayout = layout;
+    
+    self.edgesForExtendedLayout = UIRectEdgeTop;
     
     [self fetch_data];
 }
@@ -145,6 +147,9 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         
         NSArray *category_list = self.shop_dic[@"category_list"];
         
+        if (category_list.count == 0) {
+            return 0;
+        }
         NSDictionary *category_dic = category_list[_selected_category_index];
         
         NSArray *goods_list = category_dic[@"goods_list"];
@@ -247,7 +252,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
         UIEdgeInsets sectionInset = [self collectionView:self.collectionview layout:layout insetForSectionAtIndex:indexPath.section];
 
         CGFloat item_width = (screen_width - sectionInset.left - sectionInset.right - layout.minimumInteritemSpacing) / 2 ;
-        CGFloat item_height = item_width * 3/4 + 8 + 30 + 8 + 21 + 8;//img + pad:8 + title:30 + pad:8 + price:21 + pad:8
+        CGFloat item_height = item_width * 3/4 + 8 + 30 + 8 + 21 + 8;//img + pad:8 + title:30 + pad:8 + price:21 + pad:8r
         return CGSizeMake(item_width, item_height);
     }
 }
@@ -390,7 +395,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
             NoticeBoardImageCell *cell = (id)[collectionView cellForItemAtIndexPath:indexPath];
             CGRect originalAnimationFrame = [self.view convertRect:cell.image_view.frame fromView:cell];
             
-            [ImagePreview showImageDicArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
+            [ImagePreview showWithArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
             
         }else if (bulletin[@"h5_url"]) {
             
@@ -485,36 +490,35 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 
 -(void)push_momentVC:(UIButton *)sender{
     
-    MomentPageController *vc = [[MomentPageController alloc]init];
+    UserPageController *vc = [[UserPageController alloc]init];
     vc.user_id = self.shop_dic[@"user_id"];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
 -(void)scrollViewDidScroll:(UIScrollView *)scrollView{
     CGFloat y = scrollView.contentOffset.y;
-    
+
     CGFloat alpha = (y - 120 - 10)/10.0;
     self.navi_view.alpha = alpha;
-    self.back_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
-    self.locate_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
-
-    if (alpha >= 1) {
-        [self.back_btn setImage:[UIImage imageNamed:@"close_white_24"] forState:(UIControlStateNormal)];
-    }else{
-        [self.back_btn setImage:[UIImage imageNamed:@"close_black_20"] forState:(UIControlStateNormal)];
-    }
+    
+//    self.locate_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
+//    self.back_btn.backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:1 - alpha];
+//    if (alpha >= 1) {
+//        [self.back_btn setImage:[UIImage imageNamed:@"close_white_24"] forState:(UIControlStateNormal)];
+//    }else{
+//        [self.back_btn setImage:[UIImage imageNamed:@"close_black_20"] forState:(UIControlStateNormal)];
+//    }
 }
 
 - (IBAction)phone_call:(id)sender {
     NSString *phone = self.shop_dic[@"phone"];
-    phone = [phone stringByReplacingOccurrencesOfString:@" " withString:@""];
     if (phone.length >= 11) {
         [[UIApplication sharedApplication] openURL:[NSURL URLWithString:[NSString stringWithFormat:@"tel:%@",phone]] options:@{} completionHandler:nil];
     }
 }
 
 - (IBAction)shop_map:(id)sender {
-    LocationController *vc = [[LocationController alloc]init];
+    LocationRouteController *vc = [[LocationRouteController alloc]init];
     
     vc.latitude = [_shop_dic[@"latitude"] doubleValue];
     vc.longitude = [_shop_dic[@"longitude"] doubleValue];

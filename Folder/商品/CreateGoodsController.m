@@ -13,13 +13,13 @@
 #import "TextFieldArrayController.h" 
 #import "GoodsPromoteCell.h"
 #import "GoodsAttentionCell.h"
-#import "AddSkuSpecController.h"
+#import "AddSkuSpecController_Old.h"
 #import "DetailImageCell.h"
 #import "AssetAlbumModel.h"
 #import "PhotoPickerController.h"
 #import "HttpClient.h"
 #import <MJExtension.h>
-#import "SkuSpecModel.h"
+#import "InteractiveNavigationController.h"
 
 @interface CreateGoodsController ()<UITableViewDataSource,UITableViewDelegate,UICollectionViewDelegate>
 
@@ -29,8 +29,7 @@
 @property (nonatomic, strong) NSMutableArray *banner_array;
 @property (nonatomic, strong) NSMutableArray *detail_image_array;
 
-@property (nonatomic, strong) NSMutableArray *sku_spec_array;
-@property (nonatomic, strong) NSMutableDictionary *sku_item_array_dic;
+@property (nonatomic, strong) NSMutableArray *sku_section_array;
 @property (nonatomic, strong) NSMutableDictionary *sku_item_price_dic;
 
 @property (weak, nonatomic) IBOutlet UIButton *apply_btn;
@@ -133,8 +132,8 @@
         
         cell.key_label.text = @"商品规格";
         cell.value_label.text = @"点击设置";
-        if (self.sku_spec_array.count > 0) {
-            cell.value_label.text = [self.sku_spec_array componentsJoinedByString:@" , "];
+        if (self.sku_section_array.count > 0) {
+            cell.value_label.text = [self.sku_section_array componentsJoinedByString:@" , "];
         }
          
         return cell;
@@ -178,7 +177,7 @@
         vc.title_label_text = @"商品名称";
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.callbackBlock = ^(NSString * _Nonnull input_text) {
+        vc.completion = ^(NSString * _Nonnull input_text) {
             
             [self.goods_dic addEntriesFromDictionary:@{@"title":input_text}];
             [self.tableview reloadData];
@@ -190,7 +189,7 @@
         vc.title_array = self.goods_dic[@"promotion_list"];
         [self.navigationController pushViewController:vc animated:YES];
 
-        vc.callbackBlock = ^(NSArray * _Nonnull title_array) {
+        vc.completion = ^(NSArray * _Nonnull title_array) {
             
             [self.goods_dic addEntriesFromDictionary:@{@"promotion_list":title_array}];
             [self.tableview reloadData];
@@ -202,22 +201,21 @@
         vc.title_array = self.goods_dic[@"attention_list"];
         [self.navigationController pushViewController:vc animated:YES];
 
-        vc.callbackBlock = ^(NSArray * _Nonnull title_array) {
+        vc.completion = ^(NSArray * _Nonnull title_array) {
             
             [self.goods_dic addEntriesFromDictionary:@{@"attention_list":title_array}];
             [self.tableview reloadData];
         };
     }else if(indexPath.section == 6){//sku
         
-        AddSkuSpecController *vc = [[AddSkuSpecController alloc]init];
-        vc.sku_spec_array = self.sku_spec_array;
-        vc.sku_item_array_dic = self.sku_item_array_dic;
+        AddSkuSpecController_Old *vc = [[AddSkuSpecController_Old alloc]init];
+        vc.sku_section_array = self.sku_section_array;
+
         [self.navigationController pushViewController:vc animated:YES];
         
-        vc.callbackBlock = ^(NSMutableArray * _Nonnull sku_spec_array, NSMutableDictionary * _Nonnull sku_item_array_dic, NSMutableDictionary * _Nonnull sku_item_price_dic) {
+        vc.completion = ^(NSMutableArray * _Nonnull sku_section_array, NSMutableDictionary * _Nonnull sku_item_price_dic) {
             
-            self.sku_spec_array = [sku_spec_array mutableCopy];
-            self.sku_item_array_dic = [sku_item_array_dic mutableCopy];
+            self.sku_section_array = [sku_section_array mutableCopy];
             self.sku_item_price_dic = [sku_item_price_dic mutableCopy];
             [self.tableview reloadData];
         };
@@ -229,7 +227,7 @@
         vc.keyboardType = UIKeyboardTypeDecimalPad;
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.callbackBlock = ^(NSString * _Nonnull input_text) {
+        vc.completion = ^(NSString * _Nonnull input_text) {
             
             [self.goods_dic addEntriesFromDictionary:@{@"price":input_text}];
             [self.tableview reloadData];
@@ -242,7 +240,7 @@
         vc.keyboardType = UIKeyboardTypeNumberPad;
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.callbackBlock = ^(NSString * _Nonnull input_text) {
+        vc.completion = ^(NSString * _Nonnull input_text) {
             [self.goods_dic addEntriesFromDictionary:@{@"stock":input_text}];
             [self.tableview reloadData];
         };
@@ -252,7 +250,7 @@
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     
     NSInteger section = collectionView.tag;
-    if (section == 0) { //banner
+    if (section == 0) { //banner collectionView
         
         PhotoPickerController *vc = [[PhotoPickerController alloc]init];
         vc.media_type = PHAssetMediaTypeImage;
@@ -261,11 +259,11 @@
         
         [self presentViewController:navi animated:YES completion:nil];
         
-        vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
-            [self.banner_array addObjectsFromArray:assetArray];
+        vc.pickCompletion = ^(NSArray * _Nonnull photoArray) {
+            [self.banner_array addObjectsFromArray:photoArray];
             [self.tableview reloadData];
         };
-    }else{ //detail
+    }else{ //detail collectionView
         
         PhotoPickerController *vc = [[PhotoPickerController alloc]init];
         vc.media_type = PHAssetMediaTypeImage;
@@ -274,8 +272,8 @@
         
         [self presentViewController:navi animated:YES completion:nil];
         
-        vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
-            [self.detail_image_array addObjectsFromArray:assetArray];
+        vc.pickCompletion = ^(NSArray * _Nonnull photoArray) {
+            [self.detail_image_array addObjectsFromArray:photoArray];
             [self.tableview reloadData];
         };
     }
@@ -309,7 +307,6 @@
         
         self.goods_dic[@"banner_list"] = imageDicArray;
         [self create_goods];
-        NSLog(@"   ---   :   %@ ---   ",@"banner_array");
         
     } failure:^(NSError * _Nonnull error) {
         
@@ -347,8 +344,6 @@
     
     if (self.goods_dic[@"banner_list"] && self.goods_dic[@"detail_image_list"]) {
         
-        NSLog(@"   ---   :   %@ ---   ",@"call api");
-        
         [HttpClient POST:@"shop/create_goods" parameters:self.goods_dic success:^(id  _Nonnull json) {
              
             [self.navigationController popViewControllerAnimated:YES];
@@ -362,93 +357,91 @@
 
 -(void)add_sku_spec_list{
     
-    NSMutableArray *sku_item_array = [NSMutableArray new];
-     
-    if (self.sku_spec_array.count == 2) { //color && size
-        
-        NSString *color = self.sku_spec_array[0];
-        NSArray *color_array = self.sku_item_array_dic[color];
-        
-        SkuSpecModel *sku_item = [[SkuSpecModel alloc]init];
-        sku_item.title = color;
-        sku_item.is_sku_section = @"1";
-        sku_item.sort_weight = 0;
-        [sku_item_array addObject:sku_item.mj_keyValues];
-        
-        
-        NSString *size = self.sku_spec_array[1];
-        NSArray *size_array = self.sku_item_array_dic[size];
-        
-        
-        SkuSpecModel *sku_item_2 = [[SkuSpecModel alloc]init];
-        sku_item_2.title = size;
-        sku_item_2.is_sku_section = @"1";
-        sku_item_2.sort_weight = 1;
-        [sku_item_array addObject:sku_item_2.mj_keyValues];
-        
-        for (NSString *sku in color_array) {
-             
-            SkuSpecModel *sku_item = [[SkuSpecModel alloc]init];
-            sku_item.title = sku;
-            sku_item.is_sku_section = @"0";
-            sku_item.belong_to = color;
-            [sku_item_array addObject:sku_item.mj_keyValues];
-        }
-        
-        for (NSString *sku in size_array) {
-             
-            SkuSpecModel *sku_item = [[SkuSpecModel alloc]init];
-            sku_item.title = sku;
-            sku_item.is_sku_section = @"0";
-            sku_item.belong_to = size;
-            [sku_item_array addObject:sku_item.mj_keyValues];
-        }
-    }
-    if (sku_item_array.count > 0) {
-        self.goods_dic[@"sku_spec_list"] = sku_item_array;
-    }
+//    NSMutableArray *sku_item_array = [NSMutableArray new];
+//
+//    if (self.sku_section_array.count == 2) { //color && size
+//
+//        NSDictionary *color_dic = self.sku_section_array[0];
+//        NSArray *color_array = color_dic[@"sku_item_list"];
+//
+//        SkuSpecModel *sku_item = [[SkuSpecModel alloc]init];
+//        sku_item.title = color_dic[@"title"];
+//        sku_item.is_sku_section = @"1";
+//        sku_item.sort_weight = 0;
+//        [sku_item_array addObject:sku_item.mj_keyValues];
+//
+//        NSDictionary *size_dic = self.sku_section_array[1];
+//        NSArray *size_array = size_dic[@"sku_item_list"];
+//
+//        SkuSpecModel *sku_item_2 = [[SkuSpecModel alloc]init];
+//        sku_item_2.title = size_dic[@"title"];
+//        sku_item_2.is_sku_section = @"1";
+//        sku_item_2.sort_weight = 1;
+//        [sku_item_array addObject:sku_item_2.mj_keyValues];
+//
+//        for (NSString *sku in color_array) {
+//
+//            SkuSpecModel *sku_item = [[SkuSpecModel alloc]init];
+//            sku_item.title = sku;
+//            sku_item.is_sku_section = @"0";
+//            sku_item.belong_to = size_dic[@"title"];
+//            [sku_item_array addObject:sku_item.mj_keyValues];
+//        }
+//
+//        for (NSString *sku in size_array) {
+//
+//            SkuSpecModel *sku_item = [[SkuSpecModel alloc]init];
+//            sku_item.title = sku;
+//            sku_item.is_sku_section = @"0";
+//            sku_item.belong_to = size_dic[@"title"];
+//            [sku_item_array addObject:sku_item.mj_keyValues];
+//        }
+//    }
+//    if (sku_item_array.count > 0) {
+//        self.goods_dic[@"sku_spec_list"] = sku_item_array;
+//    }
 }
 
 -(void)add_sku_price_list{
     
-    NSMutableArray *sku_price_array = [NSMutableArray new];
-     
-    if (self.sku_spec_array.count == 2) { //color && size
-        
-        NSString *color = self.sku_spec_array[0];
-        NSArray *color_array = self.sku_item_array_dic[color];
-        
-        NSString *size = self.sku_spec_array[1];
-        NSArray *size_array = self.sku_item_array_dic[size];
-        
-        for (NSString *white in color_array) {
-            
-            for (NSString *size_41 in size_array) {
-                
-                NSString *key = [NSString stringWithFormat:@"%@,%@",white, size_41];
-                SkuPriceModel *price = self.sku_item_price_dic[key];
-                [sku_price_array addObject:price.mj_keyValues];
-            }
-        }
-    }else if (self.sku_spec_array.count == 1) { //color
-        
-        NSArray *color_array = self.sku_spec_array[0];
-        
-        for (NSString *white in color_array) {
-            NSString *key = [NSString stringWithFormat:@"%@",white];
-            SkuPriceModel *price = self.sku_item_price_dic[key];
-            [sku_price_array addObject:price.mj_keyValues];
-        }
-    }
-    if (sku_price_array.count > 0) {
-        self.goods_dic[@"sku_price_list"] = sku_price_array;
-    }
+//    NSMutableArray *sku_price_array = [NSMutableArray new];
+//
+//    if (self.sku_section_array.count == 2) { //color && size
+//
+//        NSDictionary *color_dic = self.sku_section_array[0];
+//        NSArray *color_array = color_dic[@"sku_item_list"];
+//
+//        NSDictionary *size_dic = self.sku_section_array[1];
+//        NSArray *size_array = size_dic[@"sku_item_list"];
+//
+//        for (NSString *white in color_array) {
+//
+//            for (NSString *size_41 in size_array) {
+//
+//                NSString *key = [NSString stringWithFormat:@"%@,%@",white, size_41];
+//                SkuPriceModel *price = self.sku_item_price_dic[key];
+//                [sku_price_array addObject:price.mj_keyValues];
+//            }
+//        }
+//    }else if (self.sku_section_array.count == 1) { //color
+//
+//        NSArray *color_array = self.sku_section_array[0];
+//
+//        for (NSString *white in color_array) {
+//            NSString *key = [NSString stringWithFormat:@"%@",white];
+//            SkuPriceModel *price = self.sku_item_price_dic[key];
+//            [sku_price_array addObject:price.mj_keyValues];
+//        }
+//    }
+//    if (sku_price_array.count > 0) {
+//        self.goods_dic[@"sku_price_list"] = sku_price_array;
+//    }
 }
 
 -(NSMutableDictionary *)goods_dic{
     if (_goods_dic == nil) {
         _goods_dic = [NSMutableDictionary new];
-        _goods_dic[@"shop_id"] = self.shop_id;
+        //_goods_dic[@"shop_id"] = self.shop_id;
     }
     return _goods_dic;
 }

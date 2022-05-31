@@ -46,7 +46,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"user/collection_list" parameters:@{} success:^(id  _Nonnull json) {
+    [HttpClient GET:@"me/collection_list" parameters:@{} success:^(id  _Nonnull json) {
         
         NSArray *data = json[@"data"];
         [self.dataArray addObjectsFromArray:data];

@@ -14,8 +14,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 @property (weak, nonatomic) IBOutlet UILabel *sub_label;
-@property (weak, nonatomic) IBOutlet UIView *indicator_view;
 
+-(void)show_selected;
+-(void)show_normal;
+
+-(void)show_rightTop_corner;
+-(void)show_rightBtm_corner;
 @end
 
 NS_ASSUME_NONNULL_END

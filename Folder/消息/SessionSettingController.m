@@ -19,7 +19,7 @@
 #import "TextFieldController.h"
 #import "ShopViewController.h"
 #import "LabelCenterTableCell.h"
-#import "MomentPageController.h"
+#import "UserPageController.h"
 #import "InteractiveNavigationController.h"
 #import "ShopTabController.h"
 
@@ -51,7 +51,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"chat/session_settings" parameters:@{@"other_id":self.receiver_id} success:^(id  _Nonnull json) {
+    [HttpClient GET:@"msg/get_session_settings" parameters:@{@"other_id":self.receiver_id} success:^(id  _Nonnull json) {
         
         self.data_dic = json[@"data"];
         [self.tableview reloadData];
@@ -177,7 +177,7 @@
             [self presentViewController:navi animated:YES completion:nil];
         }else{ //user page
             
-            MomentPageController *vc = [[MomentPageController alloc]init];
+            UserPageController *vc = [[UserPageController alloc]init];
             vc.user_id = self.receiver_id;
             [self.navigationController pushViewController:vc animated:YES];
         }
@@ -191,9 +191,9 @@
             
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.callbackBlock = ^(NSString * _Nonnull input_text) {
+            vc.completion = ^(NSString * _Nonnull input_text) {
                 
-                [self update_session_setting:@{@"alias":input_text}];
+                [self update_session_settings:@{@"alias":input_text}];
             };
             
         }else if (indexPath.row == 1){ //report
@@ -230,15 +230,15 @@
     }else if (tag == 2){
         field = @"is_in_blacklist";
     }
-    [self update_session_setting:@{field:[NSNumber numberWithInt:enable]}];
+    [self update_session_settings:@{field:[NSNumber numberWithInt:enable]}];
 }
 
--(void)update_session_setting:(NSDictionary *)params{
+-(void)update_session_settings:(NSDictionary *)params{
     
     NSMutableDictionary *parameters = [[NSMutableDictionary alloc]initWithDictionary:params];
     [parameters addEntriesFromDictionary:@{@"other_id":self.receiver_id}];
     
-    [HttpClient POST:@"chat/session_settings_update" parameters:parameters success:^(id  _Nonnull json) {
+    [HttpClient POST:@"msg/update_session_settings" parameters:parameters success:^(id  _Nonnull json) {
         
         [self fetch_data];
         

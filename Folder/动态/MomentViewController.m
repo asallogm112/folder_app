@@ -9,7 +9,6 @@
 #import "MomentViewController.h"
 #import "MomentImageCell.h"
 #import "MomentVideoCell.h"
-#import "ImageCollectionCell.h"
 #import "HttpClient.h"
 #import "InteractiveNavigationController.h"
 #import "PostMomentController.h"
@@ -20,8 +19,9 @@
 #import "CommentListView.h"
 #import "MomentVRCell.h"
 #import "HtmlViewController.h"
-#import "MomentPageController.h"
+#import "UserPageController.h"
 #import "ShopTabController.h"
+#import "ShopViewController_v2.h"
 
 
 @interface MomentViewController ()<UITableViewDataSource,UITableViewDelegate>
@@ -88,7 +88,7 @@
         
         MomentVideoCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentVideoCell"];
         
-//        [cell fill_view:dic];
+        //[cell fill_view:dic]; //性能待优化
         
         cell.avatar_btn.tag = indexPath.row;
         cell.comment_btn.tag = indexPath.row;
@@ -142,13 +142,15 @@
 
     if (dic[@"shop"]) {
         
-        ShopTabController *vc = [[ShopTabController alloc]init];
-        vc.shop_id = dic[@"shop"][@"shop_id"];
+//        ShopTabController *vc = [[ShopTabController alloc]init];
         
+        ShopViewController_v2 *vc = [[ShopViewController_v2 alloc]init];
+        vc.shop_id = dic[@"shop"][@"shop_id"];
+
         InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
         [self presentViewController:navi animated:YES completion:nil];
     }else{
-        MomentPageController *vc = [[MomentPageController alloc]init];
+        UserPageController *vc = [[UserPageController alloc]init];
         vc.user_id = dic[@"user"][@"user_id"];
         [self.navigationController pushViewController:vc animated:YES];
     }

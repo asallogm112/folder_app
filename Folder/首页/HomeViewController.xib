@@ -22,10 +22,10 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nh6-ax-HX6">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="100"/>
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="98"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Rpa-bg-BKJ" userLabel="input_view">
-                            <rect key="frame" x="17" y="52" width="380" height="40"/>
+                            <rect key="frame" x="17" y="50" width="380" height="40"/>
                             <subviews>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" adjustsImageWhenHighlighted="NO" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MnY-Do-PiA">
                                     <rect key="frame" x="0.0" y="0.0" width="380" height="40"/>
@@ -51,14 +51,14 @@
                     <viewLayoutGuide key="safeArea" id="MDt-J3-eUE"/>
                     <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
                     <constraints>
-                        <constraint firstItem="Rpa-bg-BKJ" firstAttribute="top" secondItem="MDt-J3-eUE" secondAttribute="top" constant="8" id="Bg7-Fh-KJj"/>
+                        <constraint firstItem="Rpa-bg-BKJ" firstAttribute="top" secondItem="MDt-J3-eUE" secondAttribute="top" constant="6" id="Bg7-Fh-KJj"/>
                         <constraint firstItem="Rpa-bg-BKJ" firstAttribute="leading" secondItem="nh6-ax-HX6" secondAttribute="leading" constant="17" id="S5r-bo-DYX"/>
                         <constraint firstAttribute="trailing" secondItem="Rpa-bg-BKJ" secondAttribute="trailing" constant="17" id="W8Q-FC-ITd"/>
                         <constraint firstAttribute="bottom" secondItem="Rpa-bg-BKJ" secondAttribute="bottom" constant="8" id="iHk-oc-EIh"/>
                     </constraints>
                 </view>
                 <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="Dgd-Xf-ylp">
-                    <rect key="frame" x="0.0" y="100" width="414" height="762"/>
+                    <rect key="frame" x="0.0" y="98" width="414" height="764"/>
                     <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
                     <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="BJ2-nc-NRu">
                         <size key="itemSize" width="128" height="128"/>

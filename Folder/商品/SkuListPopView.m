@@ -109,9 +109,9 @@
     }
     
     NSDictionary *spec_dic = sku_spec_list[section];
-    NSArray *sku_spec_item_list = spec_dic[@"sku_spec_item_list"];
+    NSArray *sku_item_list = spec_dic[@"sku_item_list"];
     
-    return sku_spec_item_list.count;
+    return sku_item_list.count;
 }
 
 -(CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath{
@@ -126,8 +126,8 @@
     
     NSDictionary *spec_dic = sku_spec_list[indexPath.section];
     
-    NSArray *sku_spec_item_list = spec_dic[@"sku_spec_item_list"];
-    NSDictionary *item_dic = sku_spec_item_list[indexPath.row];
+    NSArray *sku_item_list = spec_dic[@"sku_item_list"];
+    NSDictionary *item_dic = sku_item_list[indexPath.row];
     
     CGSize size = [item_dic[@"title"] sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:14]}];
     
@@ -173,7 +173,7 @@
     
     NSDictionary *spec_dic = sku_spec_list[indexPath.section];
     
-    NSArray *array = spec_dic[@"sku_spec_item_list"];
+    NSArray *array = spec_dic[@"sku_item_list"];
     NSDictionary *item_dic = array[indexPath.row];
     
     LabelCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"LabelCollectionCell" forIndexPath:indexPath];
@@ -203,12 +203,12 @@
     }
     
     NSDictionary *spec_dic = sku_spec_list[indexPath.section];
-    NSArray *sku_spec_item_list = spec_dic[@"sku_spec_item_list"];
+    NSArray *sku_item_list = spec_dic[@"sku_item_list"];
     
-    NSDictionary *spec_item_dic = sku_spec_item_list[indexPath.row];
+    NSDictionary *spec_item_dic = sku_item_list[indexPath.row];
     
     NSString *key = [NSString stringWithFormat:@"%@",@(indexPath.section)];
-    NSString *exsit = _selectedSpecDic[key];
+    NSString *exsit = self.selectedSpecDic[key];
     
     if ([exsit isEqualToString:spec_item_dic[@"title"]]) {
         [self.selectedSpecDic removeObjectForKey:key];
@@ -222,7 +222,7 @@
         NSString *key = [NSString stringWithFormat:@"%@",@(i)];
         
         NSString *sku_title = _selectedSpecDic[key];
-        if (sku_title == nil) {
+        if (sku_title.length == 0) {
             continue;
         }
         [sku_array addObject:sku_title];
@@ -351,7 +351,7 @@
     NSMutableDictionary *image = @{}.mutableCopy;
     [image setValue:cover_url forKey:@"image_url_large"];
     
-    [ImagePreview showImageDicArray:@[image] originalAnimationFrame:originalAnimationFrame  index:0];
+    [ImagePreview showWithArray:@[image] originalAnimationFrame:originalAnimationFrame  index:0];
 }
 
 -(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{

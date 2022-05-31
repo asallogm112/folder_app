@@ -1,27 +1,33 @@
 //
-//  NewCategoryPopView.m
+//  InputFieldPopView.m
 //  Folder
 //
 //  Created by chen on 2020/4/21.
 //  Copyright © 2020 CJ. All rights reserved.
 //
 
-#import "NewCategoryPopView.h"
+#import "InputFieldPopView.h"
 #import "HttpClient.h"
 #import "Utils.h"
 #import "Toast.h"
 
-@interface NewCategoryPopView ()<UITextFieldDelegate>
+@interface InputFieldPopView ()<UITextFieldDelegate>
 
+@property (weak, nonatomic) IBOutlet UIView *border_view;
 @property (weak, nonatomic) IBOutlet UITextField *name_filed;
 
 @end
 
-@implementation NewCategoryPopView
+@implementation InputFieldPopView
 
 -(void)awakeFromNib{
     [super awakeFromNib];
     self.frame = UIScreen.mainScreen.bounds;
+    
+    self.border_view.layer.cornerRadius = 4;
+    self.border_view.layer.borderWidth = 1;
+    self.border_view.layer.borderColor = [UIColor groupTableViewBackgroundColor].CGColor;
+
 }
 
 -(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
@@ -34,22 +40,11 @@
 
 - (IBAction)apply:(id)sender {
      
-    NSMutableDictionary *params = [NSMutableDictionary new];
     NSString *name = self.name_filed.text;
-    
-    [params addEntriesFromDictionary:@{@"shop_id":self.shop_id ? : @""}];
-    [params addEntriesFromDictionary:@{@"name":name}];
-    
-    [HttpClient GET:@"shop/create_shop_category" parameters:params success:^(id json) {
-        
-        if (self.callbackBlock) {
-            self.callbackBlock();
-        }
-        [self cancel:nil];
-        
-    } failure:^(NSError * _Nonnull error) {
-        
-    }];
+    if (self.completion) {
+        self.completion(name);
+    }
+    [self cancel:nil];
 }
 
 -(void)showAnimated{

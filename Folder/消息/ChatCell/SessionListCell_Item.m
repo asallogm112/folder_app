@@ -15,7 +15,7 @@
     
     UIView *_aboveView; //置顶
     UIView *_belowView; //删除
-    BOOL _isPanning; //OR tableview.scrollEnable = NO;
+    BOOL _isPanning; //OR set tableview.scrollEnable = NO;
     UITableView *_tableView; //super tableview
     UILongPressGestureRecognizer *_longPress; //super longPress, 会 reset btns show status.
     UIView *_selectedBackgroundView; //点击 cell, dark gray ->改别的颜色
@@ -281,7 +281,7 @@
     
     CGSize size = [title sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:_fontSize]}];
     
-    return size.width + 15 * 2;
+    return size.width + 20 * 2;
 }
 
 -(void)showAnimted{

@@ -14,7 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface YouChatCell_Text : UITableViewCell
 
--(void)fill_view:(ChatMsgPacket *)msg;
+-(void)fill_view:(ChatPacket *)msg;
 
 @end
 

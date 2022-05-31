@@ -11,7 +11,6 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface UserEntity : NSObject
-  
 
 @property (nonatomic, strong) NSString *user_id; 
 
@@ -20,10 +19,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSString *nickname;
 
 @property (nonatomic, strong) NSString *phone;
-
-@property (nonatomic, strong) NSDate *create_time;
-
-@property (nonatomic, strong) NSDate *update_time;
 
 @property (nonatomic, assign) NSInteger gender;
 
@@ -50,6 +45,10 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSDictionary *avatar;
 
 @property (nonatomic, strong) NSDictionary *push_setting_dic;
+
+@property (nonatomic, strong) NSDate *create_time;
+
+@property (nonatomic, strong) NSDate *update_time;
 
 +(instancetype)sharedUser;
 

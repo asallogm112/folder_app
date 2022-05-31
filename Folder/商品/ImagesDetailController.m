@@ -110,7 +110,7 @@
     
     CGRect cellFrame = [self.view convertRect:cell.frame fromView:cell];
     
-    ImagePreview *preview_view = [ImagePreview showImageDicArray:banner_list originalAnimationFrame:cellFrame  index:indexPath.row];
+    ImagePreview *preview_view = [ImagePreview showWithArray:banner_list originalAnimationFrame:cellFrame  index:indexPath.row];
     preview_view.superCollectionview = self.collectionview;
     
 }

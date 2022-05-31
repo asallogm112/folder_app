@@ -34,8 +34,8 @@
     if (text.length == 0) {
         [Toast showWithText:@"简介不能为空" inView:self.view];
     }else{
-        if (self.callbackBlock) {
-            self.callbackBlock(text);
+        if (self.completion) {
+            self.completion(text);
         }
         [self.navigationController popViewControllerAnimated:YES];
     }

@@ -38,12 +38,12 @@
                     </connections>
                 </collectionView>
                 <view alpha="0.0" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qJB-oT-NRX" userLabel="navi_view">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="90"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="主页" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KkG-mr-c9g">
-                            <rect key="frame" x="60" y="44" width="294" height="44"/>
+                        <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="主页" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KkG-mr-c9g">
+                            <rect key="frame" x="88" y="44" width="238" height="46"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="44" id="lCR-Tn-4Ou"/>
+                                <constraint firstAttribute="height" constant="46" id="lCR-Tn-4Ou"/>
                             </constraints>
                             <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
                             <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -53,14 +53,14 @@
                     <viewLayoutGuide key="safeArea" id="J10-1U-p5W"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
+                        <constraint firstItem="KkG-mr-c9g" firstAttribute="top" secondItem="J10-1U-p5W" secondAttribute="top" id="6xg-0p-faI"/>
                         <constraint firstItem="KkG-mr-c9g" firstAttribute="centerX" secondItem="qJB-oT-NRX" secondAttribute="centerX" id="8L5-h6-2Rw"/>
-                        <constraint firstAttribute="trailing" secondItem="KkG-mr-c9g" secondAttribute="trailing" constant="60" id="CZt-YJ-xbo"/>
-                        <constraint firstItem="KkG-mr-c9g" firstAttribute="top" secondItem="J10-1U-p5W" secondAttribute="top" id="J4z-DC-DIN"/>
+                        <constraint firstAttribute="trailing" secondItem="KkG-mr-c9g" secondAttribute="trailing" constant="88" id="CZt-YJ-xbo"/>
                         <constraint firstAttribute="bottom" secondItem="KkG-mr-c9g" secondAttribute="bottom" id="uop-Tw-cQH"/>
                     </constraints>
                 </view>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qzR-MY-UQx" userLabel="back_btn">
-                    <rect key="frame" x="12" y="50" width="32" height="32"/>
+                    <rect key="frame" x="12" y="51" width="32" height="32"/>
                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="32" id="2we-kk-1fI"/>
@@ -77,7 +77,7 @@
                     </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jtY-hq-ylg" userLabel="locate_btn">
-                    <rect key="frame" x="370" y="50" width="32" height="32"/>
+                    <rect key="frame" x="370" y="51" width="32" height="32"/>
                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstAttribute="width" secondItem="jtY-hq-ylg" secondAttribute="height" id="Qql-cl-XqF"/>
@@ -97,9 +97,9 @@
             <viewLayoutGuide key="safeArea" id="byw-0k-GF9"/>
             <color key="backgroundColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
             <constraints>
-                <constraint firstItem="qzR-MY-UQx" firstAttribute="centerY" secondItem="KkG-mr-c9g" secondAttribute="centerY" id="00I-We-Ufi"/>
                 <constraint firstItem="qzR-MY-UQx" firstAttribute="leading" secondItem="byw-0k-GF9" secondAttribute="leading" constant="12" id="134-A6-SIV"/>
                 <constraint firstItem="dUV-PY-od0" firstAttribute="trailing" secondItem="byw-0k-GF9" secondAttribute="trailing" id="SnG-1O-Dcw"/>
+                <constraint firstItem="qzR-MY-UQx" firstAttribute="centerY" secondItem="KkG-mr-c9g" secondAttribute="centerY" id="UQ8-HR-I9n"/>
                 <constraint firstAttribute="bottom" secondItem="dUV-PY-od0" secondAttribute="bottom" id="XvI-1l-34X"/>
                 <constraint firstItem="qJB-oT-NRX" firstAttribute="top" secondItem="cbL-eg-MsT" secondAttribute="top" id="bnH-8d-nhz"/>
                 <constraint firstItem="qJB-oT-NRX" firstAttribute="trailing" secondItem="byw-0k-GF9" secondAttribute="trailing" id="fei-8d-3tX"/>

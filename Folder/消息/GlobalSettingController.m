@@ -42,12 +42,12 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"push_setting/section_list" parameters:@{} success:^(id json) {
+    [HttpClient GET:@"user/global_push_setting_section_list" parameters:@{} success:^(id json) {
         
-        self.dataArray = json[@"data"][@"section_list"];
+        self.dataArray = json[@"data"][@"global_push_setting_section_list"];
         [self.tableview reloadData];
         
-        NSDictionary *push_setting_dic = json[@"data"][@"push_setting"];
+        NSDictionary *push_setting_dic = json[@"data"][@"global_push_setting"];
         UserEntity.sharedUser.push_setting_dic = push_setting_dic;
         
     } failure:^(NSError * _Nonnull error) {
@@ -247,7 +247,7 @@
 
 -(void)update_push_setting:(NSDictionary *)params{
     
-    [HttpClient POST:@"push_setting/update" parameters:params success:^(id  _Nonnull json) {
+    [HttpClient POST:@"msg/update_global_push_settings" parameters:params success:^(id  _Nonnull json) {
         
         [self fetch_data];
         

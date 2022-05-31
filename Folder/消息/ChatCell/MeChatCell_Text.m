@@ -26,7 +26,7 @@
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
 }
  
--(void)fill_view:(ChatMsgPacket *)msg{
+-(void)fill_view:(ChatPacket *)msg{
     
     self.msgLabel.text = msg.text;
     
@@ -61,7 +61,7 @@
     }
 }
 
-+(CGFloat)calculateHeight:(ChatMsgPacket *)msg{
++(CGFloat)calculateHeight:(ChatPacket *)msg{
     
     CGFloat height = 5 + 10; //margin top, btm
     CGFloat screen_width = UIScreen.mainScreen.bounds.size.width;

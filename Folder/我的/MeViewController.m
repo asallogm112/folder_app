@@ -19,11 +19,15 @@
 #import "MyOrderListController.h"
 #import "ChatViewController.h"
 #import "CreateShopController.h"
-#import "MomentPageController.h"
+#import "UserPageController.h"
 #import "GoodsCollectionController.h"
 #import "DarkModeController.h"
 #import "ReportFeedbackController.h"
 #import "MyLikeViewController.h"
+#import "ShopManageController.h"
+#import "ShopCreateProgressController.h"
+#import "OpenLiveStreamController.h"
+#import "WatchLiveStreamController.h"
 
 @interface MeViewController ()<UITableViewDataSource,UITableViewDelegate>
     
@@ -56,7 +60,7 @@
 }
 
 -(void)fetch_data{
-    [HttpClient GET:@"me/me_center" parameters:@{} success:^(id  _Nonnull json) {
+    [HttpClient GET:@"me/user_center" parameters:@{} success:^(id  _Nonnull json) {
         
         self.data_dic = json[@"data"];
         [self.tableview reloadData];
@@ -125,10 +129,10 @@
         
         NSInteger index = indexPath.row * 4 ;
         
-        cell.btn_1.tag = index + 0 + 100 * (indexPath.section);
-        cell.btn_2.tag = index + 1 + 100 * (indexPath.section);
-        cell.btn_3.tag = index + 2 + 100 * (indexPath.section);
-        cell.btn_4.tag = index + 3 + 100 * (indexPath.section);
+        cell.btn_1.tag = index + 0 + 100 * indexPath.section;
+        cell.btn_2.tag = index + 1 + 100 * indexPath.section;
+        cell.btn_3.tag = index + 2 + 100 * indexPath.section;
+        cell.btn_4.tag = index + 3 + 100 * indexPath.section;
         
         [cell.btn_1 addTarget:self action:@selector(itemDidClicked:) forControlEvents:(UIControlEventTouchUpInside)];
         [cell.btn_2 addTarget:self action:@selector(itemDidClicked:) forControlEvents:(UIControlEventTouchUpInside)];
@@ -169,7 +173,7 @@
 
 -(void)pushToMomentVC:(UIButton *)sender{
     
-    MomentPageController *vc = [[MomentPageController alloc]init];
+    UserPageController *vc = [[UserPageController alloc]init];
     vc.user_id = UserEntity.sharedUser.user_id;
     [self.navigationController pushViewController:vc animated:YES];
 }
@@ -210,14 +214,14 @@
     NSString *title = dic[@"title"];
     
     if ([title containsString:@"购物车"]) {
-        
-        ShoppingCartController *vc = [[ShoppingCartController alloc]init];
+//        ShoppingCartController *vc = [[ShoppingCartController alloc]init];
+        OpenLiveStreamController *vc = [[OpenLiveStreamController alloc]init];
         
         [self.navigationController pushViewController:vc animated:YES];
         
     }else if ([title containsString:@"我的订单"]) {
         
-        MyOrderListController *vc = [[MyOrderListController alloc]init];
+        WatchLiveStreamController *vc = [[WatchLiveStreamController alloc]init];
         
         [self.navigationController pushViewController:vc animated:YES];
         
@@ -229,17 +233,17 @@
         
     }else if ([title containsString:@"客服"]) {
         
-        NSDictionary *action_info = dic[@"action_info"];
+        NSDictionary *chat_info = dic[@"chat_info"];
         
         ChatViewController *vc = [[ChatViewController alloc]init];
-        vc.receiver_id = action_info[@"receiver_id"];
-        vc.receiver_name = action_info[@"receiver_name"];
-        vc.receiver_avatar = action_info[@"receiver_avatar"];
+        vc.receiver_id = chat_info[@"receiver_id"];
+        vc.receiver_name = chat_info[@"receiver_name"];
+        vc.receiver_avatar = chat_info[@"receiver_avatar"];
         [self.navigationController pushViewController:vc animated:YES];
         
     }else if ([title containsString:@"我的店铺"]) {
         
-        CreateShopController *vc = [[CreateShopController alloc]init];
+        ShopManageController *vc = [[ShopManageController alloc]init];
         [self.navigationController pushViewController:vc animated:YES];
         
     }else if ([title containsString:@"商品收藏"]) {
@@ -261,7 +265,17 @@
         MyLikeViewController *vc = [[MyLikeViewController alloc]init];
         [self.navigationController pushViewController:vc animated:YES];
     }
-    
+    else if ([title containsString:@"创建店铺"]) {
+        ShopCreateProgressController *vc = [[ShopCreateProgressController alloc]init];
+        
+        [self.navigationController pushViewController:vc animated:YES];
+    }
+}
+
+
+- (IBAction)do_setting:(id)sender {
+    NSString *path = [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) objectAtIndex:0] stringByAppendingPathComponent:@"User.archive"];
+    [NSKeyedArchiver archiveRootObject:NULL toFile:path];
 }
 
 @end

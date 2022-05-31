@@ -1,5 +1,5 @@
 //
-//  PoiViewController.h
+//  LocationPickController.h
 //  Folder
 //
 //  Created by chen on 2020/4/3.
@@ -7,16 +7,11 @@
 //
 
 #import <UIKit/UIKit.h>
-
-#import <BaiduMapAPI_Map/BMKMapComponent.h>
-#import <BaiduMapAPI_Base/BMKBaseComponent.h>
-#import <BaiduMapAPI_Search/BMKSearchComponent.h>
+#import <BaiduMapAPI_Search/BMKPoiSearchType.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
-@class AMapPOI;
-
-@interface PoiViewController : UIViewController
+@interface LocationPickController : UIViewController
 
 @property (nonatomic, copy) void(^didSelectPOI)(BMKPoiInfo *poi);
 

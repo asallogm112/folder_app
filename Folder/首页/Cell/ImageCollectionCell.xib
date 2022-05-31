@@ -24,10 +24,9 @@
                         <color key="backgroundColor" name="line_234_222"/>
                     </imageView>
                     <imageView hidden="YES" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="play_icon_white" translatesAutoresizingMaskIntoConstraints="NO" id="ljq-pN-tyI" userLabel="play_image">
-                        <rect key="frame" x="60" y="48" width="30" height="30"/>
+                        <rect key="frame" x="50" y="38" width="50" height="50"/>
                         <color key="tintColor" systemColor="secondarySystemBackgroundColor"/>
                         <constraints>
-                            <constraint firstAttribute="width" constant="30" id="5hM-mJ-B0S"/>
                             <constraint firstAttribute="width" secondItem="ljq-pN-tyI" secondAttribute="height" multiplier="1:1" id="aDI-uB-kb8"/>
                         </constraints>
                     </imageView>

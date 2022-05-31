@@ -17,7 +17,7 @@
 
 @property (weak, nonatomic) IBOutlet UIImageView *image_view;
 @property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
-@property (nonatomic, strong) ChatMsgPacket *chat_msg;
+@property (nonatomic, strong) ChatPacket *chat_msg;
 
 @end
 
@@ -43,7 +43,7 @@
     [VideoPlayerView showWithWeb:dic originalAnimationFrame:originalAnimationFrame];
 }
 
--(void)fill_view:(ChatMsgPacket *)msg{
+-(void)fill_view:(ChatPacket *)msg{
     
     _chat_msg = msg;
     

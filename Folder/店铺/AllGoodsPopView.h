@@ -15,7 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSString *category_id;
 @property (nonatomic, strong) NSArray *all_goods_list;
 
-@property (nonatomic, copy) void (^callbackBlock) (void);
+@property (nonatomic, copy) void (^completion) (void);
 
 -(void)showAnimated;
 @end

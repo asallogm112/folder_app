@@ -135,7 +135,7 @@
             NSDictionary *push_setting_dic = UserEntity.sharedUser.push_setting_dic;
             
             if ([push_setting_dic[@"new_msg_banner_enable"] boolValue]) {
-                ChatMsgPacket *chat_msg = (ChatMsgPacket *)packet;
+                ChatPacket *chat_msg = (ChatPacket *)packet;
                 
                 UNMutableNotificationContent *content = [[UNMutableNotificationContent alloc]init];
                 content.title = chat_msg.sender_name;

@@ -15,9 +15,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (weak, nonatomic) IBOutlet UIButton *failedBtn;
 
--(void)fill_view:(ChatMsgPacket *)msg;
+-(void)fill_view:(ChatPacket *)msg;
 
-+(CGFloat)calculate_height:(ChatMsgPacket *)msg;
++(CGFloat)calculate_height:(ChatPacket *)msg;
 
 @end
 

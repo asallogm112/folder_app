@@ -32,9 +32,9 @@
                         </connections>
                     </collectionView>
                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cp9-AV-tpA">
-                        <rect key="frame" x="239" y="10" width="34" height="36"/>
+                        <rect key="frame" x="239" y="10" width="34" height="44"/>
                         <constraints>
-                            <constraint firstAttribute="height" constant="36" id="FK3-pz-U7X"/>
+                            <constraint firstAttribute="height" constant="44" id="FK3-pz-U7X"/>
                         </constraints>
                         <inset key="contentEdgeInsets" minX="8" minY="0.0" maxX="8" maxY="0.0"/>
                         <state key="normal" image="droplet_down_11"/>

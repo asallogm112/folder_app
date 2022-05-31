@@ -53,7 +53,7 @@
     
     self.name_label.text = user_dic[@"name"] ? : user_dic[@"nickname"];
     
-    self.title_label.text = _dic[@"moment_title"];
+    self.title_label.text = _dic[@"title"];
     
     if ([_dic[@"comments_count"] intValue]> 0) {
         
@@ -116,7 +116,7 @@
     
     CGRect cellFrame = [vc.view convertRect:cell.frame fromView:cell.superview];
 
-    ImagePreview *preview_view = [ImagePreview showImageDicArray:image_list originalAnimationFrame:cellFrame index:indexPath.row];
+    ImagePreview *preview_view = [ImagePreview showWithArray:image_list originalAnimationFrame:cellFrame index:indexPath.row];
     preview_view.superCollectionview = self.collectionview;
 }
 

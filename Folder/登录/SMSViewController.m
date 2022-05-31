@@ -43,7 +43,6 @@
     
     NSString *phone = self.phoneField.text;
     NSString *code = self.codeField.text;
-    phone = [phone stringByReplacingOccurrencesOfString:@" " withString:@""];
     
     [HttpClient GET:@"user/sms_login" parameters:@{@"phone":phone,@"code":code} success:^(id  _Nonnull json) {
         
@@ -100,7 +99,7 @@
 -(BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string{
      
     NSString *text = textField.text;
-    if ([@"" isEqualToString:string]) {
+    if ([@"" isEqualToString:string]) { //是删除键
         
         if ([text hasSuffix:@" "]) {
             textField.text = [text stringByReplacingCharactersInRange:NSMakeRange(text.length -1, 1) withString:@""];

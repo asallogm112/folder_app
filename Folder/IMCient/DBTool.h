@@ -12,13 +12,13 @@ FOUNDATION_EXTERN const NSUInteger kChatPageSize;
 
 NS_ASSUME_NONNULL_BEGIN
 @class AbstractPacket;
-@class ChatMsgPacket;
+@class ChatPacket;
 @class ReceiptPacket;
 @class ChatSession;
 
 @interface DBTool : NSObject
  
-+(void)insertMsg:(ChatMsgPacket *)msg; 
++(void)insertMsg:(ChatPacket *)msg; 
 +(void)insertOrUpdateSession:(ChatSession *)msg;
 
 +(void)updateMsgStatus:(AbstractPacket *)receipt;

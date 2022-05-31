@@ -33,7 +33,7 @@
 -(void)fill_view:(NSDictionary *)dic{
     _dic = dic;
     
-    self.title_label.text = _dic[@"moment_title"];
+    self.title_label.text = _dic[@"title"];
     
     NSDictionary *user_dic = dic[@"shop"];
     
@@ -45,7 +45,6 @@
     [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] forState:(UIControlStateNormal) placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
     self.name_label.text = user_dic[@"name"] ? : user_dic[@"nickname"];
-    
     
     [self.web_view loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@"http://127.0.0.1:5501/index.html"]]];
 }

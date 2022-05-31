@@ -17,7 +17,7 @@
 @property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
 @property (weak, nonatomic) IBOutlet BMKMapView *map_view;
    
-@property (nonatomic, strong) ChatMsgPacket *chat_msg;
+@property (nonatomic, strong) ChatPacket *chat_msg;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator;
 
 @property (weak, nonatomic) IBOutlet UILabel *msg_status_label;
@@ -36,7 +36,7 @@
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
 }
 
--(void)fill_view:(ChatMsgPacket *)msg{
+-(void)fill_view:(ChatPacket *)msg{
     _chat_msg = msg;
     self.title_label.text = msg.text;
     self.subtitle_label.text = msg.sub_text;

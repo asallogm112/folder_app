@@ -15,7 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSArray *tag_list;
 @property (nonatomic, strong) NSString *title_label_text;
 
-@property (nonatomic, copy) void (^callbackBlock)(NSArray *tag_list);
+@property (nonatomic, copy) void (^completion)(NSArray *tag_list);
 
 @end
 

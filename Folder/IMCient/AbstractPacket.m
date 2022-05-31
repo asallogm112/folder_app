@@ -19,10 +19,7 @@
 -(instancetype)init{
     self=[super init];
     if (self) {
-        uint32_t random = arc4random_uniform(1000 * 10000); //1千万
         int timestamp = [[NSDate date] timeIntervalSince1970];
-        
-        self.msg_id = timestamp + random; //随机数 + 时间戳
         self.create_timestamp = timestamp;
         self.token = [Utils createToken];
     }
@@ -41,11 +38,14 @@
 @end
 
 
-@implementation ChatMsgPacket
+@implementation ChatPacket
 
 -(instancetype)init{
     self = [super init];
     if (self) {
+        uint32_t random = arc4random_uniform(1000 * 10000); //1千万
+        int timestamp = [[NSDate date] timeIntervalSince1970];
+        self.msg_id = timestamp + random; //随机数 + 时间戳
         self.sender_id = UserEntity.sharedUser.user_id;
         self.sender_name = UserEntity.sharedUser.nickname;
         self.sender_avatar = UserEntity.sharedUser.avatar[@"image_url_small"];
@@ -73,5 +73,9 @@
 - (int)getPacketType{
     return PacketType_HeartBeat;
 }
+
+@end
+
+@implementation ChatSession
 
 @end

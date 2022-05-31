@@ -111,7 +111,7 @@
 
 - (IBAction)segment_changed:(id)sender {
     
-    if (self.segment_btn.selectedSegmentIndex == 0) {
+    if (self.segment_btn.selectedSegmentIndex == 1) {
         _dataSource = self.all_goods_list;
     }else{
         NSMutableArray *array = [NSMutableArray new];
@@ -148,8 +148,8 @@
             
             sender.enabled = YES;
 
-            if (self.callbackBlock) {
-                self.callbackBlock();
+            if (self.completion) {
+                self.completion();
             }
             [self.selected_array removeAllObjects];
             [self hideAnimated];

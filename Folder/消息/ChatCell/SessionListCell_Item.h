@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-#import "ChatSession.h"
+@class ChatSession;
 
 NS_ASSUME_NONNULL_BEGIN
 

@@ -17,7 +17,8 @@
 #import "VideoPlayerView.h"
 #import "AlignLeftFlowLayout.h"
 #import "ImageCropController.h"
-
+#import "InteractiveNavigationController.h"
+#import "AssetAlbumModel.h"
 
 @interface PhotoPickerController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 
@@ -49,7 +50,7 @@
     
     [self.collectionview registerNib:[UINib nibWithNibName:@"PhotoThumbCell" bundle:nil] forCellWithReuseIdentifier:@"PhotoThumbCell"];
      
-    UICollectionViewFlowLayout *layout=[[UICollectionViewFlowLayout alloc]init];
+    UICollectionViewFlowLayout *layout = [[UICollectionViewFlowLayout alloc]init];
      
     layout.sectionInset = UIEdgeInsetsMake(2, 2, 2, 2);
     layout.minimumLineSpacing = 2;
@@ -87,8 +88,9 @@
             });
         }];
     }else{
-        UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"提示" message:@"未打开相册权限,是否去设置?" preferredStyle:(UIAlertControllerStyleAlert)];
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"提示" message:@"未打开相册权限,是否去设置?" preferredStyle:(UIAlertControllerStyleAlert)];
         [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
+            [Toast showWithText:@"未授权相册权限" inView:nil];
             [self dismissVC:nil];
         }]];
         [alert addAction:[UIAlertAction actionWithTitle:@"去设置" style:(UIAlertActionStyleDefault) handler:^(UIAlertAction * _Nonnull action) {
@@ -112,13 +114,13 @@
 }
 
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
-    return self.currentAlbum.assetArray.count;
+    return self.currentAlbum.photoArray.count;
 }
 
 -(UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
     
     PhotoThumbCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"PhotoThumbCell" forIndexPath:indexPath];
-    AssetPhotoModel *asset_model = self.currentAlbum.assetArray[indexPath.row];
+    AssetPhotoModel *asset_model = self.currentAlbum.photoArray[indexPath.row];
     
     if (self.selectedAssetArray.count < _max_select_count) {
         cell.enableSelect = YES;
@@ -140,12 +142,12 @@
         
         UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
         CGRect cellFrame =  [self.view convertRect:cell.frame fromView:collectionView];
-        ImagePreview *preview_view = [ImagePreview showImageDicArray:self.currentAlbum.assetArray originalAnimationFrame:cellFrame index:indexPath.row];
+        ImagePreview *preview_view = [ImagePreview showWithArray:self.currentAlbum.photoArray originalAnimationFrame:cellFrame index:indexPath.row];
         preview_view.superCollectionview = self.collectionview;
 
     }else{ //video
         
-        AssetPhotoModel *asset_model = self.currentAlbum.assetArray[indexPath.row];
+        AssetPhotoModel *asset_model = self.currentAlbum.photoArray[indexPath.row];
         UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
         CGRect frame = [self.view convertRect:cell.frame fromView:self.collectionview];
         [VideoPlayerView showWithAsset:asset_model originalAnimationFrame:frame];
@@ -156,7 +158,7 @@
     
     NSInteger index = sender.tag;
     
-    AssetPhotoModel *asset_model = self.currentAlbum.assetArray[index];
+    AssetPhotoModel *asset_model = self.currentAlbum.photoArray[index];
     
     if ([self.selectedAssetArray containsObject:asset_model]) {
         asset_model.isSelected = NO;
@@ -222,13 +224,13 @@
     if (self.media_type == PHAssetMediaTypeVideo) {
         return;
     }
-    NSInteger index = [self.currentAlbum.assetArray indexOfObject:self.selectedAssetArray.firstObject];
+    NSInteger index = [self.currentAlbum.photoArray indexOfObject:self.selectedAssetArray.firstObject];
     
     UICollectionViewCell *cell = [self.collectionview cellForItemAtIndexPath:[NSIndexPath indexPathWithIndex:index]];
     
     CGRect cellFrame =  [self.view convertRect:cell.frame fromView:self.collectionview];
         
-    ImagePreview *preview_view = [ImagePreview showImageDicArray:self.selectedAssetArray originalAnimationFrame:cellFrame index:0];
+    ImagePreview *preview_view = [ImagePreview showWithArray:self.selectedAssetArray originalAnimationFrame:cellFrame index:0];
     preview_view.superCollectionview = self.collectionview;
 
 }
@@ -322,7 +324,7 @@
         
         vc.crop_size = self.crop_size;
         vc.selectedAsset = self.selectedAssetArray.firstObject;
-        vc.selectAssetsBlock = self.selectAssetsBlock;
+        vc.pickCompletion = self.pickCompletion;
         
         if (self.alertVC) {
             [self.alertVC dismissViewControllerAnimated:NO completion:^{
@@ -335,11 +337,6 @@
         return;
     }
     
-    if (self.selectAssetsBlock) {
-        self.selectAssetsBlock(self.selectedAssetArray);
-        self.selectAssetsBlock = nil;
-    }
-    
     if (self.alertVC) {
         [self.alertVC dismissViewControllerAnimated:NO completion:^{
             self.alertVC = nil;
@@ -347,6 +344,10 @@
         }];
     }else{
         [self dismissVC:nil];
+    }
+    if (self.pickCompletion) {
+        self.pickCompletion(self.selectedAssetArray);
+        self.pickCompletion = nil;
     }
 }
 

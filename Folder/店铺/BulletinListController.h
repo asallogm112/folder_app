@@ -1,0 +1,18 @@
+//
+//  BulletinListController.h
+//  Folder
+//
+//  Created by chen on 2022/4/18.
+//  Copyright © 2022 CJ. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+
+NS_ASSUME_NONNULL_BEGIN
+
+@interface BulletinListController : UIViewController
+
+@property (nonatomic, strong) NSString *shop_id;
+@end
+
+NS_ASSUME_NONNULL_END

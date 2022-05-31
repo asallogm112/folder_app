@@ -13,7 +13,7 @@ typedef NS_ENUM(NSUInteger, PacketType) {
     PacketType_Login = 1,
     PacketType_Chat = 2,
     PacketType_Receipt = 3,
-    PacketType_Recall,
+    PacketType_Recall = 4,
 };
 
 typedef NS_ENUM(NSUInteger, MsgStatus) {
@@ -47,7 +47,7 @@ NS_ASSUME_NONNULL_BEGIN
  
 @interface AbstractPacket : NSObject <AbstractPacket>
  
-@property (nonatomic, assign) int id; //for what ?
+@property (nonatomic, assign) int id; //for what fmdb ,primary id
 @property (nonatomic, assign) int msg_id;
 @property (nonatomic, assign) int msg_type;
 @property (nonatomic, assign) int msg_status;
@@ -59,20 +59,14 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface LoginPacket : AbstractPacket
 
-@property (nonatomic, strong) NSString *user_id;
 @property (nonatomic, strong) NSString *phone;
+@property (nonatomic, strong) NSString *user_id;
 @property (nonatomic, strong) NSString *password;
-@property (nonatomic, strong) NSString *avatar_large;
-@property (nonatomic, strong) NSString *avatar_small;
-@property (nonatomic, strong) NSString *nickname;
-@property (nonatomic, strong) NSString *open_id;
-@property (nonatomic, strong) NSString *alipay_id;
-@property (nonatomic, strong) NSString *gender;
 
 @end
 
 
-@interface ChatMsgPacket : AbstractPacket
+@interface ChatPacket : AbstractPacket
   
 @property (nonatomic, strong) NSString *sender_id;
 @property (nonatomic, strong) NSString *sender_name;
@@ -92,20 +86,20 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) NSUInteger image_width; //MsgType_Image && MsgType_Video
 @property (nonatomic, assign) NSUInteger image_height; //MsgType_Image && MsgType_Video
   
-@property (nonatomic, strong) NSString *image_url; //网络图片URL 
+@property (nonatomic, strong) NSString *image_url; //网络图片URL MsgType_Image && MsgType_Video
  
 @property (nonatomic, assign) int duration; //MsgType_Video && MsgType_Audio
-@property (nonatomic, strong) NSString *audio_url; //MsgType_Video && MsgType_Audio
-@property (nonatomic, strong) NSString *video_url; //MsgType_Video && MsgType_Audio
+@property (nonatomic, strong) NSString *audio_url; //MsgType_Audio
+@property (nonatomic, strong) NSString *video_url; //MsgType_Video
 
-@property (nonatomic, strong) NSString *image_local_url; //本地URL && 相对地址 ,ignore
-@property (nonatomic, strong) NSString *audio_local_url; //本地URL && 相对地址  发送聊天的时候 ,ignore
+@property (nonatomic, strong) NSString *image_local_url; //本地URL && 相对地址 , 发送聊天的时候 ignore
+@property (nonatomic, strong) NSString *audio_local_url; //本地URL && 相对地址 ,ignore
 @property (nonatomic, strong) NSString *video_local_url; //本地URL && 相对地址 ,ignore
 
 @end
 
 @interface ReceiptPacket : AbstractPacket
-  
+
 @property (nonatomic, strong) NSString *sender_id;
 @property (nonatomic, strong) NSString *receiver_id;
 
@@ -115,4 +109,27 @@ NS_ASSUME_NONNULL_BEGIN
   
 @end
 
+@interface ChatSession : NSObject
+  
+@property (nonatomic, assign) int msg_id;
+@property (nonatomic, assign) int msg_type;
+@property (nonatomic, assign) int msg_status;
+@property (nonatomic, assign) int create_timestamp;
+
+@property (nonatomic, strong) NSString *sender_id;
+@property (nonatomic, strong) NSString *receiver_id;
+  
+@property (nonatomic, strong) NSString *sender_name;
+@property (nonatomic, strong) NSString *receiver_name;
+
+@property (nonatomic, strong) NSString *sender_avatar;
+@property (nonatomic, strong) NSString *receiver_avatar;
+
+@property (nonatomic, strong) NSString *text; //MsgType_Text, 其他(图片,视频,位置...)
+
+@property (nonatomic, assign) int unread_count;
+@property (nonatomic, assign) int sticky_on_top; //是否置顶
+@property (nonatomic, assign) int sort_weight; // format: 2021 03 25 1411 (ymd hms)
+
+@end
 NS_ASSUME_NONNULL_END

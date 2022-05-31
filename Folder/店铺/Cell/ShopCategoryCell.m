@@ -7,8 +7,8 @@
 //
 
 #import "ShopCategoryCell.h"
-#import "ShopCategoryTextCell.h"
-#import "ShopCategoryImageCell.h"
+#import "ShopCategoryCell_Text.h"
+#import "ShopCategoryCell_Image.h"
 #import "AlignLeftFlowLayout.h"
 
 @interface ShopCategoryCell ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
@@ -24,8 +24,8 @@
 - (void)awakeFromNib {
     [super awakeFromNib];
     
-    [self.collectionview registerNib:[UINib nibWithNibName:@"ShopCategoryImageCell" bundle:nil] forCellWithReuseIdentifier:@"ShopCategoryImageCell"];
-    [self.collectionview registerNib:[UINib nibWithNibName:@"ShopCategoryTextCell" bundle:nil] forCellWithReuseIdentifier:@"ShopCategoryTextCell"];
+    [self.collectionview registerNib:[UINib nibWithNibName:@"ShopCategoryCell_Image" bundle:nil] forCellWithReuseIdentifier:@"ShopCategoryCell_Image"];
+    [self.collectionview registerNib:[UINib nibWithNibName:@"ShopCategoryCell_Text" bundle:nil] forCellWithReuseIdentifier:@"ShopCategoryCell_Text"];
     [self.collectionview registerNib:[UINib nibWithNibName:@"ImageCollectionCell" bundle:nil] forCellWithReuseIdentifier:@"ImageCollectionCell"];
         
     AlignLeftFlowLayout *layout = [[AlignLeftFlowLayout alloc]init];
@@ -57,7 +57,7 @@
 -(UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
       
     NSDictionary *dic = self.dataSource[indexPath.row];
-    ShopCategoryTextCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ShopCategoryTextCell" forIndexPath:indexPath];
+    ShopCategoryCell_Text *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ShopCategoryCell_Text" forIndexPath:indexPath];
     
     cell.title_label.text = dic[@"name"];
     

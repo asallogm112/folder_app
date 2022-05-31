@@ -51,7 +51,7 @@
     self.single_tap_gesture = single_tap_gesture;
 }
 
-+(instancetype)showImageDicArray:(NSArray *)imageDicArray originalAnimationFrame:(CGRect)originalAnimationFrame index:(NSInteger)index{
++(instancetype)showWithArray:(NSArray *)imageDicArray originalAnimationFrame:(CGRect)originalAnimationFrame index:(NSInteger)index{
     
     ImagePreview *view = [[UINib nibWithNibName:@"ImagePreview" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
 
@@ -244,7 +244,7 @@
     return NO;
 }
 
-//yes : pan手势有效 no :pan手势无效
+//return yes : pan手势有效, return no : pan手势无效
 -(BOOL)gestureRecognizer:(UIPanGestureRecognizer *)gestureRecognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIPanGestureRecognizer *)otherGestureRecognizer{
       
     UIView *view = otherGestureRecognizer.view;

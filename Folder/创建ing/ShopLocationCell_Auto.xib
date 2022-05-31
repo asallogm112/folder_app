@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="588" id="KGk-i7-Jjw" customClass="ShopLocationCell_Auto">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="588"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="588"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="设置您的店铺所在的位置" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iZW-5x-m1V">
+                        <rect key="frame" x="20" y="20" width="280" height="24"/>
+                        <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RF9-7G-0au">
+                        <rect key="frame" x="20" y="64" width="280" height="46"/>
+                        <color key="backgroundColor" red="0.22312140459999999" green="0.50535619259999998" blue="0.53334015609999996" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="46" id="fdf-Av-Ung"/>
+                        </constraints>
+                        <state key="normal" title="使用当前位置" image="location_icon">
+                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </state>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="8"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                        <connections>
+                            <action selector="locate_myself:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="50S-xM-2hl"/>
+                        </connections>
+                    </button>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="省、市、区" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dx0-qf-b1l">
+                        <rect key="frame" x="20" y="135" width="97" height="23"/>
+                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="19"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dBD-vV-1jg" userLabel="pca_view">
+                        <rect key="frame" x="20" y="168" width="280" height="46"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rih-0g-wp3">
+                                <rect key="frame" x="0.0" y="0.0" width="280" height="46"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <connections>
+                                    <action selector="select_city:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="AQ9-An-mo8"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="江苏省 常州市 武进区" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="w33-Jg-bLh">
+                                <rect key="frame" x="8" y="0.0" width="174.5" height="46"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="arrow_right_gray" translatesAutoresizingMaskIntoConstraints="NO" id="ob5-cj-PCS">
+                                <rect key="frame" x="260" y="11" width="12" height="24"/>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="46" id="4dd-dM-G0Y"/>
+                            <constraint firstItem="w33-Jg-bLh" firstAttribute="leading" secondItem="dBD-vV-1jg" secondAttribute="leading" constant="8" id="R72-Pc-xbd"/>
+                            <constraint firstItem="w33-Jg-bLh" firstAttribute="top" secondItem="dBD-vV-1jg" secondAttribute="top" id="RBk-7m-haD"/>
+                            <constraint firstAttribute="trailing" secondItem="rih-0g-wp3" secondAttribute="trailing" id="iqy-3k-Zzg"/>
+                            <constraint firstItem="rih-0g-wp3" firstAttribute="leading" secondItem="dBD-vV-1jg" secondAttribute="leading" id="kaW-kh-WH4"/>
+                            <constraint firstItem="ob5-cj-PCS" firstAttribute="centerY" secondItem="dBD-vV-1jg" secondAttribute="centerY" id="mxj-xY-6uf"/>
+                            <constraint firstAttribute="bottom" secondItem="rih-0g-wp3" secondAttribute="bottom" id="rW9-Dq-GTR"/>
+                            <constraint firstAttribute="bottom" secondItem="w33-Jg-bLh" secondAttribute="bottom" id="tck-c7-Skw"/>
+                            <constraint firstItem="rih-0g-wp3" firstAttribute="top" secondItem="dBD-vV-1jg" secondAttribute="top" id="wUj-3O-EtY"/>
+                            <constraint firstAttribute="trailing" secondItem="ob5-cj-PCS" secondAttribute="trailing" constant="8" id="yCj-C4-piN"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="8"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                <integer key="value" value="1"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="详细地址" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="I73-iZ-YZP">
+                        <rect key="frame" x="20" y="234" width="280" height="23"/>
+                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="19"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2pY-Br-Cdl" userLabel="address_view">
+                        <rect key="frame" x="20" y="267" width="280" height="46"/>
+                        <subviews>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="wT6-Xn-Bhz">
+                                <rect key="frame" x="10" y="0.0" width="265" height="46"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <outlet property="delegate" destination="KGk-i7-Jjw" id="dZx-0C-Byp"/>
+                                </connections>
+                            </textField>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="wT6-Xn-Bhz" firstAttribute="leading" secondItem="2pY-Br-Cdl" secondAttribute="leading" constant="10" id="OjU-na-3eH"/>
+                            <constraint firstAttribute="height" constant="46" id="Q57-Lf-5UD"/>
+                            <constraint firstItem="wT6-Xn-Bhz" firstAttribute="centerY" secondItem="2pY-Br-Cdl" secondAttribute="centerY" id="bGU-J5-WLo"/>
+                            <constraint firstAttribute="trailing" secondItem="wT6-Xn-Bhz" secondAttribute="trailing" constant="5" id="pGc-kI-VXp"/>
+                            <constraint firstItem="wT6-Xn-Bhz" firstAttribute="top" secondItem="2pY-Br-Cdl" secondAttribute="top" id="pJI-6t-KsV"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="8"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                <integer key="value" value="1"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="syI-7V-ggQ" customClass="BMKMapView">
+                        <rect key="frame" x="20" y="338" width="280" height="210"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="width" secondItem="syI-7V-ggQ" secondAttribute="height" multiplier="4:3" id="LKy-Cu-k32"/>
+                        </constraints>
+                    </view>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oE7-yb-DtR">
+                        <rect key="frame" x="206" y="346" width="86" height="34"/>
+                        <color key="backgroundColor" red="0.22312140459999999" green="0.50535619259999998" blue="0.53334015609999996" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <inset key="contentEdgeInsets" minX="12" minY="8" maxX="12" maxY="8"/>
+                        <state key="normal" title="调整位置">
+                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </state>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="3"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                        <connections>
+                            <action selector="modifyGps:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="Rj9-aa-iho"/>
+                        </connections>
+                    </button>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="dx0-qf-b1l" firstAttribute="leading" secondItem="iZW-5x-m1V" secondAttribute="leading" id="0Nu-yL-d8p"/>
+                    <constraint firstItem="I73-iZ-YZP" firstAttribute="top" secondItem="dBD-vV-1jg" secondAttribute="bottom" constant="20" id="17g-mx-yJQ"/>
+                    <constraint firstItem="I73-iZ-YZP" firstAttribute="leading" secondItem="iZW-5x-m1V" secondAttribute="leading" id="5wL-r8-Nyo"/>
+                    <constraint firstItem="RF9-7G-0au" firstAttribute="trailing" secondItem="iZW-5x-m1V" secondAttribute="trailing" id="AfG-ez-CVX"/>
+                    <constraint firstItem="I73-iZ-YZP" firstAttribute="trailing" secondItem="iZW-5x-m1V" secondAttribute="trailing" id="Gh6-sz-BJL"/>
+                    <constraint firstItem="dBD-vV-1jg" firstAttribute="leading" secondItem="iZW-5x-m1V" secondAttribute="leading" id="HZr-Wg-TSk"/>
+                    <constraint firstItem="syI-7V-ggQ" firstAttribute="trailing" secondItem="iZW-5x-m1V" secondAttribute="trailing" id="KY3-U1-FST"/>
+                    <constraint firstItem="syI-7V-ggQ" firstAttribute="leading" secondItem="iZW-5x-m1V" secondAttribute="leading" id="LUi-2q-SqY"/>
+                    <constraint firstItem="2pY-Br-Cdl" firstAttribute="trailing" secondItem="iZW-5x-m1V" secondAttribute="trailing" id="aZv-xp-fwv"/>
+                    <constraint firstItem="oE7-yb-DtR" firstAttribute="top" secondItem="syI-7V-ggQ" secondAttribute="top" constant="8" id="cIw-PP-4Q8"/>
+                    <constraint firstItem="dBD-vV-1jg" firstAttribute="top" secondItem="dx0-qf-b1l" secondAttribute="bottom" constant="10" id="hQc-Qa-cPt"/>
+                    <constraint firstItem="iZW-5x-m1V" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="20" id="hiq-H2-jsH"/>
+                    <constraint firstItem="dx0-qf-b1l" firstAttribute="top" secondItem="RF9-7G-0au" secondAttribute="bottom" constant="25" id="iFH-iV-ZAd"/>
+                    <constraint firstItem="RF9-7G-0au" firstAttribute="top" secondItem="iZW-5x-m1V" secondAttribute="bottom" constant="20" id="ifD-Tq-Aqi"/>
+                    <constraint firstItem="RF9-7G-0au" firstAttribute="leading" secondItem="iZW-5x-m1V" secondAttribute="leading" id="jzs-M3-nFw"/>
+                    <constraint firstItem="syI-7V-ggQ" firstAttribute="top" secondItem="2pY-Br-Cdl" secondAttribute="bottom" constant="25" id="kCX-IU-8qZ"/>
+                    <constraint firstAttribute="trailing" secondItem="iZW-5x-m1V" secondAttribute="trailing" constant="20" id="lax-ue-3To"/>
+                    <constraint firstAttribute="bottom" secondItem="syI-7V-ggQ" secondAttribute="bottom" priority="250" constant="25" id="mnF-xJ-Osm"/>
+                    <constraint firstItem="2pY-Br-Cdl" firstAttribute="leading" secondItem="iZW-5x-m1V" secondAttribute="leading" id="n8x-Ie-isK"/>
+                    <constraint firstItem="2pY-Br-Cdl" firstAttribute="top" secondItem="I73-iZ-YZP" secondAttribute="bottom" constant="10" id="rCc-wg-62c"/>
+                    <constraint firstItem="oE7-yb-DtR" firstAttribute="trailing" secondItem="syI-7V-ggQ" secondAttribute="trailing" constant="-8" id="s6y-FA-uMh"/>
+                    <constraint firstItem="dBD-vV-1jg" firstAttribute="trailing" secondItem="iZW-5x-m1V" secondAttribute="trailing" id="v63-bE-RHh"/>
+                    <constraint firstItem="iZW-5x-m1V" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="20" id="wra-j5-Tlu"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>
+            <connections>
+                <outlet property="address_field" destination="wT6-Xn-Bhz" id="McP-x8-qRY"/>
+                <outlet property="border_view" destination="dBD-vV-1jg" id="WsL-nX-ex2"/>
+                <outlet property="border_view2" destination="2pY-Br-Cdl" id="yxx-Cm-eck"/>
+                <outlet property="map_view" destination="syI-7V-ggQ" id="o1A-SG-wmU"/>
+                <outlet property="pca_label" destination="w33-Jg-bLh" id="SGV-sA-um1"/>
+            </connections>
+            <point key="canvasLocation" x="-42.028985507246382" y="237.05357142857142"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="arrow_right_gray" width="12" height="24"/>
+        <image name="location_icon" width="24" height="24"/>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

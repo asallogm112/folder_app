@@ -28,7 +28,7 @@
     self.titleLabel.text = [self albumName:album.name];
     self.countLabel.text = [NSString stringWithFormat:@"(%zd)",album.result.count];
     
-    AssetPhotoModel *model = album.assetArray.lastObject;
+    AssetPhotoModel *model = album.photoArray.lastObject;
     
     if (self.album.thumbImage) { //存在缩略图, return
         self.thumbImage.image = album.thumbImage;

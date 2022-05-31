@@ -7,7 +7,7 @@
 //
 
 #import "NewAddressController.h"
-#import "PoiViewController.h"
+#import "LocationPickController.h"
 #import "HttpClient.h"
 
 @interface NewAddressController ()<UIScrollViewDelegate,UITextViewDelegate>
@@ -84,10 +84,10 @@
 }
 
 - (IBAction)selectCity:(id)sender {
-    PoiViewController *vc = [[PoiViewController alloc]init];
+    LocationPickController *vc = [[LocationPickController alloc]init];
     vc.modalPresentationStyle = UIModalPresentationFullScreen;
     
-    vc.didSelectPOI = ^(BMKPoiInfo * _Nonnull poi) {
+    vc.completion = ^(BMKPoiInfo * _Nonnull poi) {
         
         self.selectedPOI = poi;
         

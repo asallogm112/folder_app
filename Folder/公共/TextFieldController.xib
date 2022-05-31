@@ -25,12 +25,6 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7WX-t2-qeD" userLabel="navi_view">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="编辑资料" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mXQ-zP-DBP">
-                            <rect key="frame" x="172.5" y="56" width="69.5" height="20.5"/>
-                            <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                            <color key="textColor" name="font_222_fff"/>
-                            <nil key="highlightedColor"/>
-                        </label>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="xfb-qo-HnT" userLabel="line_view">
                             <rect key="frame" x="0.0" y="87.5" width="414" height="0.5"/>
                             <color key="backgroundColor" name="line_234_222"/>
@@ -70,22 +64,20 @@
                         <constraint firstItem="W2L-Zc-Gom" firstAttribute="top" secondItem="I66-qc-ypg" secondAttribute="top" id="DeL-2O-U8q"/>
                         <constraint firstItem="xfb-qo-HnT" firstAttribute="leading" secondItem="7WX-t2-qeD" secondAttribute="leading" id="WOG-AH-3cS"/>
                         <constraint firstAttribute="trailing" secondItem="xfb-qo-HnT" secondAttribute="trailing" id="dse-RQ-knb"/>
-                        <constraint firstItem="mXQ-zP-DBP" firstAttribute="centerY" secondItem="38D-MC-9dG" secondAttribute="centerY" id="eFE-Ee-vun"/>
                         <constraint firstItem="38D-MC-9dG" firstAttribute="leading" secondItem="7WX-t2-qeD" secondAttribute="leading" id="g3z-le-EER"/>
                         <constraint firstAttribute="bottom" secondItem="xfb-qo-HnT" secondAttribute="bottom" id="ga9-3G-aUv"/>
                         <constraint firstItem="38D-MC-9dG" firstAttribute="top" secondItem="I66-qc-ypg" secondAttribute="top" id="hVc-vH-rmE"/>
-                        <constraint firstItem="mXQ-zP-DBP" firstAttribute="centerX" secondItem="7WX-t2-qeD" secondAttribute="centerX" id="jjX-r5-iY2"/>
                         <constraint firstItem="W2L-Zc-Gom" firstAttribute="bottom" secondItem="I66-qc-ypg" secondAttribute="bottom" id="zQf-l6-yfy"/>
                     </constraints>
                 </view>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="请输入" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="G86-Fp-eBb">
-                    <rect key="frame" x="15" y="108" width="46" height="18"/>
-                    <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                    <rect key="frame" x="15" y="108" width="52" height="20.5"/>
+                    <fontDescription key="fontDescription" type="system" weight="medium" pointSize="17"/>
                     <color key="textColor" name="font_222_fff"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qo9-zS-EVU" userLabel="container_view">
-                    <rect key="frame" x="15" y="138" width="384" height="44"/>
+                    <rect key="frame" x="15" y="143.5" width="384" height="44"/>
                     <subviews>
                         <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="FAJ-km-krw">
                             <rect key="frame" x="8" y="0.0" width="376" height="44"/>
@@ -113,7 +105,7 @@
             <viewLayoutGuide key="safeArea" id="OBl-AH-7Ng"/>
             <color key="backgroundColor" name="bg_fff_111"/>
             <constraints>
-                <constraint firstItem="qo9-zS-EVU" firstAttribute="top" secondItem="G86-Fp-eBb" secondAttribute="bottom" constant="12" id="5L6-mg-Riy"/>
+                <constraint firstItem="qo9-zS-EVU" firstAttribute="top" secondItem="G86-Fp-eBb" secondAttribute="bottom" constant="15" id="5L6-mg-Riy"/>
                 <constraint firstItem="G86-Fp-eBb" firstAttribute="leading" secondItem="OBl-AH-7Ng" secondAttribute="leading" constant="15" id="FmN-Ah-Ki3"/>
                 <constraint firstItem="7WX-t2-qeD" firstAttribute="trailing" secondItem="OBl-AH-7Ng" secondAttribute="trailing" id="N2n-He-faH"/>
                 <constraint firstItem="qo9-zS-EVU" firstAttribute="leading" secondItem="37C-nb-RsT" secondAttribute="leading" constant="15" id="WtC-JQ-9LH"/>

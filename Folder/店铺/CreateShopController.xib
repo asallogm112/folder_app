@@ -39,7 +39,7 @@
                                 <constraint firstAttribute="height" constant="0.5" id="Vlv-Bm-pWD"/>
                             </constraints>
                         </view>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EAo-bk-B4M" userLabel="back">
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EAo-bk-B4M" userLabel="back_btn">
                             <rect key="frame" x="0.0" y="44" width="44" height="44"/>
                             <constraints>
                                 <constraint firstAttribute="width" constant="44" id="3VG-aw-i7s"/>
@@ -80,7 +80,7 @@
                     </constraints>
                 </view>
                 <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="wrt-Z8-2G6">
-                    <rect key="frame" x="0.0" y="88" width="414" height="808"/>
+                    <rect key="frame" x="0.0" y="88" width="414" height="774"/>
                     <color key="backgroundColor" red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <connections>
                         <outlet property="dataSource" destination="-1" id="fGA-c0-CH4"/>
@@ -93,10 +93,10 @@
             <constraints>
                 <constraint firstItem="QGR-dn-Rjn" firstAttribute="leading" secondItem="dcN-ja-CIT" secondAttribute="leading" id="5MJ-9k-Lio"/>
                 <constraint firstItem="wrt-Z8-2G6" firstAttribute="leading" secondItem="dcN-ja-CIT" secondAttribute="leading" id="ExQ-dC-BVt"/>
-                <constraint firstAttribute="bottom" secondItem="wrt-Z8-2G6" secondAttribute="bottom" id="Qtb-gn-dgt"/>
                 <constraint firstItem="QGR-dn-Rjn" firstAttribute="trailing" secondItem="dcN-ja-CIT" secondAttribute="trailing" id="fiB-N5-3x3"/>
                 <constraint firstItem="QGR-dn-Rjn" firstAttribute="top" secondItem="Rcy-IM-Knp" secondAttribute="top" id="hlg-rv-WpS"/>
                 <constraint firstItem="dcN-ja-CIT" firstAttribute="trailing" secondItem="wrt-Z8-2G6" secondAttribute="trailing" id="pj2-P8-wyv"/>
+                <constraint firstItem="dcN-ja-CIT" firstAttribute="bottom" secondItem="wrt-Z8-2G6" secondAttribute="bottom" id="ueU-wm-TTP"/>
                 <constraint firstItem="wrt-Z8-2G6" firstAttribute="top" secondItem="QGR-dn-Rjn" secondAttribute="bottom" id="xHk-Cn-LvD"/>
             </constraints>
             <point key="canvasLocation" x="137.68115942028987" y="97.767857142857139"/>

@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface EditStickerController : UIViewController
 
-@property (nonatomic, copy) void(^callbackBlock)(NSString *sticker);
+@property (nonatomic, copy) void(^completion)(NSString *sticker);
 
 @end
 

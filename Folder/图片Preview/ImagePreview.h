@@ -15,7 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 //aim for super view is collection view
 @property (nonatomic, strong) UICollectionView *superCollectionview; //父 UICollectionView, 用于当前view滑动, 改变originalAnimationFrame
  
-+(instancetype)showImageDicArray:(NSArray *)imageDicArray originalAnimationFrame:(CGRect)originalAnimationFrame index:(NSInteger)index;
++(instancetype)showWithArray:(NSArray *)imageDicArray originalAnimationFrame:(CGRect)originalAnimationFrame index:(NSInteger)index;
 
 + (instancetype)new NS_UNAVAILABLE;
 

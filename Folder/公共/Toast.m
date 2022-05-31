@@ -36,7 +36,7 @@
     CGSize size = [self.toast_label sizeThatFits:CGSizeMake(screen_size.width - 80 - 30, 150)]; //margin -l-r:30
     
     self.toast_label.frame = CGRectMake(0, 0, size.width, size.height);
-    self.black_view.frame = CGRectMake(0, 0, size.width + 14 * 2, size.height + 10 * 2); // 15+15 = 30 <=> 15+15 = 30
+    self.black_view.frame = CGRectMake(0, 0, size.width + 15 * 2, size.height + 11 * 2); //margin 4 direction
     
     CGPoint center = CGPointMake(screen_size.width / 2, screen_size.height / 2);
     self.black_view.center = center;
@@ -64,13 +64,13 @@
 +(NSTimeInterval)duration:(NSString *)text{
     NSUInteger length = text.length;
     if (length <= 10) {
-        return 1.5;
+        return 1.75;
     } else if (length <= 20) {
-        return 2.0;
+        return 2.20;
     } else if (length <= 30) {
-        return 2.5;
+        return 2.75;
     } else {
-        return 3.0;
+        return 3.20;
     }
 }
 
@@ -86,8 +86,8 @@
 -(UILabel *)toast_label{
     if (_toast_label == nil) {
         _toast_label = [[UILabel alloc]init];
-        _toast_label.font = [UIFont systemFontOfSize:15];
-        _toast_label.textColor = [UIColor colorWithWhite:1 alpha:0.95];
+        _toast_label.font = [UIFont systemFontOfSize:17];
+        _toast_label.textColor = [UIColor colorWithWhite:1 alpha:0.9];
         _toast_label.textAlignment = NSTextAlignmentCenter;
         _toast_label.numberOfLines = 4;
     }

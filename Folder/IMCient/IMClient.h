@@ -1,6 +1,5 @@
 //
 //  IMClient.h
-//  NettyTest
 //
 //  Created by chen on 2019/12/21.
 //  Copyright © 2019 CJ. All rights reserved.
@@ -9,7 +8,7 @@
 #import <Foundation/Foundation.h>
 #import "AbstractPacket.h"
 
-#define HeartBeatTimeInterval 1 * 20 //心跳
+#define HeartBeatTimeInterval 15 //心跳 seconds
 #define ConnectingTimeoutInterval 10 //timeout 秒
 
 typedef NS_ENUM(NSUInteger, ConnectionState) {
@@ -40,8 +39,8 @@ NS_ASSUME_NONNULL_BEGIN
 #pragma mark - methods
 
 -(void)connectToServer;
--(void)sendMsg:(ChatMsgPacket *)msg;
--(void)sendMsgReceipt:(ChatMsgPacket *)msg;
+-(void)sendMsg:(ChatPacket *)msg;
+-(void)sendMsgReceipt:(ChatPacket *)msg;
 
 -(void)addDelegate:(id<IMClientDelegate>)delegate;
 -(void)removeDelegate:(id<IMClientDelegate>)delegate;

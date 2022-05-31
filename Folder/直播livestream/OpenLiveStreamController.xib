@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="OpenLiveStreamController">
+            <connections>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="r7T-6h-erl">
+                    <rect key="frame" x="125" y="751" width="164" height="61"/>
+                    <color key="backgroundColor" red="0.91163283589999999" green="0.26605340840000002" blue="0.3529308438" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <inset key="contentEdgeInsets" minX="30" minY="20" maxX="30" maxY="20"/>
+                    <state key="normal" title="开始视频直播">
+                        <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </state>
+                    <connections>
+                        <action selector="start_live:" destination="-1" eventType="touchUpInside" id="Olv-gq-Tma"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jxH-Fc-OkF">
+                    <rect key="frame" x="362" y="44" width="44" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="44" id="iLm-3h-xBh"/>
+                        <constraint firstAttribute="height" constant="44" id="m4j-ha-mXe"/>
+                    </constraints>
+                    <state key="normal" image="close_bg_24"/>
+                    <connections>
+                        <action selector="dismiss_vc:" destination="-1" eventType="touchUpInside" id="8b5-Bo-1MH"/>
+                    </connections>
+                </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="jxH-Fc-OkF" secondAttribute="trailing" constant="8" id="PE8-H0-o2X"/>
+                <constraint firstItem="Q5M-cg-NOt" firstAttribute="bottom" secondItem="r7T-6h-erl" secondAttribute="bottom" constant="50" id="Ppe-Qj-RrW"/>
+                <constraint firstItem="jxH-Fc-OkF" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" id="jpS-no-GRs"/>
+                <constraint firstItem="r7T-6h-erl" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="lwY-03-f3a"/>
+            </constraints>
+            <point key="canvasLocation" x="137.68115942028987" y="51.5625"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="close_bg_24" width="24" height="24"/>
+    </resources>
+</document>

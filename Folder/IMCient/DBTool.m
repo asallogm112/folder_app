@@ -9,7 +9,7 @@
 #import "DBTool.h"
 #import "AbstractPacket.h"
 #import "UserEntity.h"
-#import "ChatSession.h"
+
 #import <FMDB.h>
 #import <MJExtension.h>
 #import <objc/message.h>
@@ -35,14 +35,15 @@ const NSUInteger kChatPageSize = 16;
 -(void)commonInit{
     NSString *path = [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject] stringByAppendingPathComponent:@"offline_db.sqlite"];
     self.db = [FMDatabase databaseWithPath:path];
+//    NSLog(@"---++ offline_db: %@ ---- : ",path);
     if ([self.db open]) {
-        [self createTableIfNotExists:[ChatMsgPacket class]];
+        [self createTableIfNotExists:[ChatPacket class]];
         [self createTableIfNotExists:[ChatSession class]];
     }
 }
 
 #pragma mark - Class methods
-+(void)insertMsg:(ChatMsgPacket *)msg{
++(void)insertMsg:(ChatPacket *)msg{
     [[self sharedInstance] insertMsg:msg];
 }
    
@@ -79,7 +80,7 @@ const NSUInteger kChatPageSize = 16;
 }
 
 +(void)clearAllHistory{
-    NSString *sql_msgs = @"delete from ChatMsgPacket";
+    NSString *sql_msgs = @"delete from ChatPacket";
     NSString *sql_sessions = @"delete from ChatSession";
     
     DBTool *tool = [self sharedInstance];
@@ -129,7 +130,7 @@ const NSUInteger kChatPageSize = 16;
 
 -(int)all_session_unread_count{ //根据 _receiver_id = me , 排除自己发的 && msg_status < MsgStatus_Read
     
-    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status < %zd and _receiver_id = %@",MsgStatus_Read, UserEntity.sharedUser.user_id];
+    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatPacket where _msg_status == %zd and _receiver_id = %@", MsgStatus_Received, UserEntity.sharedUser.user_id];
      
     FMResultSet *result_set = [self.db executeQuery:sql];
     if (result_set.next) {
@@ -138,13 +139,13 @@ const NSUInteger kChatPageSize = 16;
     return 0;
 }
 
--(void)mark_all_as_read{ //exclude audio, 点击才为已读
+-(void)mark_all_as_read{ //exclude audio, 点击才为已读 (and _id > 0, removed at 22-04-15)
     
-    NSString *sql = [NSString stringWithFormat:@"update ChatMsgPacket set _msg_status = %zd where _msg_type != %zd and _id > 0", MsgStatus_Read, MsgType_Audio];
+    NSString *sql = [NSString stringWithFormat:@"update ChatPacket set _msg_status = %zd where _msg_type != %zd ", MsgStatus_Read, MsgType_Audio];
     [self.db executeUpdate:sql];
 }
 
--(void)insertMsg:(ChatMsgPacket *)msg {
+-(void)insertMsg:(ChatPacket *)msg {
     [self doInsert:msg];
 }
  
@@ -191,9 +192,9 @@ const NSUInteger kChatPageSize = 16;
     [self.db executeUpdate:sql_string withArgumentsInArray:keyValues.allValues];
 }
 
--(ChatSession *)latest_session:(NSString *)sender_id { //最后一个会话
+-(ChatSession *)latest_session:(NSString *)sender_id { //session 最后一个对话内容, 用于是否 加 time cell
     
-    NSString *querySql=[NSString stringWithFormat:@"select * from ChatSession where _sender_id = %@ or _receiver_id = %@ order by _create_timestamp desc",sender_id,sender_id];
+    NSString *querySql = [NSString stringWithFormat:@"select * from ChatSession where _sender_id = %@ or _receiver_id = %@ order by _create_timestamp desc", sender_id, sender_id];
      
     FMResultSet *set = [self.db executeQuery:querySql];
     NSMutableDictionary *tempDic = [NSMutableDictionary new];
@@ -247,7 +248,7 @@ const NSUInteger kChatPageSize = 16;
 
 -(int)session_unread_count:(NSString *)dui_fang_id{ //sender_id = 对方_id
     
-    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatMsgPacket where _msg_status < %zd and _sender_id = %@", MsgStatus_Read , dui_fang_id];
+    NSString *sql = [NSString stringWithFormat:@"select count(_id) from ChatPacket where _msg_status == %zd and _sender_id = %@", MsgStatus_Received , dui_fang_id];
     
     FMResultSet *result_set = [self.db executeQuery:sql];
     if (result_set.next) {
@@ -260,7 +261,7 @@ const NSUInteger kChatPageSize = 16;
 -(NSArray *)msgArrayFrom_id:(int)cursor_id dui_fang_id:(NSString *)dui_fang_id{ //一定要传递 对方的 id
     
     //where (_sender_id = %@ or _receiver_id = %@) and _id < 最上方 id ,因为存在新增数据
-    NSString *querySql = [NSString stringWithFormat:@"select * from ChatMsgPacket where (_receiver_id = %@ or _sender_id = %@ ) and _id < %@ order by _id desc limit 0 , %@", dui_fang_id, dui_fang_id, @(cursor_id), @(kChatPageSize)]; //limit 0 , 16 ; _id < cursor_id 因为存在新增数据
+    NSString *querySql = [NSString stringWithFormat:@"select * from ChatPacket where (_receiver_id = %@ or _sender_id = %@ ) and _id < %@ order by _id desc limit 0 , %@", dui_fang_id, dui_fang_id, @(cursor_id), @(kChatPageSize)]; //limit 0 , 16 ; _id < cursor_id 因为存在新增数据
      
     FMResultSet *set = [self.db executeQuery:querySql];
     
@@ -277,26 +278,26 @@ const NSUInteger kChatPageSize = 16;
     }
     [set close];
      
-    NSMutableArray *msg_array = [ChatMsgPacket mj_objectArrayWithKeyValuesArray:tempArray];
+    NSMutableArray *msg_array = [ChatPacket mj_objectArrayWithKeyValuesArray:tempArray];
     
     if (msg_array.count == 0) {
         return msg_array;
     }
     
-    ChatMsgPacket *top_msg = msg_array.lastObject;
+    ChatPacket *top_msg = msg_array.lastObject;
     if (top_msg.msg_type != MsgType_Time) { //如果第一条不是time cell , 动态拼接一个
-        ChatMsgPacket *time_msg = [[ChatMsgPacket alloc]init];
+        ChatPacket *time_msg = [[ChatPacket alloc]init];
         time_msg.msg_type = MsgType_Time;
         time_msg.create_timestamp = top_msg.create_timestamp;
         [msg_array addObject:time_msg];
     }
     
-    ChatMsgPacket *last_msg = msg_array.firstObject; //最下面一条 (reverse)
+    ChatPacket *last_msg = msg_array.firstObject; //最下面一条 (reverse)
     if (last_msg.msg_type == MsgType_Time) { //如果是time cell ,remove
         [msg_array removeObject:last_msg];
     }
     
-    for (ChatMsgPacket *msg in msg_array) {
+    for (ChatPacket *msg in msg_array) {
         if (msg.msg_status == MsgStatus_Sending) {
             msg.msg_status = MsgStatus_Failed;
         }
@@ -306,7 +307,7 @@ const NSUInteger kChatPageSize = 16;
  
 -(void)updateMsgStatus:(AbstractPacket *)receipt{
     
-    NSString *msgSql = [NSString stringWithFormat:@"update ChatMsgPacket set _msg_status = %d where _msg_id = %d",receipt.msg_status,receipt.msg_id];
+    NSString *msgSql = [NSString stringWithFormat:@"update ChatPacket set _msg_status = %d where _msg_id = %d",receipt.msg_status,receipt.msg_id];
      
     NSString *sessionSql = [NSString stringWithFormat:@"update ChatSession set _msg_status = %d where _msg_id = %d ",receipt.msg_status,receipt.msg_id];
       
@@ -316,7 +317,7 @@ const NSUInteger kChatPageSize = 16;
 
 -(void)clearSessionById:dui_fang_id{
     
-    NSString *chat_sql = [NSString stringWithFormat:@"delete from ChatMsgPacket where _sender_id = %@ or _receiver_id = %@ ",dui_fang_id, dui_fang_id];
+    NSString *chat_sql = [NSString stringWithFormat:@"delete from ChatPacket where _sender_id = %@ or _receiver_id = %@ ",dui_fang_id, dui_fang_id];
     [self.db executeUpdate:chat_sql];
     
     NSString *session_sql = [NSString stringWithFormat:@"update ChatSession set _text = '' , _msg_type = %zd where _sender_id = %@ or _receiver_id = %@ ", MsgType_Text, dui_fang_id, dui_fang_id];

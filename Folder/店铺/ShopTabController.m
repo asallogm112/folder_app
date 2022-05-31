@@ -9,6 +9,7 @@
 #import "ShopTabController.h"
 #import "ShopViewController.h"
 #import "Utils.h"
+#import "ShopGoodsController.h"
 
 
 @interface ShopTabController ()
@@ -40,7 +41,7 @@
         [vc1.tabBarItem setTitlePositionAdjustment:UIOffsetMake(0, -15)];
 
         
-        ShopViewController *vc2 = [[ShopViewController alloc]init];
+        ShopGoodsController *vc2 = [[ShopGoodsController alloc]init];
         
         vc2.shop_id = self.shop_id;
         

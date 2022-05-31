@@ -17,7 +17,7 @@
 #import "CreateShopController.h"
 #import "InteractiveNavigationController.h"
 #import "SearchViewController.h"
-
+#import "UserEntity.h"
 
 @interface HomeViewController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
@@ -49,8 +49,8 @@
 -(void)fetch_data{
     [HttpClient GET:@"home" parameters:nil success:^(id json) {
         
-        self.dataSourceDic = json[@"data"];
-        [self.collectionview reloadData];
+//        self.dataSourceDic = json[@"data"];
+//        [self.collectionview reloadData];
         
     } failure:^(NSError * _Nonnull error) { 
     }];
@@ -169,37 +169,15 @@
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
 
     if (indexPath.section == 1) {
-        NSArray *navigates = self.dataSourceDic[@"navigate_list"];
-        NSDictionary *model = navigates[indexPath.row];
         
-        if ([model[@"type"] integerValue]== 1) { //城市
-            [Toast showInView:self.view];
-        }
-        else if ([model[@"type"] integerValue]== 2) { //搜索
+        NSMutableDictionary *params = @{}.mutableCopy;
+        [params setValue:UserEntity.sharedUser.phone forKey:@"phone"];
+        
+        [HttpClient GET:@"shop/submit_apply_shop" parameters:params success:^(id  _Nonnull json) {
             
-            [self doSearch:nil];
-        }
-        else if ([model[@"type"] integerValue]== 3) { //扫一扫
-            
-        }
-        else if ([model[@"type"] integerValue]== 4) { //意见反馈
-            
-            
-        }
-        else if ([model[@"type"] integerValue]== 5) { //新版本更新
-            
-            
-        }
-        else if ([model[@"type"] integerValue]== 6) { //店铺入驻
-            
-            CreateShopController *vc = [[CreateShopController alloc]init];
-            [self.navigationController pushViewController:vc animated:YES];
-        }
-        else if ([model[@"type"] integerValue]== 7) { //关于我们
-            
-        }else{
-            [Toast showWithText:model[@"extra"] inView:self.view];
-        }
+        } failure:^(NSError * _Nonnull error) {
+
+        }];
     }
 }
 

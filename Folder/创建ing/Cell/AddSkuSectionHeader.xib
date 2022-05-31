@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="AddSkuSectionHeader">
+            <rect key="frame" x="0.0" y="0.0" width="532" height="91"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rIB-m8-n9s">
+                    <rect key="frame" x="15" y="15" width="46" height="61"/>
+                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                    <color key="textColor" red="0.1333333333" green="0.1333333333" blue="0.1333333333" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gTE-Lp-5Mn">
+                    <rect key="frame" x="478" y="21.5" width="54" height="48"/>
+                    <inset key="contentEdgeInsets" minX="8" minY="15" maxX="15" maxY="15"/>
+                    <state key="normal" title="删除">
+                        <color key="titleColor" red="0.80000000000000004" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
+                    </state>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RfA-bE-ZK8">
+                    <rect key="frame" x="424" y="21.5" width="54" height="48"/>
+                    <inset key="contentEdgeInsets" minX="15" minY="15" maxX="8" maxY="15"/>
+                    <state key="normal" title="导入">
+                        <color key="titleColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="calibratedRGB"/>
+                    </state>
+                </button>
+            </subviews>
+            <constraints>
+                <constraint firstItem="gTE-Lp-5Mn" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="28X-iM-ge3"/>
+                <constraint firstItem="gTE-Lp-5Mn" firstAttribute="leading" secondItem="RfA-bE-ZK8" secondAttribute="trailing" id="EsM-PC-SQc"/>
+                <constraint firstItem="rIB-m8-n9s" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" constant="15" id="LfM-J0-pFs"/>
+                <constraint firstItem="rIB-m8-n9s" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="Lk7-7c-lQ9"/>
+                <constraint firstAttribute="trailing" secondItem="gTE-Lp-5Mn" secondAttribute="trailing" id="Rpv-xi-MBn"/>
+                <constraint firstItem="RfA-bE-ZK8" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="d7f-la-Uaq"/>
+                <constraint firstItem="rIB-m8-n9s" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" constant="15" id="n7E-Kb-Qp5"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <connections>
+                <outlet property="delete_btn" destination="gTE-Lp-5Mn" id="rfV-vc-Aew"/>
+                <outlet property="title_label" destination="rIB-m8-n9s" id="iE6-1x-4F8"/>
+            </connections>
+            <point key="canvasLocation" x="223.18840579710147" y="-215.95982142857142"/>
+        </view>
+    </objects>
+</document>

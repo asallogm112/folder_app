@@ -29,9 +29,11 @@ target 'Folder' do
  pod 'JhtMarquee' #star: 394
  pod 'SWTableViewCell'
  
+ pod 'PGPickerView'
  
  
-#  可选组件
+ 
+#  可选组件 ---- below ----
 # pod 'BaiduMapKit/Map', '6.0.0'    # 集成地图Map包
 # pod 'BaiduMapKit/Search', '6.0.0' # 集成地图Search包
 # pod 'BaiduMapKit/Cloud', '6.0.0'  # 集成地图Cloud包
@@ -45,7 +47,7 @@ target 'Folder' do
 # pod 'JPVideoPlayer'
 # pod 'GDataXML-HTML'
 # pod 'YYKit'
-# pod 'YYImage/WebP' # webp support - sdwebimage
+# pod 'YYImage/WebP' # webp support -> replaced by sdwebimage
 # pod 'YYWebImage'
 # ------- end -------
  

@@ -12,7 +12,7 @@
 #import "PostLocationCell.h"
 #import "InteractiveNavigationController.h"
 #import "PhotoPickerController.h"
-#import "PoiViewController.h"
+#import "LocationPickController.h"
 #import "HttpClient.h"
 #import "Utils.h"
 #import "UserEntity.h"
@@ -193,11 +193,11 @@
                 vc.max_select_count = 9 - self.selected_asset_array.count;
                 vc.media_type = self.selected_media_type;
                 
-                vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+                vc.pickCompletion = ^(NSArray * _Nonnull photoArray) {
                     
-                    AssetPhotoModel *model = assetArray.firstObject;
+                    AssetPhotoModel *model = photoArray.firstObject;
                     self.selected_media_type = model.asset.mediaType;
-                    [self.selected_asset_array addObjectsFromArray:assetArray];
+                    [self.selected_asset_array addObjectsFromArray:photoArray];
                     [self.collectionview reloadData];
                     [self textFieldDidChange];
                 };
@@ -210,7 +210,7 @@
                 
                 CGRect cellFrame =  [self.view convertRect:cell.frame fromView:collectionView];
                 
-                ImagePreview *view = [ImagePreview showImageDicArray:self.selected_asset_array originalAnimationFrame:cellFrame index:indexPath.row];
+                ImagePreview *view = [ImagePreview showWithArray:self.selected_asset_array originalAnimationFrame:cellFrame index:indexPath.row];
                 view.superCollectionview = collectionView;
             }
         }else if (self.selected_media_type == PHAssetMediaTypeVideo){
@@ -252,20 +252,20 @@
                 [self presentViewController:vc animated:YES completion:nil];
             }];
             
-            vc.selectAssetsBlock = ^(NSArray * _Nonnull assetArray) {
+            vc.pickCompletion = ^(NSArray * _Nonnull photoArray) {
                 
-                AssetPhotoModel *model = assetArray.firstObject;
+                AssetPhotoModel *model = photoArray.firstObject;
                 self.selected_media_type = model.asset.mediaType;
-                [self.selected_asset_array addObjectsFromArray:assetArray];
+                [self.selected_asset_array addObjectsFromArray:photoArray];
                 [self.collectionview reloadData];
                 [self textFieldDidChange];
             };
         }
     }else if (indexPath.section == 2){ // 位置 - 置顶
         if (indexPath.row == 0) { // 位置
-            PoiViewController *vc=[[PoiViewController alloc]init];
+            LocationPickController *vc=[[LocationPickController alloc]init];
             vc.modalPresentationStyle = UIModalPresentationFullScreen;
-            vc.didSelectPOI = ^(BMKPoiInfo * _Nonnull poi) {
+            vc.completion = ^(BMKPoiInfo * _Nonnull poi) {
                 self.poi = poi;
                 [self.collectionview reloadData];
             };
@@ -301,7 +301,7 @@
     title = [title stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
     
     NSMutableDictionary *params = [NSMutableDictionary new];
-    [params addEntriesFromDictionary:@{@"moment_title":title}];
+    [params addEntriesFromDictionary:@{@"title":title}];
     if (self.poi) {
         [params addEntriesFromDictionary:@{@"location":[NSString stringWithFormat:@"%@·%@",self.poi.city,self.poi.name]}];
         [params addEntriesFromDictionary:@{@"latitude":@(self.poi.pt.latitude)}];
@@ -310,7 +310,7 @@
       
     [params setValue:[NSString stringWithFormat:@"%d",self.sticky_on_top] forKey:@"sticky_on_top"]; //是否置顶
     
-    NSString *image_id = [Utils createID];
+    NSString *image_id = [Utils randomStringId];
     if (self.selected_media_type == PHAssetMediaTypeImage) { //image moment
         
         [params setValue:image_id forKey:@"image_id"];
