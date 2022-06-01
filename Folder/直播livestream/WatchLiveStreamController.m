@@ -21,6 +21,7 @@
 
 @property (nonatomic, strong) AudioDecoder *audioDecoder;
 @property (nonatomic, strong) VideoDecoder *videoDecoder;
+@property (weak, nonatomic) IBOutlet UIImageView *imageview;
 
 @end
 
@@ -29,10 +30,12 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    layer = [AVSampleBufferDisplayLayer layer];
+    layer = [[AVSampleBufferDisplayLayer alloc]init];
     layer.frame = UIScreen.mainScreen.bounds;
-    layer.backgroundColor = [UIColor redColor].CGColor;
-    [self.view.layer addSublayer:layer];
+    layer.backgroundColor = [UIColor blackColor].CGColor;
+    layer.videoGravity = AVLayerVideoGravityResizeAspect;
+    layer.opaque = YES;
+    [self.view.layer insertSublayer:layer atIndex:0];
     
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         [self setup];
@@ -68,9 +71,9 @@
             if (!pkt.m_nBodySize){ //todo pkt.m_body == null
                 continue;
             }
+            PILI_RTMP_ClientPacket(r, &pkt);
+            PILI_RTMPPacket_Free(&pkt);
         }
-        PILI_RTMP_ClientPacket(r, &pkt);
-        PILI_RTMPPacket_Free(&pkt);
     }
 }
 
@@ -97,8 +100,12 @@ static void VideoAudioCallback(void *userData,int pktType, const PILI_RTMPPacket
     }
 }
 
--(void)didDecodeFrame:(CMSampleBufferRef)sample{
-    [layer enqueueSampleBuffer:sample];
+-(void)didDecodeFrame:(CMSampleBufferRef)sampleBuffer{
+    [self->layer enqueueSampleBuffer:sampleBuffer];
+}
+
+-(void)didDecodeFrame22:(CVImageBufferRef)image{
+
 }
 
 -(AudioDecoder *)audioDecoder{

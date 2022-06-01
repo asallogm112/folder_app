@@ -30,7 +30,7 @@
 
 -(void)setup:(char *)bytes{
     
-    int index = 11;
+    int index = 11; //ipb 0x00 000000 0xff ...
     uint16_t sps_len = (bytes[index] << 8) | bytes[index + 1];
     uint8_t *sps = malloc(sps_len);
     memcpy(sps, bytes + index + 2, sps_len);
@@ -56,34 +56,34 @@
 }
 
 -(void)decode:(void *)data size:(size_t)size{
-    CMSampleBufferRef sample = NULL;
-    CMBlockBufferRef block = NULL;
+    CMSampleBufferRef sampleBuffer = NULL;
+    CMBlockBufferRef dataBuffer = NULL;
     
-    CMBlockBufferCreateWithMemoryBlock(NULL, data, size, NULL, NULL, 0, size, 0, &block);
+    CMBlockBufferCreateWithMemoryBlock(NULL, data + 5, size - 5, kCFAllocatorNull, NULL, 0, size - 5, 0, &dataBuffer);
     
-    size_t sampleSizeArray[1] = {size};
-    CMSampleBufferCreateReady(NULL, block, formatDesc, 1, 0, NULL, 1, sampleSizeArray, &sample);
+    CMSampleBufferCreateReady(kCFAllocatorDefault, dataBuffer, formatDesc, 1, 0, NULL, 0, NULL, &sampleBuffer);
+
+    CFArrayRef array = CMSampleBufferGetSampleAttachmentsArray(sampleBuffer, YES);
+    CFMutableDictionaryRef dic = (CFMutableDictionaryRef)CFArrayGetValueAtIndex(array, 0);
+    CFDictionarySetValue(dic, kCMSampleAttachmentKey_DisplayImmediately, kCFBooleanTrue);
     
-    if (self.delegate) {
-        [self.delegate didDecodeFrame:sample];
+    if (sampleBuffer && self.delegate) {
+        [self.delegate didDecodeFrame:sampleBuffer];
     }
-    
-    VTDecompressionSessionDecodeFrame(session, sample, kVTDecodeFrame_EnableAsynchronousDecompression, sample, NULL);
-    
+//    VTDecompressionSessionDecodeFrame(session, sampleBuffer, kVTDecodeFrame_EnableAsynchronousDecompression, NULL, NULL);
 }
 
-static void decompressionOutputCallback(void * CM_NULLABLE decompressionOutputRefCon,
-                                        void * CM_NULLABLE sourceFrameRefCon,
+static void decompressionOutputCallback(void * CM_NULLABLE           decompressionOutputRefCon,
+                                        void * CM_NULLABLE           sourceFrameRefCon,
                                         OSStatus status,
                                         VTDecodeInfoFlags            infoFlags,
                                         CM_NULLABLE CVImageBufferRef imageBuffer,
                                         CMTime presentationTimeStamp,
                                         CMTime presentationDuration )
 {
-    if (imageBuffer == NULL) {
-        NSLog(@"--- --  : %@ --- : ",@"imageBuffer == null");
-    }else{
-        NSLog(@"--- --  : %@ --- : ",@"222");
+    VideoDecoder *vc = (__bridge VideoDecoder *)decompressionOutputRefCon;
+    if (imageBuffer && vc.delegate) {
+        //[vc.delegate didDecodeFrame:imageBuffer];
     }
 }
 

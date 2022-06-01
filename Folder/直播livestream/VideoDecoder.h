@@ -14,7 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol VideoDecoderDelegate <NSObject>
 
--(void)didDecodeFrame:(CMSampleBufferRef)sample;
+-(void)didDecodeFrame:(CMSampleBufferRef)sampleBuffer;
 
 @end
 
