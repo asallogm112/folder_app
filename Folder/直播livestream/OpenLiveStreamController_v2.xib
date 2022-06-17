@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="OpenLiveStreamController_v2">
+            <connections>
+                <outlet property="main_view" destination="lq0-Aa-wQ1" id="ubS-7C-ELE"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lq0-Aa-wQ1" userLabel="main_view">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fN7-9E-R3E">
+                            <rect key="frame" x="162" y="780" width="90" height="38"/>
+                            <color key="backgroundColor" red="0.80000000000000004" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
+                            <inset key="contentEdgeInsets" minX="22" minY="10" maxX="22" maxY="10"/>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <state key="normal" title="Button">
+                                <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </state>
+                            <connections>
+                                <action selector="startPlaying:" destination="-1" eventType="touchUpInside" id="0YE-BO-qw8"/>
+                            </connections>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bwp-h3-rVZ">
+                            <rect key="frame" x="339" y="66" width="53" height="31"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="翻转"/>
+                            <connections>
+                                <action selector="switchCamera:" destination="-1" eventType="touchUpInside" id="ktb-Eq-sNI"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <viewLayoutGuide key="safeArea" id="lLo-ES-12z"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="lLo-ES-12z" firstAttribute="trailing" secondItem="Bwp-h3-rVZ" secondAttribute="trailing" constant="22" id="HUA-YC-Ggf"/>
+                        <constraint firstItem="Bwp-h3-rVZ" firstAttribute="top" secondItem="lLo-ES-12z" secondAttribute="top" constant="22" id="dXX-ch-NwC"/>
+                        <constraint firstItem="fN7-9E-R3E" firstAttribute="centerX" secondItem="lq0-Aa-wQ1" secondAttribute="centerX" id="rMZ-qv-dVv"/>
+                        <constraint firstItem="lLo-ES-12z" firstAttribute="bottom" secondItem="fN7-9E-R3E" secondAttribute="bottom" constant="44" id="rVK-BD-8Tx"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="lq0-Aa-wQ1" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="XsE-rP-pSf"/>
+                <constraint firstItem="lq0-Aa-wQ1" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="uru-4I-YaT"/>
+                <constraint firstAttribute="bottom" secondItem="lq0-Aa-wQ1" secondAttribute="bottom" id="vhX-Kc-9GE"/>
+                <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="lq0-Aa-wQ1" secondAttribute="trailing" id="zFR-RP-1EQ"/>
+            </constraints>
+            <point key="canvasLocation" x="137.68115942028987" y="59.598214285714285"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

@@ -9,7 +9,7 @@
 #import "CategoryManagerController.h"
 #import "GoodsTableCell.h"
 #import "ShopCategoryItemCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "AddSkuItemCell_Footer.h"
 #import <SDWebImage.h>
 #import "InputFieldPopView.h"
@@ -51,7 +51,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"shop/category_list" parameters:@{@"shop_id":self.shop_id} success:^(id json) {
+    [OkHttp GET:@"shop/category_list" parameters:@{@"shop_id":self.shop_id} success:^(id json) {
         
         self.all_goods_list = json[@"data"][@"all_goods_list"];
         self.category_list = json[@"data"][@"category_list"];
@@ -239,7 +239,7 @@
     [params setValue:self.shop_id forKey:@"shop_id"];
     [params setValue:name forKey:@"name"];
     
-    [HttpClient GET:@"shop/create_shop_category" parameters:params success:^(id json) {
+    [OkHttp GET:@"shop/create_shop_category" parameters:params success:^(id json) {
         
         [self fetch_data];
     } failure:^(NSError * _Nonnull error) {

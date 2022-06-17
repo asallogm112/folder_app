@@ -13,7 +13,7 @@
 #import "InteractiveNavigationController.h"
 #import "PhotoPickerController.h"
 #import "LocationPickController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "Utils.h"
 #import "UserEntity.h"
 #import "Toast.h"
@@ -316,7 +316,7 @@
         [params setValue:image_id forKey:@"image_id"];
         
         self.isRequesting = YES;
-        [HttpClient uploadAssetImages:self.selected_asset_array directory:@"web" image_id:image_id success:^(NSArray * imageDicArray) {
+        [OkHttp uploadAssetImages:self.selected_asset_array directory:@"web" image_id:image_id success:^(NSArray * imageDicArray) {
             
             [self insert_tb_image:imageDicArray];
              
@@ -350,7 +350,7 @@
             
             NSData *data = [NSData dataWithContentsOfURL:mp4URL];
             
-            [HttpClient uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
+            [OkHttp uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 
                 asset.videoURL = nil;
                 [image_dic setValue:oss_uri forKey:@"video_uri"];
@@ -370,7 +370,7 @@
         
         NSData *image_data = UIImageJPEGRepresentation(asset.bigImage, 0.395);
         
-        [HttpClient uploadData:image_data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
+        [OkHttp uploadData:image_data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
             
             [image_dic setValue:oss_uri forKey:@"image_uri"];
             
@@ -388,7 +388,7 @@
 
 -(void)insert_tb_image:(NSArray *)image_dic_array{
     
-    [HttpClient POST:@"image/upload_images" parameters:@{@"body":image_dic_array} success:^(id  _Nonnull json) {
+    [OkHttp POST:@"image/upload_images" parameters:@{@"body":image_dic_array} success:^(id  _Nonnull json) {
         
     } failure:^(NSError * _Nonnull error) {
         
@@ -397,7 +397,7 @@
 
 -(void)post_moment:(NSMutableDictionary *)params{
     
-    [HttpClient POST:@"moment/post_moment" parameters:params success:^(id json) {
+    [OkHttp POST:@"moment/post_moment" parameters:params success:^(id json) {
            
         [self dismissVC:nil];
          

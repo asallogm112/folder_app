@@ -8,7 +8,7 @@
 
 #import "AllGoodsPopView.h"
 #import "AlignLeftFlowLayout.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import <MJExtension.h>
 #import "CategoryGoodsCell.h"
 
@@ -144,7 +144,7 @@
         [params setValue:self.category_id forKey:@"category_id"];
         [params setValue:goods_ids forKey:@"goods_ids"];
         
-        [HttpClient GET:@"shop/update_goods_category" parameters:params success:^(id  _Nonnull json) {
+        [OkHttp GET:@"shop/update_goods_category" parameters:params success:^(id  _Nonnull json) {
             
             sender.enabled = YES;
 

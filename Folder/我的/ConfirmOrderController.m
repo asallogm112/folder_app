@@ -8,7 +8,7 @@
 
 #import "ConfirmOrderController.h"
 #import "DefaultAddressCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "AddressListController.h"
 #import "ConfirmOrderGoodsCell.h"
 #import "CartSectionHeaderView.h"
@@ -247,7 +247,7 @@
         }
     }
     
-    [HttpClient POST:@"order/create_order" parameters:@{@"body":order_list} success:^(id  _Nonnull json) {
+    [OkHttp POST:@"order/create_order" parameters:@{@"body":order_list} success:^(id  _Nonnull json) {
         
     } failure:^(NSError * _Nonnull error) {
         

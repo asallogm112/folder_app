@@ -216,8 +216,6 @@ typedef struct PILI_CONNECTION_TIME {
 typedef void (*PILI_RTMP_ConnectionTimeCallback)(
     PILI_CONNECTION_TIME *conn_time, void *userData);
 
-typedef void (*HandleVideoAudioCallback)(void *userData,int pktType, const PILI_RTMPPacket *pkt);
-
 typedef struct PILI_RTMP {
     int m_inChunkSize;
     int m_outChunkSize;
@@ -270,7 +268,7 @@ typedef struct PILI_RTMP {
     int m_tcp_nodelay;
     uint32_t ip;
     
-    HandleVideoAudioCallback videoAudioCallback;
+    void (*videoAudioCallback)(struct PILI_RTMP *r,const PILI_RTMPPacket *pkt);
     
 } PILI_RTMP;
 
@@ -302,6 +300,7 @@ int PILI_RTMP_Connect1(PILI_RTMP *r, PILI_RTMPPacket *cp, RTMPError *error);
 int PILI_RTMP_Serve(PILI_RTMP *r, RTMPError *error);
 
 int PILI_RTMP_ReadPacket(PILI_RTMP *r, PILI_RTMPPacket *packet);
+int PILI_RTMP_ReadPacket2(PILI_RTMP *r, PILI_RTMPPacket *packet);
 int PILI_RTMP_SendPacket(PILI_RTMP *r, PILI_RTMPPacket *packet, int queue,
                          RTMPError *error);
 int PILI_RTMP_SendChunk(PILI_RTMP *r, PILI_RTMPChunk *chunk, RTMPError *error);

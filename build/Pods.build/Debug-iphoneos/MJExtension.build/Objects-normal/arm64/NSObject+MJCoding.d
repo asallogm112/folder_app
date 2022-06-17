@@ -1,0 +1,11 @@
+dependencies: \
+  /Users/chen/Desktop/Folder\ App/Pods/MJExtension/MJExtension/NSObject+MJCoding.m \
+  /Users/chen/Desktop/Folder\ App/build/Pods.build/Debug-iphoneos/MJExtension.build/module.modulemap \
+  /Users/chen/Desktop/Folder\ App/Pods/Target\ Support\ Files/MJExtension/MJExtension-prefix.pch \
+  /Users/chen/Desktop/Folder\ App/Pods/MJExtension/MJExtension/NSObject+MJCoding.h \
+  /Users/chen/Desktop/Folder\ App/Pods/MJExtension/MJExtension/MJExtensionConst.h \
+  /Users/chen/Desktop/Folder\ App/Pods/MJExtension/MJExtension/NSObject+MJClass.h \
+  /Users/chen/Desktop/Folder\ App/Pods/MJExtension/MJExtension/NSObject+MJProperty.h \
+  /Users/chen/Desktop/Folder\ App/Pods/MJExtension/MJExtension/MJProperty.h \
+  /Users/chen/Desktop/Folder\ App/Pods/MJExtension/MJExtension/MJPropertyType.h \
+  /Users/chen/Desktop/Folder\ App/Pods/MJExtension/MJExtension/MJPropertyKey.h

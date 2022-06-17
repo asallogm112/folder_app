@@ -13,7 +13,7 @@
 #import "MomentVRCell.h"
 #import "CommentListView.h"
 #import "ShopViewController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "InteractiveNavigationController.h"
 
 #import "HtmlViewController.h"
@@ -59,7 +59,7 @@
     [params setValue:@"0" forKey:@"cursor_id"];
     [params setValue:self.user_id forKey:@"user_id"];
     
-    [HttpClient GET:@"moment/user_moment_list" parameters:params success:^(id json) {
+    [OkHttp GET:@"moment/user_moment_list" parameters:params success:^(id json) {
         
         self.user_dic = json[@"data"][@"user"];
         self.data_array = json[@"data"][@"moment_list"];

@@ -14,7 +14,7 @@
 
 #import "CommentListView.h"
 #import "ShopViewController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "InteractiveNavigationController.h"
 #import "HtmlViewController.h"
 #import "ShopTabController.h"
@@ -53,7 +53,7 @@
     NSMutableDictionary *params = @{}.mutableCopy;
     [params addEntriesFromDictionary:@{@"id":@"0"}];
     
-    [HttpClient GET:@"user/my_like_list" parameters:params success:^(id json) {
+    [OkHttp GET:@"user/my_like_list" parameters:params success:^(id json) {
         
         self.json_data = json[@"data"]; //allkeys 无规则 ,所以本地重新排序 todo
         self.data_array = json[@"data"];

@@ -263,15 +263,16 @@
     receipt.msg_id = msg.msg_id;
     receipt.sender_id = msg.sender_id;
     receipt.receiver_id = msg.receiver_id;
-    receipt.msg_status = msg.msg_status;
+    receipt.msg_status = msg.msg_status; //MsgStatus_Received;
     [self writeDataToSocket:receipt];
 }
 
 -(void)notifyDelegates:(AbstractPacket *)packet packetType:(PacketType)packetType{
     
+    //外部禁止 ->操作数据库sqlite ->所有sqlite全部封装在 -IMClient里
     for (id delegate in self.delegates) {
         if (delegate && [delegate respondsToSelector:@selector(didReceivePacket:packetType:)]) {
-            [delegate didReceivePacket:packet packetType:packetType]; //外部禁止 -数据库sqlite操作 -所有sqlite全部封装在 -IMClient里
+            [delegate didReceivePacket:packet packetType:packetType];
         }
     }
 }

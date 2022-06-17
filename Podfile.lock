@@ -38,7 +38,23 @@ PODS:
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
+  - GPUImage (0.1.7)
   - JhtMarquee (1.0.6)
+  - libksygpulive_ks3/base (3.0.4)
+  - libksygpulive_ks3/KSYGPUResource (3.0.4)
+  - libksygpulive_ks3/libksygpulive (3.0.4):
+    - GPUImage
+    - libksygpulive_ks3/streamerbase
+  - libksygpulive_ks3/mediacodec (3.0.4)
+  - libksygpulive_ks3/mediacore_enc_base (3.0.4)
+  - libksygpulive_ks3/mediacore_enc_lite (3.0.4)
+  - libksygpulive_ks3/streamerbase (3.0.4):
+    - libksygpulive_ks3/base
+    - libksygpulive_ks3/mediacodec
+    - libksygpulive_ks3/mediacore_enc_base
+    - libksygpulive_ks3/mediacore_enc_lite
+    - libksygpulive_ks3/yuv
+  - libksygpulive_ks3/yuv (3.0.4)
   - libwebp (1.2.0):
     - libwebp/demux (= 1.2.0)
     - libwebp/mux (= 1.2.0)
@@ -70,6 +86,8 @@ DEPENDENCIES:
   - CocoaAsyncSocket
   - FMDB
   - JhtMarquee
+  - libksygpulive_ks3/KSYGPUResource
+  - libksygpulive_ks3/libksygpulive
   - MarqueeLabel
   - MJExtension
   - PGPickerView
@@ -89,7 +107,9 @@ SPEC REPOS:
     - Bugly
     - CocoaAsyncSocket
     - FMDB
+    - GPUImage
     - JhtMarquee
+    - libksygpulive_ks3
     - libwebp
     - MarqueeLabel
     - MJExtension
@@ -110,7 +130,9 @@ SPEC CHECKSUMS:
   Bugly: fd066c75c4a0eca1440f9b6a84bd37d51bfc85ac
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
+  GPUImage: 733a5f0fab92df9de1c37ba9df520a833ccb406d
   JhtMarquee: 38eb0ceb3d515092e77a88b9005e2179c7cd1b2d
+  libksygpulive_ks3: 6a58d948653d613d4e4c6b03cd538da27e8bbc3d
   libwebp: e90b9c01d99205d03b6bb8f2c8c415e5a4ef66f0
   MarqueeLabel: 00cc0bcd087111dca575878b3531af980559707d
   MJExtension: 88e0900751b6cac8de1cf724ca9838a0b28d5acb
@@ -121,6 +143,6 @@ SPEC CHECKSUMS:
   TXScrollLabelView: 0e1650caf61198bf5dc0938ea6493254aeb80f90
   WechatOpenSDK: 9b15110aba1d502456d8e83677357e6437f2e751
 
-PODFILE CHECKSUM: 5c7f3d84b6295d8a9b7ababf579537f8c1c18bc7
+PODFILE CHECKSUM: 1792d8fdf4f4603a2386496e83beafe1191a4714
 
 COCOAPODS: 1.10.1

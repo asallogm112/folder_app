@@ -48,7 +48,9 @@ NS_ASSUME_NONNULL_BEGIN
 + (NSArray *)getEachLineText:(NSString *)text width:(CGFloat)width;
 
 + (NSString *)randomStringId;
++ (NSString *)randomStringId:(int)length;
 
++ (NSString *)streamEncrypt:(NSDictionary *)dic;
 @end
 
 NS_ASSUME_NONNULL_END

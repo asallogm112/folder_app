@@ -14,7 +14,7 @@
 #import "AddSkuItemCell_Footer.h"
 #import "AddSkuPriceController.h"
 #import "InputFieldPopView.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 
 @interface AddSkuSpecController ()<UITableViewDataSource, UITableViewDelegate, UITextFieldDelegate>
 
@@ -303,7 +303,7 @@
         NSData *data = [NSJSONSerialization dataWithJSONObject:sku_items options:NSJSONWritingPrettyPrinted error:nil];
         NSString *sku_list_str = [[NSString alloc]initWithData:data encoding:NSUTF8StringEncoding];
         
-        [HttpClient GET:@"goods/insert_sku_spec" parameters:@{@"sku_list_str":sku_list_str} success:^(id  _Nonnull json) {
+        [OkHttp GET:@"goods/insert_sku_spec" parameters:@{@"sku_list_str":sku_list_str} success:^(id  _Nonnull json) {
             
             self.sku_modified = NO;
             

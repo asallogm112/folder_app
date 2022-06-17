@@ -7,7 +7,7 @@
 //
 
 #import "BulletinListController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "BulletinListCell.h"
 
 
@@ -30,7 +30,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"shop/bulletin_list" parameters:@{@"cursor_id":@"0"} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"shop/bulletin_list" parameters:@{@"cursor_id":@"0"} success:^(id  _Nonnull json) {
         
         NSArray *data = json[@"data"];
         [self.dataArray addObjectsFromArray:data];

@@ -65,17 +65,17 @@
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         
         [self.captureSession startRunning];
-        [self init_CompressionSession];
+        [self init_compressionSession];
     });
 }
 
--(void)toggleRunning{
+-(void)startRunning{
     self.running = !self.running;
 }
 
 -(void)captureOutput:(AVCaptureOutput *)output didOutputSampleBuffer:(CMSampleBufferRef)sampleBuffer fromConnection:(AVCaptureConnection *)connection{
     
-    if (self.running) {
+    if (self.running == true) {
         CVImageBufferRef imageBuffer = CMSampleBufferGetImageBuffer(sampleBuffer);
         
         frameCount ++;
@@ -85,7 +85,7 @@
     }
 }
 
--(void)init_CompressionSession{
+-(void)init_compressionSession{
     
     if (_compressionSession != NULL) {
         VTCompressionSessionCompleteFrames(_compressionSession, kCMTimeZero);
@@ -99,7 +99,7 @@
     }
 }
 
-void CompressionOutputCallback(void * CM_NULLABLE outputCallbackRefCon,
+static void CompressionOutputCallback(void * CM_NULLABLE outputCallbackRefCon,
                                 void * CM_NULLABLE sourceFrameRefCon,
                                 OSStatus status,
                                 VTEncodeInfoFlags infoFlags,

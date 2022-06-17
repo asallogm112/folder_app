@@ -11,9 +11,11 @@
 #import <SDWebImage.h>
 
 @interface MomentVRCell ()<WKNavigationDelegate>
+
 @property (weak, nonatomic) IBOutlet UILabel *name_label;
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 @property (weak, nonatomic) IBOutlet UILabel *time_label;
+
 @property (nonatomic, strong) NSString *vr_url; //for cell reuse
 @property(nonatomic, strong) NSDictionary *dic;
 @end

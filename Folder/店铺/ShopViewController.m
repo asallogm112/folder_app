@@ -8,7 +8,7 @@
 
 #import "ShopViewController.h"
 
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "Toast.h"
 #import "BannersViewController.h"
 #import "ShopNameCell.h"
@@ -86,7 +86,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
     NSMutableDictionary *params = @{}.mutableCopy;
     [params setValue:_shop_id forKey:@"shop_id"];
     
-    [HttpClient GET:@"shop/shop_info" parameters:params success:^(id json) {
+    [OkHttp GET:@"shop/shop_info" parameters:params success:^(id json) {
         
         self.shop_dic = json[@"data"];
         self.title_label.text = self.shop_dic[@"name"];
@@ -466,7 +466,7 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
 
 -(void)follow_shop:(UIButton *)sender{
     
-    [HttpClient POST:@"shop/follow_shop" parameters:self.shop_dic success:^(id  _Nonnull json) {
+    [OkHttp POST:@"shop/follow_shop" parameters:self.shop_dic success:^(id  _Nonnull json) {
         
         [self.collectionview reloadData];
         

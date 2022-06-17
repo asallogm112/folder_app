@@ -8,7 +8,7 @@
 
 #import "ConfirmOrderGoodsCell.h"
 #import <SDWebImage.h>
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "SkuListPopView.h"
 #import "ImagePreview.h"
 

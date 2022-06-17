@@ -17,7 +17,7 @@
 #import "EditShopTagController.h"
 #import "Utils.h"
 #import "TextViewController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "LocationPickController.h"
 #import "ShopViewController.h"
 #import <MJExtension/MJExtension.h>
@@ -74,7 +74,7 @@
     NSMutableDictionary *params = @{}.mutableCopy;
     [params setValue:UserEntity.sharedUser.user_id forKey:@"shop_id"];
     
-    [HttpClient GET:@"shop/shop_info" parameters:params success:^(id json) {
+    [OkHttp GET:@"shop/shop_info" parameters:params success:^(id json) {
         
         self.shop_dic = json[@"data"];
         
@@ -282,11 +282,11 @@
                         avatar_id = [Utils randomStringId];
                     }
                     
-                    [HttpClient uploadAssetImages:@[photo] directory:@"web" image_id:avatar_id success:^(NSArray * _Nonnull imageDicArray) {
+                    [OkHttp uploadAssetImages:@[photo] directory:@"web" image_id:avatar_id success:^(NSArray * _Nonnull imageDicArray) {
 
                         NSDictionary *dic = imageDicArray.firstObject;
 
-                        [HttpClient POST:@"image/upload_images" parameters:@{@"body":@[dic]} success:^(id  _Nonnull json) {
+                        [OkHttp POST:@"image/upload_images" parameters:@{@"body":@[dic]} success:^(id  _Nonnull json) {
                             
                             self.shop_dic[@"avatar"] = self.to_upload_avatar;
                             [self.tableview reloadData];
@@ -499,9 +499,9 @@
 
 -(void)update_shop_banner:(NSArray *)photoArray{
     
-    [HttpClient uploadAssetImages:photoArray directory:@"web" image_id:self.shop_dic[@"banner_id"] success:^(NSArray * _Nonnull imageDicArray) {
+    [OkHttp uploadAssetImages:photoArray directory:@"web" image_id:self.shop_dic[@"banner_id"] success:^(NSArray * _Nonnull imageDicArray) {
         
-        [HttpClient POST:@"image/upload_images" parameters:@{@"image_list":imageDicArray} success:^(id  _Nonnull json) {
+        [OkHttp POST:@"image/upload_images" parameters:@{@"image_list":imageDicArray} success:^(id  _Nonnull json) {
             
             [self fetch_data];
             
@@ -515,7 +515,7 @@
 
 -(void)update_shop_info:(NSDictionary *)shop_dic{
     
-    [HttpClient POST:@"shop/update_shop_info" parameters:shop_dic success:^(id  _Nonnull json) {
+    [OkHttp POST:@"shop/update_shop_info" parameters:shop_dic success:^(id  _Nonnull json) {
         
         [self fetch_data];
         
@@ -533,7 +533,7 @@
         return;
     }
     
-    [HttpClient POST:@"shop/create_shop" parameters:self.shop_dic success:^(id  _Nonnull json) {
+    [OkHttp POST:@"shop/create_shop" parameters:self.shop_dic success:^(id  _Nonnull json) {
         
         [self fetch_data];
         
@@ -554,7 +554,7 @@
     self.shop_dic[@"banner_id"] = banner_id;
     
     //upload banner
-    [HttpClient uploadAssetImages:self.to_upload_banner_array directory:@"web" image_id:banner_id success:^(NSArray * _Nonnull imageDicArray) {
+    [OkHttp uploadAssetImages:self.to_upload_banner_array directory:@"web" image_id:banner_id success:^(NSArray * _Nonnull imageDicArray) {
         
         self.shop_dic[@"banner_list"] = imageDicArray;
         [self create_shop];
@@ -568,7 +568,7 @@
         NSString *avatar_id = [Utils randomStringId];
         
         NSArray *avatar_image = @[self.to_upload_avatar];
-        [HttpClient uploadAssetImages:avatar_image directory:@"web" image_id:avatar_id success:^(NSArray * _Nonnull imageDicArray) {
+        [OkHttp uploadAssetImages:avatar_image directory:@"web" image_id:avatar_id success:^(NSArray * _Nonnull imageDicArray) {
             
             NSDictionary *dic = imageDicArray.firstObject;
             

@@ -10,7 +10,7 @@
 #import "CommentListCell.h"
 #import "CommentFooterView.h"
 #import "PostCommentView.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "ChatViewController.h"
 #import "Toast.h"
 #import "UserEntity.h"
@@ -64,7 +64,7 @@
         [params setValue:self.reply_to_cid forKey:@"reply_to_cid"];
     }
     
-    [HttpClient GET:@"moment/comment_list" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp GET:@"moment/comment_list" parameters:params success:^(id  _Nonnull json) {
         NSArray *data = json[@"data"];
         [self.data_array addObjectsFromArray:data];
         [self.tableview reloadData];
@@ -271,7 +271,7 @@
             
             [vc addAction:[UIAlertAction actionWithTitle:@"删除" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
                 
-                [HttpClient POST:@"moment/delete_comment" parameters:@{@"comment_id":dic[@"id"]} success:^(id  _Nonnull json) {
+                [OkHttp POST:@"moment/delete_comment" parameters:@{@"comment_id":dic[@"id"]} success:^(id  _Nonnull json) {
                     
                     [self.data_array removeObject:dic];
                     [self.tableview reloadData];

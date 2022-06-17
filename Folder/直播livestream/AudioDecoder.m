@@ -10,17 +10,12 @@
 #import <pthread.h>
 #import <AudioToolbox/AudioToolbox.h>
 
-typedef struct ADTSContext{
-    
-}ADTSContext;
-
-
 @interface AudioDecoder ()
 {
     AudioQueueRef queue;
     pthread_mutex_t lock;
     pthread_cond_t cond;
-    AudioQueueBufferRef bufArray[4];
+    AudioQueueBufferRef bufArray[5];
     uint8_t adts[7];
 }
 
@@ -28,24 +23,23 @@ typedef struct ADTSContext{
 
 @implementation AudioDecoder
 
-- (instancetype)init
+-(instancetype)initWithBytes:(char *)bytes
 {
     self = [super init];
     if (self) {
-        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-            
-        });
-        [self setup];
+        [self setup:bytes];
     }
     return self;
 }
 
--(void)setup{
+-(void)setup:(char *)bytes{
+    
     pthread_mutex_init(&lock, 0);
     pthread_cond_init(&cond, 0);
     
     uint8_t profile = 2 - 1; //LC
-    uint8_t channels = 2;
+    uint8_t channels = bytes[3] >> 3;    //channels
+    channels = 2;
     uint8_t sample_idx = 4; //44100
     
     adts[0] = 0xff;
@@ -59,18 +53,19 @@ typedef struct ADTSContext{
     asbd.mChannelsPerFrame = channels;
     asbd.mFormatID = kAudioFormatMPEG4AAC;
     
-    dispatch_queue_t dq = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0);
-    AudioQueueNewOutputWithDispatchQueue(&queue, &asbd, 0, dq, ^(AudioQueueRef  _Nonnull inAQ, AudioQueueBufferRef  _Nonnull inBuffer) {
+    dispatch_queue_t disqueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0);
+    AudioQueueNewOutputWithDispatchQueue(&queue, &asbd, 0, disqueue, ^(AudioQueueRef  _Nonnull inAQ, AudioQueueBufferRef  _Nonnull inBuffer) {
         
-        pthread_mutex_lock(&self->lock);
         inBuffer->mAudioDataByteSize = 0;
+
+        pthread_mutex_lock(&self->lock);
         pthread_cond_signal(&self->cond);
         pthread_mutex_unlock(&self->lock);
     });
 
     for (int i = 0; i < sizeof(bufArray) /sizeof(AudioQueueBufferRef); i++) {
         AudioQueueBufferRef buf = NULL;
-        AudioQueueAllocateBuffer(queue, 500, &buf);
+        AudioQueueAllocateBuffer(queue, 400, &buf);
         buf->mUserData = (__bridge void *)self;
         bufArray[i] = buf;
     }
@@ -78,16 +73,17 @@ typedef struct ADTSContext{
 }
 
 -(void)decode:(void *)audioData size:(uint16_t)size{
-
-    AudioQueueBufferRef buf = [self getReuseBuffer];
     
-    if (buf == NULL) {
+    AudioQueueBufferRef buf = [self getReuseBuffer];
 
+    if (buf == NULL) {
         pthread_mutex_lock(&lock);
         pthread_cond_wait(&cond, &lock);
         pthread_mutex_unlock(&lock);
-        
         buf = [self getReuseBuffer];
+        while (buf == NULL) {
+            buf = [self getReuseBuffer];
+        }
     }
     
     uint16_t full_size = 7 + size - 2;
@@ -111,7 +107,7 @@ typedef struct ADTSContext{
     AudioQueueBufferRef buf = NULL;
     
     for (int i = 0; i < sizeof(bufArray) /sizeof(AudioQueueBufferRef); i++) {
-        if(bufArray[i]->mAudioDataByteSize <= 0){
+        if(bufArray[i]->mAudioDataByteSize == 0){
             buf = bufArray[i];
             break;
         }
@@ -119,12 +115,12 @@ typedef struct ADTSContext{
     return buf;
 }
 
-- (void)dealloc
-{
+-(void)dispose{
     AudioQueueStop(queue, YES);
     AudioQueueDispose(queue, YES);
     pthread_cond_destroy(&cond);
     pthread_mutex_destroy(&lock);
     queue = NULL;
 }
+
 @end

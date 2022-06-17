@@ -18,7 +18,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, weak) id<AVFrameDelegate> delegate;
 
 -(instancetype)initWithView:(UIView *)view;
--(void)toggleRunning;
+-(void)startRunning;
 
 
 -(instancetype)init NS_UNAVAILABLE;

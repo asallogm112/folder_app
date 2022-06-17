@@ -9,7 +9,7 @@
 #import "CreateGoodsProgressController.h"
 #import "ProgressStepItemCell.h"
 #import "Utils.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "TextViewController.h"
 #import "StepImageUploadController.h"
 #import "StepShopInfoController.h"
@@ -46,7 +46,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"goods/get_create_progress" parameters:@{} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"goods/get_create_progress" parameters:@{} success:^(id  _Nonnull json) {
         
         self.goods_dic = json[@"data"][@"goods"];
         self.image_section_list = json[@"data"][@"image_section_list"];
@@ -154,7 +154,7 @@
 
 -(IBAction)apply:(id)sender{
     
-    [HttpClient GET:@"goods/finish_goods_create" parameters:@{@"goods_id":self.goods_dic[@"goods_id"]} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"goods/finish_goods_create" parameters:@{@"goods_id":self.goods_dic[@"goods_id"]} success:^(id  _Nonnull json) {
         
         [self.navigationController popViewControllerAnimated:YES];
 

@@ -11,7 +11,7 @@
 #import "StepShopInfoController.h"
 #import "StepShopLocationController.h"
 #import "StepImageUploadController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "Utils.h"
 #import "ShopViewController.h"
 #import "InteractiveNavigationController.h"
@@ -44,7 +44,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"shop/get_create_progress" parameters:nil success:^(id  _Nonnull json) {
+    [OkHttp GET:@"shop/get_create_progress" parameters:nil success:^(id  _Nonnull json) {
         
         self.shop_dic = json[@"data"][@"shop"];
         self.section_list = json[@"data"][@"image_section_list"];
@@ -150,7 +150,7 @@
 }
 
 -(IBAction)apply:(id)sender{
-    [HttpClient GET:@"shop/finish_shop_create" parameters:@{@"goods_id":self.shop_dic[@"shop_id"]} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"shop/finish_shop_create" parameters:@{@"goods_id":self.shop_dic[@"shop_id"]} success:^(id  _Nonnull json) {
         
         [self.navigationController popViewControllerAnimated:YES];
         

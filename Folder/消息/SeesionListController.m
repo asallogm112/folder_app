@@ -21,23 +21,20 @@
 #import "GlobalSettingController.h"
 #import "SessionListCell_System.h"
 
-
 @interface SeesionListController ()<IMClientDelegate,UITableViewDataSource,UITableViewDelegate>
  
-@property (nonatomic, strong) NSMutableArray *idArray;
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
-
-@property (nonatomic, strong) NSMutableArray *sessionArray;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator_view;
 
+@property (nonatomic, strong) NSMutableArray *sessionArray;
 @end
 
 @implementation SeesionListController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-        
+
     [self requestRemoteNotification];
     
     [self.tableview registerNib:[UINib nibWithNibName:@"SessionListCell_Item" bundle:nil] forCellReuseIdentifier:@"SessionListCell_Item"];
@@ -46,7 +43,6 @@
     [IMClient.sharedClient addObserver:self forKeyPath:@"connectionState" options:(NSKeyValueObservingOptionNew) context:nil];
     [self update_im_state_label];
     [[IMClient sharedClient] addDelegate:self];
-      
 }
 
 //这两个方法有啥区别 ? TODO ?
@@ -57,11 +53,6 @@
         self.sessionArray = [DBTool allSessions];
         [self.tableview reloadData];
     }
-}
-
--(void)viewDidAppear:(BOOL)animated{
-    [super viewDidAppear:animated];
-    
     self.sessionArray = [DBTool allSessions];
     [self.tableview reloadData];
 }

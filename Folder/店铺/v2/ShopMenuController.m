@@ -9,7 +9,7 @@
 #import "ShopMenuController.h"
 #import "GoodsTableCell.h"
 #import "ShopCategoryItemCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 
 #import <SDWebImage.h>
 #import "InputFieldPopView.h"
@@ -47,7 +47,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"shop/category_list" parameters:@{@"shop_id":self.shop_id} success:^(id json) {
+    [OkHttp GET:@"shop/category_list" parameters:@{@"shop_id":self.shop_id} success:^(id json) {
         
         self.all_goods_list = json[@"data"][@"all_goods_list"];
         self.category_list = json[@"data"][@"category_list"];

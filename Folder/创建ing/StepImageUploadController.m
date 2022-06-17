@@ -12,7 +12,7 @@
 #import "PhotoPickerController.h"
 #import "SceneSectionHeaderView.h"
 #import "SectionFooterLineView.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "ImagePreview.h"
 #import "Utils.h"
 
@@ -43,7 +43,7 @@
 
 -(void)fetch_data{ //用于图片上传完, 再次加载
     
-    [HttpClient GET:self.update_api parameters:nil success:^(id  _Nonnull json) {
+    [OkHttp GET:self.update_api parameters:nil success:^(id  _Nonnull json) {
         
         self.section_list = json[@"data"][@"image_section_list"];
         [self.collectionview reloadData];
@@ -182,10 +182,10 @@
         [self.collectionview reloadData];
         
         dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-            [HttpClient uploadAssetImages:photoArray directory:@"test" image_id:dic[@"image_id"] success:^(NSArray * _Nonnull imageDicArray) {
+            [OkHttp uploadAssetImages:photoArray directory:@"test" image_id:dic[@"image_id"] success:^(NSArray * _Nonnull imageDicArray) {
                 
                 
-                [HttpClient POST:@"image/upload_images" parameters:@{@"body":imageDicArray} success:^(id  _Nonnull json) {
+                [OkHttp POST:@"image/upload_images" parameters:@{@"body":imageDicArray} success:^(id  _Nonnull json) {
                     
                     [self fetch_data];
                     

@@ -11,10 +11,10 @@
 #import <CoreLocation/CoreLocation.h>
 #import "Toast.h"
 #import "CityAreaPopView.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import <BaiduMapAPI_Map/BMKMapView.h>
 #import <BMKLocationKit/BMKLocationManager.h>
-#import "HttpClient.h"
+#import "OkHttp.h"
 
 
 @interface StepShopLocationController ()<UITableViewDataSource, UITableViewDelegate>
@@ -66,7 +66,7 @@
     
     [self.view endEditing:YES];
     
-    [HttpClient GET:@"shop/update_shop_info" parameters:_params_dic success:^(id  _Nonnull json) {
+    [OkHttp GET:@"shop/update_shop_info" parameters:_params_dic success:^(id  _Nonnull json) {
         
     } failure:^(NSError * _Nonnull error) {
         

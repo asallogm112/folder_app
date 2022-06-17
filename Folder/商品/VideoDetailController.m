@@ -12,7 +12,7 @@
 #import "ProgressView.h"
 #import <AVKit/AVKit.h>
 #import "GoodsInfoPopView.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 
 @interface VideoDetailController ()<UIGestureRecognizerDelegate>
  
@@ -72,7 +72,7 @@
     NSMutableDictionary *params = @{}.mutableCopy;
     [params setValue:self.goods_id forKey:@"goods_id"];
     
-    [HttpClient GET:@"goods/goods_detail" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp GET:@"goods/goods_detail" parameters:params success:^(id  _Nonnull json) {
         
         self.goods_dic = json[@"data"];
         self.goods_info_view.goods_dic = self.goods_dic;

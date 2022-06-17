@@ -12,7 +12,14 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface AudioDecoder : NSObject
 
+-(instancetype)initWithBytes:(char *)bytes;
+
 -(void)decode:(void *)audioData size:(uint16_t)size;
+
+-(void)dispose;
+
+-(instancetype)init NS_UNAVAILABLE;
++(instancetype)new  NS_UNAVAILABLE;
 @end
 
 NS_ASSUME_NONNULL_END

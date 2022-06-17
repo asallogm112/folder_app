@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="P9G-e1-n7b" customClass="LiveStreamPlayListView">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" directionalLockEnabled="YES" alwaysBounceVertical="YES" pagingEnabled="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" bouncesZoom="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Tpk-E1-Jy3">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <connections>
+                        <outlet property="dataSource" destination="P9G-e1-n7b" id="kOh-aJ-8jg"/>
+                        <outlet property="delegate" destination="P9G-e1-n7b" id="ed8-aC-BFQ"/>
+                    </connections>
+                </tableView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zGR-G0-dPh">
+                    <rect key="frame" x="336" y="59" width="70" height="42"/>
+                    <inset key="contentEdgeInsets" minX="12" minY="12" maxX="12" maxY="12"/>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <state key="normal" title="Button"/>
+                    <connections>
+                        <action selector="hideAnimated:" destination="P9G-e1-n7b" eventType="touchUpInside" id="BWI-5J-LbD"/>
+                    </connections>
+                </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="kv5-Nd-1kP"/>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="kv5-Nd-1kP" firstAttribute="trailing" secondItem="zGR-G0-dPh" secondAttribute="trailing" constant="8" id="6d7-wv-fcI"/>
+                <constraint firstItem="zGR-G0-dPh" firstAttribute="top" secondItem="kv5-Nd-1kP" secondAttribute="top" constant="15" id="Fka-e0-6jR"/>
+                <constraint firstItem="kv5-Nd-1kP" firstAttribute="trailing" secondItem="Tpk-E1-Jy3" secondAttribute="trailing" id="IBd-0s-d6H"/>
+                <constraint firstItem="Tpk-E1-Jy3" firstAttribute="leading" secondItem="kv5-Nd-1kP" secondAttribute="leading" id="dw2-0m-h53"/>
+                <constraint firstAttribute="bottom" secondItem="Tpk-E1-Jy3" secondAttribute="bottom" id="fh5-d7-vxc"/>
+                <constraint firstItem="Tpk-E1-Jy3" firstAttribute="top" secondItem="P9G-e1-n7b" secondAttribute="top" id="zUW-mg-aAa"/>
+            </constraints>
+            <connections>
+                <outlet property="tableview" destination="Tpk-E1-Jy3" id="HjT-OZ-wUy"/>
+            </connections>
+            <point key="canvasLocation" x="137.68115942028987" y="46.875"/>
+        </view>
+    </objects>
+</document>

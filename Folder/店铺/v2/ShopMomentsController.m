@@ -10,7 +10,7 @@
 
 #import "MomentImageCell.h"
 #import "MomentVideoCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "HtmlViewController.h"
 #import "CommentListView.h"
 #import "MomentVRCell.h"
@@ -51,7 +51,7 @@
     [params setValue:self.shop_id forKey:@"user_id"]; //todo 用于分页
     [params setValue:@"0" forKey:@"cursor_id"]; //todo 用于分页
 
-    [HttpClient GET:@"moment/user_moment_list" parameters:params success:^(id json) {
+    [OkHttp GET:@"moment/user_moment_list" parameters:params success:^(id json) {
         
         self.data_array = json[@"data"][@"moment_list"];
         [self.tableview reloadData];

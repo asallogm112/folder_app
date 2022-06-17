@@ -9,7 +9,7 @@
 #import "GlobalSettingController.h"
 #import "KeyValueTableCell.h"
 #import "KeySwitchTableCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "DBTool.h"
 #import "LabelCenterTableCell.h"
 #import "UserEntity.h"
@@ -42,7 +42,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"user/global_push_setting_section_list" parameters:@{} success:^(id json) {
+    [OkHttp GET:@"user/global_push_setting_section_list" parameters:@{} success:^(id json) {
         
         self.dataArray = json[@"data"][@"global_push_setting_section_list"];
         [self.tableview reloadData];
@@ -247,7 +247,7 @@
 
 -(void)update_push_setting:(NSDictionary *)params{
     
-    [HttpClient POST:@"msg/update_global_push_settings" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp POST:@"msg/update_global_push_settings" parameters:params success:^(id  _Nonnull json) {
         
         [self fetch_data];
         

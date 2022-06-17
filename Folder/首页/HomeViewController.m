@@ -10,7 +10,7 @@
 #import "BannerCollectionCell.h"
 #import "HomeNavigateCell.h"
 #import "HomeCatalogCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "HomeHeaderView.h"
 #import <SDWebImage.h>
 #import "Toast.h"
@@ -47,7 +47,7 @@
 }
 
 -(void)fetch_data{
-    [HttpClient GET:@"home" parameters:nil success:^(id json) {
+    [OkHttp GET:@"home" parameters:nil success:^(id json) {
         
 //        self.dataSourceDic = json[@"data"];
 //        [self.collectionview reloadData];
@@ -173,7 +173,7 @@
         NSMutableDictionary *params = @{}.mutableCopy;
         [params setValue:UserEntity.sharedUser.phone forKey:@"phone"];
         
-        [HttpClient GET:@"shop/submit_apply_shop" parameters:params success:^(id  _Nonnull json) {
+        [OkHttp GET:@"shop/submit_apply_shop" parameters:params success:^(id  _Nonnull json) {
             
         } failure:^(NSError * _Nonnull error) {
 

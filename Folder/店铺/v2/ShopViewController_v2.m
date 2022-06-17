@@ -8,7 +8,7 @@
 
 #import "ShopViewController_v2.h"
 #import "ShopBannerCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "ShopHeaderView.h"
 #import "ShopGoodsCell.h"
 #import "GoodsDetailController.h"
@@ -43,7 +43,7 @@
 }
 
 -(void)fetch_data{
-    [HttpClient GET:@"shop/shop_info" parameters:@{@"shop_id":self.shop_id} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"shop/shop_info" parameters:@{@"shop_id":self.shop_id} success:^(id  _Nonnull json) {
         
         self.shop_dic = json[@"data"];
         self.navi_label.text = self.shop_dic[@"name"];

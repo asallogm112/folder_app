@@ -8,15 +8,25 @@
 
 #import "WatchLiveStreamController.h"
 #import "rtmp.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "AudioDecoder.h"
 #import "VideoDecoder.h"
 #import <AVKit/AVKit.h>
+#import <pthread.h>
+#import <libksygpulive/KSYGPUStreamerKit.h>
+#import <libksygpulive/libksygpulive.h>
 
 @interface WatchLiveStreamController ()<VideoDecoderDelegate>
 {
     PILI_RTMP *r;
     AVSampleBufferDisplayLayer *layer;
+    dispatch_queue_t video_queue;
+    dispatch_queue_t audio_queue;
+    
+    pthread_cond_t cond;
+    pthread_mutex_t lock;
+    KSYMoviePlayerController *_player;
+    
 }
 
 @property (nonatomic, strong) AudioDecoder *audioDecoder;
@@ -27,9 +37,15 @@
 
 @implementation WatchLiveStreamController
 
-- (void)viewDidLoad {
+- (void)viewDidLoad2 {
     [super viewDidLoad];
     
+    pthread_cond_init(&cond, 0);
+    pthread_mutex_init(&lock, 0);
+    
+    video_queue = dispatch_queue_create("video_queue", DISPATCH_QUEUE_CONCURRENT);
+    audio_queue = dispatch_queue_create("audio_queue", DISPATCH_QUEUE_CONCURRENT);
+
     layer = [[AVSampleBufferDisplayLayer alloc]init];
     layer.frame = UIScreen.mainScreen.bounds;
     layer.backgroundColor = [UIColor blackColor].CGColor;
@@ -37,55 +53,80 @@
     layer.opaque = YES;
     [self.view.layer insertSublayer:layer atIndex:0];
     
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+    CMTimebaseRef timebase = layer.timebase;
+    CMTimebaseCreateWithSourceClock(kCFAllocatorDefault, CMClockGetHostTimeClock(), &timebase);
+    
+    dispatch_async(video_queue, ^{
         [self setup];
     });
+}
+
+- (void)viewDidLoad {
+    
+    [super viewDidLoad];
+    [self ksy];
+}
+
+-(void)ksy{
+      UIView *_videoView;
+      _videoView = [[UIView alloc] init];
+      _videoView.frame = CGRectMake( 0, 0,  self.view.bounds.size.width,  self.view.bounds.size.height);
+    
+      _player = [[KSYMoviePlayerController alloc] initWithContentURL: [NSURL URLWithString:@"rtmp://192.168.0.101:1935/qq?test/ww"]];
+
+      [_player.view setFrame: _videoView.bounds];  // player's frame must match parent's
+      [_videoView addSubview: _player.view];
+      _videoView.autoresizesSubviews = TRUE;
+      _player.view.autoresizingMask = UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
+
+      [_player prepareToPlay];
+    
+    [self.view addSubview:_videoView];
 }
 
 -(void)setup{
     r = PILI_RTMP_Alloc();
     PILI_RTMP_Init(r);
-    
-    PILI_RTMP_SetupURL(r, "rtmp://192.168.1.30/qq/ww", NULL);
 
-    if (HttpClient.new.is_at_home) {
-        PILI_RTMP_SetupURL(r, @"rtmp://192.168.0.101/qq/ww".UTF8String, NULL); //home
-    }
-
-    int code = PILI_RTMP_Connect(r, NULL, NULL);
-    if (code < 0) {
+    PILI_RTMP_SetupURL(r, "rtmp://192.168.0.101/qq?test/ww", NULL);
+    if (PILI_RTMP_Connect(r, NULL, NULL) == false) {
         return;
     }
-    code = PILI_RTMP_ConnectStream(r, 0, NULL);
-    if (code < 0) {
+    
+    if (PILI_RTMP_ConnectStream(r, 0, NULL) == false) {
         return;
     }
     
     r->m_userData = (__bridge void *)self;
     r->videoAudioCallback = VideoAudioCallback;
-    
+
     PILI_RTMPPacket pkt = {0};
     while (PILI_RTMP_IsConnected(r) && PILI_RTMP_ReadPacket(r, &pkt)) {
         
-        if (RTMPPacket_IsReady(&pkt)) {
-            if (!pkt.m_nBodySize){ //todo pkt.m_body == null
-                continue;
+        if (RTMPPacket_IsReady(&pkt)) { //todo pkt.m_body == null
+            
+            if (pkt.m_packetType == RTMP_PACKET_TYPE_AUDIO ||
+                pkt.m_packetType == RTMP_PACKET_TYPE_VIDEO)
+            {
+                PILI_RTMP_ClientPacket(r, &pkt);
+                PILI_RTMPPacket_Free(&pkt);
             }
-            PILI_RTMP_ClientPacket(r, &pkt);
-            PILI_RTMPPacket_Free(&pkt);
         }
     }
 }
 
-static void VideoAudioCallback(void *userData,int pktType, const PILI_RTMPPacket *pkt){
+static void VideoAudioCallback(PILI_RTMP *r, const PILI_RTMPPacket *pkt){
+
+    WatchLiveStreamController *vc = (__bridge WatchLiveStreamController *)r->m_userData;
     
-    WatchLiveStreamController *vc = (__bridge WatchLiveStreamController *)userData;
-    
-    if (pktType == RTMP_PACKET_TYPE_AUDIO)
+    if (pkt->m_packetType == RTMP_PACKET_TYPE_AUDIO)
     {
-        [vc.audioDecoder decode:pkt->m_body size:pkt->m_nBodySize];
+        if (vc.audioDecoder == nil) {
+            vc.audioDecoder = [[AudioDecoder alloc]initWithBytes:pkt->m_body];
+        }
+        //[vc.audioDecoder decode:pkt->m_body size:pkt->m_nBodySize];
     }
-    else if (pktType == RTMP_PACKET_TYPE_VIDEO)
+    else if (pkt->m_packetType == RTMP_PACKET_TYPE_VIDEO)
     {
         char *body = pkt->m_body;
         if (body[0] == 0x17 && body[1] == 0x0)
@@ -101,17 +142,8 @@ static void VideoAudioCallback(void *userData,int pktType, const PILI_RTMPPacket
 }
 
 -(void)didDecodeFrame:(CMSampleBufferRef)sampleBuffer{
+//    NSLog(@"--- --  didDecodeFrame: %@ --- : ",NSThread.currentThread);
     [self->layer enqueueSampleBuffer:sampleBuffer];
 }
 
--(void)didDecodeFrame22:(CVImageBufferRef)image{
-
-}
-
--(AudioDecoder *)audioDecoder{
-    if (_audioDecoder == nil) {
-        _audioDecoder = [[AudioDecoder alloc]init];
-    }
-    return _audioDecoder;
-}
 @end

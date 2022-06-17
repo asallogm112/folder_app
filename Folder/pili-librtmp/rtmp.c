@@ -643,13 +643,13 @@ int PILI_RTMP_SetupURL(PILI_RTMP *r, const char *url, RTMPError *error) {
         if (!p2)
             break;
         opt.av_val = p1;
-        opt.av_len = p2 - p1;
+        opt.av_len = (int)(p2 - p1);
         *p2++ = '\0';
         arg.av_val = p2;
         ptr = strchr(p2, ' ');
         if (ptr) {
             *ptr = '\0';
-            arg.av_len = ptr - p2;
+            arg.av_len = (int)(ptr - p2);
             /* skip repeated spaces */
             while (ptr[1] == ' ')
                 *ptr++ = '\0';
@@ -741,7 +741,7 @@ static int add_addr_info(PILI_RTMP *r, struct addrinfo *hints, struct addrinfo *
     char portstr[10];
     snprintf(portstr, sizeof(portstr), "%d", port);
     int addrret = getaddrinfo(hostname, portstr, hints, ai);
-    if (addrret != 0) {
+    if (addrret != 0 && error) {
         char msg[100];
         memset(msg, 0, 100);
         strcat(msg, "Problem accessing the DNS. addr: ");
@@ -2381,7 +2381,6 @@ static int
                     SendPlaylist(r, &error);
                 SendPlay(r, &error);
                 PILI_RTMP_SendCtrl(r, 3, r->m_stream_id, r->m_nBufferMS, &error);
-                printf("aa SendPlay");
             }
         } else if (AVMATCH(&methodInvoked, &av_play) ||
                    AVMATCH(&methodInvoked, &av_publish)) {
@@ -2657,13 +2656,13 @@ static void
 
 static void HandleAudio(PILI_RTMP *r, const PILI_RTMPPacket *packet) {
     if (r->videoAudioCallback) {
-        r->videoAudioCallback(r->m_userData, RTMP_PACKET_TYPE_AUDIO, packet);
+        r->videoAudioCallback(r, packet);
     }
 }
 
 static void HandleVideo(PILI_RTMP *r, const PILI_RTMPPacket *packet) {
     if (r->videoAudioCallback) {
-        r->videoAudioCallback(r->m_userData, RTMP_PACKET_TYPE_VIDEO, packet);
+        r->videoAudioCallback(r, packet);
     }
 }
 
@@ -2934,8 +2933,10 @@ int PILI_RTMP_ReadPacket(PILI_RTMP *r, PILI_RTMPPacket *packet) {
 
     nToRead = packet->m_nBodySize - packet->m_nBytesRead;
     nChunk = r->m_inChunkSize;
-    if (nToRead < nChunk)
+    
+    if (nToRead < nChunk){
         nChunk = nToRead;
+    }
 
     /* Does the caller want the raw chunk? */
     if (packet->m_chunk) {
@@ -2961,6 +2962,10 @@ int PILI_RTMP_ReadPacket(PILI_RTMP *r, PILI_RTMPPacket *packet) {
     }
     memcpy(r->m_vecChannelsIn[packet->m_nChannel], packet, sizeof(PILI_RTMPPacket));
 
+    if (packet->m_body == NULL) {
+        printf("aaaa body 111== null \n");
+    }
+    
     if (RTMPPacket_IsReady(packet)) {
         /* make packet's timestamp absolute */
         if (!packet->m_hasAbsTimestamp)
@@ -2978,8 +2983,171 @@ int PILI_RTMP_ReadPacket(PILI_RTMP *r, PILI_RTMPPacket *packet) {
     }
 
     if (packet->m_body == NULL) {
-        printf("body == null");
+        printf("aaaa body 222== null \n");
     }
+    return TRUE;
+}
+
+int PILI_RTMP_ReadPacket2(PILI_RTMP *r, PILI_RTMPPacket *packet) {
+    uint8_t hbuf[RTMP_MAX_HEADER_SIZE] = {0};
+    char *header = (char *)hbuf;
+    int nSize, hSize, nToRead, nChunk;
+    int didAlloc = FALSE;
+
+    RTMP_Log(RTMP_LOGDEBUG2, "%s: fd=%d", __FUNCTION__, r->m_sb.sb_socket);
+
+    if (ReadN(r, (char *)hbuf, 1) == 0) {
+        RTMP_Log(RTMP_LOGERROR, "%s, failed to read PILI_RTMP packet header", __FUNCTION__);
+        return FALSE;
+    }
+
+    packet->m_headerType = (hbuf[0] & 0xc0) >> 6;
+    packet->m_nChannel = (hbuf[0] & 0x3f);
+    header++;
+    if (packet->m_nChannel == 0) {
+        if (ReadN(r, (char *)&hbuf[1], 1) != 1) {
+            RTMP_Log(RTMP_LOGERROR, "%s, failed to read PILI_RTMP packet header 2nd byte",
+                     __FUNCTION__);
+            return FALSE;
+        }
+        packet->m_nChannel = hbuf[1];
+        packet->m_nChannel += 64;
+        header++;
+    } else if (packet->m_nChannel == 1) {
+        int tmp;
+        if (ReadN(r, (char *)&hbuf[1], 2) != 2) {
+            RTMP_Log(RTMP_LOGERROR, "%s, failed to read PILI_RTMP packet header 3nd byte",
+                     __FUNCTION__);
+            return FALSE;
+        }
+        tmp = (hbuf[2] << 8) + hbuf[1];
+        packet->m_nChannel = tmp + 64;
+        RTMP_Log(RTMP_LOGDEBUG, "%s, m_nChannel: %0x", __FUNCTION__, packet->m_nChannel);
+        header += 2;
+    }
+
+    nSize = packetSize[packet->m_headerType];
+
+    /* if we get a full header the timestamp is absolute */
+    if (nSize == RTMP_LARGE_HEADER_SIZE)
+    {
+        packet->m_hasAbsTimestamp = TRUE;
+    }
+    else if (nSize < RTMP_LARGE_HEADER_SIZE)
+    { /* using values from the last message of this channel */
+        if (r->m_vecChannelsIn[packet->m_nChannel])
+        {
+            memcpy(packet, r->m_vecChannelsIn[packet->m_nChannel],
+                   sizeof(PILI_RTMPPacket));
+        }
+    }
+
+    nSize--;
+
+    if (nSize > 0 && ReadN(r, header, nSize) != nSize) {
+        RTMP_Log(RTMP_LOGERROR, "%s, failed to read PILI_RTMP packet header. type: %x",
+                 __FUNCTION__, (unsigned int)hbuf[0]);
+        return FALSE;
+    }
+
+    hSize = nSize + (int)(header - (char *)hbuf);
+    
+    if (nSize >= 3) {
+        packet->m_nTimeStamp = AMF_DecodeInt24(header);
+
+        /*RTMP_Log(RTMP_LOGDEBUG, "%s, reading PILI_RTMP packet chunk on channel %x, headersz %i, timestamp %i, abs timestamp %i", __FUNCTION__, packet.m_nChannel, nSize, packet.m_nTimeStamp, packet.m_hasAbsTimestamp); */
+
+        if (nSize >= 6) {
+            packet->m_nBodySize = AMF_DecodeInt24(header + 3);
+            packet->m_nBytesRead = 0;
+            PILI_RTMPPacket_Free(packet);
+
+            if (nSize > 6) {
+                packet->m_packetType = header[6];
+
+                if (nSize == 11)
+                    packet->m_nInfoField2 = DecodeInt32LE(header + 7);
+            }
+        }
+        if (packet->m_nTimeStamp == 0xffffff) {
+            if (ReadN(r, header + nSize, 4) != 4) {
+                RTMP_Log(RTMP_LOGERROR, "%s, failed to read extended timestamp",
+                         __FUNCTION__);
+                return FALSE;
+            }
+            packet->m_nTimeStamp = AMF_DecodeInt32(header + nSize);
+            hSize += 4;
+        }
+    }
+
+    RTMP_LogHexString(RTMP_LOGDEBUG2, (uint8_t *)hbuf, hSize);
+
+    if (packet->m_nBodySize > 0 && packet->m_body == NULL) {
+        if (!PILI_RTMPPacket_Alloc(packet, packet->m_nBodySize)) {
+            RTMP_Log(RTMP_LOGDEBUG, "%s, failed to allocate packet", __FUNCTION__);
+            return FALSE;
+        }
+        didAlloc = TRUE;
+        packet->m_headerType = (hbuf[0] & 0xc0) >> 6;
+    }
+
+    nToRead = packet->m_nBodySize - packet->m_nBytesRead;
+    nChunk = r->m_inChunkSize;
+    
+    if (nToRead == 77591) {
+        printf("---- nToRead > chunk: %d \n",nToRead);
+    }
+    if (nToRead < nChunk){
+        nChunk = nToRead;
+    }else{
+        printf("---- nToRead > chunk: %d \n",nToRead);
+    }
+
+    while (nToRead > 0) {
+        
+        if (ReadN(r, packet->m_body + packet->m_nBytesRead, nChunk) != nChunk) {
+            RTMP_Log(RTMP_LOGERROR, "%s, failed to read PILI_RTMP packet body. len: %lu",
+                     __FUNCTION__, packet->m_nBodySize);
+            return FALSE;
+        }
+        
+        nToRead -= nChunk;
+        packet->m_nBytesRead += nChunk;
+
+        if (nToRead > 0 && nToRead < nChunk) {
+            nChunk = nToRead;
+        }
+    }
+    
+
+    RTMP_LogHexString(RTMP_LOGDEBUG2, (uint8_t *)packet->m_body + packet->m_nBytesRead, nChunk);
+    
+    /* keep the packet as ref for other packets on this channel */
+    if (!r->m_vecChannelsIn[packet->m_nChannel]){
+        r->m_vecChannelsIn[packet->m_nChannel] = malloc(sizeof(PILI_RTMPPacket));
+    }
+    memcpy(r->m_vecChannelsIn[packet->m_nChannel], packet, sizeof(PILI_RTMPPacket));
+
+    if (packet->m_body == NULL) {
+        printf("aaaa body 111== null \n");
+    }
+    
+    if (RTMPPacket_IsReady(packet)) {
+        /* make packet's timestamp absolute */
+        if (!packet->m_hasAbsTimestamp)
+            packet->m_nTimeStamp += r->m_channelTimestamp[packet->m_nChannel]; /* timestamps seem to be always relative!! */
+
+        r->m_channelTimestamp[packet->m_nChannel] = packet->m_nTimeStamp;
+
+        /* reset the data from the stored packet. we keep the header since we may use it later if a new packet for this channel */
+        /* arrives and requests to re-use some info (small packet header) */
+        r->m_vecChannelsIn[packet->m_nChannel]->m_body = NULL;
+        r->m_vecChannelsIn[packet->m_nChannel]->m_nBytesRead = 0;
+        r->m_vecChannelsIn[packet->m_nChannel]->m_hasAbsTimestamp = FALSE; /* can only be false if we reuse header */
+    } else {
+        packet->m_body = NULL; /* so it won't be erased on free */
+    }
+
     return TRUE;
 }
 
@@ -3447,12 +3615,6 @@ int PILI_RTMP_SendPacket(PILI_RTMP *r, PILI_RTMPPacket *packet, int queue, RTMPE
                 return FALSE;
             toff = tbuf;
         }
-    }
-    
-    char a = header[0];
-    int fmt = a >> 6;
-    if (fmt == 1) {
-        printf("fmt is 2");
     }
     
     while (nSize + hSize) {

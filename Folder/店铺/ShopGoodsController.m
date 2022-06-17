@@ -8,7 +8,7 @@
 
 #import "ShopGoodsController.h"
 #import "ShopGoodsCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "AlignLeftFlowLayout.h"
 
 #import "ImagesDetailController.h"
@@ -45,7 +45,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"shop/shop_goods" parameters:@{@"shop_id":self.shop_id} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"shop/shop_goods" parameters:@{@"shop_id":self.shop_id} success:^(id  _Nonnull json) {
             
         NSArray *data = json[@"data"];
         

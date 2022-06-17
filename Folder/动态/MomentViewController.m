@@ -9,7 +9,7 @@
 #import "MomentViewController.h"
 #import "MomentImageCell.h"
 #import "MomentVideoCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "InteractiveNavigationController.h"
 #import "PostMomentController.h"
 #import "SwitchDistrictView.h"
@@ -22,6 +22,7 @@
 #import "UserPageController.h"
 #import "ShopTabController.h"
 #import "ShopViewController_v2.h"
+#import "MomentLiveStreamCell.h"
 
 
 @interface MomentViewController ()<UITableViewDataSource,UITableViewDelegate>
@@ -44,20 +45,22 @@
     [self.tableview registerNib:[UINib nibWithNibName:@"MomentImageCell" bundle:nil] forCellReuseIdentifier:@"MomentImageCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"MomentVideoCell" bundle:nil] forCellReuseIdentifier:@"MomentVideoCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"MomentVRCell" bundle:nil] forCellReuseIdentifier:@"MomentVRCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"MomentLiveStreamCell" bundle:nil] forCellReuseIdentifier:@"MomentLiveStreamCell"];
     
+    self.tableview.estimatedRowHeight = UIScreen.mainScreen.bounds.size.height/2;
 }
 
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
     
-    if (self.data_array.count >= 0) {
+    if (self.data_array.count >= 0) { // == 0
         [self fetch_data];
     } 
 }
 
 -(void)viewDidDisappear:(BOOL)animated {
     [super viewDidDisappear:animated];
-    [_switch_view hideAnimated];
+    [_switch_view hideAnimated]; //_避免懒加载
 }
 
 -(void)fetch_data{
@@ -66,18 +69,65 @@
     [params setValue:@"0" forKey:@"cursor_id"]; //todo 用于分页
     [params setValue:@"0" forKey:@"id"];
     
-    [HttpClient GET:@"moment/recommend_moment_list" parameters:params success:^(id json) {
+    [OkHttp GET:@"moment/recommend_moment_list" parameters:params success:^(id json) {
         
         self.data_array = json[@"data"];
         [self.tableview reloadData];
+        
+        [self handleVideoCell];
         
     } failure:^(NSError * _Nonnull error) {
         
     }];
 }
 
+-(void)handleVideoCell{
+    
+    NSArray *cells = self.tableview.visibleCells;
+    
+    bool isPlaying = NO;
+    for (UITableViewCell *cell in cells) {
+        
+        if ([cell isKindOfClass:[MomentLiveStreamCell class]]) {
+            
+            MomentLiveStreamCell *videoCell = (MomentLiveStreamCell *)cell;
+
+            CGRect frame = cell.frame;
+            
+            if(self.tableview.contentOffset.y <= frame.origin.y + 80){
+                if (isPlaying == NO) {
+                    isPlaying = YES;
+                    [videoCell startPlaying];
+                }else{
+                    [videoCell stopPlaying];
+                }
+            }else{
+                [videoCell stopPlaying];
+            }
+        }
+    }
+}
+
+-(void)scrollViewDidEndDragging:(UIScrollView *)scrollView willDecelerate:(BOOL)decelerate{
+    if (!decelerate) {
+        [self handleVideoCell];
+    }
+}
+
+-(void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView{
+    [self handleVideoCell];
+}
+
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
     return self.data_array.count;
+}
+
+-(void)tableView:(UITableView *)tableView didEndDisplayingCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath{
+    
+    if ([cell isKindOfClass:[MomentLiveStreamCell class]]) {
+        MomentLiveStreamCell *videoCell = (MomentLiveStreamCell *)cell;
+        [videoCell stopPlaying];
+    }
 }
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
@@ -118,7 +168,15 @@
         [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
 
         return cell;
-    }else{
+    }
+    else if ([dic[@"live_id"] boolValue]){
+        
+        MomentLiveStreamCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentLiveStreamCell"];
+        
+        [cell fill_view:dic];
+        return cell;
+    }
+    else{
         MomentImageCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentImageCell"];
         
         [cell fill_view:dic];

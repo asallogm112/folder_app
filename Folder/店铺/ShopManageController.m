@@ -8,7 +8,7 @@
 
 #import "ShopManageController.h"
 #import "ShopManageCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "ShopCategoryCell_Image.h"
 #import <SDWebImage.h>
 #import "StepShopLocationController.h"
@@ -48,7 +48,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"shop/shop_manage_list" parameters:@{} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"shop/shop_manage_list" parameters:@{} success:^(id  _Nonnull json) {
         
         self.section_array = json[@"data"];
         [self.collectionview reloadData];

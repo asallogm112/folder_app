@@ -9,7 +9,7 @@
 #import "EditStickerController.h"
 #import "EditStickerCell.h"
 #import "LabelCollectionCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 
 @interface EditStickerController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
@@ -36,7 +36,7 @@
 }
 
 -(void)fetch_data{
-    [HttpClient GET:@"shop/sticker_array" parameters:nil success:^(id  _Nullable json) {
+    [OkHttp GET:@"shop/sticker_array" parameters:nil success:^(id  _Nullable json) {
         NSArray *array = json[@"data"];
         self.data_array = array;
         if (array == nil || array.count == 0) {

@@ -8,7 +8,7 @@
 
 #import "CityAreaPopView.h"
 #import <PGPickerView.h>
-#import "HttpClient.h"
+#import "OkHttp.h"
 
 @interface CityAreaPopView ()<UITableViewDataSource, UITableViewDelegate>
 
@@ -40,7 +40,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"shop/city_list" parameters:@{} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"shop/city_list" parameters:@{} success:^(id  _Nonnull json) {
             
         NSArray *data = json[@"data"];
         self.data = data;

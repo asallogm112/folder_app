@@ -1,0 +1,11 @@
+dependencies: \
+  /Users/chen/Desktop/Folder\ App/Pods/GPUImage/framework/Source/GPUImageMotionBlurFilter.m \
+  /Users/chen/Desktop/Folder\ App/build/Pods.build/Debug-iphoneos/GPUImage.build/module.modulemap \
+  /Users/chen/Desktop/Folder\ App/Pods/Target\ Support\ Files/GPUImage/GPUImage-prefix.pch \
+  /Users/chen/Desktop/Folder\ App/Pods/GPUImage/framework/Source/GPUImageMotionBlurFilter.h \
+  /Users/chen/Desktop/Folder\ App/Pods/GPUImage/framework/Source/GPUImageFilter.h \
+  /Users/chen/Desktop/Folder\ App/Pods/GPUImage/framework/Source/GPUImageOutput.h \
+  /Users/chen/Desktop/Folder\ App/Pods/GPUImage/framework/Source/iOS/GPUImageContext.h \
+  /Users/chen/Desktop/Folder\ App/Pods/GPUImage/framework/Source/GLProgram.h \
+  /Users/chen/Desktop/Folder\ App/Pods/GPUImage/framework/Source/GPUImageFramebuffer.h \
+  /Users/chen/Desktop/Folder\ App/Pods/GPUImage/framework/Source/GPUImageFramebufferCache.h

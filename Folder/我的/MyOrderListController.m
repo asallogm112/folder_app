@@ -7,7 +7,7 @@
 //
 
 #import "MyOrderListController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "ConfirmOrderGoodsCell.h"
 #import "CartSectionHeaderView.h"
 #import "ShopViewController.h"
@@ -45,7 +45,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"order/order_list" parameters:@{} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"order/order_list" parameters:@{} success:^(id  _Nonnull json) {
         
         [self.dataArray removeAllObjects]; //todo 分页时候,要做处理
         
@@ -189,7 +189,7 @@
     NSMutableDictionary *params = @{}.mutableCopy;
     [params setValue:order_dic[@"order_id"] forKey:@"order_id"];
     
-    [HttpClient GET:@"order/pay_notify" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp GET:@"order/pay_notify" parameters:params success:^(id  _Nonnull json) {
         
         NSMutableDictionary *dic = json[@"data"];
         
@@ -208,7 +208,7 @@
     NSMutableDictionary *params = @{}.mutableCopy;
     [params setValue:order_dic[@"order_id"] forKey:@"order_id"];
     
-    [HttpClient GET:@"order/confirm_delivery" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp GET:@"order/confirm_delivery" parameters:params success:^(id  _Nonnull json) {
         
         NSMutableDictionary *dic = json[@"data"];
         

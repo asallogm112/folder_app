@@ -15,7 +15,7 @@
 #import "AddSkuGridHeaderCell_4.h"
 #import "AddSkuGridHeaderCell_3.h"
 #import "Toast.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 
 @interface AddSkuPriceController ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -343,7 +343,7 @@
     
     NSString *sku_price_str = [[NSString alloc]initWithData:data encoding:NSUTF8StringEncoding];
     
-    [HttpClient GET:@"goods/insert_sku_price" parameters:@{@"sku_price_str":sku_price_str} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"goods/insert_sku_price" parameters:@{@"sku_price_str":sku_price_str} success:^(id  _Nonnull json) {
             
     } failure:^(NSError * _Nonnull error) {
         

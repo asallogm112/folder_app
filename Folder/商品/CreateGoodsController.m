@@ -17,7 +17,7 @@
 #import "DetailImageCell.h"
 #import "AssetAlbumModel.h"
 #import "PhotoPickerController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import <MJExtension.h>
 #import "InteractiveNavigationController.h"
 
@@ -303,7 +303,7 @@
     
     self.goods_dic[@"banner_id"] = banner_id;
     
-    [HttpClient uploadAssetImages:self.banner_array directory:@"web" image_id:banner_id success:^(NSArray * _Nonnull imageDicArray) {
+    [OkHttp uploadAssetImages:self.banner_array directory:@"web" image_id:banner_id success:^(NSArray * _Nonnull imageDicArray) {
         
         self.goods_dic[@"banner_list"] = imageDicArray;
         [self create_goods];
@@ -318,7 +318,7 @@
     NSString *detail_image_id = [[NSString stringWithFormat:@"%f",timestamp_2] stringByReplacingOccurrencesOfString:@"." withString:@"_"];
     self.goods_dic[@"detail_image_id"] = detail_image_id;
       
-    [HttpClient uploadAssetImages:self.detail_image_array directory:@"web" image_id:detail_image_id success:^(NSArray * _Nonnull imageDicArray) {
+    [OkHttp uploadAssetImages:self.detail_image_array directory:@"web" image_id:detail_image_id success:^(NSArray * _Nonnull imageDicArray) {
         
         self.goods_dic[@"detail_image_list"] = imageDicArray;
         [self create_goods];
@@ -344,7 +344,7 @@
     
     if (self.goods_dic[@"banner_list"] && self.goods_dic[@"detail_image_list"]) {
         
-        [HttpClient POST:@"shop/create_goods" parameters:self.goods_dic success:^(id  _Nonnull json) {
+        [OkHttp POST:@"shop/create_goods" parameters:self.goods_dic success:^(id  _Nonnull json) {
              
             [self.navigationController popViewControllerAnimated:YES];
             

@@ -13,7 +13,7 @@
 #import "KeySwitchTableCell.h"
 #import "DBTool.h"
 #import "UserEntity.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import <SDWebImage.h>
 #import "ReportFeedbackController.h"
 #import "TextFieldController.h"
@@ -51,7 +51,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"msg/get_session_settings" parameters:@{@"other_id":self.receiver_id} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"msg/get_session_settings" parameters:@{@"other_id":self.receiver_id} success:^(id  _Nonnull json) {
         
         self.data_dic = json[@"data"];
         [self.tableview reloadData];
@@ -238,7 +238,7 @@
     NSMutableDictionary *parameters = [[NSMutableDictionary alloc]initWithDictionary:params];
     [parameters addEntriesFromDictionary:@{@"other_id":self.receiver_id}];
     
-    [HttpClient POST:@"msg/update_session_settings" parameters:parameters success:^(id  _Nonnull json) {
+    [OkHttp POST:@"msg/update_session_settings" parameters:parameters success:^(id  _Nonnull json) {
         
         [self fetch_data];
         

@@ -13,7 +13,7 @@
 #import "DetailDescribeCell.h"
 #import "DetailImageCell.h"
 #import <SDWebImage.h>
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "SkuListPopView.h"
 #import "ChatViewController.h"
 
@@ -43,7 +43,7 @@
 }
 
 -(void)fetch_data{
-    [HttpClient GET:@"goods/goods_detail" parameters:@{@"goods_id":self.goods_id} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"goods/goods_detail" parameters:@{@"goods_id":self.goods_id} success:^(id  _Nonnull json) {
         
         self.goods_dic = json[@"data"];
          
@@ -187,7 +187,7 @@
         self.sku_pop_view.goods_dic = self.goods_dic;
         [self.sku_pop_view showAnimated];
     }else{
-        [HttpClient POST:@"cart/add_to_cart" parameters:@{} success:^(id  _Nonnull json) {
+        [OkHttp POST:@"cart/add_to_cart" parameters:@{} success:^(id  _Nonnull json) {
             
         } failure:^(NSError * _Nonnull error) {
                 

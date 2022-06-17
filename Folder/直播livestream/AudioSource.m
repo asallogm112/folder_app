@@ -13,9 +13,9 @@
 
 @interface AudioSource ()
 {
+    char *aac_buf;
     AudioComponentInstance _compInstance;
     AudioConverterRef _converter;
-    char *aac_buf;
     AudioStreamBasicDescription stream_fmt;
 }
 
@@ -77,9 +77,6 @@
     [session setCategory:AVAudioSessionCategoryPlayAndRecord withOptions:AVAudioSessionCategoryOptionDefaultToSpeaker error:nil];
     [session setActive:YES error:nil];
     
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-        AudioOutputUnitStart(self->_compInstance);
-    });
 }
 
 //--- create audio converter ---
@@ -116,17 +113,11 @@
     AudioConverterNewSpecific(&stream_fmt, &convert_fmt, 2, classDesc, &_converter);
 }
 
--(void)toggleRunning{
+-(void)startRunning{
     self.running = !self.running;
-    if (self.running) {
-        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-//            AudioOutputUnitStart(self->_compInstance);
-        });
-    }else{
-        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-//            AudioOutputUnitStop(self->_compInstance);
-        });
-    }
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        AudioOutputUnitStart(self->_compInstance);
+    });
 }
 
 OSStatus AudioRenderCallback(void *                             inRefCon,
@@ -146,9 +137,9 @@ OSStatus AudioRenderCallback(void *                             inRefCon,
     
     NSData *data = [NSData dataWithBytes:rendered_buffer.mBuffers[0].mData length:rendered_buffer.mBuffers[0].mDataByteSize];
     
-    [vc->_audio_data appendData:data];
+    [vc.audio_data appendData:data];
     
-    if (vc->_audio_data.length >= vc->_channels * 2 * 1024) {
+    if (vc.audio_data.length >= vc.channels * 2 * 1024) {
         [vc convert_audio];
     }
 
@@ -180,7 +171,7 @@ OSStatus AudioRenderCallback(void *                             inRefCon,
     UInt32 converted_size;
     AudioConverterFillComplexBuffer(self->_converter, AudioConvertCallback, &convert_inBuffer, &converted_size, &convert_outBuffer, NULL);
     
-    free(buf);
+    free(buf); //free
     [_audio_data replaceBytesInRange:NSMakeRange(0, dataByteSize) withBytes:NULL length:0];
     
     if (self.running && self.delegate && [self.delegate respondsToSelector:@selector(didEncodeAudio:)]) {

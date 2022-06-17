@@ -9,20 +9,19 @@
 #import "OpenLiveStreamController.h"
 #import "AudioSource.h"
 #import "VideoSource.h"
-#import "RtmpClient.h"
-#import "HttpClient.h"
+#import "RtmpPublishClient.h"
+#import "OkHttp.h"
 
 @interface OpenLiveStreamController ()<AVFrameDelegate>
 {
     bool _socketSending;
     dispatch_semaphore_t lock;
-    dispatch_semaphore_t timelock;
 
     dispatch_queue_t rtmp_queue;
     uint32_t relative_timestamp;
 }
 
-@property (nonatomic, strong) RtmpClient *rtmp;
+@property (nonatomic, strong) RtmpPublishClient *rtmp;
 @property (nonatomic, strong) AudioSource *audioSource;
 @property (nonatomic, strong) VideoSource *videoSource;
 
@@ -35,17 +34,12 @@
     [super viewDidLoad];
     
     lock = dispatch_semaphore_create(1);
-    timelock = dispatch_semaphore_create(1);
     
     rtmp_queue = dispatch_queue_create("rtmp_queue", 0);
     
-    NSString *url = @"rtmp://192.168.1.30/qq/ww?token?=123"; //company
+    NSString *host = @"192.168.0.101";
     
-    if ([HttpClient new].is_at_home) {
-        url = @"rtmp://192.168.0.101/qq/ww"; //home
-    }
-    
-    self.rtmp = [[RtmpClient alloc]initWithUrl:url];
+    self.rtmp = [[RtmpPublishClient alloc]initWithHost:host];
     
     AudioSource *audioSource = [[AudioSource alloc]init];
     audioSource.delegate = self;
@@ -63,8 +57,8 @@
     
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         if([self.rtmp connect_to_rtmp]){
-            [self.videoSource toggleRunning];
-            [self.audioSource toggleRunning];
+            [self.videoSource startRunning];
+            [self.audioSource startRunning];
         }
     });
 }
@@ -74,11 +68,8 @@
         relative_timestamp = CACurrentMediaTime() * 1000;
     }
     
-    dispatch_semaphore_wait(timelock, DISPATCH_TIME_FOREVER);
-    frame.timestamp = CACurrentMediaTime() * 1000 - relative_timestamp;
-    dispatch_semaphore_signal(timelock);
-    
     dispatch_semaphore_wait(lock, DISPATCH_TIME_FOREVER);
+    frame.timestamp = CACurrentMediaTime() * 1000 - relative_timestamp;
     [self.frameArray addObject:frame];
     dispatch_semaphore_signal(lock);
     
@@ -90,12 +81,9 @@
     if (relative_timestamp == 0) {
         relative_timestamp = frame.timestamp;
     }
-    dispatch_semaphore_wait(timelock, DISPATCH_TIME_FOREVER);
-    frame.timestamp -= relative_timestamp;
-    NSLog(@"--- --  timestamp: %.0u --- : ",frame.timestamp);
-    dispatch_semaphore_signal(timelock);
     
     dispatch_semaphore_wait(lock, DISPATCH_TIME_FOREVER);
+    frame.timestamp -= relative_timestamp;
     [self.frameArray addObject:frame];
     dispatch_semaphore_signal(lock);
     
@@ -133,15 +121,19 @@
 
 - (IBAction)dismiss_vc:(UIButton *)sender {
     
-    [self.audioSource toggleRunning];
-    [self.videoSource toggleRunning];
+    [self dismissViewControllerAnimated:YES completion:nil];
+    [self.navigationController popViewControllerAnimated:YES];
+}
+
+-(void)viewWillDisappear:(BOOL)animated{
+    [super viewWillDisappear:animated];
+    
+    [self.audioSource startRunning];
+    [self.videoSource startRunning];
     [self.rtmp disconnect];
     
     self.rtmp = NULL;
     self.audioSource = NULL;
     self.videoSource = NULL;
-    
-    [self.navigationController popViewControllerAnimated:YES];
 }
-
 @end

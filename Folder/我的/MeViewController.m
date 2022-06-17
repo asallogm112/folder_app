@@ -9,7 +9,7 @@
 #import "MeViewController.h"
 #import "MeHeaderCell.h"
 #import "MeImageTextCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "FollowingListController.h"
 #import "FansListController.h"
 #import "UserEntity.h"
@@ -28,6 +28,7 @@
 #import "ShopCreateProgressController.h"
 #import "OpenLiveStreamController.h"
 #import "WatchLiveStreamController.h"
+#import "OpenLiveStreamController_v2.h"
 
 @interface MeViewController ()<UITableViewDataSource,UITableViewDelegate>
     
@@ -60,7 +61,7 @@
 }
 
 -(void)fetch_data{
-    [HttpClient GET:@"me/user_center" parameters:@{} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"me/user_center" parameters:@{} success:^(id  _Nonnull json) {
         
         self.data_dic = json[@"data"];
         [self.tableview reloadData];
@@ -227,8 +228,12 @@
         
     }else if ([title containsString:@"地址"]) {
         
-        AddressListController *vc = [[AddressListController alloc]init];
+//        AddressListController *vc = [[AddressListController alloc]init];
+//
+//        [self.navigationController pushViewController:vc animated:YES];
         
+        OpenLiveStreamController_v2 *vc = [[OpenLiveStreamController_v2 alloc]init];
+        vc.host = @"192.168.0.101";
         [self.navigationController pushViewController:vc animated:YES];
         
     }else if ([title containsString:@"客服"]) {
@@ -274,8 +279,8 @@
 
 
 - (IBAction)do_setting:(id)sender {
-    NSString *path = [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) objectAtIndex:0] stringByAppendingPathComponent:@"User.archive"];
-    [NSKeyedArchiver archiveRootObject:NULL toFile:path];
+//    NSString *path = [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) objectAtIndex:0] stringByAppendingPathComponent:@"User.archive"];
+//    [NSKeyedArchiver archiveRootObject:NULL toFile:path];
 }
 
 @end

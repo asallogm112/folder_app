@@ -9,7 +9,7 @@
 #import "ReportFeedbackController.h"
 #import "ReportInputCell.h"
 #import "ReportMediaCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 
 @interface ReportFeedbackController ()<UITableViewDataSource,UITableViewDelegate>
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
@@ -74,7 +74,7 @@
         api = @"feedback";
     }
     
-    [HttpClient POST:api parameters:params success:^(id  _Nonnull json) {
+    [OkHttp POST:api parameters:params success:^(id  _Nonnull json) {
         
         dispatch_time_t time = dispatch_time(DISPATCH_TIME_NOW, 0.5 * NSEC_PER_SEC);
         dispatch_after(time, dispatch_get_main_queue(), ^{

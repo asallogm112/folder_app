@@ -13,7 +13,7 @@
 #import <SDWebImage.h>
 #import "BuyQuantityCell.h"
 #import "Toast.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "ImagePreview.h"
 
 @interface SkuListPopView ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
@@ -55,7 +55,7 @@
     NSMutableDictionary *params = @{}.mutableCopy;
     [params setValue:_goods_dic[@"goods_id"] forKey:@"goods_id"];
     
-    [HttpClient GET:@"goods/sku_list" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp GET:@"goods/sku_list" parameters:params success:^(id  _Nonnull json) {
         
         self.goods_dic = json[@"data"];
         

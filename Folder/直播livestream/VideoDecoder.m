@@ -49,6 +49,10 @@
     
     CMVideoFormatDescriptionCreateFromH264ParameterSets(NULL, 2, sps_pps, size, 4, &formatDesc);
     
+    if (session != NULL) {
+        VTDecompressionSessionInvalidate(session);
+        session = NULL;
+    }
     VTDecompressionOutputCallbackRecord callback;
     callback.decompressionOutputRefCon = (__bridge void *)self;
     callback.decompressionOutputCallback = decompressionOutputCallback;
@@ -56,10 +60,12 @@
 }
 
 -(void)decode:(void *)data size:(size_t)size{
+
     CMSampleBufferRef sampleBuffer = NULL;
     CMBlockBufferRef dataBuffer = NULL;
     
-    CMBlockBufferCreateWithMemoryBlock(NULL, data + 5, size - 5, kCFAllocatorNull, NULL, 0, size - 5, 0, &dataBuffer);
+    //+5: 0x17 00 000000
+    CMBlockBufferCreateWithMemoryBlock(kCFAllocatorDefault, data + 5, size - 5, kCFAllocatorNull, NULL, 0, size - 5, 0, &dataBuffer);
     
     CMSampleBufferCreateReady(kCFAllocatorDefault, dataBuffer, formatDesc, 1, 0, NULL, 0, NULL, &sampleBuffer);
 
@@ -69,8 +75,9 @@
     
     if (sampleBuffer && self.delegate) {
         [self.delegate didDecodeFrame:sampleBuffer];
+    }else{
+        VTDecompressionSessionDecodeFrame(session, sampleBuffer, kVTDecodeFrame_EnableAsynchronousDecompression, NULL, NULL);
     }
-//    VTDecompressionSessionDecodeFrame(session, sampleBuffer, kVTDecodeFrame_EnableAsynchronousDecompression, NULL, NULL);
 }
 
 static void decompressionOutputCallback(void * CM_NULLABLE           decompressionOutputRefCon,
@@ -83,13 +90,19 @@ static void decompressionOutputCallback(void * CM_NULLABLE           decompressi
 {
     VideoDecoder *vc = (__bridge VideoDecoder *)decompressionOutputRefCon;
     if (imageBuffer && vc.delegate) {
-        //[vc.delegate didDecodeFrame:imageBuffer];
+        CMSampleBufferRef sampleBuffer = NULL;
+        
+        CMSampleBufferCreateForImageBuffer(NULL, imageBuffer, YES, NULL, NULL, vc->formatDesc, NULL, &sampleBuffer);
+        [vc.delegate didDecodeFrame:sampleBuffer];
     }
 }
 
-- (void)dealloc
-{
-    VTDecompressionSessionInvalidate(session);
-    session = NULL;
+-(void)dispose{
+    if (session) {
+        VTDecompressionSessionInvalidate(session);
+        session = NULL;
+    }
+    CFRelease(formatDesc);
 }
+
 @end

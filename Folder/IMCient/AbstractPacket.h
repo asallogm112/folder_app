@@ -47,21 +47,22 @@ NS_ASSUME_NONNULL_BEGIN
  
 @interface AbstractPacket : NSObject <AbstractPacket>
  
-@property (nonatomic, assign) int id; //for what fmdb ,primary id
+@property (nonatomic, assign) int id; //for what ? fmdb ,primary id
 @property (nonatomic, assign) int msg_id;
-@property (nonatomic, assign) int msg_type;
-@property (nonatomic, assign) int msg_status;
+@property (nonatomic, assign) MsgType msg_type;
+@property (nonatomic, assign) MsgStatus msg_status;
 @property (nonatomic, assign) int create_timestamp;
 @property (nonatomic, strong) NSString *token;
 
 @end
 
+@interface HeartBeatPacket : AbstractPacket
+
+@end
 
 @interface LoginPacket : AbstractPacket
 
-@property (nonatomic, strong) NSString *phone;
 @property (nonatomic, strong) NSString *user_id;
-@property (nonatomic, strong) NSString *password;
 
 @end
 
@@ -92,9 +93,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSString *audio_url; //MsgType_Audio
 @property (nonatomic, strong) NSString *video_url; //MsgType_Video
 
-@property (nonatomic, strong) NSString *image_local_url; //本地URL && 相对地址 , 发送聊天的时候 ignore
-@property (nonatomic, strong) NSString *audio_local_url; //本地URL && 相对地址 ,ignore
-@property (nonatomic, strong) NSString *video_local_url; //本地URL && 相对地址 ,ignore
+@property (nonatomic, strong) NSString *image_local_url; //本地URL && 相对地址 , 发送聊天的时候 remove
+@property (nonatomic, strong) NSString *audio_local_url; //本地URL && 相对地址 ,remove
+@property (nonatomic, strong) NSString *video_local_url; //本地URL && 相对地址 ,remove
 
 @end
 
@@ -105,12 +106,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-@interface HeartBeatPacket : AbstractPacket
-  
-@end
 
 @interface ChatSession : NSObject
-  
+
 @property (nonatomic, assign) int msg_id;
 @property (nonatomic, assign) int msg_type;
 @property (nonatomic, assign) int msg_status;

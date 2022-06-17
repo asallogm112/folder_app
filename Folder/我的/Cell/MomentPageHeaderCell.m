@@ -9,7 +9,7 @@
 #import "MomentPageHeaderCell.h"
 #import <SDWebImage.h>
 #import "ImagePreview.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "Utils.h"
 #import "ChatViewController.h"
 
@@ -74,7 +74,7 @@
 - (IBAction)do_follow:(UIButton *)sender {
     
     sender.enabled = NO;
-    [HttpClient POST:@"user/follow_user" parameters:@{@"follow_id":self.user_dic[@"user_id"]} success:^(id  _Nonnull json) {
+    [OkHttp POST:@"user/follow_user" parameters:@{@"follow_id":self.user_dic[@"user_id"]} success:^(id  _Nonnull json) {
         
         sender.enabled = YES;
         

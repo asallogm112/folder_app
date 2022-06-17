@@ -8,7 +8,7 @@
 
 #import "NewAddressController.h"
 #import "LocationPickController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 
 @interface NewAddressController ()<UIScrollViewDelegate,UITextViewDelegate>
 
@@ -39,7 +39,7 @@
 }
 
 -(void)fetch_adta{
-    [HttpClient GET:@"user/express_address_item" parameters:@{@"address_id":self.address_id} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"user/express_address_item" parameters:@{@"address_id":self.address_id} success:^(id  _Nonnull json) {
         
         NSDictionary *dic = json[@"data"];
         self.name_field.text = dic[@"name"];
@@ -134,7 +134,7 @@
     [params setValue:area forKey:@"area"];
     [params setValue:detail forKey:@"detail"];
     
-    [HttpClient POST:@"user/create_or_update_address" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp POST:@"user/create_or_update_address" parameters:params success:^(id  _Nonnull json) {
         
         
     } failure:^(NSError * _Nonnull error) {

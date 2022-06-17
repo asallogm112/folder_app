@@ -12,7 +12,7 @@
 #import "PhotoPickerController.h"
 #import "TextFieldController.h"
 #import "ImageColumnTableCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "InteractiveNavigationController.h"
 #import "Utils.h"
 #import "UserEntity.h"
@@ -229,7 +229,7 @@
         
         NSData *image_data = UIImageJPEGRepresentation(_bulletin_cover_image, 0.8);
         
-        [HttpClient uploadData:image_data file_format:@"webp" success:^(NSString * _Nonnull oss_uri) {
+        [OkHttp uploadData:image_data file_format:@"webp" success:^(NSString * _Nonnull oss_uri) {
             
             NSMutableDictionary *image_dic = @{}.mutableCopy;
             
@@ -271,7 +271,7 @@
             
             NSData *encodedData = [NSData dataWithContentsOfURL:self.bulletin_detail_asset.videoURL];
             
-            [HttpClient uploadData:encodedData file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
+            [OkHttp uploadData:encodedData file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 
                 self.bulletin_detail_asset.videoURL = nil;
                 [image_dic setValue:oss_uri forKey:@"video_uri"];
@@ -291,7 +291,7 @@
         
         NSData *image_data = UIImageJPEGRepresentation(_bulletin_detail_asset.bigImage, 0.395);
         
-        [HttpClient uploadData:image_data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
+        [OkHttp uploadData:image_data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
             
             [image_dic setValue:oss_uri forKey:@"image_uri"];
             
@@ -309,7 +309,7 @@
 
 -(void)insert_tb_image:(NSDictionary *)image_dic{
     
-    [HttpClient POST:@"image/upload_images" parameters:@{@"body":@[image_dic]} success:^(id  _Nonnull json) {
+    [OkHttp POST:@"image/upload_images" parameters:@{@"body":@[image_dic]} success:^(id  _Nonnull json) {
         
     } failure:^(NSError * _Nonnull error) {
         
@@ -318,7 +318,7 @@
 
 -(void)commitApply:(NSDictionary *)params{
     
-    [HttpClient POST:@"shop/insert_shop_bulletin" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp POST:@"shop/insert_shop_bulletin" parameters:params success:^(id  _Nonnull json) {
         
         [self.navigationController popViewControllerAnimated:YES];
         

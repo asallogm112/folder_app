@@ -8,7 +8,7 @@
 
 #import "ShoppingCartGoodsCell.h"
 #import <SDWebImage.h>
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "SkuListPopView.h"
 #import "ImagePreview.h"
 
@@ -100,7 +100,7 @@
     [parameters setValue:_cart_dic[@"cart_id"] forKey:@"cart_id"];
     
     //更新 count, sku_combine, add_price,
-    [HttpClient POST:@"cart/update_cart" parameters:parameters success:^(id  _Nonnull json) {
+    [OkHttp POST:@"cart/update_cart" parameters:parameters success:^(id  _Nonnull json) {
         
         
     } failure:^(NSError * _Nonnull error) {

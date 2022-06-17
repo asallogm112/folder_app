@@ -17,18 +17,18 @@ typedef NS_ENUM(NSUInteger, ConnectionState) {
     ConnectionState_Connected,
 };
 
+NS_ASSUME_NONNULL_BEGIN
+
 #pragma mark - 外部禁止 -数据库sqlite操作 -所有sqlite全部封装在 -IMClient & DBTool里
 @protocol IMClientDelegate <NSObject>
 
--(void)didReceivePacket:(AbstractPacket *_Nonnull )packet packetType:(PacketType)packetType;//接收到消息回调
+@required
+-(void)didReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType;//接收到消息回调
 
 @optional
 -(void)timeoutWriteWithTag:(long)tag;//超时回调
 
 @end
-
-
-NS_ASSUME_NONNULL_BEGIN
 
 @interface IMClient : NSObject
 
@@ -44,7 +44,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(void)addDelegate:(id<IMClientDelegate>)delegate;
 -(void)removeDelegate:(id<IMClientDelegate>)delegate;
-
 
 //please use sharedClient singleton method
 + (instancetype)new  NS_UNAVAILABLE;

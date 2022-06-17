@@ -31,6 +31,8 @@ target 'Folder' do
  
  pod 'PGPickerView'
  
+ pod 'libksygpulive_ks3/KSYGPUResource'
+ pod 'libksygpulive_ks3/libksygpulive'
  
  
 #  可选组件 ---- below ----

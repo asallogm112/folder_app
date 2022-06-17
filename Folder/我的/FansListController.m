@@ -7,7 +7,7 @@
 //
 
 #import "FansListController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "FollowingListCell.h"
 #import "ShopViewController.h"
 #import "ShopTabController.h"
@@ -36,7 +36,7 @@
     NSMutableDictionary *params = @{}.mutableCopy;
     [params setValue:self.following_id forKey:@"following_id"];
     
-    [HttpClient GET:@"user/followers_list" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp GET:@"user/followers_list" parameters:params success:^(id  _Nonnull json) {
          
         NSArray *data = json[@"data"];
         [self.dataArray addObjectsFromArray:data];
@@ -83,7 +83,7 @@
     NSDictionary *dic = _dataArray[sender.tag];
     
     sender.enabled = NO;
-    [HttpClient POST:@"user/follow_or_unfollow" parameters:dic success:^(id  _Nonnull json) {
+    [OkHttp POST:@"user/follow_or_unfollow" parameters:dic success:^(id  _Nonnull json) {
         
         sender.enabled = YES;
         

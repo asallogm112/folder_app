@@ -59,7 +59,7 @@
     NSData *dataIn = [text dataUsingEncoding:NSUTF8StringEncoding];
     NSData *dataOut = [self doAES:kCCEncrypt dataIn:dataIn];
     
-    NSString *encrypted = [dataOut base64EncodedStringWithOptions:(NSDataBase64EncodingEndLineWithCarriageReturn)];
+    NSString *encrypted = [dataOut base64EncodedStringWithOptions:NSDataBase64EncodingEndLineWithLineFeed];
     
     return encrypted;
 }
@@ -80,19 +80,20 @@
 
 +(NSData *)doAES:(CCOperation)operation dataIn:(NSData *)dataIn{
     
-    NSString *cipher = @"1234567890123456";
+    NSString *key = @"folder-app-20220604-v1.0";
+    key = @"123456789abcdefg";
     
-    char keyPtr[kCCKeySizeAES128 + 1]; //key pointer
+    char keyPtr[kCCKeySizeAES128 + 1] = {0}; //key pointer
     memset(keyPtr, 0, sizeof(keyPtr));
-    [cipher getCString:keyPtr maxLength:sizeof(keyPtr) encoding:NSUTF8StringEncoding];
-     
+    [key getCString:keyPtr maxLength:sizeof(keyPtr) encoding:NSUTF8StringEncoding];
+    
     NSUInteger dataInLength = dataIn.length;
-    size_t dataInSize = dataInLength + kCCBlockSizeAES128;
-    void *dataOut = malloc(dataInSize);
+    size_t dataOutSize = dataInLength + kCCBlockSizeAES128;
+    void *dataOut = malloc(dataOutSize);
     
     size_t dataOutMoved = 0;
     CCCryptorStatus cryptStatus = CCCrypt(operation,
-                                          kCCAlgorithmAES128,
+                                          kCCAlgorithmAES,
                                           kCCOptionPKCS7Padding|kCCOptionECBMode,
                                           keyPtr,
                                           kCCBlockSizeAES128,
@@ -100,7 +101,7 @@
                                           dataIn.bytes,
                                           dataIn.length,
                                           dataOut,
-                                          dataInSize,
+                                          dataOutSize,
                                           &dataOutMoved);
     if (cryptStatus == kCCSuccess) {
         NSData *resultData = [NSData dataWithBytesNoCopy:dataOut length:dataOutMoved];
@@ -125,11 +126,11 @@
 
 +(NSData *)intToData:(NSUInteger)length{
     
-    Byte byte[4] = {};
+    Byte byte[4] = {0};
     byte[0] =  (Byte) ((length >> 24) & 0xFF);
     byte[1] =  (Byte) ((length >> 16) & 0xFF);
     byte[2] =  (Byte) ((length >> 8 ) & 0xFF);
-    byte[3] =  (Byte) (length  >> 0 & 0xFF);
+    byte[3] =  (Byte) ((length >> 0) & 0xFF);
     NSData *data = [NSData dataWithBytes:byte length:4];
     return data;
 }
@@ -318,10 +319,13 @@
     return each_line_array;
 }
 
-
 + (NSString *)randomStringId{
     
-    int length = 22;
+    return [self randomStringId:20];
+}
+
++ (NSString *)randomStringId:(int)length{
+    
     NSString *randomString = @"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ12345678909876543210";
     
     NSMutableString *result = [NSMutableString stringWithCapacity:length];
@@ -336,5 +340,22 @@
     }
     
     return result;
+}
+
++(NSString *)streamEncrypt:(NSDictionary *)dic{
+    
+    NSString *ts = [NSString stringWithFormat:@"%.0f",[[NSDate new] timeIntervalSince1970]];
+    NSString *nonce = [Utils randomStringId];
+    NSString *all_params = [NSString stringWithFormat:@"ts=%@&nonce=%@&user_id=%@",ts,nonce,UserEntity.sharedUser.user_id];
+    NSString *token = [Utils encrypt:all_params];
+    token = [token stringByReplacingOccurrencesOfString:@"/" withString:@"0_0"];
+    
+    NSString *host = dic[@"host"];
+    NSString *app = dic[@"app"];
+    NSString *stream = dic[@"stream"];
+    
+    NSString *tcUrl = [NSString stringWithFormat:@"%@/%@",host,app];
+    tcUrl = [tcUrl stringByAppendingFormat:@"?ts=%@&nonce=%@&token=%@/%@",ts,nonce,token,stream];
+    return tcUrl;
 }
 @end

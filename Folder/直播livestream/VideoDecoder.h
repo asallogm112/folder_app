@@ -19,11 +19,14 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 @interface VideoDecoder : NSObject
+
 @property (nonatomic, weak) id<VideoDecoderDelegate> delegate;
 
 -(instancetype)initWithBytes:(char *)bytes;
 
 -(void)decode:(void *)data size:(size_t)size;
+
+-(void)dispose;
 
 -(instancetype)init NS_UNAVAILABLE;
 +(instancetype)new  NS_UNAVAILABLE;

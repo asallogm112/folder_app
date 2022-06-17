@@ -8,7 +8,7 @@
 
 #import "StepShopInfoController.h"
 #import "ShopInfoInputCell.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "Utils.h"
 #import "TextFieldController.h"
 #import "AvatarSettingCell.h"
@@ -37,7 +37,7 @@
 }
 
 -(void)fetch_data{
-    [HttpClient GET:self.config_api parameters:nil success:^(id  _Nonnull json) {
+    [OkHttp GET:self.config_api parameters:nil success:^(id  _Nonnull json) {
         
         self.config_item_list = json[@"data"];
         
@@ -136,9 +136,9 @@
                 avatar_id = [Utils randomStringId];
             }
             
-            [HttpClient uploadAssetImages:photoArray directory:@"web" image_id:avatar_id success:^(NSArray * _Nonnull imageDicArray) {
+            [OkHttp uploadAssetImages:photoArray directory:@"web" image_id:avatar_id success:^(NSArray * _Nonnull imageDicArray) {
 
-                [HttpClient POST:@"image/upload_images" parameters:@{@"body":imageDicArray} success:^(id  _Nonnull json) {
+                [OkHttp POST:@"image/upload_images" parameters:@{@"body":imageDicArray} success:^(id  _Nonnull json) {
                     
                     [self.tableview reloadData];
                     
@@ -183,7 +183,7 @@
     [self.params_dic setValue:self.obj_dic[@"shop_id"] forKey:@"shop_id"];
     [self.params_dic setValue:self.obj_dic[@"goods_id"] forKey:@"goods_id"];
     
-    [HttpClient GET:self.submit_api parameters:self.params_dic success:^(id  _Nonnull json) {
+    [OkHttp GET:self.submit_api parameters:self.params_dic success:^(id  _Nonnull json) {
         
         [self.navigationController popViewControllerAnimated:YES];
     } failure:^(NSError * _Nonnull error) {

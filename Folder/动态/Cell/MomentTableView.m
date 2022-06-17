@@ -20,7 +20,7 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
 
 @interface MomentTableView ()
  
-@property (nonatomic, strong) UIActivityIndicatorView *middle_indicator;
+@property (nonatomic, strong) UIActivityIndicatorView *center_indicator;
 @property (nonatomic, strong) UIActivityIndicatorView *bottom_indicator;
 
 @property (nonatomic, assign) RefreshState refreshState;
@@ -37,7 +37,7 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
 -(void)awakeFromNib{
     [super awakeFromNib];
      
-    [self addSubview:self.middle_indicator];
+    [self addSubview:self.center_indicator];
     
     [self addObserver:self forKeyPath:@"contentSize" options:(NSKeyValueObservingOptionNew) context:nil];
     [self addObserver:self forKeyPath:@"contentOffset" options:(NSKeyValueObservingOptionNew) context:nil];
@@ -49,7 +49,7 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
 
 -(void)layoutSubviews{
     [super layoutSubviews];
-    self.middle_indicator.center = CGPointMake(CGRectGetMidX(self.bounds), CGRectGetMidY(self.bounds));
+    self.center_indicator.center = CGPointMake(CGRectGetMidX(self.bounds), CGRectGetMidY(self.bounds));
      
     if (_refresh_view == nil) {
         _refresh_view = [[UIView alloc] initWithFrame:CGRectMake(0, - self.refresh_height, self.refresh_height, self.refresh_height)];
@@ -75,7 +75,8 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
         CAShapeLayer *shape_layer = [CAShapeLayer layer];
         shape_layer.frame = _refresh_view.bounds;
         
-        UIBezierPath *path = [UIBezierPath bezierPathWithRoundedRect:CGRectMake(0, 0, 24, 24) cornerRadius:12];
+        int corner = 28;
+        UIBezierPath *path = [UIBezierPath bezierPathWithRoundedRect:CGRectMake(0, 0, corner, corner) cornerRadius:corner/2];
         
         shape_layer.lineWidth = 3.0;
         shape_layer.fillColor = [UIColor clearColor].CGColor;
@@ -103,7 +104,7 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
 -(void)contentSizeDidChange{
     CGSize size = self.contentSize;
     if (size.height > 0) {
-        [self.middle_indicator removeFromSuperview];
+        [self.center_indicator removeFromSuperview];
         self.tip_label.center = CGPointMake(size.width / 2, size.height + self.contentInset.bottom/2);
     }
 }
@@ -154,18 +155,18 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
     }
 }
  
--(UIActivityIndicatorView *)middle_indicator{
-    if (_middle_indicator == nil) {
-        _middle_indicator = [[UIActivityIndicatorView alloc] init];
+-(UIActivityIndicatorView *)center_indicator{
+    if (_center_indicator == nil) {
+        _center_indicator = [[UIActivityIndicatorView alloc] init];
         if (@available(iOS 13.0, *)) {
-            _middle_indicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyleMedium;
+            _center_indicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyleMedium;
         } else {
-            _middle_indicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyleGray;
+            _center_indicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyleGray;
         }
-        _middle_indicator.hidesWhenStopped = YES;
-        [_middle_indicator startAnimating];
+        _center_indicator.hidesWhenStopped = YES;
+        [_center_indicator startAnimating];
     }
-    return _middle_indicator;
+    return _center_indicator;
 }
 
 -(UIActivityIndicatorView *)bottom_indicator{

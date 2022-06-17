@@ -10,7 +10,7 @@
 #import "Utils.h"
 #import <WXApi.h>
 #import "Toast.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 
 @interface SMSViewController ()<UITextFieldDelegate>
 
@@ -44,7 +44,7 @@
     NSString *phone = self.phoneField.text;
     NSString *code = self.codeField.text;
     
-    [HttpClient GET:@"user/sms_login" parameters:@{@"phone":phone,@"code":code} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"user/sms_login" parameters:@{@"phone":phone,@"code":code} success:^(id  _Nonnull json) {
         
         NSDictionary *user = json[@"data"];
         NSString *path = [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) objectAtIndex:0] stringByAppendingPathComponent:@"User.archive"];
@@ -79,7 +79,7 @@
     }
   
     [Toast showInView:self.view];
-    [HttpClient GET:@"wx_login" parameters:@{@"code":code} success:^(id json) {
+    [OkHttp GET:@"wx_login" parameters:@{@"code":code} success:^(id json) {
           
         [Toast showWithText:json[@"msg"] inView:self.view];
         

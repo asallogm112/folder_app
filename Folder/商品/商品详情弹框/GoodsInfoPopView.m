@@ -16,7 +16,7 @@
 #import "DotLabelTableCell.h"
 #import "GoodsCommentCell.h"
 #import "SkuListPopView.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "ConfirmOrderController.h"
 #import "ChatViewController.h"
 
@@ -330,7 +330,7 @@
 
 -(void)_add_to_cart:(NSDictionary *)params{
     
-    [HttpClient POST:@"cart/add_to_cart" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp POST:@"cart/add_to_cart" parameters:params success:^(id  _Nonnull json) {
         
     } failure:^(NSError * _Nonnull error) {
             
@@ -366,7 +366,7 @@
 
 -(void)_buy_now:(NSDictionary *)params{
     
-    [HttpClient POST:@"order/buy_now" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp POST:@"order/buy_now" parameters:params success:^(id  _Nonnull json) {
         
         NSDictionary *data_dic = json[@"data"];
         
@@ -411,7 +411,7 @@
     NSMutableDictionary *params = @{}.mutableCopy;
     [params setValue:_goods_dic[@"goods_id"] forKey:@"goods_id"];
     
-    [HttpClient POST:@"user/add_collection" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp POST:@"user/add_collection" parameters:params success:^(id  _Nonnull json) {
         
         id a = json[@"data"];
         NSLog(@"---++ : %@ ---- : ",a);

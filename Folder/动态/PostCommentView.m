@@ -7,7 +7,7 @@
 //
 
 #import "PostCommentView.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "UserEntity.h"
 
 @interface PostCommentView ()<UITextViewDelegate>
@@ -136,7 +136,7 @@
         [params setValue:self.reply_to_uid forKey:@"reply_to_uid"];
     }
     
-    [HttpClient POST:@"moment/post_comment" parameters:params success:^(id  _Nonnull json) {
+    [OkHttp POST:@"moment/post_comment" parameters:params success:^(id  _Nonnull json) {
         
         [self endEditing:YES];
         [self removeFromSuperview];

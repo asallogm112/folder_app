@@ -15,7 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) id<AVFrameDelegate> delegate;
 
--(void)toggleRunning;
+-(void)startRunning;
 @end
 
 NS_ASSUME_NONNULL_END

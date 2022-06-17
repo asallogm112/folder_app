@@ -7,7 +7,7 @@
 //
 
 #import "AddressListController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "AddressListCell.h"
 #import "NewAddressController.h"
 
@@ -33,7 +33,7 @@
 }
 
 -(void)fetch_data{
-    [HttpClient GET:@"user/express_address_list" parameters:@{} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"user/express_address_list" parameters:@{} success:^(id  _Nonnull json) {
         
         self.dataArray = json[@"data"];
         [self.tableview reloadData];

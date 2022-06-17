@@ -18,7 +18,7 @@
 #import "YouChatCell_Audio.h"
 #import "AudioRecorderView.h"
 #import "DBTool.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "RecorderButton.h"
 #import "ChatCell_Recording.h"
 #import "Utils.h"
@@ -609,7 +609,7 @@ static  NSMutableArray *_mdata;
     NSString *disk_url = [self.userRootDir stringByAppendingPathComponent:relative_url];
     NSData *data = [NSData dataWithContentsOfFile:disk_url];
     
-    [HttpClient uploadData:data file_format:@"mp3" success:^(NSString * _Nonnull oss_uri) {
+    [OkHttp uploadData:data file_format:@"mp3" success:^(NSString * _Nonnull oss_uri) {
           
         audio_msg.audio_url = oss_uri;
         [IMClient.sharedClient sendMsg:audio_msg];
@@ -672,7 +672,7 @@ static  NSMutableArray *_mdata;
                 return;
             }
 
-            [HttpClient uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
+            [OkHttp uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
                 
                 asset.videoURL = nil;
                 msg.video_url = oss_uri;
@@ -691,7 +691,7 @@ static  NSMutableArray *_mdata;
         
         NSData *data = UIImageJPEGRepresentation(asset.bigImage, 0.95);
         
-        [HttpClient uploadData:data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
+        [OkHttp uploadData:data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
             
             msg.image_url = oss_uri;
             

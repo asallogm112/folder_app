@@ -8,7 +8,7 @@
 
 #import "AuthLoginViewController.h"
 #import "SMSViewController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import <WXApi.h>
 #import "Toast.h"
 #import "H5ViewController.h" 
@@ -87,7 +87,7 @@
         return;
     }
    
-    [HttpClient GET:@"wx_login" parameters:@{@"code":code} success:^(id json) {
+    [OkHttp GET:@"wx_login" parameters:@{@"code":code} success:^(id json) {
           
         if (![json[@"error"] boolValue]) {
             NSDictionary *user = json[@"data"];

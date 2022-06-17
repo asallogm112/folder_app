@@ -11,7 +11,7 @@
 #import "GoodsDetailController.h"
 #import "ImagesDetailController.h"
 #import "VideoDetailController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "ShopGoodsCell.h"
 
 @interface GoodsCollectionController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
@@ -46,7 +46,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"me/collection_list" parameters:@{} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"me/collection_list" parameters:@{} success:^(id  _Nonnull json) {
         
         NSArray *data = json[@"data"];
         [self.dataArray addObjectsFromArray:data];

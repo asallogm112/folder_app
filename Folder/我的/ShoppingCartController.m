@@ -7,7 +7,7 @@
 //
 
 #import "ShoppingCartController.h"
-#import "HttpClient.h"
+#import "OkHttp.h"
 #import "ShoppingCartGoodsCell.h"
 #import "ImagesDetailController.h"
 #import "ConfirmOrderController.h"
@@ -48,7 +48,7 @@
 
 -(void)fetch_data{
     
-    [HttpClient GET:@"user/cart_list" parameters:@{} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"user/cart_list" parameters:@{} success:^(id  _Nonnull json) {
          
         NSArray *data = json[@"data"];
         self.section_shop_list = data;
@@ -242,7 +242,7 @@
         return;
     }
     
-    [HttpClient GET:@"order/confirm_order" parameters:@{@"cart_id_list":[self.cart_id_array componentsJoinedByString:@","]} success:^(id  _Nonnull json) {
+    [OkHttp GET:@"order/confirm_order" parameters:@{@"cart_id_list":[self.cart_id_array componentsJoinedByString:@","]} success:^(id  _Nonnull json) {
         
         NSDictionary *data_dic = json[@"data"];
         
