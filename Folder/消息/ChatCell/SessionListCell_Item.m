@@ -34,8 +34,8 @@
     
     _fontSize = 16;
     
-    _selectedBackgroundView = [[UIView alloc]initWithFrame:self.frame];
     CGFloat rgb = 230/255.0;
+    _selectedBackgroundView = [[UIView alloc]initWithFrame:self.frame];
     _selectedBackgroundView.backgroundColor = [UIColor colorWithRed:rgb green:rgb blue:rgb alpha:1];
     
     self.selectedBackgroundView = _selectedBackgroundView;
