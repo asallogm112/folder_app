@@ -6,10 +6,10 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "AbstractPacket.h"
+#import "BasePacket.h"
 
-#define HeartBeatTimeInterval 15 //心跳 seconds
-#define ConnectingTimeoutInterval 10 //timeout 秒
+#define HeartBeatTimeInterval 45 //心跳 seconds
+#define ConnectingTimeoutInterval 20 //timeout 秒
 
 typedef NS_ENUM(NSUInteger, ConnectionState) {
     ConnectionState_Disconnect,
@@ -23,7 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol IMClientDelegate <NSObject>
 
 @required
--(void)didReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType;//接收到消息回调
+-(void)didReceivePacket:(BasePacket *)packet packetType:(PacketType)packetType;//接收到消息回调
 
 @optional
 -(void)timeoutWriteWithTag:(long)tag;//超时回调
@@ -39,10 +39,10 @@ NS_ASSUME_NONNULL_BEGIN
 #pragma mark - methods
 
 -(void)connectToServer;
--(void)sendMsg:(ChatPacket *)msg;
+-(void)sendPacket:(BasePacket *)msg;
 -(void)sendMsgReceipt:(ChatPacket *)msg;
 
--(void)addDelegate:(id<IMClientDelegate>)delegate;
+-(BOOL)addDelegate:(id<IMClientDelegate>)delegate;
 -(void)removeDelegate:(id<IMClientDelegate>)delegate;
 
 //please use sharedClient singleton method

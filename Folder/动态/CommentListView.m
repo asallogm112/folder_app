@@ -27,6 +27,7 @@
 @property (nonatomic, strong) NSMutableArray *data_array;
 @property (weak, nonatomic) IBOutlet UILabel *inputted_label;
 
+@property (nonatomic, strong) PostCommentView *pop_view;
 @end
 
 @implementation CommentListView
@@ -50,6 +51,8 @@
 -(void)setMoment_id:(NSString *)moment_id{
     if ([_moment_id isEqualToString:moment_id] == NO) {
         _moment_id = moment_id;
+        
+        self.inputted_label.text = @"";
         [self.data_array removeAllObjects];
         [self.tableview reloadData];
         [self fetch_data];
@@ -107,9 +110,10 @@
 }
 
 -(UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section{
+    
     NSDictionary *model = self.data_array[section];
     
-    if (model[@"reply_total"] == nil || [model[@"reply_total"] intValue] <= 0) {
+    if ([model[@"reply_total"] intValue] <= 0) {
         return nil;
     }
     CommentFooterView *footer = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommentFooterView"];
@@ -126,25 +130,50 @@
 }
 
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{ //评论 ->评论
-    NSDictionary *model = self.data_array[indexPath.section];
     
     if (UserEntity.sharedUser == nil) {
         [Toast showWithText:@"请先登录" inView:self];
         return;
     }
     
-    PostCommentView *view = [PostCommentView show];
-    
-    if (self.reply_to_cid) {
-        view.reply_to_cid = self.reply_to_cid;
-    }else{
-        view.reply_to_cid = model[@"comment_id"];
+    if (_pop_view == nil) {
+        _pop_view = [[UINib nibWithNibName:@"PostCommentView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     }
-    view.reply_to_uid = model[@"user_id"];
+    [_pop_view showAnimated];
     
+    __weak typeof(self) ws = self;
+    _pop_view.completionBlock = ^(NSString * _Nonnull text) {
+        
+        [ws post_comment:text index:indexPath.row];
+    };
+}
+
+-(void)post_comment:(NSString *)text index:(NSInteger)index{
+    
+    NSDictionary *model = self.data_array[index];
+
+    NSMutableDictionary *params = @{}.mutableCopy;
+    
+    [params setValue:self.moment_id forKey:@"moment_id"];
+
+    [params setValue:model[@"comment_id"] forKey:@"reply_to_cid"];
+    [params setValue:model[@"user_id"] forKey:@"reply_to_uid"];
+
     NSDictionary *user_dic = model[@"shop"] ? : model[@"user"];
-    view.reply_to_nickname = user_dic[@"nickname"] ? : user_dic[@"name"];
-    view.moment_id = self.moment_id;
+    [params setValue:user_dic[@"name"] forKey:@"reply_to_nickname"];
+    [params setValue:user_dic[@"nickname"] forKey:@"reply_to_nickname"];
+
+    [OkHttp POST:@"moment/post_comment" parameters:params success:^(id  _Nonnull json) {
+        
+        NSDictionary *dic = json[@"data"];
+        if ([dic isKindOfClass:[NSDictionary class]]) {
+            [self.data_array insertObject:dic atIndex:0];
+            [self.tableview reloadData];
+        }
+        
+    } failure:^(NSError * _Nonnull error) {
+        
+    }];
 }
 
 -(void)show_reply_list:(UIButton *)sender{ //查看->回复列表
@@ -159,35 +188,6 @@
     view.title_label.text = [NSString stringWithFormat:@"%@条评论",item[@"reply_total"]];
     
     [view showAnimated];
-}
-
--(void)present{
-    
-    UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
-    UIViewController *topVC = navi.visibleViewController; //UITabBarController
-    [topVC.view addSubview:self];
-    
-    CGFloat height = self.main_view.frame.size.height;
-    self.main_view.transform = CGAffineTransformMakeTranslation(0, height);
-     
-    [UIView animateWithDuration:0.2 animations:^{
-        self.main_view.transform = CGAffineTransformIdentity;
-        self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.75];
-    } completion:nil];
-}
-
--(void)dismiss{
-    
-    CGFloat height = self.main_view.frame.size.height;
-    
-    [UIView animateWithDuration:0.2 animations:^{
-        
-        self.main_view.transform = CGAffineTransformMakeTranslation(0, height);
-        self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.15];
-        
-    } completion:^(BOOL finished) {
-        [self removeFromSuperview];
-    }];
 }
     
 -(void)scrollViewWillBeginDragging:(UIScrollView *)scrollView{
@@ -330,7 +330,7 @@
 }
 
 - (IBAction)close_clicked:(id)sender {
-    [self dismiss];
+    [self hideAnimated];
 }
  
 - (IBAction)post_comment:(UIButton *)sender {
@@ -338,36 +338,80 @@
     sender.highlighted = NO;
     sender.adjustsImageWhenHighlighted = NO;
     
+    if (_pop_view == nil) {
+        _pop_view = [[UINib nibWithNibName:@"PostCommentView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
+    }
+    _pop_view.inputted_content = self.inputted_label.text;
     
-    PostCommentView *view = [PostCommentView show];
-    view.moment_id = self.moment_id;
-    view.reply_to_cid = self.reply_to_cid;
-     
-    view.inputted_content = self.inputted_label.text;
+    [_pop_view showAnimated];
     
-    view.inputtedBlock = ^(NSString * _Nonnull inputted_text) {
+    __weak typeof(self) ws = self;
+    _pop_view.cancelBlock = ^(NSString * _Nonnull text) {
         
-        NSString *title = @"";
-        if (inputted_text.length == 0) {
-            title = @"发表评论";
+        ws.inputted_label.text = text;
+        if (text.length == 0) {
+            ws.inputted_label.text = @"发表评论";
         }
-        
-        self.inputted_label.text = inputted_text;
-        
-        sender.titleLabel.text = title;
-        [sender setTitle:title forState:(UIControlStateNormal)];
     };
     
-    view.completionBlock = ^(NSDictionary * _Nonnull comment_dic) {
-        if ([comment_dic isKindOfClass:[NSDictionary class]]) {
-            [self.data_array insertObject:comment_dic atIndex:0];
-            [self.tableview reloadData];
+    _pop_view.completionBlock = ^(NSString * _Nonnull text) {
+        
+        ws.inputted_label.text = @"发表评论";
+
+        NSMutableDictionary *params = [NSMutableDictionary new];
+        
+        [params setValue:text forKey:@"comment"];
+        [params setValue:ws.moment_id forKey:@"moment_id"];
+        [params setValue:UserEntity.sharedUser.user_id forKey:@"user_id"];
+        
+        //回复 某个评论
+        if (ws.reply_to_cid) {
+            [params setValue:ws.reply_to_cid forKey:@"reply_to_cid"];
         }
+        
+        //回复下 评论 ->评论
+//        if (self.reply_to_uid) {
+//            [params setValue:self.reply_to_uid forKey:@"reply_to_uid"];
+//        }
+        [OkHttp POST:@"moment/post_comment" parameters:params success:^(id  _Nonnull json) {
+            
+            NSDictionary *dic = json[@"data"];
+            if ([dic isKindOfClass:[NSDictionary class]]) {
+                [ws.data_array insertObject:dic atIndex:0];
+                [ws.tableview reloadData];
+            }
+            
+        } failure:^(NSError * _Nonnull error) {
+            
+        }];
     };
 }
  
 -(void)showAnimated{
-    [self present];
+    UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
+    UIViewController *topVC = navi.visibleViewController; //UITabBarController
+    [topVC.view addSubview:self];
+    
+    CGFloat height = self.main_view.frame.size.height;
+    self.main_view.transform = CGAffineTransformMakeTranslation(0, height);
+     
+    [UIView animateWithDuration:0.2 animations:^{
+        self.main_view.transform = CGAffineTransformIdentity;
+        self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.5];
+    } completion:nil];
+}
+
+-(void)hideAnimated{
+    CGFloat height = self.main_view.frame.size.height;
+    
+    [UIView animateWithDuration:0.2 animations:^{
+        
+        self.main_view.transform = CGAffineTransformMakeTranslation(0, height);
+        self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.15];
+        
+    } completion:^(BOOL finished) {
+        [self removeFromSuperview];
+    }];
 }
 
 -(NSMutableArray *)data_array{

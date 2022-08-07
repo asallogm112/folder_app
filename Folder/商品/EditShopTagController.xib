@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -60,7 +60,7 @@
                                 <color key="titleColor" systemColor="systemRedColor"/>
                             </state>
                             <connections>
-                                <action selector="apply:" destination="-1" eventType="touchUpInside" id="eeH-bL-Hi1"/>
+                                <action selector="doApply:" destination="-1" eventType="touchUpInside" id="eeH-bL-Hi1"/>
                             </connections>
                         </button>
                     </subviews>
@@ -102,8 +102,8 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FAY-Ac-FNQ">
                     <rect key="frame" x="15" y="142.5" width="332" height="44"/>
                     <subviews>
-                        <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="8Lg-SH-bP1">
-                            <rect key="frame" x="6" y="0.0" width="326" height="44"/>
+                        <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" clearButtonMode="always" translatesAutoresizingMaskIntoConstraints="NO" id="8Lg-SH-bP1">
+                            <rect key="frame" x="8" y="0.0" width="324" height="44"/>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <color key="textColor" name="font_222_fff"/>
                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
@@ -115,7 +115,7 @@
                     </subviews>
                     <color key="backgroundColor" name="line_234_222"/>
                     <constraints>
-                        <constraint firstItem="8Lg-SH-bP1" firstAttribute="leading" secondItem="FAY-Ac-FNQ" secondAttribute="leading" constant="6" id="8Cu-XG-Q7O"/>
+                        <constraint firstItem="8Lg-SH-bP1" firstAttribute="leading" secondItem="FAY-Ac-FNQ" secondAttribute="leading" constant="8" id="8Cu-XG-Q7O"/>
                         <constraint firstAttribute="trailing" secondItem="8Lg-SH-bP1" secondAttribute="trailing" id="QqH-nd-bvM"/>
                         <constraint firstItem="8Lg-SH-bP1" firstAttribute="top" secondItem="FAY-Ac-FNQ" secondAttribute="top" id="W7b-fX-UtX"/>
                         <constraint firstAttribute="height" constant="44" id="m1s-2l-suk"/>

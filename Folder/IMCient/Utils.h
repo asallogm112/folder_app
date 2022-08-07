@@ -11,7 +11,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@class AbstractPacket;
+@class BasePacket;
  
 
 @interface Utils : NSObject
@@ -25,7 +25,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 +(NSString *)decryptWithRSA:(NSString *)text;
 
-+(NSData *)encodeToData:(AbstractPacket *)packet;
++(NSData *)encodeToData:(BasePacket *)packet;
   
 +(NSDictionary *)removeNullValues:(NSDictionary *)JSONObject;
 

@@ -17,8 +17,8 @@
 @property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
 @property (weak, nonatomic) IBOutlet UILabel *nickname_label;
 @property (weak, nonatomic) IBOutlet UIImageView *gender_image;
-@property (weak, nonatomic) IBOutlet UIButton *edit_btn;
 @property (weak, nonatomic) IBOutlet UILabel *signature_label;
+@property (weak, nonatomic) IBOutlet UIButton *edit_btn;
 
 @property (weak, nonatomic) IBOutlet UILabel *moments_count_label;
 @property (weak, nonatomic) IBOutlet UILabel *following_count_label;
@@ -44,7 +44,6 @@
     
     _user_dic = user_dic;
     
-    //http://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTLK0IuVIic9bFCO4TibhWyibUURrAm9w2m32yicotjq2R2Yfpq9bdicbGKKWiakUZ306p5TvQOjFr13UHvQ/132
     NSDictionary *avatar_dic = user_dic[@"avatar_image"];
 
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]]];

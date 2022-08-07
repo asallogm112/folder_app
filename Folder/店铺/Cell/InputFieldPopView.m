@@ -24,10 +24,16 @@
     [super awakeFromNib];
     self.frame = UIScreen.mainScreen.bounds;
     
+    //E9455A red
     self.border_view.layer.cornerRadius = 4;
     self.border_view.layer.borderWidth = 1;
     self.border_view.layer.borderColor = [UIColor groupTableViewBackgroundColor].CGColor;
+}
 
+-(BOOL)textFieldShouldReturn:(UITextField *)textField{
+    
+    [self doApply:nil];
+    return YES;
 }
 
 -(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
@@ -38,14 +44,14 @@
     [self removeFromSuperview];
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)doApply:(id)sender {
      
     NSString *text = self.name_filed.text;
     if (text.length > 0) {
         if (self.completion) {
             self.completion(text);
         }
-        [self cancel:nil];
+        [self removeFromSuperview];
     }
 }
 

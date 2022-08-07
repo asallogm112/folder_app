@@ -8,7 +8,7 @@
 
 #import "ShopCreateProgressController.h"
 #import "ProgressStepItemCell.h"
-#import "StepShopInfoController.h"
+#import "CreateStepInfoController.h"
 #import "StepShopLocationController.h"
 #import "StepImageUploadController.h"
 #import "OkHttp.h"
@@ -65,17 +65,29 @@
         }
         
         if (all_finished) {
+            UIColor *color = [UIColor colorWithRed:56/255.0 green:130/255.0 blue:136/255.0 alpha:1];
             self.preview_btn.userInteractionEnabled = YES;
-            [self.preview_btn setBackgroundColor:[UIColor colorWithRed:56/255.0 green:130/255.0 blue:136/255.0 alpha:1]];
+            [self.preview_btn setBackgroundColor:color];
             
             self.apply_btn.userInteractionEnabled = YES;
             [self.apply_btn setBackgroundColor:[UIColor colorWithRed:215/255.0 green:96/255.0 blue:84/255.0 alpha:1]];
         }else{
-            self.preview_btn.userInteractionEnabled = NO;
-            [self.preview_btn setBackgroundColor:[UIColor groupTableViewBackgroundColor]];
+            UIColor *color = [UIColor colorWithRed:215/255.0 green:215/255.0 blue:215/255.0 alpha:1];
             
+            self.preview_btn.userInteractionEnabled = NO;
+            [self.preview_btn setBackgroundColor:color];
+
             self.apply_btn.userInteractionEnabled = NO;
-            [self.apply_btn setBackgroundColor:[UIColor groupTableViewBackgroundColor]];
+            [self.apply_btn setBackgroundColor:color];
+        }
+        
+        if ([self.shop_dic[@"status"] intValue] >= 1) {
+            
+            self.apply_btn.titleLabel.text = @"关闭店铺";
+            [self.apply_btn setTitle:@"关闭店铺" forState:(UIControlStateNormal)];
+            
+            self.apply_btn.userInteractionEnabled = YES;
+            [self.apply_btn setBackgroundColor:[UIColor colorWithRed:215/255.0 green:96/255.0 blue:84/255.0 alpha:1]];
         }
         
     } failure:^(NSError * _Nonnull error) {
@@ -118,9 +130,9 @@
     NSDictionary *dic = self.progress_list[indexPath.row];
     if ([dic[@"title"] containsString:@"信息"]) {
         
-        StepShopInfoController *vc = [[StepShopInfoController alloc]init];
+        CreateStepInfoController *vc = [[CreateStepInfoController alloc]init];
         vc.obj_dic = self.shop_dic;
-        vc.config_api = @"config/shop_create_item_config";
+        vc.item_list_api = @"shop/shop_create_item_list"; //todo shop/...
         vc.submit_api = @"shop/update_shop_info";
         
         [self.navigationController pushViewController:vc animated:YES];
@@ -141,7 +153,7 @@
     }
 }
 
--(IBAction)preview:(id)sender{
+-(IBAction)doPreview:(id)sender{
     ShopViewController *vc = [[ShopViewController alloc]init];
     
     InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
@@ -149,13 +161,26 @@
     [self presentViewController:navi animated:YES completion:nil];
 }
 
--(IBAction)apply:(id)sender{
-    [OkHttp GET:@"shop/finish_shop_create" parameters:@{@"goods_id":self.shop_dic[@"shop_id"]} success:^(id  _Nonnull json) {
+-(IBAction)doApply:(UIButton *)sender{
+    
+    sender.enabled = NO;
+    
+    NSMutableDictionary *params = [NSMutableDictionary new];
+    
+    [params setValue:_shop_dic[@"shop_id"] forKey:@"shop_id"];
+    if ([_shop_dic[@"status"] intValue] >= 1) {
+        [params setValue:@"-1" forKey:@"status"];
+    }else{
+        [params setValue:@"1" forKey:@"status"];
+    }
+    
+    [OkHttp GET:@"shop/finish_shop_create" parameters:params success:^(id  _Nonnull json) {
         
+        sender.enabled = YES;
         [self.navigationController popViewControllerAnimated:YES];
         
     } failure:^(NSError * _Nonnull error) {
-        
+        sender.enabled = YES;
     }];
 }
 

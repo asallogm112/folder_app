@@ -22,7 +22,7 @@
  
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *height_constraint; //collectionview height约束
 
-@property (nonatomic, strong) NSDictionary *dic;
+@property (nonatomic, strong) NSMutableDictionary *dic;
 @end
 
 @implementation MomentImageCell
@@ -36,10 +36,11 @@
     AlignLeftFlowLayout *layout = [[AlignLeftFlowLayout alloc]init];
     layout.minimumLineSpacing = 5;
     layout.minimumInteritemSpacing = 5;
+    layout.sectionInset = UIEdgeInsetsZero;
     self.collectionview.collectionViewLayout = layout;
 }
 
--(void)fill_view:(NSDictionary *)dic{
+-(void)fill_view:(NSMutableDictionary *)dic{
     _dic = dic;
     
     NSDictionary *user_dic = dic[@"shop"];
@@ -86,9 +87,12 @@
         delta = delta / 60 / 60 / 24;
         self.time_label.text = [NSString stringWithFormat:@"%d天前",delta];
     }
-
+    if (_dic[@"cell_height"]) {
+        self.height_constraint.constant = [_dic[@"cell_height"] floatValue];
+    }else{
+        [self calculate_height];
+    }
     [self.collectionview reloadData];
-    [self calculate_height];
 }
   
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
@@ -100,9 +104,10 @@
     
     NSArray *image_list = _dic[@"image_list"];
     NSDictionary *dic = image_list[indexPath.row];
+    
     ImageCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImageCollectionCell" forIndexPath:indexPath];
-     
-//    [cell.image_view sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_small"]]];
+    
+    [cell.image_view sd_setImageWithURL:[NSURL URLWithString:dic[@"image_url_small"]]];
     
     return cell;
 }
@@ -110,6 +115,7 @@
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     
     NSArray *image_list = _dic[@"image_list"];
+    
     UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
     
     UIViewController *vc = UIApplication.sharedApplication.keyWindow.rootViewController;
@@ -122,12 +128,12 @@
 
 -(CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath{
     
-    NSArray *images = _dic[@"image_list"];
+    NSArray *image_list = _dic[@"image_list"];
     CGFloat max_width = CGRectGetWidth(collectionView.frame); //padding-left : 15 + 44 + 12 + 30 = 71 + 30
     
-    if (images.count == 1) {
+    if (image_list.count == 1) {
         
-        NSDictionary *dic = images.firstObject;
+        NSDictionary *dic = image_list.firstObject;
         float image_width = [dic[@"image_width"] floatValue];
         float image_height = [dic[@"image_height"] floatValue];
         
@@ -155,23 +161,30 @@
             }
         }
         return CGSizeMake(new_width, new_height);
+    }else if (image_list.count <= 4){
+        
+        CGFloat item_size = (max_width - 5)/2; //interspacing:5
+        
+        return CGSizeMake(item_size, item_size);
+    }else{
+        
+        CGFloat item_size = (max_width - 5 * 2)/3; //interspacing:5
+        if (image_list.count == 4){
+            item_size += 1; //+1 为了换行 2 v 2
+        }
+        return CGSizeMake(item_size, item_size);
     }
-    CGFloat item_size = (max_width - 5 * 2)/3; //interspacing:5
-    if (images.count == 4){
-        item_size += 1; //+1 为了换行 2 v 2
-    }
-    return CGSizeMake(item_size, item_size);
 }
 
 //计算collectionview 高度
 -(void)calculate_height{
-    NSArray *images = _dic[@"image_list"];
+    NSArray *image_list = _dic[@"image_list"];
      
     CGFloat max_width = UIScreen.mainScreen.bounds.size.width - 70 - 30;
     
-    if (images.count == 1) {
+    if (image_list.count == 1) {
         
-        NSDictionary *dic = images.firstObject;
+        NSDictionary *dic = image_list.firstObject;
         float image_width = [dic[@"image_width"] floatValue];
         float image_height = [dic[@"image_height"] floatValue];
         
@@ -202,11 +215,17 @@
             }
         }
         self.height_constraint.constant = new_height;
-    }else{
-        int lines = ceilf(images.count / 3.0);
-        CGFloat item_size = (max_width - 5 * 2)/3; //interspacing:5
-        self.height_constraint.constant = item_size * lines + (lines - 1) * 5;
+    }else if (image_list.count <= 4){
+        int lines = ceilf(image_list.count / 2.0);
+        CGFloat item_size = (max_width - 5)/2; //interspacing:5
+        self.height_constraint.constant = item_size * lines + (lines - 1) * 5 + 10;
     }
+    else{
+        int lines = ceilf(image_list.count / 3.0);
+        CGFloat item_size = (max_width - 5 * 2)/3; //interspacing:5
+        self.height_constraint.constant = item_size * lines + (lines - 1) * 5 + 10;
+    }
+    _dic[@"cell_height"] = @(self.height_constraint.constant);
 }
 
 @end

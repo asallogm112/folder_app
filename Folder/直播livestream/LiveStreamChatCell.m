@@ -8,17 +8,17 @@
 
 #import "LiveStreamChatCell.h"
 
+@interface LiveStreamChatCell ()
+@property (weak, nonatomic) IBOutlet UIView *bg_view;
+@end
+
 @implementation LiveStreamChatCell
 
 - (void)awakeFromNib {
     [super awakeFromNib];
-    // Initialization code
-}
-
-- (void)setSelected:(BOOL)selected animated:(BOOL)animated {
-    [super setSelected:selected animated:animated];
-
-    // Configure the view for the selected state
+    
+    self.bg_view.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.4];
+    self.bg_view.layer.cornerRadius = 15;
 }
 
 @end

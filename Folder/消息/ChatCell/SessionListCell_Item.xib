@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -32,13 +32,13 @@
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="昵称" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="S1N-kG-ft7">
                         <rect key="frame" x="75" y="15" width="33" height="19.5"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
                         <color key="textColor" name="font_222_fff"/>
                         <nil key="highlightedColor"/>
                     </label>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="消息" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Udg-5C-ntd">
-                        <rect key="frame" x="75" y="46" width="233" height="17"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <rect key="frame" x="75" y="45" width="233" height="18"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
                         <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <nil key="highlightedColor"/>
                     </label>
@@ -72,7 +72,7 @@
                             <userDefinedRuntimeAttribute type="boolean" keyPath="layer.masksToBounds" value="YES"/>
                         </userDefinedRuntimeAttributes>
                     </label>
-                    <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mAw-ek-vDI">
+                    <button hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mAw-ek-vDI">
                         <rect key="frame" x="116" y="15" width="35" height="20"/>
                         <color key="backgroundColor" red="0.91372549020000005" green="0.27058823529999998" blue="0.35294117650000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <fontDescription key="fontDescription" type="system" pointSize="12"/>
@@ -82,10 +82,13 @@
                         </state>
                         <userDefinedRuntimeAttributes>
                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                <integer key="value" value="4"/>
+                                <integer key="value" value="5"/>
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </button>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sticky_on_top_icon_50" translatesAutoresizingMaskIntoConstraints="NO" id="NQI-hJ-57j" userLabel="sticky_top_image">
+                        <rect key="frame" x="15" y="15" width="25" height="25"/>
+                    </imageView>
                 </subviews>
                 <constraints>
                     <constraint firstAttribute="trailing" secondItem="FFE-xU-w2K" secondAttribute="trailing" constant="8" id="04I-bP-t8f"/>
@@ -93,6 +96,7 @@
                     <constraint firstItem="he9-vQ-lbQ" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="1eC-QK-2kj"/>
                     <constraint firstItem="dxD-2v-msj" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="5Cs-s4-SDb"/>
                     <constraint firstAttribute="trailing" secondItem="dxD-2v-msj" secondAttribute="trailing" id="60m-Fc-v4W"/>
+                    <constraint firstItem="NQI-hJ-57j" firstAttribute="top" secondItem="he9-vQ-lbQ" secondAttribute="top" id="B9T-Kg-k27"/>
                     <constraint firstItem="FFE-xU-w2K" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="8" id="H7O-aL-WpE"/>
                     <constraint firstItem="mAw-ek-vDI" firstAttribute="leading" secondItem="S1N-kG-ft7" secondAttribute="trailing" constant="8" id="Iox-qp-H5h"/>
                     <constraint firstAttribute="trailing" secondItem="Udg-5C-ntd" secondAttribute="trailing" constant="12" id="IpE-JU-ReI"/>
@@ -105,6 +109,7 @@
                     <constraint firstAttribute="bottom" secondItem="he9-vQ-lbQ" secondAttribute="bottom" priority="750" constant="12" id="gdC-SJ-BVi"/>
                     <constraint firstItem="S1N-kG-ft7" firstAttribute="leading" secondItem="he9-vQ-lbQ" secondAttribute="trailing" constant="12" id="kGU-id-Sri"/>
                     <constraint firstItem="8YK-dP-JST" firstAttribute="top" secondItem="he9-vQ-lbQ" secondAttribute="top" constant="-10" id="maz-90-kmQ"/>
+                    <constraint firstItem="NQI-hJ-57j" firstAttribute="leading" secondItem="he9-vQ-lbQ" secondAttribute="leading" id="qaw-Ds-6GE"/>
                     <constraint firstItem="Udg-5C-ntd" firstAttribute="leading" secondItem="S1N-kG-ft7" secondAttribute="leading" id="wob-sI-lGr"/>
                 </constraints>
             </tableViewCellContentView>
@@ -114,6 +119,7 @@
                 <outlet property="badge_label" destination="8YK-dP-JST" id="TSl-0N-bUF"/>
                 <outlet property="lastMsgLabel" destination="Udg-5C-ntd" id="DFp-dT-DN2"/>
                 <outlet property="nameLabel" destination="S1N-kG-ft7" id="Twe-3K-SPf"/>
+                <outlet property="sticky_top_image" destination="NQI-hJ-57j" id="Yf1-o8-DYc"/>
                 <outlet property="timeLabel" destination="FFE-xU-w2K" id="DcB-4U-tm3"/>
             </connections>
             <point key="canvasLocation" x="137.68115942028987" y="109.82142857142857"/>
@@ -121,6 +127,7 @@
     </objects>
     <resources>
         <image name="avatar_square_90" width="90" height="90"/>
+        <image name="sticky_on_top_icon_50" width="25" height="25"/>
         <namedColor name="font_222_fff">
             <color red="0.13300000131130219" green="0.13300000131130219" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

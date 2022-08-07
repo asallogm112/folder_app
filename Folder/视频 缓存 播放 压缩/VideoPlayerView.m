@@ -388,7 +388,8 @@
 -(BOOL)gestureRecognizerShouldBegin:(UIPanGestureRecognizer *)gesture{
     
     CGPoint velocity = [gesture velocityInView:gesture.view];
-    if (velocity.y > 0 && fabs(velocity.y) > fabs(velocity.x)) { //left top : velocity.x > 0 && velocity.y > -50
+    //left top: velocity.x > 0 && velocity.y > -50
+    if (velocity.y > 0 && fabs(velocity.y) > fabs(velocity.x)) {
         return YES;
     }
     return NO;
@@ -433,15 +434,13 @@
 }
 
 - (IBAction)mute_video:(UIButton *)sender {
-    
-    [[[VideoCache alloc] initWithURL:@""] clearAllCache];
-    
+        
     self.player.muted = !self.player.isMuted;
     
     if (self.player.isMuted) {
-        
+        [sender setImage:[UIImage imageNamed:@"ic_volume_mute_40"] forState:(UIControlStateNormal)];
     }else{
-        
+        [sender setImage:[UIImage imageNamed:@"ic_volume_unmute_40"] forState:(UIControlStateNormal)];
     }
 }
 

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="SearchHistoryCell">
+            <rect key="frame" x="0.0" y="0.0" width="276" height="52"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="276" height="52"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pVp-q7-jRt">
+                        <rect key="frame" x="44" y="15.5" width="183" height="21"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <color key="textColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ioh-Sw-GIE">
+                        <rect key="frame" x="232" y="0.0" width="40" height="52"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <inset key="contentEdgeInsets" minX="6" minY="0.0" maxX="10" maxY="0.0"/>
+                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                        <state key="normal" image="ic_search_history_clear"/>
+                    </button>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_search_history_clock" translatesAutoresizingMaskIntoConstraints="NO" id="kb4-Fr-8zh">
+                        <rect key="frame" x="15" y="12" width="24" height="28"/>
+                    </imageView>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="SEy-5g-ep8"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="kb4-Fr-8zh" firstAttribute="centerY" secondItem="gTV-IL-0wX" secondAttribute="centerY" id="DFj-0h-CpW"/>
+                <constraint firstItem="pVp-q7-jRt" firstAttribute="leading" secondItem="kb4-Fr-8zh" secondAttribute="trailing" constant="5" id="MLT-LI-2fS"/>
+                <constraint firstItem="Ioh-Sw-GIE" firstAttribute="leading" secondItem="pVp-q7-jRt" secondAttribute="trailing" constant="5" id="MiM-dH-UGM"/>
+                <constraint firstItem="pVp-q7-jRt" firstAttribute="centerY" secondItem="gTV-IL-0wX" secondAttribute="centerY" id="SI3-zz-hOz"/>
+                <constraint firstItem="kb4-Fr-8zh" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="12" id="Z7E-po-xDe"/>
+                <constraint firstItem="Ioh-Sw-GIE" firstAttribute="centerY" secondItem="gTV-IL-0wX" secondAttribute="centerY" id="ZII-9S-2Gc"/>
+                <constraint firstAttribute="bottom" secondItem="Ioh-Sw-GIE" secondAttribute="bottom" id="kip-JF-xOG"/>
+                <constraint firstAttribute="trailing" secondItem="Ioh-Sw-GIE" secondAttribute="trailing" constant="4" id="lfb-9K-OHb"/>
+                <constraint firstItem="Ioh-Sw-GIE" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="wJU-g7-xO6"/>
+                <constraint firstItem="kb4-Fr-8zh" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="15" id="xez-8x-PhF"/>
+            </constraints>
+            <size key="customSize" width="276" height="52"/>
+            <connections>
+                <outlet property="delete_btn" destination="Ioh-Sw-GIE" id="1gk-CM-gbo"/>
+                <outlet property="text_label" destination="pVp-q7-jRt" id="x9m-dE-HHP"/>
+            </connections>
+            <point key="canvasLocation" x="214.49275362318843" y="64.285714285714278"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="ic_search_history_clear" width="24" height="24"/>
+        <image name="ic_search_history_clock" width="24" height="24"/>
+    </resources>
+</document>

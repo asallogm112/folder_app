@@ -68,6 +68,12 @@
     [self update_cart:params];
 }
 
+-(BOOL)textFieldShouldReturn:(UITextField *)textField{
+    
+    [textField resignFirstResponder];
+    return YES;
+}
+
 - (IBAction)plus_count:(id)sender {
     int count = [_cart_dic[@"count"] intValue];
     count ++;

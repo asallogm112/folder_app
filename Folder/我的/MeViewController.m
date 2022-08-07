@@ -233,7 +233,7 @@
 //        [self.navigationController pushViewController:vc animated:YES];
         
         OpenLiveStreamController_v2 *vc = [[OpenLiveStreamController_v2 alloc]init];
-        vc.host = @"192.168.0.101";
+        vc.host = @"rtmp://192.168.0.101";
         [self.navigationController pushViewController:vc animated:YES];
         
     }else if ([title containsString:@"客服"]) {

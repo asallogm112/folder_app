@@ -13,7 +13,7 @@
 
 @interface MeChatCell_Video ()
 
-@property (nonatomic, strong) ChatPacket *chat_msg;
+@property (nonatomic, strong) ChatPacket_Video *chat_msg;
 @property (weak, nonatomic) IBOutlet UILabel *msg_status_label;
 
 @property (weak, nonatomic) IBOutlet UIImageView *image_view;
@@ -42,35 +42,36 @@
     
     [dic setValue:self.chat_msg.image_local_url forKey:@"image_url_small"];
     [dic setValue:self.chat_msg.image_local_url forKey:@"image_url_large"];
-    
+
     [dic setValue:@(self.chat_msg.image_width) forKey:@"image_width"];
     [dic setValue:@(self.chat_msg.image_height) forKey:@"image_height"];
-    
+
     if (self.chat_msg.video_local_url) {
-        
+
         [dic setValue:self.chat_msg.video_local_url forKey:@"video_url_fhd"];
     }
     else{
         [dic setValue:self.chat_msg.video_url forKey:@"video_url_fhd"];
     }
-     
+
     CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
-    
+
     [VideoPlayerView showWithWeb:dic originalAnimationFrame:originalAnimationFrame];
 }
 
--(void)fill_view:(ChatPacket *)msg{
+-(void)fill_view:(ChatPacket *)pkt{
     
+    ChatPacket_Video *msg = (ChatPacket_Video *)pkt;
     _chat_msg = msg;
     
     [self.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_local_url]];
-    
+
     float image_width  = msg.image_width;
     float image_height = msg.image_height;
     float ratio        = image_width/image_height;
-     
+
     CGFloat max_value = 140;
-    
+
     if (ratio > 1) { //宽 > 高
         self.width_constraint.constant = max_value;
         self.height_constraint.constant = max_value/ratio;
@@ -79,11 +80,11 @@
         self.height_constraint.constant = max_value;
         self.width_constraint.constant = max_value * ratio;
     }
-    
+
     self.failedBtn.hidden = YES;
     self.indicator.hidden = YES;
     [self.indicator stopAnimating];
-    
+
     //update msg_status_label
     if (msg.msg_status == MsgStatus_Sending) {
         self.indicator.hidden = NO;
@@ -111,16 +112,18 @@
     }
 }
 
-+(CGFloat)calculate_height:(ChatPacket *)msg{
++(CGFloat)calculate_height:(ChatPacket *)pkt{
     
+    ChatPacket_Image *msg = (ChatPacket_Image *)pkt;
+
+    CGFloat height = 44;
+
     float image_width = msg.image_width;
     float image_height = msg.image_height;
     float ratio =  image_width/image_height;
-     
+
     CGFloat max_value = 140;
-    
-    CGFloat height = 44;
-    
+
     if (ratio > 1) { //宽 > 高
         height = max_value/ratio;
     }else{ //宽 < 高

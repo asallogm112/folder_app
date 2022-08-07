@@ -27,25 +27,23 @@
 #import "AudioTool.h"
 #import "MeChatCell_Image.h"
 #import "InteractiveNavigationController.h"
-
 #import "YouChatCell_Image.h"
 #import "ChatMenuPanel.h"
-#import "AbstractPacket.h"
-#import "LocationPickController.h"
+#import "BasePacket.h"
+#import "LocationPickerController.h"
 #import "MeChatCell_Location.h"
 #import "YouChatCell_Location.h"
 #import "LocationRouteController.h"
 #import "AssetAlbumModel.h"
 #import "SessionSettingController.h"
-
 #import "MeChatCell_Video.h"
 #import "YouChatCell_Video.h"
 #import <UserNotifications/UserNotifications.h>
-
 #import "Mp4ExportVT.h"
 
 @interface ChatViewController ()<UITextViewDelegate,UITableViewDataSource,UITableViewDelegate,
-                                IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>{
+                                IMClientDelegate,ChatRecorderDelegate,UICollectionViewDelegate>
+{
     UIEdgeInsets _safeAreaInsets;
 }
 
@@ -64,12 +62,12 @@
 @property (nonatomic, assign) BOOL triggerScrollToBottom; //消息 置底部
 
 @property (nonatomic, strong) NSString *inputCache; //输入缓存 -切换语音,返回之前输入内容
-@property (nonatomic, strong) NSString *userRootDir;
+@property (nonatomic, strong) NSString *userRootDir; //每个用户(MD5) 每个目录
 
 @property (nonatomic, strong) ChatMenuPanel *menu_panel;
 
 @property (nonatomic, assign) BOOL showingMenuPanel; //消息 置底部
-@property (nonatomic, assign) BOOL isTableViewDragging;
+@property (nonatomic, assign) BOOL isTableViewDragging; //flag
 
 @property (nonatomic, strong) Mp4ExportVT *muxer;
 @end
@@ -81,13 +79,12 @@ static  NSMutableArray *_mdata;
     [super viewDidLoad];
        
     self.msgArray = [NSMutableArray new];
-    self.tableview.estimatedRowHeight = 0; //required
+    self.tableview.estimatedRowHeight = 50;
       
     NSString *dir = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
     self.userRootDir = [dir stringByAppendingPathComponent:[Utils md5:UserEntity.sharedUser.user_id]];
         
     self.recorderBtn.delegate = self;
-    self.recorderBtn.sender_id = UserEntity.sharedUser.user_id;
     
     //我的cell
     [self.tableview registerNib:[UINib nibWithNibName:@"MeChatCell_Text" bundle:nil] forCellReuseIdentifier:@"MeChatCell_Text"];
@@ -107,34 +104,17 @@ static  NSMutableArray *_mdata;
     [self.tableview registerNib:[UINib nibWithNibName:@"ChatCell_Recording" bundle:nil] forCellReuseIdentifier:@"ChatCell_Recording"];
     [self.tableview registerNib:[UINib nibWithNibName:@"ChatCell_Time" bundle:nil] forCellReuseIdentifier:@"ChatCell_Time"];
     
-    
     __weak typeof(self) weakSelf = self;
     self.tableview.refreshHandler = ^{
         
-        __strong typeof(self) strongSelf = weakSelf;
-        if (strongSelf.msgArray.count < 2) {
+        __strong typeof(self) self = weakSelf;
+        if (self.msgArray.count < 2) {
             return;
         }
-        
-        ChatPacket *msg = strongSelf.msgArray[strongSelf.msgArray.count - 2]; //-2: 第一条为 time cell, 第二条才是最后一条信息
-        
-        NSArray *array = [DBTool msgArrayFrom_id:msg.id dui_fang_id:strongSelf.receiver_id];
-        [strongSelf.msgArray addObjectsFromArray:array];
-        
-        CGSize beforeSize = strongSelf.tableview.contentSize;
-        [strongSelf.tableview reloadData];
-        CGSize afterSize = strongSelf.tableview.contentSize;
-        CGFloat currentOffset = strongSelf.tableview.contentOffset.y;
-        
-        CGFloat offsetY = afterSize.height - beforeSize.height + currentOffset + strongSelf.tableview.contentInset.top;
-        
-        [strongSelf.tableview setContentOffset:CGPointMake(0, offsetY - 44) animated:NO]; //加载更多后, 锚点在 之前offset
-        if (array.count < kChatPageSize) {
-            [strongSelf.tableview disableRefreshing];
-        }
+        [self refresh_handler];
     };
     
-    NSArray *history = [DBTool msgArrayFrom_id:10000 * 10000 dui_fang_id:_receiver_id]; //100000 默认的 offset id
+    NSArray *history = [DBTool msgListFrom_id:1000 * 10000 dui_fang_id:_receiver_id]; //x*x 默认的 offset_id
     [self.msgArray addObjectsFromArray:history];
 
     if (history.count >= kChatPageSize) {
@@ -151,6 +131,37 @@ static  NSMutableArray *_mdata;
     if (self.menu_panel.superview == nil) { //放后面添加, 因为用到 btm_panel_container.bounds
         [self.btm_panel_container addSubview:self.menu_panel];
     }
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(clearCurrentSession:) name:@"clearCurrentSession" object:nil];
+    
+    [[IMClient sharedClient] addDelegate:self];
+}
+
+-(void)refresh_handler{
+    ChatPacket *msg = self.msgArray[self.msgArray.count - 2]; //-2: 第一条为 time cell, 第二条才是最后一条信息
+    
+    NSArray *array = [DBTool msgListFrom_id:msg.id dui_fang_id:self.receiver_id];
+    [self.msgArray addObjectsFromArray:array];
+    
+    CGSize beforeSize = self.tableview.contentSize;
+    [self.tableview reloadData];
+    CGSize afterSize = self.tableview.contentSize;
+    CGFloat currentOffset = self.tableview.contentOffset.y;
+    
+    CGFloat offsetY = afterSize.height - beforeSize.height + currentOffset + self.tableview.contentInset.top;
+    
+    //加载更多后, 锚点在 之前offset
+    [self.tableview setContentOffset:CGPointMake(0, offsetY - 44) animated:NO];
+    if (array.count < kChatPageSize) {
+        [self.tableview disableRefreshing];
+    }
+}
+
+- (void)viewDidAppear:(BOOL)animated{
+    [super viewDidAppear:animated];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillShow:) name:UIKeyboardWillShowNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillHide:) name:UIKeyboardWillHideNotification object:nil];
 }
 
 -(void)viewSafeAreaInsetsDidChange{
@@ -158,32 +169,15 @@ static  NSMutableArray *_mdata;
     _safeAreaInsets = self.view.safeAreaInsets;
 }
 
--(void)viewDidAppear:(BOOL)animated{
-    [super viewDidAppear:animated];
-    
-    [[IMClient sharedClient] addDelegate:self];
-    
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillShow:) name:UIKeyboardWillShowNotification object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillHide:) name:UIKeyboardWillHideNotification object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(ClearCurrentSession:) name:@"ClearCurrentSession" object:nil];
-}
-
 -(void)viewWillDisappear:(BOOL)animated{
     [super viewWillDisappear:animated];
-    
+
     AudioTool.instance.currentAudioURL = nil;
     
-    [[NSNotificationCenter defaultCenter] removeObserver:self name:UIKeyboardWillShowNotification object:nil];
-    [[NSNotificationCenter defaultCenter] removeObserver:self name:UIKeyboardWillHideNotification object:nil];
+    [[NSNotificationCenter defaultCenter] removeObserver:self]; //must, if paning, keyboard bug
 }
 
--(void)viewDidDisappear:(BOOL)animated{
-    [super viewDidDisappear:animated];
-    
-    [[IMClient sharedClient] removeDelegate:self];
-}
-
--(void)ClearCurrentSession:(id)sender{
+-(void)clearCurrentSession:(id)sender{
     [self.msgArray removeAllObjects];
     [self.tableview reloadData];
 }
@@ -235,7 +229,7 @@ static  NSMutableArray *_mdata;
 
 #pragma mark --heightForRowAtIndexPath--
 -(CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath{
-    ChatPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][indexPath.row];
+    ChatPacket *msg = [[_msgArray reverseObjectEnumerator] allObjects][indexPath.row];
     
     if (msg.msg_type == MsgType_Time) { //时间 cell 20 + 10 + 10 高度
         
@@ -263,7 +257,7 @@ static  NSMutableArray *_mdata;
     }
     return 42 + 5 + 10;
 }
- 
+
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
      
     ChatPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][indexPath.row];
@@ -311,7 +305,7 @@ static  NSMutableArray *_mdata;
         }
         else if (msg.msg_type == MsgType_Audio){ // 我 - 语音
             
-            MeChatCell_Audio *cell=[tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Audio"];
+            MeChatCell_Audio *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Audio"];
               
             [cell fill_view:msg];
             
@@ -336,9 +330,6 @@ static  NSMutableArray *_mdata;
             MeChatCell_Location *cell = [tableView dequeueReusableCellWithIdentifier:@"MeChatCell_Location"];
             
             [cell fill_view:msg];
-            
-            cell.map_btn.tag = indexPath.row;
-            [cell.map_btn addTarget:self action:@selector(location_msg_clicked:) forControlEvents:(UIControlEventTouchUpInside)];
             
             cell.failedBtn.tag = indexPath.row;
             [cell.failedBtn addTarget:self action:@selector(resendMsg:) forControlEvents:(UIControlEventTouchUpInside)];
@@ -383,8 +374,7 @@ static  NSMutableArray *_mdata;
             YouChatCell_Location *cell = [tableView dequeueReusableCellWithIdentifier:@"YouChatCell_Location"];
             
             [cell fill_view:msg];
-            cell.map_btn.tag = indexPath.row;
-            [cell.map_btn addTarget:self action:@selector(location_msg_clicked:) forControlEvents:(UIControlEventTouchUpInside)];
+            
             return cell;
         }
         return [UITableViewCell new];
@@ -400,17 +390,17 @@ static  NSMutableArray *_mdata;
     else if (indexPath.row == 1){
         [self didSelectAsset:PHAssetMediaTypeVideo];
     }
-    else if (indexPath.row == 2){
+    else if (indexPath.row == 2){ //拍照
         
     }else if (indexPath.row == 3){
         
-        LocationPickController *vc = [[LocationPickController alloc]init];
+        LocationPickerController *vc = [[LocationPickerController alloc]init];
         InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
         [self presentViewController:navi animated:YES completion:nil];
         
         vc.completion = ^(BMKPoiInfo * _Nonnull poi) {
             
-            ChatPacket *location_msg = [[ChatPacket alloc]init];
+            ChatPacket_Location *location_msg = [[ChatPacket_Location alloc]init];
             
             location_msg.receiver_id = self.receiver_id;
             location_msg.receiver_name = self.receiver_name;
@@ -419,26 +409,13 @@ static  NSMutableArray *_mdata;
             location_msg.msg_type = MsgType_Location;
             location_msg.latitude = poi.pt.latitude;
             location_msg.longitude = poi.pt.longitude;
-            location_msg.text = poi.name;
-            location_msg.sub_text = poi.address;
+            location_msg.name = poi.name;
+            location_msg.address = poi.address;
             
-            [self didReceivePacket:location_msg packetType:location_msg.getPacketType];
-            [IMClient.sharedClient sendMsg:location_msg];
-
+            [self didReceivePacket:location_msg packetType:location_msg.packet_type];
+            [IMClient.sharedClient sendPacket:location_msg];
         };
     }
-}
- 
-#pragma mark --------- 位置 msg ---------
--(void)location_msg_clicked:(UIButton *)sender{
-    ChatPacket *msg = [[self.msgArray reverseObjectEnumerator] allObjects][sender.tag]; //倒叙
-    
-    LocationRouteController *vc = [[LocationRouteController alloc]init];
-    vc.latitude = msg.latitude;
-    vc.longitude = msg.longitude;
-    vc.name = msg.text;
-    vc.address = msg.sub_text;
-    [self.navigationController pushViewController:vc animated:YES];
 }
  
 #pragma mark --------- send msg 发送消息 (在 UITextView delegate 中触发) ---------
@@ -462,7 +439,7 @@ static  NSMutableArray *_mdata;
             textView.text = @""; //text 重置为 ""
             [self textViewDidChange:textView]; //重置为初始状态
             
-            ChatPacket *msg = [ChatPacket new];
+            ChatPacket_Text *msg = [ChatPacket_Text new];
             
             msg.receiver_id = self.receiver_id;
             msg.receiver_name = self.receiver_name;
@@ -470,8 +447,8 @@ static  NSMutableArray *_mdata;
             msg.text = text;
             msg.msg_type = MsgType_Text;
             
-            [self didReceivePacket:msg packetType:msg.getPacketType];
-            [IMClient.sharedClient sendMsg:msg];
+            [self didReceivePacket:msg packetType:msg.packet_type];
+            [IMClient.sharedClient sendPacket:msg];
         }
         return NO;
     }
@@ -486,7 +463,7 @@ static  NSMutableArray *_mdata;
     msg.msg_status = MsgStatus_Sending;
     [self.tableview reloadData];
     
-    [IMClient.sharedClient sendMsg:msg];// 消息 重新发送
+    [IMClient.sharedClient sendPacket:msg];// 消息 重新发送
 }
 
 #pragma mark -- 输入回调,动态设置textfield高度
@@ -510,6 +487,7 @@ static  NSMutableArray *_mdata;
 #pragma mark --keyboard notification
 -(void)keyboardWillShow:(NSNotification *)noti{
     
+    NSLog(@"=== --  : %@ --- : ",@"keyboardWillShow");
     NSDictionary *infoDic = noti.userInfo;
     CGRect rect = [infoDic[UIKeyboardFrameEndUserInfoKey] CGRectValue];
     CGFloat height = rect.size.height;
@@ -593,7 +571,7 @@ static  NSMutableArray *_mdata;
     NSArray *recording_cell =  [self.msgArray filteredArrayUsingPredicate:predicate];
     [self.msgArray removeObjectsInArray:recording_cell];
      
-    ChatPacket *audio_msg = [ChatPacket new];
+    ChatPacket_Audio *audio_msg = [ChatPacket_Audio new];
      
     audio_msg.receiver_id = self.receiver_id;
     audio_msg.receiver_name = self.receiver_name;
@@ -601,9 +579,9 @@ static  NSMutableArray *_mdata;
     
     audio_msg.msg_type = MsgType_Audio;
     audio_msg.duration = duration;
-    
+
     audio_msg.audio_local_url = relative_url; //发送给对方时,relative_url 为nil,存入本地再设置
-    
+
     [self didReceivePacket:audio_msg packetType:(PacketType_Chat)];
     
     NSString *disk_url = [self.userRootDir stringByAppendingPathComponent:relative_url];
@@ -612,7 +590,7 @@ static  NSMutableArray *_mdata;
     [OkHttp uploadData:data file_format:@"mp3" success:^(NSString * _Nonnull oss_uri) {
           
         audio_msg.audio_url = oss_uri;
-        [IMClient.sharedClient sendMsg:audio_msg];
+        [IMClient.sharedClient sendPacket:audio_msg];
         
     } failure:^(NSError * _Nonnull error) {
         
@@ -628,31 +606,37 @@ static  NSMutableArray *_mdata;
           
         for (AssetPhotoModel *asset in photoArray) {
             
-            ChatPacket *media_msg = [ChatPacket new];
-            
-            media_msg.receiver_id = self.receiver_id;
-            media_msg.receiver_name = self.receiver_name;
-            media_msg.receiver_avatar = self.receiver_avatar;
-             
-            media_msg.image_width = asset.asset.pixelWidth;
-            media_msg.image_height = asset.asset.pixelHeight;
-            
-            media_msg.image_local_url = asset.asset.localIdentifier;// localIdentifier
-             
-            if (asset.asset.mediaType == PHAssetMediaTypeVideo) { //uploadData video
+            if (asset.asset.mediaType == PHAssetMediaTypeImage) { //uploadData image
 
-                media_msg.msg_type = MsgType_Video;
-                media_msg.duration = asset.asset.duration;
-                media_msg.video_local_url = asset.videoURL.absoluteString;
+                ChatPacket_Image *media_msg = [ChatPacket_Image new];
                 
-                [self didReceivePacket:media_msg packetType:media_msg.getPacketType];
+                media_msg.receiver_id = self.receiver_id;
+                media_msg.receiver_name = self.receiver_name;
+                media_msg.receiver_avatar = self.receiver_avatar;
+                 
+                media_msg.image_width = asset.asset.pixelWidth;
+                media_msg.image_height = asset.asset.pixelHeight;
+
+                media_msg.image_local_url = asset.asset.localIdentifier;// localIdentifier
+                
+                [self didReceivePacket:media_msg packetType:media_msg.packet_type];
                 [self upload_media_to_oss:asset packet:media_msg];
             }
-            else if (asset.asset.mediaType == PHAssetMediaTypeImage) { //uploadData image
+            else if (asset.asset.mediaType == PHAssetMediaTypeVideo) { //uploadData video
+
+                ChatPacket_Video *media_msg = [ChatPacket_Video new];
                 
-                media_msg.msg_type = MsgType_Image;
+                media_msg.receiver_id = self.receiver_id;
+                media_msg.receiver_name = self.receiver_name;
+                media_msg.receiver_avatar = self.receiver_avatar;
+                 
+                media_msg.image_width = asset.asset.pixelWidth;
+                media_msg.image_height = asset.asset.pixelHeight;
                 
-                [self didReceivePacket:media_msg packetType:media_msg.getPacketType];
+                media_msg.duration = asset.asset.duration;
+                media_msg.video_local_url = asset.videoURL.absoluteString;
+
+                [self didReceivePacket:media_msg packetType:media_msg.packet_type];
                 [self upload_media_to_oss:asset packet:media_msg];
             }
         }
@@ -661,21 +645,18 @@ static  NSMutableArray *_mdata;
     [self presentViewController:navi animated:YES completion:nil];
 }
 
--(void)upload_media_to_oss:(AssetPhotoModel *)asset packet:(ChatPacket *)msg{
+-(void)upload_media_to_oss:(AssetPhotoModel *)asset packet:(ChatPacket_Image *)msg{
     
     if (asset.videoURL) {
         
         Mp4ExportVT *muxer = [Mp4ExportVT exportVideoWithURL:asset.videoURL completion:^(NSURL * _Nonnull mp4URL) {
             
             NSData *data = [NSData dataWithContentsOfURL:mp4URL];
-            if (data || mp4URL) { //fot test
-                return;
-            }
 
-            [OkHttp uploadData:data file_format:@"mp4" success:^(NSString * _Nonnull oss_uri) {
+            [OkHttp uploadData:data file_format:@"mp4" progress:nil success:^(NSString * _Nonnull oss_uri) {
                 
                 asset.videoURL = nil;
-                msg.video_url = oss_uri;
+                ((ChatPacket_Video *)msg).video_url = oss_uri;
                 
                 [self upload_media_to_oss:asset packet:msg];
                 
@@ -691,11 +672,11 @@ static  NSMutableArray *_mdata;
         
         NSData *data = UIImageJPEGRepresentation(asset.bigImage, 0.95);
         
-        [OkHttp uploadData:data file_format:@"jpg" success:^(NSString * _Nonnull oss_uri) {
-            
-            msg.image_url = oss_uri;
+        [OkHttp uploadData:data file_format:@"jpg" progress:nil success:^(NSString * _Nonnull oss_uri) {
             
             [[SDImageCache sharedImageCache] storeImage:asset.bigImage forKey:asset.asset.localIdentifier completion:nil];
+            
+            msg.image_url = oss_uri;
             
             asset.bigImage = nil;
             
@@ -708,7 +689,7 @@ static  NSMutableArray *_mdata;
         
     }else{
 
-        [IMClient.sharedClient sendMsg:msg];
+        [IMClient.sharedClient sendPacket:msg];
     }
 }
 
@@ -758,40 +739,40 @@ static  NSMutableArray *_mdata;
 }
 
 #pragma mark --Netty 回调
--(void)didReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType{ //todo, 录音时,有新消息过来.
+-(void)didReceivePacket:(BasePacket *)packet packetType:(PacketType)packetType{ //todo, 录音时,有新消息过来.
     
     if (packetType == PacketType_Chat) {
         
-        ChatPacket *chat_msg = (ChatPacket *)packet;
+        ChatPacket *msg = (ChatPacket *)packet;
         
         NSString *dui_fang_id;
         
-        if ([chat_msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) {
-            dui_fang_id = chat_msg.receiver_id;
+        if ([msg.sender_id isEqualToString:UserEntity.sharedUser.user_id]) {
+            dui_fang_id = msg.receiver_id;
         }
         else{
-            dui_fang_id = chat_msg.sender_id;
+            dui_fang_id = msg.sender_id;
         }
         
         if ([self.receiver_id isEqualToString:dui_fang_id]) { //接受的新消息 是当前聊天对象, 再做处理
             
             ChatPacket *last_msg = self.msgArray.firstObject;
-            int interval = chat_msg.create_timestamp - last_msg.create_timestamp;
+            int interval = msg.create_timestamp - last_msg.create_timestamp;
              
             if (interval > 60 * 5 || last_msg == nil) { //超过 x 分钟 或者 是第一条消息 => 插入时间cell
                 ChatPacket *time_msg = [[ChatPacket alloc]init];
                 time_msg.msg_type = MsgType_Time;
-                time_msg.sender_id = chat_msg.sender_id;
-                time_msg.receiver_id = chat_msg.receiver_id;
+                time_msg.sender_id = msg.sender_id;
+                time_msg.receiver_id = msg.receiver_id;
                 [self.msgArray insertObject:time_msg atIndex:0];
             }
             
-            [self.msgArray insertObject:chat_msg atIndex:0]; //要插入到第一条, 数组是倒叙的
+            [self.msgArray insertObject:msg atIndex:0]; //要插入到第一条, 数组是倒叙的
             
             self.triggerScrollToBottom = YES;
             [self.tableview reloadData];
             
-            if (chat_msg.msg_type == MsgType_Audio) { //音频发送接收 -提示音 - 滴一声
+            if (msg.msg_type == MsgType_Audio) { //音频发送接收 -提示音 - 滴一声
                 [AudioTool.instance makeAudioSentAndReceivedSound];
             }
         }else{ //别人的消息, 顶部弹 通知栏, todo (参考微信)
@@ -799,12 +780,22 @@ static  NSMutableArray *_mdata;
             NSDictionary *push_setting_dic = UserEntity.sharedUser.push_setting_dic;
             
             if ([push_setting_dic[@"new_msg_banner_enable"] boolValue]) {
-                ChatPacket *chat_msg = (ChatPacket *)packet;
                 
                 UNMutableNotificationContent *content = [[UNMutableNotificationContent alloc]init];
-                content.title = chat_msg.sender_name;
-                content.body = chat_msg.text;
-                content.userInfo = [chat_msg mj_keyValues];
+                content.title = msg.sender_name;
+                
+                if (packet.msg_type == MsgType_Text) {
+                    content.subtitle = ((ChatPacket_Text *)msg).text;
+                }else if (packet.msg_type == MsgType_Image) {
+                    content.subtitle = @"[图片]";
+                }else if (packet.msg_type == MsgType_Audio) {
+                    content.subtitle = @"[语音]";
+                }else if (packet.msg_type == MsgType_Video) {
+                    content.subtitle = @"[视频]";
+                }else if (packet.msg_type == MsgType_Location) {
+                    content.subtitle = @"[位置]";
+                }
+                content.userInfo = [msg mj_keyValues];
                 
                 if ([push_setting_dic[@"new_msg_sound_enable"] boolValue]) {
                     content.sound = [UNNotificationSound defaultSound];
@@ -833,9 +824,9 @@ static  NSMutableArray *_mdata;
 
 -(void)scrollToBottom{
     if (self.msgArray.count) { //滑动到 上方, 底部有新消息
-//        CGFloat contentSize = self.tableview.contentSize.height - self.tableview.frame.size.height;
-//        CGFloat offset_y = self.tableview.contentOffset.y;
-//        BOOL animated = fabs(contentSize - offset_y) < 100;
+        CGFloat contentSize = self.tableview.contentSize.height - self.tableview.frame.size.height;
+        CGFloat offset_y = self.tableview.contentOffset.y;
+        //BOOL animated = fabs(contentSize - offset_y) < 100;
         
         [self.tableview scrollToRowAtIndexPath:[NSIndexPath indexPathForRow:(self.msgArray.count - 1) inSection:0] atScrollPosition:(UITableViewScrollPositionBottom) animated:NO]; //NO: 触发多次,if animated: 很难看
     }
@@ -846,10 +837,10 @@ static  NSMutableArray *_mdata;
     
     self.isTableViewDragging = YES;
     if ([scrollView isKindOfClass:[UITextView class]] == NO) { //有可能是 输入框 滑动
+        NSLog(@"=== --  : %@ --- : ",@"WillBeginDragging");
+
         if (self.input_field.isFirstResponder) {
             [self.view endEditing:YES];
-        }else{
-            [[NSNotificationCenter defaultCenter] postNotificationName:UIKeyboardWillHideNotification object:nil];
         }
     }
 }
@@ -859,7 +850,12 @@ static  NSMutableArray *_mdata;
 }
  
 - (IBAction)popVC:(id)sender {
+    [[IMClient sharedClient] removeDelegate:self];
     [self.navigationController popViewControllerAnimated:YES];
 }
 
+- (void)dealloc
+{
+    NSLog(@"=== ==  : %s --- : ",__func__);
+}
 @end

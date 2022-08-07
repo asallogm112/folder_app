@@ -137,8 +137,18 @@
         
         [self.image_view sd_setImageWithURL:[NSURL URLWithString:image_dic[@"image_url_large"]] placeholderImage:nil options:SDWebImageDelayPlaceholder | SDWebImageAvoidAutoSetImage completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
             
-            if (error == nil || image) { //图片链接不存在, 死循环
-                [self webImage:image_dic];
+            if (error == nil && image) { //图片链接不存在, 死循环
+                //[self webImage:image_dic];
+                if (self.showAnimated) {
+                    self.showAnimated = NO; //左右来回切换,防止动画
+                    self.image_view.frame = self.originalAnimationFrame;
+                    
+                    [UIView animateWithDuration:0.2 animations:^{
+                        [self layoutImageview:image];
+                    }];
+                }else{
+                    [self layoutImageview:image];
+                }
             }
         }];
     }

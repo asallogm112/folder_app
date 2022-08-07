@@ -33,7 +33,10 @@
 }
 
 -(void)setShop_dic:(NSDictionary *)shop_dic{
+    _shop_dic = shop_dic;
     self.params_dic = [NSMutableDictionary new];
+    
+    [self.params_dic setValue:shop_dic[@"shop_id"] forKey:@"shop_id"];
 
     [self.params_dic setValue:shop_dic[@"province"] forKey:@"province"];
     [self.params_dic setValue:shop_dic[@"city"] forKey:@"city"];
@@ -62,7 +65,7 @@
     [self.view endEditing:YES];
 }
 
-- (IBAction)do_save:(id)sender {
+- (IBAction)doApply:(id)sender {
     
     [self.view endEditing:YES];
     

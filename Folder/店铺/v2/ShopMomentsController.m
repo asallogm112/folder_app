@@ -48,7 +48,7 @@
     
     NSMutableDictionary *params = @{}.mutableCopy;
     
-    [params setValue:self.shop_id forKey:@"user_id"]; //todo 用于分页
+    [params setValue:self.shop_id forKey:@"uid"]; //todo 用于分页
     [params setValue:@"0" forKey:@"cursor_id"]; //todo 用于分页
 
     [OkHttp GET:@"moment/user_moment_list" parameters:params success:^(id json) {
@@ -96,7 +96,7 @@
         cell.like_btn.tag = indexPath.row;
          
         [cell.like_btn addTarget:self action:@selector(click_like:) forControlEvents:(UIControlEventTouchUpInside)];
-        [cell.vr_btn addTarget:self action:@selector(show_vr:) forControlEvents:(UIControlEventTouchUpInside)];
+        
         [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
 
         return cell;

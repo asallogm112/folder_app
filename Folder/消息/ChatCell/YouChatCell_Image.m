@@ -18,7 +18,7 @@
 @property (weak, nonatomic) IBOutlet UIImageView *image_view;
 
 @property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
-@property (nonatomic, strong) ChatPacket *chat_msg;
+@property (nonatomic, strong) ChatPacket_Image *chat_msg;
 
 @end
 
@@ -34,29 +34,31 @@
     if (self.chat_msg.image_url) {
         NSDictionary *image_dic = @{@"image_url_small":self.chat_msg.image_url,
                                     @"image_url_large":self.chat_msg.image_url};
-      
+
         CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
         [ImagePreview showWithArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
     }
 }
 
--(void)fill_view:(ChatPacket *)msg{
+-(void)fill_view:(ChatPacket *)pkt{
     
+    ChatPacket_Image *msg = (ChatPacket_Image *)pkt;
     _chat_msg = msg;
     
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:msg.sender_avatar] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
+    //todo  test if host has prefix
     [self.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_url]];
-    
+
     float image_width = msg.image_width;
     float image_height = msg.image_height;
     if (image_height == 0) {
         image_height = 1; //todo
     }
     float ratio = image_width / image_height;
-      
+
     CGFloat max_value = 140;
-    
+
     if (ratio > 1) { //宽 > 高
         self.width_constraint.constant = max_value;
         self.height_constraint.constant = max_value/ratio;
@@ -65,6 +67,5 @@
         self.width_constraint.constant = max_value * ratio;
     }
 }
- 
 
 @end

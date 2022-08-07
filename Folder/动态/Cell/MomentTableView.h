@@ -12,19 +12,17 @@ NS_ASSUME_NONNULL_BEGIN
  
 @interface MomentTableView : UITableView
 
--(void)refreshData;
+@property (nonatomic, copy) void(^refreshBlock)(void);
+@property (nonatomic, copy) void(^loadMoreBlock)(void);
 
--(void)endRefresh;
+-(void)beginRefreshing;
+-(void)endRefreshing;
+-(void)endLoadingMore;
 
--(void)loadMoreData;
+-(void)showNoMoreData;
+-(void)showError;
 
--(void)endLoadMore;
-
--(void)noMoreData;
-
--(void)noData;
-
--(void)error;
+-(void)contentOffsetDidChange; //tableview didscroll
 
 @end
 

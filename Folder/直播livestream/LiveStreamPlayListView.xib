@@ -22,11 +22,14 @@
                         <outlet property="delegate" destination="P9G-e1-n7b" id="ed8-aC-BFQ"/>
                     </connections>
                 </tableView>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zGR-G0-dPh">
-                    <rect key="frame" x="336" y="59" width="70" height="42"/>
-                    <inset key="contentEdgeInsets" minX="12" minY="12" maxX="12" maxY="12"/>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zGR-G0-dPh">
+                    <rect key="frame" x="365" y="52" width="44" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="44" id="l7o-eY-NFK"/>
+                        <constraint firstAttribute="height" constant="44" id="xk1-oI-S0d"/>
+                    </constraints>
                     <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                    <state key="normal" title="Button"/>
+                    <state key="normal" image="close_white_50"/>
                     <connections>
                         <action selector="hideAnimated:" destination="P9G-e1-n7b" eventType="touchUpInside" id="BWI-5J-LbD"/>
                     </connections>
@@ -35,8 +38,8 @@
             <viewLayoutGuide key="safeArea" id="kv5-Nd-1kP"/>
             <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
-                <constraint firstItem="kv5-Nd-1kP" firstAttribute="trailing" secondItem="zGR-G0-dPh" secondAttribute="trailing" constant="8" id="6d7-wv-fcI"/>
-                <constraint firstItem="zGR-G0-dPh" firstAttribute="top" secondItem="kv5-Nd-1kP" secondAttribute="top" constant="15" id="Fka-e0-6jR"/>
+                <constraint firstItem="kv5-Nd-1kP" firstAttribute="trailing" secondItem="zGR-G0-dPh" secondAttribute="trailing" constant="5" id="6d7-wv-fcI"/>
+                <constraint firstItem="zGR-G0-dPh" firstAttribute="top" secondItem="kv5-Nd-1kP" secondAttribute="top" constant="8" id="Fka-e0-6jR"/>
                 <constraint firstItem="kv5-Nd-1kP" firstAttribute="trailing" secondItem="Tpk-E1-Jy3" secondAttribute="trailing" id="IBd-0s-d6H"/>
                 <constraint firstItem="Tpk-E1-Jy3" firstAttribute="leading" secondItem="kv5-Nd-1kP" secondAttribute="leading" id="dw2-0m-h53"/>
                 <constraint firstAttribute="bottom" secondItem="Tpk-E1-Jy3" secondAttribute="bottom" id="fh5-d7-vxc"/>
@@ -48,4 +51,7 @@
             <point key="canvasLocation" x="137.68115942028987" y="46.875"/>
         </view>
     </objects>
+    <resources>
+        <image name="close_white_50" width="25" height="25"/>
+    </resources>
 </document>

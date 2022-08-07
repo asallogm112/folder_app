@@ -28,7 +28,7 @@
     [self.input_field becomeFirstResponder];
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)doApply:(id)sender {
     
     NSString *text = self.input_field.text;
     if (text.length == 0) {

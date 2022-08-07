@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -19,10 +20,10 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <button opaque="NO" alpha="0.84999999999999998" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5hl-MB-Z1Q" userLabel="back_btn">
-                    <rect key="frame" x="0.0" y="56" width="32" height="24"/>
+                    <rect key="frame" x="10" y="52" width="32" height="32"/>
                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
-                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="32" id="4fb-4z-d4E"/>
+                        <constraint firstAttribute="height" constant="32" id="mVO-8r-Oaw"/>
                         <constraint firstAttribute="width" constant="32" id="s0f-MA-2iz"/>
                     </constraints>
                     <state key="normal" image="back_black_12_24"/>
@@ -36,16 +37,19 @@
                     </connections>
                 </button>
             </subviews>
-            <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
-            <constraints>
-                <constraint firstItem="5hl-MB-Z1Q" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" constant="12" id="NFm-bM-Qgx"/>
-                <constraint firstItem="5hl-MB-Z1Q" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="kpB-i0-Lsp"/>
-            </constraints>
             <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="5hl-MB-Z1Q" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" constant="8" id="NFm-bM-Qgx"/>
+                <constraint firstItem="5hl-MB-Z1Q" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" constant="10" id="kpB-i0-Lsp"/>
+            </constraints>
             <point key="canvasLocation" x="139" y="95"/>
         </view>
     </objects>
     <resources>
         <image name="back_black_12_24" width="12" height="24"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>

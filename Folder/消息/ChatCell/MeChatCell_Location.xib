@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -36,6 +36,9 @@
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rSK-GO-zAZ">
                                 <rect key="frame" x="0.0" y="0.0" width="174" height="160"/>
+                                <connections>
+                                    <action selector="location_clicked:" destination="7Bi-Fc-24J" eventType="touchUpInside" id="oGT-Y3-THF"/>
+                                </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Mui-3q-IWN">
                                 <rect key="frame" x="8" y="12" width="158" height="19.5"/>
@@ -117,7 +120,6 @@
                 <outlet property="avatar_image" destination="6oq-Cj-FzK" id="byb-8f-kXU"/>
                 <outlet property="failedBtn" destination="dXD-li-vJg" id="AYS-oo-sDO"/>
                 <outlet property="indicator" destination="0j7-O6-WIt" id="6YI-Qb-JBa"/>
-                <outlet property="map_btn" destination="rSK-GO-zAZ" id="dcJ-Fp-Gvo"/>
                 <outlet property="map_view" destination="b62-xw-Kov" id="UfR-Ac-c33"/>
                 <outlet property="msg_status_label" destination="Lmg-JP-JDC" id="955-MM-Om3"/>
                 <outlet property="subtitle_label" destination="hgc-Rc-m5x" id="QN4-Gb-3Ee"/>

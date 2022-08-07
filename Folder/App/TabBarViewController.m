@@ -7,9 +7,9 @@
 //
 
 #import "TabBarViewController.h"
-#import "HomeViewController.h"
-#import "MomentViewController.h"
-#import "SeesionListController.h"
+#import "TabHomeViewController.h"
+#import "TabMomentViewController.h"
+#import "TabSessionListController.h"
 #import "MeViewController.h"
 #import "AuthLoginViewController.h"
 #import "UserEntity.h"
@@ -20,6 +20,7 @@
 #import <UserNotifications/UserNotifications.h>
 #import <MJExtension.h>
 #import "OkHttp.h"
+#import "TabMeViewController_v2.h"
 
 @interface TabBarViewController ()<UITabBarControllerDelegate,IMClientDelegate>
 
@@ -73,36 +74,36 @@
 }
  
 -(void)initControllers{
-    HomeViewController *home = [[HomeViewController alloc]init];
-    home.tabBarItem.title = @"首页";
-    [home.tabBarItem setTitlePositionAdjustment:UIOffsetMake(0, -15)];
+    TabHomeViewController *homeVC = [[TabHomeViewController alloc]init];
+    homeVC.tabBarItem.title = @"首页";
+    [homeVC.tabBarItem setTitlePositionAdjustment:UIOffsetMake(0, -15)];
     
-    MomentViewController *moments = [[MomentViewController alloc]init];
-    moments.tabBarItem.title = @"动态";
-    [moments.tabBarItem setTitlePositionAdjustment:UIOffsetMake(0, -15)];
+    TabMomentViewController *momentVC = [[TabMomentViewController alloc]init];
+    momentVC.tabBarItem.title = @"动态";
+    [momentVC.tabBarItem setTitlePositionAdjustment:UIOffsetMake(0, -15)];
     
-    SeesionListController *sessions = [[SeesionListController alloc]init];
-    sessions.tabBarItem.title = @"消息";
-    [sessions.tabBarItem setTitlePositionAdjustment:UIOffsetMake(0, -15)];
+    TabSessionListController *sessionVC = [[TabSessionListController alloc]init];
+    sessionVC.tabBarItem.title = @"消息";
+    [sessionVC.tabBarItem setTitlePositionAdjustment:UIOffsetMake(0, -15)];
     
-    MeViewController *me = [[MeViewController alloc]init];
-    me.tabBarItem.title = @"我的";
-    [me.tabBarItem setTitlePositionAdjustment:UIOffsetMake(0, -15)];
+    TabMeViewController_v2 *meVC = [[TabMeViewController_v2 alloc]init];
+    meVC.tabBarItem.title = @"我的";
+    [meVC.tabBarItem setTitlePositionAdjustment:UIOffsetMake(0, -15)];
     
-    NSArray *vcs = @[home,moments,sessions,me];
+    NSArray *vcs = @[homeVC, momentVC, sessionVC, meVC];
     self.viewControllers = vcs;
 }
 
 - (BOOL)tabBarController:(UITabBarController *)tabBarController shouldSelectViewController:(UIViewController *)viewController{
       
-    if ([viewController isKindOfClass:[SeesionListController class]]) {
+    if ([viewController isKindOfClass:[TabSessionListController class]]) {
         if (UserEntity.isLogin == NO) {
             
             [self gotoLogin];
             
             return NO;
         }
-    }else if ([viewController isKindOfClass:[MeViewController class]]) {
+    }else if ([viewController isKindOfClass:[TabMeViewController_v2 class]]) {
         if (UserEntity.isLogin == NO) {
             
             [self gotoLogin];
@@ -114,6 +115,7 @@
 }
 
 - (void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)vc{
+    
     NSUInteger index = [self.viewControllers indexOfObject:vc];
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
     CGFloat average = width / self.viewControllers.count;
@@ -122,8 +124,10 @@
     self.selected_indicator.center = CGPointMake(x, y);
 }
 
--(void)didReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType{
+-(void)didReceivePacket:(BasePacket *)pkt packetType:(PacketType)packetType{
     if (packetType == PacketType_Chat) {
+        
+        ChatPacket *msg = (ChatPacket *)pkt;
         [self update_badge];
         
         UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
@@ -135,12 +139,22 @@
             NSDictionary *push_setting_dic = UserEntity.sharedUser.push_setting_dic;
             
             if ([push_setting_dic[@"new_msg_banner_enable"] boolValue]) {
-                ChatPacket *chat_msg = (ChatPacket *)packet;
                 
                 UNMutableNotificationContent *content = [[UNMutableNotificationContent alloc]init];
-                content.title = chat_msg.sender_name;
-                content.body = chat_msg.text;
-                content.userInfo = [chat_msg mj_keyValues];
+                content.title = msg.sender_name;
+                
+                if (msg.msg_type == MsgType_Text) {
+                    content.subtitle = ((ChatPacket_Text *)msg).text;
+                }else if (msg.msg_type == MsgType_Image) {
+                    content.subtitle = @"[图片]";
+                }else if (msg.msg_type == MsgType_Audio) {
+                    content.subtitle = @"[语音]";
+                }else if (msg.msg_type == MsgType_Video) {
+                    content.subtitle = @"[视频]";
+                }else if (msg.msg_type == MsgType_Location) {
+                    content.subtitle = @"[位置]";
+                }
+                content.userInfo = [msg mj_keyValues];
                 
                 if ([push_setting_dic[@"new_msg_sound_enable"] boolValue]) {
                     content.sound = [UNNotificationSound defaultSound];
@@ -148,7 +162,7 @@
                 
                 UNTimeIntervalNotificationTrigger *trigger = [UNTimeIntervalNotificationTrigger triggerWithTimeInterval:1 repeats:NO];
                 
-                UNNotificationRequest *request = [UNNotificationRequest requestWithIdentifier:chat_msg.sender_id content:content trigger:trigger];
+                UNNotificationRequest *request = [UNNotificationRequest requestWithIdentifier:msg.sender_id content:content trigger:trigger];
                 [[UNUserNotificationCenter currentNotificationCenter] addNotificationRequest:request withCompletionHandler:nil];
             }
         }
@@ -163,12 +177,14 @@
 }
 
 -(void)update_badge{
-    int all_session_unread_count = [DBTool all_session_unread_count];
-    if (all_session_unread_count > 0) { //更新badge_view
-        self.badge_label.hidden = NO;
-        self.badge_label.text = [NSString stringWithFormat:@"%d",all_session_unread_count];
-    }else{
-        self.badge_label.hidden = YES;
+    if (UserEntity.isLogin) {
+        int all_session_unread_count = [DBTool all_session_unread_count];
+        if (all_session_unread_count > 0) { //更新badge_view
+            self.badge_label.hidden = NO;
+            self.badge_label.text = [NSString stringWithFormat:@"%d",all_session_unread_count];
+        }else{
+            self.badge_label.hidden = YES;
+        }
     }
 }
 
@@ -189,17 +205,16 @@
 -(UILabel *)badge_label{
     if (_badge_label == nil) {
         CGFloat screen_width = UIScreen.mainScreen.bounds.size.width;
-        CGFloat width = 20;
-        CGFloat height = 20;
+        CGFloat size = 20;
         CGFloat average = screen_width / self.viewControllers.count;
-        CGFloat x = average * 3 - width - 5;
-        CGFloat y = 3.5 ;
-        _badge_label = [[UILabel alloc]initWithFrame:CGRectMake(x, y, width, height)];
+        CGFloat x = average * 3 - size - 5;
+        CGFloat y = 3 ;
+        _badge_label = [[UILabel alloc]initWithFrame:CGRectMake(x, y, size, size)];
         _badge_label.backgroundColor = [UIColor colorWithRed:247/255.0 green:94/255.0 blue:88/255.0 alpha:1];
         _badge_label.textColor = [UIColor whiteColor];
         _badge_label.font = [UIFont systemFontOfSize:10];
         _badge_label.layer.masksToBounds = YES;
-        _badge_label.layer.cornerRadius = width / 2 ;
+        _badge_label.layer.cornerRadius = size / 2 ;
         _badge_label.textAlignment = NSTextAlignmentCenter;
         _badge_label.hidden = YES;
     }

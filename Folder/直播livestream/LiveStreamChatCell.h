@@ -11,6 +11,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface LiveStreamChatCell : UITableViewCell
+@property (weak, nonatomic) IBOutlet UILabel *msg_label;
 
 @end
 

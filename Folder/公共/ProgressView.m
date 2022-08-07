@@ -28,7 +28,8 @@
     UIBezierPath *path = [UIBezierPath bezierPathWithRoundedRect:self.bounds cornerRadius:self.bounds.size.width/2];
     
     CAShapeLayer *black_layer = [CAShapeLayer layer];
-    black_layer.strokeColor = [[UIColor blackColor] colorWithAlphaComponent:0.65].CGColor;
+    CGFloat rgb = 77/255.0;
+    black_layer.strokeColor = [UIColor colorWithRed:rgb green:rgb blue:rgb alpha:1].CGColor;
     black_layer.fillColor = [UIColor clearColor].CGColor;
     black_layer.lineWidth = 4;
     black_layer.path = path.CGPath;

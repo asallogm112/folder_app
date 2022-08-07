@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -47,7 +47,7 @@
                             <rect key="frame" x="339" y="8.5" width="60" height="60"/>
                             <state key="normal" image="locate_to_myself"/>
                             <connections>
-                                <action selector="navigate_route:" destination="-1" eventType="touchUpInside" id="0vJ-CT-ETO"/>
+                                <action selector="locate_to_myself:" destination="-1" eventType="touchUpInside" id="rUC-5X-7tN"/>
                             </connections>
                         </button>
                     </subviews>
@@ -64,13 +64,6 @@
                         <constraint firstItem="iaH-69-ybq" firstAttribute="leading" secondItem="deO-W3-gSF" secondAttribute="leading" constant="15" id="nrH-pZ-8sw"/>
                     </constraints>
                 </view>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Nya-dc-RbA" userLabel="locate_btn">
-                    <rect key="frame" x="334" y="705" width="60" height="60"/>
-                    <state key="normal" image="locate_to_myself"/>
-                    <connections>
-                        <action selector="locate_to_myself:" destination="-1" eventType="touchUpInside" id="XcV-4w-lGg"/>
-                    </connections>
-                </button>
                 <button opaque="NO" clearsContextBeforeDrawing="NO" alpha="0.84999999999999998" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HqR-BV-qXq" userLabel="back_btn">
                     <rect key="frame" x="12" y="56" width="34" height="34"/>
                     <color key="backgroundColor" red="0.13333333333333333" green="0.13333333333333333" blue="0.13333333333333333" alpha="1" colorSpace="calibratedRGB"/>
@@ -94,13 +87,11 @@
             <constraints>
                 <constraint firstItem="HqR-BV-qXq" firstAttribute="top" secondItem="d9R-50-2yM" secondAttribute="top" constant="12" id="19N-NU-Dxq"/>
                 <constraint firstItem="d9R-50-2yM" firstAttribute="trailing" secondItem="S0e-4Z-mR4" secondAttribute="trailing" id="4Wy-Mp-VfR"/>
-                <constraint firstItem="d9R-50-2yM" firstAttribute="trailing" secondItem="Nya-dc-RbA" secondAttribute="trailing" constant="20" id="CFn-1i-Fuj"/>
                 <constraint firstItem="HqR-BV-qXq" firstAttribute="leading" secondItem="d9R-50-2yM" secondAttribute="leading" constant="12" id="CsR-sb-qgK"/>
                 <constraint firstItem="S0e-4Z-mR4" firstAttribute="leading" secondItem="d9R-50-2yM" secondAttribute="leading" id="Ewz-gk-p0s"/>
                 <constraint firstItem="deO-W3-gSF" firstAttribute="leading" secondItem="d9R-50-2yM" secondAttribute="leading" id="FNA-fc-K9Z"/>
                 <constraint firstItem="d9R-50-2yM" firstAttribute="bottom" secondItem="deO-W3-gSF" secondAttribute="bottom" id="ILT-d0-Y3f"/>
                 <constraint firstItem="S0e-4Z-mR4" firstAttribute="top" secondItem="EYW-KA-gf4" secondAttribute="top" id="KVT-AY-fuV"/>
-                <constraint firstItem="deO-W3-gSF" firstAttribute="top" secondItem="Nya-dc-RbA" secondAttribute="bottom" constant="20" id="b0y-XU-RdC"/>
                 <constraint firstItem="deO-W3-gSF" firstAttribute="top" secondItem="S0e-4Z-mR4" secondAttribute="bottom" id="bpq-6q-9hD"/>
                 <constraint firstItem="d9R-50-2yM" firstAttribute="trailing" secondItem="deO-W3-gSF" secondAttribute="trailing" id="gkg-6W-4KC"/>
             </constraints>

@@ -57,7 +57,7 @@
     
     NSMutableDictionary *params = @{}.mutableCopy;
     [params setValue:@"0" forKey:@"cursor_id"];
-    [params setValue:self.user_id forKey:@"user_id"];
+    [params setValue:self.user_id forKey:@"uid"];
     
     [OkHttp GET:@"moment/user_moment_list" parameters:params success:^(id json) {
         
@@ -96,9 +96,9 @@
         
     }else{
         
-        NSDictionary *dic = self.data_array[indexPath.row];
+        NSMutableDictionary *dic = self.data_array[indexPath.row];
         
-        if (dic[@"video"]) { // video_id
+        if (dic[@"video_id"]) { // video_id
             
             MomentVideoCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentVideoCell"];
             
@@ -114,7 +114,7 @@
             
             return cell;
             
-        }else if ([dic[@"is_vr"] boolValue]){ // is_vr
+        }else if (dic[@"vr_id"]){ // is_vr
             
             MomentVRCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentVRCell"];
              
@@ -127,8 +127,6 @@
             [cell.comment_btn addTarget:self action:@selector(show_comment_list:) forControlEvents:(UIControlEventTouchUpInside)];
              
             [cell.like_btn addTarget:self action:@selector(like:) forControlEvents:(UIControlEventTouchUpInside)];
-            
-            [cell.vr_btn addTarget:self action:@selector(show_vr:) forControlEvents:(UIControlEventTouchUpInside)];
             
             return cell;
         }

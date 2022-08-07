@@ -23,7 +23,7 @@
 
 @property(weak, nonatomic) IBOutlet UIImageView *avatar_image;
 @property (nonatomic, strong) NSURL *audio_play_url;
-@property (nonatomic, strong) ChatPacket *msgPacket; //播放语音, 隐藏红点
+@property (nonatomic, strong) ChatPacket_Audio *msgPacket; //播放语音, 隐藏红点
 
 @end
 
@@ -61,22 +61,24 @@
     self.isPlaying = !self.isPlaying;
 }
 
--(void)fill_view:(ChatPacket *)msg{
+-(void)fill_view:(ChatPacket *)pkt{
+    
+    ChatPacket_Audio *msg = (ChatPacket_Audio *)pkt;
     
     self.msgPacket = msg; 
     
-    self.durationLabel.text=[NSString stringWithFormat:@"%d''",msg.duration];
+    self.durationLabel.text = [NSString stringWithFormat:@"%d''",msg.duration];
     
     CGFloat width = UIScreen.mainScreen.bounds.size.width;
-    
+
     CGFloat min = 74 ;
     width = width - 12 - 44 - 12 - min - 60;
-    
+
     double ratio = (msg.duration / 30.0); //30 秒
     ratio = MIN(ratio, 1);
     width = ratio * width ;
     self.widthConstraint.constant = width + min;
-     
+
     if (msg.msg_status == MsgStatus_Read) {
         self.redDotView.hidden = YES;
     }else{
@@ -86,6 +88,10 @@
     //设置头像
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:msg.sender_avatar] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
+    //todo url 要从服务器获取, 不能写死
+    if (![msg.audio_url containsString:@"https://folder-app.oss-cn-shanghai.aliyuncs.com/"]) {
+        msg.audio_url = [NSString stringWithFormat:@"https://folder-app.oss-cn-shanghai.aliyuncs.com/%@",msg.audio_url];
+    }
     self.audio_play_url = [NSURL URLWithString:msg.audio_url];
     
     //如果 AudioTool currentAudioURL == self.audio_play_url 显示播放动画

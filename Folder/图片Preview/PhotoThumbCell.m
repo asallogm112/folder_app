@@ -56,7 +56,7 @@
         
         NSString *title = [NSString stringWithFormat:@"%zd",asset_model.index];
         self.check_label.text = title;
-        [self.check_label setBackgroundColor:[UIColor colorWithRed:110/255.0 green:190/255.0 blue:100/255.0 alpha:1]];
+        [self.check_label setBackgroundColor:[UIColor colorWithRed:57/255.0 green:129/255.0 blue:136/255.0 alpha:1]];
         
         if (self.asset_model.showSelectAnimation) {
             CAKeyframeAnimation *anim = [CAKeyframeAnimation animationWithKeyPath:@"transform.scale"];

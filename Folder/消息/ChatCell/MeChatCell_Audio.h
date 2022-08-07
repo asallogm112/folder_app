@@ -7,7 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "AbstractPacket.h"
+#import "BasePacket.h"
 #import <UIImageView+WebCache.h>
 
 NS_ASSUME_NONNULL_BEGIN

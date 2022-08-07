@@ -25,7 +25,6 @@
 
 @implementation AppDelegate
 
-
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     
     TabBarViewController *root = [[TabBarViewController alloc]init];
@@ -87,18 +86,22 @@
     completionHandler();
     
     UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
-    
-    UIViewController *vc = navi.visibleViewController;
-    
+
+    if ([navi.visibleViewController isKindOfClass:[ChatViewController class]]) {
+        [navi popViewControllerAnimated:NO];
+    }
+
     UNNotificationContent *content = response.notification.request.content;
     NSDictionary *userInfo = content.userInfo;
     
-    ChatViewController *chat = [[ChatViewController alloc]init];
+    ChatViewController *vc = [[ChatViewController alloc]init];
     
-    chat.receiver_id = userInfo[@"sender_id"];
-    chat.receiver_name = userInfo[@"sender_name"];
-    chat.receiver_avatar = userInfo[@"sender_avatar"];
-    [vc.navigationController pushViewController:chat animated:YES];
+    vc.receiver_id = userInfo[@"sender_id"];
+    vc.receiver_name = userInfo[@"sender_name"];
+    vc.receiver_avatar = userInfo[@"sender_avatar"];
+    
+    InteractiveNavigationController *show = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+    [navi presentViewController:show animated:YES completion:nil];
 }
 
 @end

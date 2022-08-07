@@ -11,7 +11,7 @@
 typedef NS_ENUM(NSUInteger, ChatTableViewState) {
     ChatTableStateDisabled,
     ChatTableStateIdle,
-    ChatTableStateWillRefreshing,
+    ChatTableStateUpToRefreshing,
     ChatTableStateRefreshing,
 };
 
@@ -33,7 +33,6 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
 
 -(void)didTapTableView:(id)sender{
     [self.superview endEditing:YES]; //system 键盘 hide,
-    [[NSNotificationCenter defaultCenter] postNotificationName:UIKeyboardWillHideNotification object:nil];
 }
 
 -(void)setRefreshHandler:(void (^)(void))refreshHandler{
@@ -47,31 +46,22 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
 
 -(void)contentOffsetDidChange{
     
-//    if (self.state == ChatTableStateDisabled) {
-//        return;
-//    }
-    
-    if (self.isDragging) {
-        
+    if (self.contentSize.height == 0) {
+        return;
     }
-    
     CGFloat offsetY = self.contentOffset.y;
     
-//    if (offsetY > 0) {
-//        return;
-//    }
-    
-    if (offsetY < 0) {
+    if (self.isDragging && offsetY < 0) {
         if (self.state == ChatTableStateIdle) {
-            self.state = ChatTableStateWillRefreshing;
-            NSLog(@"   ---   :   %@ ---   ",@"WillRefreshing");
-        }else if (self.state == ChatTableStateWillRefreshing) {
-            self.state = ChatTableStateRefreshing;
-            NSLog(@"   ---   :   %@ ---   ",@"   Refreshing");
+            self.state = ChatTableStateUpToRefreshing;
+            NSLog(@"=== --  : %@ --- : ",@"strongSelf");
         }
     }
+    
+    if (self.state == ChatTableStateUpToRefreshing) {
+        self.state = ChatTableStateRefreshing;
+    }
 }
- 
 
 -(void)setState:(ChatTableViewState)state{
     if (state == self.state) {
@@ -82,8 +72,7 @@ typedef NS_ENUM(NSUInteger, ChatTableViewState) {
     if (_state == ChatTableStateRefreshing){
         
         if (self.refreshHandler) {
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.25 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-                self.state = ChatTableStateIdle;
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 self.refreshHandler();
             });
         }

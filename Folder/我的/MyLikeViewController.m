@@ -106,8 +106,6 @@
          
         [cell.like_btn addTarget:self action:@selector(like:) forControlEvents:(UIControlEventTouchUpInside)];
         
-        [cell.vr_btn addTarget:self action:@selector(show_vr:) forControlEvents:(UIControlEventTouchUpInside)];
-        
         return cell;
     }else{ // image
         MomentImageCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MomentImageCell"];

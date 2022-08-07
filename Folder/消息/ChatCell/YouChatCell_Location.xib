@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -31,6 +31,9 @@
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FLX-oK-Pyr">
                                 <rect key="frame" x="0.0" y="0.0" width="184" height="160"/>
+                                <connections>
+                                    <action selector="location_clicked:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="2hh-aP-e6N"/>
+                                </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="z7W-7E-2iK">
                                 <rect key="frame" x="8" y="12" width="168" height="19.5"/>
@@ -92,7 +95,6 @@
             <color key="backgroundColor" name="chat_bg_236_111"/>
             <connections>
                 <outlet property="avatar_image" destination="8Ql-YJ-fuk" id="ajP-uE-iLE"/>
-                <outlet property="map_btn" destination="FLX-oK-Pyr" id="QRg-pl-zcT"/>
                 <outlet property="map_view" destination="8ED-zI-fNY" id="Glc-hY-YyO"/>
                 <outlet property="subtitle_label" destination="Kbw-uS-hpn" id="0Ei-sC-NGZ"/>
                 <outlet property="title_label" destination="z7W-7E-2iK" id="2ED-ds-7Dg"/>

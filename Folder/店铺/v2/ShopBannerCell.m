@@ -14,6 +14,7 @@
 #import "BulletinListController.h"
 #import "CreateShopController.h"
 #import "ImagePreview.h"
+#import "BannersViewController.h"
 
 @interface ShopBannerCell (){
     NSMutableDictionary *_shop_dic;
@@ -48,7 +49,6 @@
 
     self.moments_view.layer.borderColor = [UIColor whiteColor].CGColor;
     self.bulletin_view.layer.borderColor = [UIColor groupTableViewBackgroundColor].CGColor;
-
 }
 
 -(void)fill_view:(NSMutableDictionary *)dic{
@@ -83,10 +83,14 @@
 
 - (IBAction)to_shop_info_vc:(id)sender {
     
+    BannersViewController *vc = [[BannersViewController alloc]init];
+    vc.shop_id = _shop_dic[@"shop_id"]; //todo
+    vc.bannerArray = _shop_dic[@"banner_list"];
     UINavigationController *navi = (id) UIApplication.sharedApplication.keyWindow.rootViewController;
-    UIViewController *vc = navi.visibleViewController;
     
-    NSLog(@"---++ : %@ ---- : ",vc);
+    UIViewController *top = navi.visibleViewController;
+
+    [((UINavigationController *)top.parentViewController) pushViewController:vc animated:YES];
 }
 
 - (IBAction)show_map:(id)sender {
@@ -162,9 +166,7 @@
     [navi.navigationController pushViewController:vc animated:YES];
 }
 
-
-
-
+//used for autosize
 -(UICollectionViewLayoutAttributes *)preferredLayoutAttributesFittingAttributes:(UICollectionViewLayoutAttributes *)layoutAttributes{
     
     CGSize size = [self.contentView systemLayoutSizeFittingSize:layoutAttributes.size];

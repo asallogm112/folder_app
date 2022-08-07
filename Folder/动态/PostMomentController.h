@@ -13,8 +13,9 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface PostMomentController : UIViewController<UINavigationControllerDelegate,UIImagePickerControllerDelegate>
+@interface PostMomentController : UIViewController
 
+@property (nonatomic, assign) PHAssetMediaType mediaType;
 @end
 
 NS_ASSUME_NONNULL_END

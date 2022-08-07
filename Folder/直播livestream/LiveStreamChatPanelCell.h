@@ -12,7 +12,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface LiveStreamChatPanelCell : UICollectionViewCell
 
-@property (nonatomic, strong) NSDictionary *info_dic;
+@property (nonatomic, strong) NSMutableDictionary *info_dic;
+
+-(void)startPlaying;
+-(void)stopPlaying;
+
 @end
 
 NS_ASSUME_NONNULL_END

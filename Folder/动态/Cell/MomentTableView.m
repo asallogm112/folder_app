@@ -10,25 +10,26 @@
 
 typedef NS_ENUM(NSUInteger, RefreshState) {
     RefreshStateIdle,
-    RefreshStatePulling,
     RefreshStateUpToRefresh,
     RefreshStateRefreshing,
-    RefreshStateLoadMore,
-    RefreshStateEmpty,
+    RefreshStateUpToLoadMore,
+    RefreshStateLoadingMore,
     RefreshStateNoMoreData,
 };
 
 @interface MomentTableView ()
- 
-@property (nonatomic, strong) UIActivityIndicatorView *center_indicator;
+
 @property (nonatomic, strong) UIActivityIndicatorView *bottom_indicator;
+@property (nonatomic, strong) UILabel *tip_label;
 
 @property (nonatomic, assign) RefreshState refreshState;
-@property (nonatomic, strong) UILabel *tip_label;
+@property (nonatomic, assign) RefreshState loadMoreState;
 
 @property (nonatomic, strong) UIView *refresh_view;
 @property (nonatomic, strong) CAShapeLayer *progress_layer;
-@property (nonatomic, assign) int refresh_height;
+@property (nonatomic, assign) CGFloat refresh_height;
+
+@property (nonatomic, assign) BOOL adjustedFrame;
 
 @end
 
@@ -36,137 +37,226 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
 
 -(void)awakeFromNib{
     [super awakeFromNib];
-     
-    [self addSubview:self.center_indicator];
-    
-    [self addObserver:self forKeyPath:@"contentSize" options:(NSKeyValueObservingOptionNew) context:nil];
-    [self addObserver:self forKeyPath:@"contentOffset" options:(NSKeyValueObservingOptionNew) context:nil];
-    
+        
     self.refresh_height = 50;
-    self.contentInset = UIEdgeInsetsMake(0, 0, self.refresh_height, 0);//bottom load more && no more data
-
+    self.contentInset = UIEdgeInsetsMake(0, 0, self.refresh_height, 0);//bottom inset
+    [self setup];
 }
 
--(void)layoutSubviews{
-    [super layoutSubviews];
-    self.center_indicator.center = CGPointMake(CGRectGetMidX(self.bounds), CGRectGetMidY(self.bounds));
-     
+-(void)setup{
     if (_refresh_view == nil) {
-        _refresh_view = [[UIView alloc] initWithFrame:CGRectMake(0, - self.refresh_height, self.refresh_height, self.refresh_height)];
-        _refresh_view.center = CGPointMake(self.frame.size.width / 2, - self.refresh_height / 2);
-//        _refresh_view.transform = CGAffineTransformMakeRotation(-M_PI/4);
+        _refresh_view = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.refresh_height, self.refresh_height)];
         
-        CAGradientLayer *layer_right = [CAGradientLayer layer];
+        UIColor *strokeColor = [UIColor colorWithRed:57/255.0 green:129/255.0 blue:136/255.0 alpha:1];
+        CGFloat lineWidth = 3;
+        CGFloat radius = 28/2;
+        CGFloat y = self.refresh_height / 2 - radius;
         
-        layer_right.frame = CGRectMake(20, 5, 20, 40);
-        layer_right.colors = @[(id)[[UIColor whiteColor] colorWithAlphaComponent:0.5].CGColor,(id)[[UIColor redColor] colorWithAlphaComponent:0.85].CGColor];
+        //--left
+        CAGradientLayer *left = [CAGradientLayer layer];
+            
+        left.frame = CGRectMake(self.refresh_height/2 - radius, y , radius, radius * 2);
+        left.colors = @[(id)[strokeColor colorWithAlphaComponent:0.5].CGColor,(id)strokeColor.CGColor];
         
-        [_refresh_view.layer addSublayer:layer_right];
+        left.startPoint = CGPointMake(1, 1);
+        left.endPoint = CGPointMake(0, 0);
         
-        CAGradientLayer *layer_left = [CAGradientLayer layer];
+        //--right
+        CAGradientLayer *right = [CAGradientLayer layer];
+        right.frame = CGRectMake(self.refresh_height/2, y, radius, radius * 2);
         
-        layer_left.frame = CGRectMake(0, 5, 20, 40);
-        layer_left.colors = @[(id)[[UIColor redColor] colorWithAlphaComponent:0.55].CGColor,(id)[UIColor redColor].CGColor];
-        layer_left.startPoint = CGPointMake(0.5, 1);
-        layer_left.endPoint = CGPointMake(0.5, 0);
+        right.colors = @[(id)[UIColor whiteColor].CGColor,(id)[strokeColor colorWithAlphaComponent:0.53].CGColor];
         
-        [_refresh_view.layer addSublayer:layer_left];
-         
-        CAShapeLayer *shape_layer = [CAShapeLayer layer];
-        shape_layer.frame = _refresh_view.bounds;
+        right.startPoint = CGPointZero;
+        right.endPoint = CGPointMake(0, 1);
+
+        //--mask
+        CAGradientLayer *gradient = [CAGradientLayer layer];
+        [gradient addSublayer:left];
+        [gradient addSublayer:right];
         
-        int corner = 28;
-        UIBezierPath *path = [UIBezierPath bezierPathWithRoundedRect:CGRectMake(0, 0, corner, corner) cornerRadius:corner/2];
+        CGRect rect = CGRectMake(left.frame.origin.x + lineWidth, y + lineWidth, radius * 2 - lineWidth * 2, radius * 2 - lineWidth * 2);
         
-        shape_layer.lineWidth = 3.0;
-        shape_layer.fillColor = [UIColor clearColor].CGColor;
-        shape_layer.strokeColor = [UIColor greenColor].CGColor;
-        shape_layer.path = path.CGPath;
+        UIBezierPath *path = [UIBezierPath bezierPathWithRoundedRect:rect cornerRadius:rect.size.width/2];
         
-        [_refresh_view.layer addSublayer:shape_layer];
- 
-        _progress_layer = shape_layer;
+        CAShapeLayer *mask_layer = [CAShapeLayer layer];
+        mask_layer.path = path.CGPath;
+        mask_layer.lineWidth = lineWidth;
+        mask_layer.fillColor = [UIColor clearColor].CGColor;
+        mask_layer.strokeColor = strokeColor.CGColor;
         
-//        [_refresh_view.layer setMask:shape_layer];
+        [gradient setMask:mask_layer];
         
+        [_refresh_view.layer addSublayer:gradient];
+        
+        _progress_layer = mask_layer;
+        
+        _refresh_view.transform = CGAffineTransformMakeRotation(M_PI);
         [self addSubview:_refresh_view];
     }
 }
 
--(void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context{
-    if ([keyPath isEqualToString:@"contentSize"]) {
-        [self contentSizeDidChange];
-    }else if ([keyPath isEqualToString:@"contentOffset"]){
-        [self offsetDidChange];
+-(void)layoutSubviews{
+    [super layoutSubviews];
+
+    if (self.adjustedFrame == NO) {
+        self.adjustedFrame = YES;
+        CGFloat center_y = - self.refresh_height / 2 + 4;
+        _refresh_view.center = CGPointMake(self.frame.size.width / 2, center_y);
     }
 }
 
--(void)contentSizeDidChange{
-    CGSize size = self.contentSize;
-    if (size.height > 0) {
-        [self.center_indicator removeFromSuperview];
-        self.tip_label.center = CGPointMake(size.width / 2, size.height + self.contentInset.bottom/2);
-    }
-}
-
--(void)offsetDidChange{
+-(void)contentOffsetDidChange{
     
-    CGFloat offset_y = self.contentOffset.y;
-    CGFloat content_height = self.contentSize.height;
-    CGFloat height = self.frame.size.height;
-    
-    if (self.refreshState == RefreshStateRefreshing || self.refreshState == RefreshStateLoadMore) {
+    if (_refreshState == RefreshStateRefreshing || self.loadMoreState == RefreshStateLoadingMore) {
         return;
     }
     
+    CGFloat offset_y = self.contentOffset.y;
+    CGFloat self_height = self.frame.size.height;
+    CGFloat content_height = self.contentSize.height;
+
+    if(offset_y < 0){ //pulling state
+        CGFloat ratio = fabs(offset_y) / (self.refresh_height);
+        self.progress_layer.strokeEnd = ratio;
+    }
+    
+    //refresh
     if (self.isDragging) {
         
-        if (offset_y < -50) { //up to refresh state
+        if (offset_y < -self.refresh_height) { //up to refresh state
             self.refreshState = RefreshStateUpToRefresh;
-        }else if(offset_y < 0){ //pulling state
-            
-            CGFloat ratio = fabs(offset_y) /50;
-            self.progress_layer.strokeEnd = ratio;
-            self.refreshState = RefreshStatePulling;
-            
-        }else if (offset_y > content_height - height - 20) { //向上偏移 20 loading more
-            self.refreshState = RefreshStateLoadMore;
-        }else{ //中间位置 noop
+        }else{
             self.refreshState = RefreshStateIdle;
         }
-    }else{ //手松开
-        if (offset_y < -50 && self.refreshState == RefreshStateUpToRefresh) { //up to refresh state
-            self.refreshState = RefreshStateRefreshing;
-            [[[UIImpactFeedbackGenerator alloc]initWithStyle:UIImpactFeedbackStyleLight] impactOccurred];
-             
-            [UIView animateWithDuration:0.2 animations:^{
-                
-                UIEdgeInsets inset = self.contentInset;
-                inset.top = self.refresh_height;
-                self.contentInset = inset;
-                
-                CGPoint offset = self.contentOffset;
-                offset.y = -self.refresh_height;
-                [self setContentOffset:offset animated:NO];
-            }];
+    }
+    else{ //手松开
+        if (_refreshState == RefreshStateUpToRefresh) { //up to refresh state
+            [self beginRefreshing];
+        }
+    }
+    
+    //不需要加载更多
+    if (_loadMoreState == RefreshStateNoMoreData) {
+        if (self.tip_label.frame.origin.y < content_height) {
+        
+        }
+        [self update_btm_status];
+        return;
+    }
+    if (content_height <= 100 || offset_y <= 100) {
+        return;
+    }
+    
+    if (offset_y < content_height - self_height - 44) { //偏移 44, 加载更多
+        return;
+    }else{
+        if (_loadMoreState != RefreshStateNoMoreData) {
+            self.loadMoreState = RefreshStateUpToLoadMore;
+        }
+        if (self.loadMoreState == RefreshStateUpToLoadMore) { //load more
+            self.loadMoreState = RefreshStateLoadingMore;
             
-//            [self.refresh_view performSelector:@selector(startAnimating)];
+            if (self.loadMoreBlock) {
+                self.loadMoreBlock();
+            }
+            [self update_btm_status];
         }
     }
 }
- 
--(UIActivityIndicatorView *)center_indicator{
-    if (_center_indicator == nil) {
-        _center_indicator = [[UIActivityIndicatorView alloc] init];
-        if (@available(iOS 13.0, *)) {
-            _center_indicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyleMedium;
-        } else {
-            _center_indicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyleGray;
+
+-(void)beginRefreshing{
+    
+    if (_refreshState != RefreshStateRefreshing) {
+        _refreshState = RefreshStateRefreshing;
+        if (self.refreshBlock) {
+            self.refreshBlock();
         }
-        _center_indicator.hidesWhenStopped = YES;
-        [_center_indicator startAnimating];
     }
-    return _center_indicator;
+    
+    [[[UIImpactFeedbackGenerator alloc]initWithStyle:UIImpactFeedbackStyleLight] impactOccurred];
+    
+    [UIView animateWithDuration:0.2 animations:^{
+        
+        UIEdgeInsets inset = self.contentInset;
+        inset.top = self.refresh_height;
+        self.contentInset = inset;
+        
+        CGPoint offset = self.contentOffset;
+        offset.y = -self.refresh_height;
+        [self setContentOffset:offset animated:NO];
+    }];
+    
+    CABasicAnimation *anim = [CABasicAnimation animationWithKeyPath:@"transform.rotation.z"];
+    anim.repeatCount = MAXFLOAT;
+    anim.duration = 0.35;
+    anim.fromValue = [NSNumber numberWithInt:0];
+    anim.toValue = [NSNumber numberWithLong:2*M_PI];
+    
+    [_refresh_view.layer addAnimation:anim forKey:@"rotate"];
+}
+
+-(void)endRefreshing{
+    
+    if (_refreshState == RefreshStateRefreshing) {
+        self.refreshState = RefreshStateIdle;
+
+        [UIView animateWithDuration:0.25 animations:^{
+            
+            UIEdgeInsets inset = self.contentInset;
+            inset.top = 0;
+            self.contentInset = inset;
+            
+            CGPoint offset = self.contentOffset;
+            offset.y = 0;
+            [self setContentOffset:offset animated:NO];
+        }];
+        [_refresh_view.layer removeAllAnimations];
+    }
+}
+
+-(void)endLoadingMore{
+    if (_loadMoreState == RefreshStateLoadingMore) {
+        self.loadMoreState = RefreshStateIdle;
+        
+        self.bottom_indicator.hidden = YES;
+        [self.bottom_indicator stopAnimating];
+        self.tip_label.text = @"";
+    }
+}
+
+-(void)showError{
+    self.refreshState = RefreshStateIdle;
+    self.loadMoreState = RefreshStateIdle;
+}
+
+-(void)showNoMoreData{
+    
+    self.loadMoreState = RefreshStateNoMoreData;
+    [self update_btm_status];
+}
+
+-(void)update_btm_status{
+    
+    if (_loadMoreState == RefreshStateLoadingMore) {
+        self.bottom_indicator.hidden = NO;
+        [self.bottom_indicator startAnimating];
+        self.tip_label.text = @"加载中";
+    }
+    else if (self.loadMoreState == RefreshStateNoMoreData){
+        self.bottom_indicator.hidden = YES;
+        [self.bottom_indicator stopAnimating];
+        self.tip_label.text = @"暂无更多了";
+    }
+    
+    CGSize contentSize = self.contentSize;
+    
+    CGFloat center_y = contentSize.height + self.contentInset.bottom /2;
+    
+    [self.tip_label sizeToFit];
+    self.tip_label.center = CGPointMake(contentSize.width / 2 + 3, center_y);
+        
+    self.bottom_indicator.center = CGPointMake(_tip_label.frame.origin.x - 15, center_y);
 }
 
 -(UIActivityIndicatorView *)bottom_indicator{
@@ -178,10 +268,7 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
             _bottom_indicator.activityIndicatorViewStyle = UIActivityIndicatorViewStyleGray;
         }
         _bottom_indicator.hidesWhenStopped = YES;
-        [_bottom_indicator startAnimating];
-        
-        // 44 : width 8: padding
-        _bottom_indicator.frame = CGRectMake(self.tip_label.frame.origin.x - 44 - 8, self.tip_label.frame.origin.y, 44, 44);
+        [_bottom_indicator sizeToFit];
         [self addSubview:_bottom_indicator];
     }
     return _bottom_indicator;
@@ -189,12 +276,11 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
 
 -(UILabel *)tip_label{
     if (_tip_label == nil) {
-        _tip_label = [[UILabel alloc]initWithFrame:CGRectMake(0, 0, 100, 50)];
+        _tip_label = [[UILabel alloc]initWithFrame:CGRectMake(0, 0, 100, 40)];
         _tip_label.font = [UIFont systemFontOfSize:14];
         _tip_label.textAlignment = NSTextAlignmentCenter;
         _tip_label.textColor = [UIColor lightGrayColor];
         _tip_label.text = @"没有更多了";
-        [_tip_label sizeToFit];
         [self addSubview:_tip_label];
     }
     return _tip_label;
@@ -204,12 +290,7 @@ typedef NS_ENUM(NSUInteger, RefreshState) {
     [super didMoveToWindow];
     
     if (self.window && self.refreshState == RefreshStateRefreshing) {
-//        [self.refresh_view performSelector:@selector(startAnimating)];
+        [self beginRefreshing];
     }
 }
-
--(void)dealloc{
-    [self removeObserver:self forKeyPath:@"contentSize"];
-}
-
 @end

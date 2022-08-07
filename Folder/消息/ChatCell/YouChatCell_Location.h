@@ -7,13 +7,11 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "AbstractPacket.h"
+#import "BasePacket.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface YouChatCell_Location : UITableViewCell
-
-@property (weak, nonatomic) IBOutlet UIButton *map_btn;
 
 -(void)fill_view:(ChatPacket *)msg;
 

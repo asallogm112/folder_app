@@ -11,11 +11,10 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface CommentListView : UIView
-  
-@property (weak, nonatomic) IBOutlet UILabel *title_label;
 
 @property (nonatomic, strong) NSString *moment_id;
 @property (nonatomic, strong) NSString *publisher_id;
+@property (weak, nonatomic) IBOutlet UILabel *title_label;
 
 //options
 @property (nonatomic, strong) NSString *reply_to_cid;

@@ -18,18 +18,43 @@ static UserEntity *_sharedUser;
     
     if (_sharedUser == nil) {
         NSString *path = [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) objectAtIndex:0] stringByAppendingPathComponent:@"User.archive"];
-        NSDictionary *user = [NSKeyedUnarchiver unarchiveObjectWithFile:path];
-        _sharedUser = [UserEntity mj_objectWithKeyValues:user];
+        
+        if (@available(iOS 12, *)) {
+            NSData *data = [NSData dataWithContentsOfFile:path];
+            NSDictionary *dic = [NSKeyedUnarchiver unarchivedObjectOfClass:[NSDictionary class] fromData:data error:nil];
+            if (dic.allKeys.count > 0) {
+                _sharedUser = [UserEntity mj_objectWithKeyValues:dic];
+            }
+        } else {
+            
+            NSDictionary *dic = [NSKeyedUnarchiver unarchiveObjectWithFile:path];
+            if (dic.allKeys.count > 0) {
+                _sharedUser = [UserEntity mj_objectWithKeyValues:dic];
+            }
+        }
     }
     return _sharedUser;
 }
-
 
 +(BOOL)isLogin{
     if ([UserEntity sharedUser].user_id) {
         return YES;
     }
     return NO;
+}
+
++(BOOL)logOut{
+    _sharedUser = nil;
+    
+    NSString *path = [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) objectAtIndex:0] stringByAppendingPathComponent:@"User.archive"];
+    
+    if (@available(iOS 12.0, *)) {
+        NSData *data = [NSKeyedArchiver archivedDataWithRootObject:@{} requiringSecureCoding:YES error:nil];
+        [data writeToFile:path options:(NSDataWritingAtomic) error:nil];
+    } else {
+        [NSKeyedArchiver archiveRootObject:@{} toFile:path];
+    }
+    return YES;
 }
 
 +(void)update_user_push_setting{

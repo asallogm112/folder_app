@@ -1,12 +1,12 @@
 //
-//  HomeViewController.m
+//  TabHomeViewController.m
 //  Nearby
 //
 //  Created by chen on 2020/3/16.
 //  Copyright © 2020 CJ. All rights reserved.
 //
 
-#import "HomeViewController.h"
+#import "TabHomeViewController.h"
 #import "BannerCollectionCell.h"
 #import "HomeNavigateCell.h"
 #import "HomeCatalogCell.h"
@@ -18,169 +18,140 @@
 #import "InteractiveNavigationController.h"
 #import "SearchViewController.h"
 #import "UserEntity.h"
+#import "ZLCollectionViewVerticalLayout.h"
+#import "HomeWaterfallCell.h"
+#import "Utils.h"
+#import "ApplyShopController.h"
 
-@interface HomeViewController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
+
+@interface TabHomeViewController ()<UICollectionViewDataSource,ZLCollectionViewBaseFlowLayoutDelegate>
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
 @property (weak, nonatomic) IBOutlet UIView *search_view;
 
-@property (nonatomic, strong) NSDictionary *dataSourceDic;
-
+@property (nonatomic, strong) NSArray *section_list;
 
 @end
 
-@implementation HomeViewController
+@implementation TabHomeViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    [self.collectionview registerNib:[UINib nibWithNibName:@"BannerCollectionCell" bundle:nil] forCellWithReuseIdentifier:@"BannerCollectionCell"];
+    //blur
+    //iVBORw0KGgoAAAANSUhEUgAAAAUAAAADCAIAAADUVFKvAAAAO0lEQVQIHQEwAM//AdKfYvj/B7PI5jEmH/7v1QHDp4IE8+UE8dePuv8E+OABqoZhAwAC1dDEHfsK3AH3klQaGzvofS0AAAAASUVORK5CYII=
+    
+    //https://p3.douyinpic.com/tos-cn-p-0015/31e754d089054255ad232918b255966f_1588741628~tplv-dy-resize-origshort-autoq-75:248.awebp?from=4257465056_large&s=PackSourceEnum_PUBLISH&se=false&sh=&sc=dynamic_cover&l=2021052114365101013112522619BEB2BD&biz_tag=
+    [self.collectionview registerNib:[UINib nibWithNibName:@"HomeWaterfallCell" bundle:nil] forCellWithReuseIdentifier:@"HomeWaterfallCell"];
     [self.collectionview registerNib:[UINib nibWithNibName:@"HomeNavigateCell" bundle:nil] forCellWithReuseIdentifier:@"HomeNavigateCell"];
     [self.collectionview registerNib:[UINib nibWithNibName:@"HomeCatalogCell" bundle:nil] forCellWithReuseIdentifier:@"HomeCatalogCell"];
     
     [self.collectionview registerNib:[UINib nibWithNibName:@"HomeHeaderView" bundle:nil] forSupplementaryViewOfKind:UICollectionElementKindSectionHeader withReuseIdentifier:@"HomeHeaderView"];
     
     self.search_view.layer.cornerRadius = self.search_view.frame.size.height / 2;
+    
+    ZLCollectionViewVerticalLayout *layout = [[ZLCollectionViewVerticalLayout alloc]init];
+    layout.minimumLineSpacing = 8;
+    layout.minimumInteritemSpacing = 8;
+    layout.sectionInset = UIEdgeInsetsMake(0, 15, 15, 15);
+    layout.layoutType = ColumnLayout;
+    layout.delegate = self;
+    self.collectionview.collectionViewLayout = layout;
+    
 }
 
 -(void)viewWillAppear:(BOOL)animated{
+    [super viewWillAppear:animated];
     [self fetch_data];
 }
 
 -(void)fetch_data{
-    [OkHttp GET:@"home" parameters:nil success:^(id json) {
+    [OkHttp GET:@"new_home" parameters:nil success:^(id json) {
         
-//        self.dataSourceDic = json[@"data"];
-//        [self.collectionview reloadData];
+        self.section_list = json[@"data"];
+        [self.collectionview reloadData];
         
     } failure:^(NSError * _Nonnull error) { 
     }];
 }
 
--(UICollectionReusableView *)collectionView:(UICollectionView *)collectionView viewForSupplementaryElementOfKind:(NSString *)kind atIndexPath:(NSIndexPath *)indexPath{
+-(NSInteger)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewFlowLayout *)collectionViewLayout columnCountOfSection:(NSInteger)section{
     
-    if ([kind isEqualToString:UICollectionElementKindSectionHeader]) {
-        
-        HomeHeaderView *view=[collectionView dequeueReusableSupplementaryViewOfKind:kind withReuseIdentifier:@"HomeHeaderView" forIndexPath:indexPath];
-        
-        if (indexPath.section == 2) {
-            view.title_label.text = @"目录分类";
-        }else{
-            view.title_label.text = @"";
-        }
-        
-        return view;
+    NSArray *section_items = self.section_list[section];
+    
+    NSDictionary *dic = section_items[0];
+    
+    int column = [dic[@"column"] intValue];
+    if (column <= 0) {
+        column = 2;
     }
-    return nil;
-}
-
--(CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout referenceSizeForHeaderInSection:(NSInteger)section{
-    if (section == 0 || section == 1) {
-        return CGSizeZero;
-    }
-    CGFloat width = UIScreen.mainScreen.bounds.size.width;
-    return CGSizeMake(width, 40);
+    return column;
 }
 
 -(CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath{
     
-    CGFloat width = UIScreen.mainScreen.bounds.size.width;
-    NSInteger section = indexPath.section;
+    NSArray *section = self.section_list[indexPath.section];
     
-    if (section == 0) {
-        return CGSizeMake(width, 200);
-    }else if (section == 1){
-        return CGSizeMake(width, 10 + 24 + 20 + 18 + 20);
-    }else{
-        return CGSizeMake((width - 40 - 15) / 2, width / 2);
-    }
-}
-
--(UIEdgeInsets)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section{
-    if (section == 0) {
-        return UIEdgeInsetsZero;
-    }
-    return UIEdgeInsetsMake(0, 20, 20, 20);
-}
- 
-
--(CGFloat)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout minimumLineSpacingForSectionAtIndex:(NSInteger)section{ //上下间距
-    return 10;
-}
-
--(CGFloat)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout minimumInteritemSpacingForSectionAtIndex:(NSInteger)section{ //左右间距
-    return 15;
+    CGFloat width = UIScreen.mainScreen.bounds.size.width;
+    
+    width = width - 15*2 - 10;
+    
+    NSDictionary *dic = section[indexPath.row];
+    
+    float w = [dic[@"width"] floatValue];
+    int h = [dic[@"height"] intValue];
+    
+    return CGSizeMake(w*width, h);
 }
 
 -(NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView{
-    if (!self.dataSourceDic || !self.dataSourceDic.allKeys.count) {
-        return 0;
-    }
-    return 3;
+    
+    return self.section_list.count;
 }
 
 -(NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section{
      
-    if (section == 2) { // 文件夹目录
-        NSArray *catalogs = self.dataSourceDic[@"catalog_list"];
-        return catalogs.count;
-    }
-    return 1;
+    NSArray *section_items = self.section_list[section];
+    
+    return section_items.count;
 }
 
 -(UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
-    NSInteger section = indexPath.section;
-    NSInteger row = indexPath.row;
     
-    if (section == 0) {
+    HomeWaterfallCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"HomeWaterfallCell" forIndexPath:indexPath];
+    
+    NSArray *section_items = self.section_list[indexPath.section];
+    
+    NSDictionary *dic = section_items[indexPath.row];
+    
+    if (dic[@"bg_url"]) {
         
-        BannerCollectionCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"BannerCollectionCell" forIndexPath:indexPath];
-        NSArray *banner_list = self.dataSourceDic[@"banner_list"];
-        cell.dataSource = banner_list;
-        
-        return cell;
-    }else if (section == 1){
-        
-        NSArray *navigate_list = self.dataSourceDic[@"navigate_list"];
-        HomeNavigateCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"HomeNavigateCell" forIndexPath:indexPath];
-
-        cell.data_array = navigate_list;
-        cell.delegate = self;
-        return cell;
     }else{
-        NSArray *catalog_list = self.dataSourceDic[@"catalog_list"];
-        NSDictionary *model = catalog_list[row];
         
-        HomeCatalogCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"HomeCatalogCell" forIndexPath:indexPath];
-        
-        NSString *base = @"iVBORw0KGgoAAAANSUhEUgAAAAUAAAADCAIAAADUVFKvAAAAO0lEQVQIHQEwAM//AdKfYvj/B7PI5jEmH/7v1QHDp4IE8+UE8dePuv8E+OABqoZhAwAC1dDEHfsK3AH3klQaGzvofS0AAAAASUVORK5CYII=";
-        
-        NSData *data = [[NSData alloc]initWithBase64EncodedString:base options:0];
-         
-        UIImage *image = [UIImage imageWithData:data];
-        
-        [cell.image_view sd_setImageWithURL:[NSURL URLWithString:@"https://p3.douyinpic.com/tos-cn-p-0015/31e754d089054255ad232918b255966f_1588741628~tplv-dy-resize-origshort-autoq-75:248.awebp?from=4257465056_large&s=PackSourceEnum_PUBLISH&se=false&sh=&sc=dynamic_cover&l=2021052114365101013112522619BEB2BD&biz_tag="] placeholderImage:image];
-        
-        cell.title_label.text = model[@"title"];
-        
-        return cell;
+        cell.title_label.text = dic[@"title"];
+        cell.backgroundColor = [Utils hexColor:dic[@"bg_color"]];
+        cell.layer.cornerRadius = 8;
+        cell.layer.masksToBounds = YES;
     }
+    
+    if (dic[@"title_color"]) {
+        cell.title_label.textColor = [Utils hexColor:dic[@"title_color"]];
+    }else{
+        float rgb = 34/255.0;
+        cell.title_label.textColor = [UIColor colorWithRed:rgb green:rgb blue:rgb alpha:1];
+    }
+    
+    return cell;
 }
 
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
 
     if (indexPath.section == 1) {
         
-        NSMutableDictionary *params = @{}.mutableCopy;
-        [params setValue:UserEntity.sharedUser.phone forKey:@"phone"];
+        ApplyShopController *vc = [[ApplyShopController alloc]init];
         
-        [OkHttp GET:@"shop/submit_apply_shop" parameters:params success:^(id  _Nonnull json) {
-            
-        } failure:^(NSError * _Nonnull error) {
-
-        }];
+        [self.navigationController pushViewController:vc animated:YES];
     }
 }
-
 
 - (IBAction)doSearch:(id)sender {
     SearchViewController *vc = [[SearchViewController alloc]init];

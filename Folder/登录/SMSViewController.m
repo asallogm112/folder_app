@@ -11,6 +11,7 @@
 #import <WXApi.h>
 #import "Toast.h"
 #import "OkHttp.h"
+#import "H5ViewController.h"
 
 @interface SMSViewController ()<UITextFieldDelegate>
 
@@ -28,11 +29,7 @@
     [super viewDidLoad];
     
     [self.phoneField becomeFirstResponder];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textFieldDidChange) name:UITextFieldTextDidChangeNotification object:nil];
-}
-
-- (IBAction)popVC:(id)sender {
-    [self.navigationController popViewControllerAnimated:YES];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(update_btn_status) name:UITextFieldTextDidChangeNotification object:nil];
 }
 
 - (IBAction)getCode:(id)sender {
@@ -55,10 +52,16 @@
     }];
 }
 
-- (IBAction)protocol:(id)sender {
+- (IBAction)showProtocol:(id)sender {
+    H5ViewController *vc = [[H5ViewController alloc]init];
+    vc.title = @"用户协议";
+    [self.navigationController pushViewController:vc animated:YES];
 }
 
-- (IBAction)privacy:(id)sender {
+- (IBAction)showPrivacy:(id)sender {
+    H5ViewController *vc = [[H5ViewController alloc]init];
+    vc.title = @"隐私政策";
+    [self.navigationController pushViewController:vc animated:YES];
 }
 
 - (IBAction)wxLogin:(id)sender {
@@ -106,6 +109,7 @@
         }
         return YES;
     }
+        
     if (textField == self.phoneField) {
         if (text.length == 3) {
             textField.text = [text stringByAppendingString:@" "];
@@ -122,7 +126,7 @@
     return YES;
 }
 
--(void)textFieldDidChange{
+-(void)update_btn_status{
     
     if (self.phoneField.text.length >= 9) { //13
         self.smsBtn.enabled = YES;
@@ -134,7 +138,7 @@
     
     if (self.phoneField.text.length >= 9 && self.codeField.text.length >= 4) {//13
         self.loginBtn.enabled=YES;
-        [self.loginBtn setBackgroundColor:[UIColor systemGreenColor]];
+        [self.loginBtn setBackgroundColor:[UIColor colorWithRed:60/255.0 green:130/255.0 blue:140/255.0 alpha:1]];
     }else{
         self.loginBtn.enabled=NO;
         [self.loginBtn setBackgroundColor:[UIColor groupTableViewBackgroundColor]];
@@ -143,5 +147,9 @@
   
 -(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
     [self.view endEditing:YES];
+}
+
+- (IBAction)popVC:(id)sender {
+    [self.navigationController popViewControllerAnimated:YES];
 }
 @end

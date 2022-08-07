@@ -238,6 +238,7 @@
     
     [vc addAction:[UIAlertAction actionWithTitle:@"清空所有聊天记录" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
         
+        [Toast showWithText:@"清空成功" inView:self.view];
         [DBTool clearAllHistory];
         [DBTool deleteAllSessions];
     }]];

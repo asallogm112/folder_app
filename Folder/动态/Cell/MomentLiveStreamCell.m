@@ -15,23 +15,29 @@
 #import <SDWebImage.h>
 #import "LiveStreamPlayListView.h"
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated"
+
 @interface MomentLiveStreamCell ()
 
 @property (weak, nonatomic) IBOutlet UIButton *avatar_btn;
 @property (weak, nonatomic) IBOutlet UIButton *location_btn;
 @property (weak, nonatomic) IBOutlet UIButton *comment_btn;
 @property (weak, nonatomic) IBOutlet UIButton *like_btn;
-@property (weak, nonatomic) IBOutlet UIButton *vr_btn;
+
 @property (weak, nonatomic) IBOutlet UILabel *name_label;
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
 @property (weak, nonatomic) IBOutlet UILabel *time_label;
 @property (weak, nonatomic) IBOutlet UIImageView *image_view;
 @property (weak, nonatomic) IBOutlet UIView *container_view;
-@property (weak, nonatomic) IBOutlet UIVisualEffectView *blur_view;
 
 @property (nonatomic, strong) KSYMoviePlayerController *player;
 @property (nonatomic, strong) NSDictionary *dic;
 
+@property (weak, nonatomic) IBOutlet UIVisualEffectView *blur_view;
+@property (weak, nonatomic) IBOutlet UILabel *live_ended_label;
+
+@property (nonatomic, assign) BOOL isInterrupted;
 @end
 
 @implementation MomentLiveStreamCell
@@ -55,27 +61,36 @@
     if (self.player.isPlaying == NO) {
         
         NSString *tcUrl = [Utils streamEncrypt:_dic];
-        [self.player reset:NO];
+        tcUrl = [NSString stringWithFormat:@"%@/%@/%@",_dic[@"host"],_dic[@"app"],_dic[@"stream"]];
+
+        [self.player reset:YES];
         [self.player setUrl:[NSURL URLWithString:tcUrl]];
         
         _player.view.frame = self.image_view.bounds;
         if (_player.view.superview != self) {
-            [self.container_view insertSubview:_player.view belowSubview:self.blur_view];
+            [self.container_view addSubview:_player.view];
         }
-
         [_player prepareToPlay];
+        self.blur_view.hidden = NO;
+        self.live_ended_label.hidden = YES;
     }
 }
 
 -(void)stopPlaying{
     if (_player.isPlaying) {
-        [_player reset:NO];
+        [_player reset:YES];
+        self.isInterrupted = NO;
     }
 }
 
 -(void)willMoveToWindow:(UIWindow *)newWindow{
     if (newWindow == nil) {
         [self stopPlaying];
+        self.isInterrupted = YES;
+    }else{
+        if (self.isInterrupted) {
+            [self startPlaying];
+        }
     }
 }
 
@@ -100,17 +115,22 @@
         return;
     }
     
-    if ([noti.name isEqualToString:MPMoviePlayerPlaybackDidFinishNotification]) {
-        [_player reset:YES];
+    if (_player.playbackState == MPMoviePlaybackStatePlaying) {
+        self.live_ended_label.hidden = YES;
+        self.blur_view.hidden = YES;
+    }else{
+        self.live_ended_label.hidden = YES;
         self.blur_view.hidden = NO;
-    }else if ([noti.name isEqualToString:MPMoviePlayerSuggestReloadNotification]){
-        [_player reload:_player.contentURL flush:YES mode:MPMovieReloadMode_Accurate];
     }
     
-    if (_player.playbackState == MPMoviePlaybackStatePlaying) {
-        self.blur_view.hidden = YES;
-    }if (_player.playbackState == MPMoviePlaybackStateStopped) {
+    //直播结束
+    if ([noti.name isEqualToString:MPMoviePlayerPlaybackDidFinishNotification]) {
+        [_player reset:YES];
+        self.live_ended_label.hidden = NO;
         self.blur_view.hidden = NO;
+    }
+    else if ([noti.name isEqualToString:MPMoviePlayerSuggestReloadNotification]){
+        [_player reload:_player.contentURL flush:YES mode:MPMovieReloadMode_Accurate];
     }
 }
     
@@ -125,14 +145,13 @@
     view.originFrame = cellFrame;
     view.player = self.player;
     
-    view.stream_list = @[_dic,_dic,_dic,_dic,_dic,_dic];
+    view.stream_list = @[_dic,_dic,_dic];
     view.completion = ^{
         
         self->_player = [[KSYMoviePlayerController alloc]init];
         self->_player.bufferTimeMax = 0;
-        [self->_player setTimeout:4 readTimeout:4];
+        [self->_player setTimeout:5 readTimeout:5];
         self->_player.view.userInteractionEnabled = NO;
-        self->_player.videoDecoderMode = MPMovieVideoDecoderMode_DisplayLayer;
         
         [self startPlaying];
     };
@@ -146,9 +165,9 @@
         _player.bufferTimeMax = 0;
         [_player setTimeout:4 readTimeout:4];
         _player.view.userInteractionEnabled = NO;
-        _player.videoDecoderMode = MPMovieVideoDecoderMode_DisplayLayer;
     }
     return _player;
 }
 
 @end
+#pragma clang diagnostic pop

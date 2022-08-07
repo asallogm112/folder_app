@@ -8,7 +8,6 @@
 
 #import "TransitioningDelegate.h"
 
-
 @interface TransitioningDelegate ()<UIViewControllerAnimatedTransitioning>
  
 @property (nonatomic, assign) BOOL isInInteraction;
@@ -52,7 +51,7 @@
         self.shouldComplete = fraction >= 0.45;
         
         CGPoint velocity = [gesture velocityInView:gesture.view];
-        if (velocity.x > 1000) {
+        if (velocity.x > 900) {
             self.shouldComplete = YES;
         }
           
@@ -72,7 +71,7 @@
 
 #pragma mark -AnimatedTransitioning
 - (NSTimeInterval)transitionDuration:(nullable id <UIViewControllerContextTransitioning>)context{
-    return 0.5;
+    return 0.4;
 }
  
 -(void)animateTransition:(id<UIViewControllerContextTransitioning>)context{

@@ -1,5 +1,5 @@
 //
-//  StepShopInfoController.h
+//  CreateStepInfoController.h
 //  Folder
 //
 //  Created by chen on 2022/4/24.
@@ -10,10 +10,10 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface StepShopInfoController : UIViewController
+@interface CreateStepInfoController : UIViewController
 
 @property (nonatomic, strong) NSDictionary *obj_dic;
-@property (nonatomic, strong) NSString *config_api;
+@property (nonatomic, strong) NSString *item_list_api;
 @property (nonatomic, strong) NSString *submit_api;
 
 @end

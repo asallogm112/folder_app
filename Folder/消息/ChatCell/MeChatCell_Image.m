@@ -13,7 +13,7 @@
 
 @interface MeChatCell_Image ()
 
-@property (nonatomic, strong) ChatPacket *chat_msg;
+@property (nonatomic, strong) ChatPacket_Image *chat_msg;
 @property (weak, nonatomic) IBOutlet UILabel *msg_status_label;
 
 @property (weak, nonatomic) IBOutlet UIImageView *image_view;
@@ -51,15 +51,27 @@
     [ImagePreview showWithArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
 }
 
--(void)fill_view:(ChatPacket *)msg{
+-(void)fill_view:(ChatPacket *)pkt{
     
+    ChatPacket_Image *msg = (ChatPacket_Image *)pkt;
     _chat_msg = msg;
     
-    [self.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_local_url]];
+    if (self.chat_msg.image_local_url) {
+        [self.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_local_url] completed:^(UIImage * _Nullable image, NSError * _Nullable error, SDImageCacheType cacheType, NSURL * _Nullable imageURL) {
+            
+            if (image) {
+                NSLog(@"=== --  image_local_url: %@ --- : ",@"image");
+            }else{
+                [self.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_url]];
+            }
+        }];
+    }else{
+        [self.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_url]];
+    }
     
     float image_width = msg.image_width;
     float image_height = msg.image_height;
-    float ratio =  image_width/image_height;
+    float ratio = image_width/image_height;
      
     CGFloat max_value = 140;
     
@@ -102,16 +114,18 @@
     }
 }
 
-+(CGFloat)calculate_height:(ChatPacket *)msg{
++(CGFloat)calculate_height:(ChatPacket *)pkt{
+    
+    CGFloat height = 44;
+
+    ChatPacket_Image *msg = (ChatPacket_Image *)pkt;
     
     float image_width = msg.image_width;
     float image_height = msg.image_height;
     float ratio =  image_width/image_height;
-     
+
     CGFloat max_value = 140;
-    
-    CGFloat height = 44;
-    
+
     if (ratio > 1) { //宽 > 高
         height = max_value/ratio;
     }else{ //宽 < 高

@@ -15,6 +15,7 @@
 #import "OkHttp.h"
 #import "ImagePreview.h"
 #import "Utils.h"
+#import "InteractiveNavigationController.h"
 
 @interface StepImageUploadController ()<UICollectionViewDataSource, UICollectionViewDelegateFlowLayout>
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
@@ -159,7 +160,7 @@
     NSDictionary *dic = self.section_list[indexPath.section];
 
     NSArray *image_list = dic[@"image_list"];
-    if (indexPath.row < image_list.count) { //点击图片 preview
+    if (indexPath.row < image_list.count) { //点击图片 preview, todo 添加删除功能
         
         UICollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImageSpacingCollectionCell" forIndexPath:indexPath];
         
@@ -173,6 +174,12 @@
     PhotoPickerController *vc = [[PhotoPickerController alloc]init];
     vc.max_select_count = [dic[@"max_select_count"] intValue] - image_list.count;
     
+    if ([dic[@"title"] containsString:@"视频"]) {
+        vc.media_type = PHAssetMediaTypeVideo;
+    }
+    InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
+    [self presentViewController:navi animated:YES completion:nil];
+
     vc.pickCompletion = ^(NSArray<AssetPhotoModel *> *photoArray) {
         
         NSMutableArray *image_list = dic[@"image_list"];
@@ -182,24 +189,27 @@
         [self.collectionview reloadData];
         
         dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-            [OkHttp uploadAssetImages:photoArray directory:@"test" image_id:dic[@"image_id"] success:^(NSArray * _Nonnull imageDicArray) {
+            
+            if (photoArray.firstObject.asset.mediaType == PHAssetMediaTypeImage) {
                 
-                
-                [OkHttp POST:@"image/upload_images" parameters:@{@"body":imageDicArray} success:^(id  _Nonnull json) {
+                [OkHttp uploadAssetImages:photoArray directory:@"shop" image_id:dic[@"image_id"] progress:nil success:^(NSArray * _Nonnull imageDicArray) {
                     
-                    [self fetch_data];
+                    [OkHttp POST:@"image/upload_images" parameters:@{@"body":imageDicArray} success:^(id  _Nonnull json) {
+                        
+                        [self fetch_data];
+                        
+                    } failure:^(NSError * _Nonnull error) {
+                        
+                    }];
                     
                 } failure:^(NSError * _Nonnull error) {
                     
                 }];
+            }else{
                 
-            } failure:^(NSError * _Nonnull error) {
-                
-            }];
+            }
         });
     };
-    
-    [self presentViewController:vc animated:YES completion:nil];
 }
 
 -(IBAction)popVC:(id)sender{

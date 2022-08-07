@@ -169,9 +169,9 @@
             
             [self.navigationController pushViewController:vc animated:YES];
 
-            vc.completion = ^(NSString * _Nonnull input_text) {
+            vc.completion = ^(NSString * _Nonnull text) {
                 
-                self.bulletin_h5_url = input_text;
+                self.bulletin_h5_url = text;
                 
                 [self.tableview reloadData];
             };

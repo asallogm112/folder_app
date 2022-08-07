@@ -11,7 +11,11 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="OpenLiveStreamController_v2">
             <connections>
+                <outlet property="auth_view" destination="Yct-k5-ejz" id="SXJ-qM-CLl"/>
+                <outlet property="camera_btn" destination="Qxx-44-Lfk" id="Sof-hw-2tm"/>
+                <outlet property="collectionview" destination="xji-J8-Msz" id="NZq-se-3jV"/>
                 <outlet property="main_view" destination="lq0-Aa-wQ1" id="ubS-7C-ELE"/>
+                <outlet property="mic_btn" destination="32k-LL-ehj" id="iZl-ji-8PH"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -23,41 +27,129 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lq0-Aa-wQ1" userLabel="main_view">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                     <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fN7-9E-R3E">
-                            <rect key="frame" x="162" y="780" width="90" height="38"/>
+                        <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" directionalLockEnabled="YES" bounces="NO" pagingEnabled="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="xji-J8-Msz">
+                            <rect key="frame" x="0.0" y="44" width="414" height="818"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="KuT-Vu-oJY">
+                                <size key="itemSize" width="128" height="128"/>
+                                <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                            </collectionViewFlowLayout>
+                            <connections>
+                                <outlet property="dataSource" destination="-1" id="Me5-gR-rlh"/>
+                                <outlet property="delegate" destination="-1" id="9bn-Cm-xXY"/>
+                            </connections>
+                        </collectionView>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fN7-9E-R3E" userLabel="play_btn">
+                            <rect key="frame" x="147" y="782" width="120" height="45"/>
                             <color key="backgroundColor" red="0.80000000000000004" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
-                            <inset key="contentEdgeInsets" minX="22" minY="10" maxX="22" maxY="10"/>
+                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="17"/>
+                            <inset key="contentEdgeInsets" minX="25" minY="12" maxX="25" maxY="12"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                            <state key="normal" title="Button">
+                            <state key="normal" title="开启直播">
                                 <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </state>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                    <integer key="value" value="19"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
                             <connections>
                                 <action selector="startPlaying:" destination="-1" eventType="touchUpInside" id="0YE-BO-qw8"/>
                             </connections>
                         </button>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bwp-h3-rVZ">
-                            <rect key="frame" x="339" y="66" width="53" height="31"/>
-                            <state key="normal" title="Button"/>
-                            <buttonConfiguration key="configuration" style="plain" title="翻转"/>
+                    </subviews>
+                    <viewLayoutGuide key="safeArea" id="lLo-ES-12z"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="lLo-ES-12z" firstAttribute="bottom" secondItem="xji-J8-Msz" secondAttribute="bottom" id="dmy-b2-8bk"/>
+                        <constraint firstItem="lLo-ES-12z" firstAttribute="trailing" secondItem="xji-J8-Msz" secondAttribute="trailing" id="nZx-7b-dRJ"/>
+                        <constraint firstItem="fN7-9E-R3E" firstAttribute="centerX" secondItem="lq0-Aa-wQ1" secondAttribute="centerX" id="rMZ-qv-dVv"/>
+                        <constraint firstItem="lLo-ES-12z" firstAttribute="bottom" secondItem="fN7-9E-R3E" secondAttribute="bottom" constant="35" id="rVK-BD-8Tx"/>
+                        <constraint firstItem="xji-J8-Msz" firstAttribute="top" secondItem="lLo-ES-12z" secondAttribute="top" id="xcq-kh-sCA"/>
+                        <constraint firstItem="xji-J8-Msz" firstAttribute="leading" secondItem="lLo-ES-12z" secondAttribute="leading" id="yPK-U7-h4l"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Yct-k5-ejz" userLabel="auth_view">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="开启直播" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vvw-Cw-FJB">
+                            <rect key="frame" x="156.5" y="352.5" width="101.5" height="30"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
+                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="请授予以下权限" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yIU-ES-qfG">
+                            <rect key="frame" x="150" y="397.5" width="114.5" height="19.5"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            <color key="textColor" red="0.80000000000000004" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Qxx-44-Lfk">
+                            <rect key="frame" x="158" y="442" width="98" height="32"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <state key="normal" title="开启相机权限"/>
                             <connections>
-                                <action selector="switchCamera:" destination="-1" eventType="touchUpInside" id="ktb-Eq-sNI"/>
+                                <action selector="open_camera_auth:" destination="-1" eventType="touchUpInside" id="L6r-fn-sdD"/>
+                            </connections>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="32k-LL-ehj">
+                            <rect key="frame" x="149.5" y="489" width="115" height="32"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <state key="normal" title="开启麦克风权限"/>
+                            <connections>
+                                <action selector="open_mic_auth:" destination="-1" eventType="touchUpInside" id="mT0-CW-OxL"/>
                             </connections>
                         </button>
                     </subviews>
-                    <viewLayoutGuide key="safeArea" id="lLo-ES-12z"/>
-                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.90000000000000002" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
-                        <constraint firstItem="lLo-ES-12z" firstAttribute="trailing" secondItem="Bwp-h3-rVZ" secondAttribute="trailing" constant="22" id="HUA-YC-Ggf"/>
-                        <constraint firstItem="Bwp-h3-rVZ" firstAttribute="top" secondItem="lLo-ES-12z" secondAttribute="top" constant="22" id="dXX-ch-NwC"/>
-                        <constraint firstItem="fN7-9E-R3E" firstAttribute="centerX" secondItem="lq0-Aa-wQ1" secondAttribute="centerX" id="rMZ-qv-dVv"/>
-                        <constraint firstItem="lLo-ES-12z" firstAttribute="bottom" secondItem="fN7-9E-R3E" secondAttribute="bottom" constant="44" id="rVK-BD-8Tx"/>
+                        <constraint firstItem="yIU-ES-qfG" firstAttribute="top" secondItem="Vvw-Cw-FJB" secondAttribute="bottom" constant="15" id="EuE-1P-nnl"/>
+                        <constraint firstItem="Qxx-44-Lfk" firstAttribute="top" secondItem="yIU-ES-qfG" secondAttribute="bottom" constant="25" id="RCJ-aF-Mdp"/>
+                        <constraint firstItem="32k-LL-ehj" firstAttribute="top" secondItem="Qxx-44-Lfk" secondAttribute="bottom" constant="15" id="Rk0-tC-VEG"/>
+                        <constraint firstItem="Qxx-44-Lfk" firstAttribute="centerY" secondItem="Yct-k5-ejz" secondAttribute="centerY" constant="10" id="UjP-hz-1ce"/>
+                        <constraint firstItem="32k-LL-ehj" firstAttribute="centerX" secondItem="Yct-k5-ejz" secondAttribute="centerX" id="X43-8Z-rLY"/>
+                        <constraint firstItem="Qxx-44-Lfk" firstAttribute="centerX" secondItem="Yct-k5-ejz" secondAttribute="centerX" id="akY-1r-MjN"/>
+                        <constraint firstItem="yIU-ES-qfG" firstAttribute="centerX" secondItem="Yct-k5-ejz" secondAttribute="centerX" id="rX7-DJ-PRh"/>
+                        <constraint firstItem="Vvw-Cw-FJB" firstAttribute="centerX" secondItem="Yct-k5-ejz" secondAttribute="centerX" id="wEr-XF-XMt"/>
                     </constraints>
                 </view>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5R4-nQ-Hsa" userLabel="close_btn">
+                    <rect key="frame" x="0.0" y="44" width="49" height="50"/>
+                    <inset key="contentEdgeInsets" minX="12" minY="10" maxX="12" maxY="10"/>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <state key="normal" image="close_white_50"/>
+                    <connections>
+                        <action selector="dismissVC:" destination="-1" eventType="touchUpInside" id="6FK-XM-gRe"/>
+                        <action selector="switchCamera:" destination="-1" eventType="touchUpInside" id="BDZ-jq-B22"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bwp-h3-rVZ" userLabel="camera_btn">
+                    <rect key="frame" x="350" y="44" width="64" height="50"/>
+                    <inset key="contentEdgeInsets" minX="12" minY="5" maxX="12" maxY="5"/>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <state key="normal" image="ic_camera_flip_square"/>
+                    <connections>
+                        <action selector="switchCamera:" destination="-1" eventType="touchUpInside" id="ktb-Eq-sNI"/>
+                    </connections>
+                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="Q5M-cg-NOt"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
+                <constraint firstItem="5R4-nQ-Hsa" firstAttribute="centerY" secondItem="Bwp-h3-rVZ" secondAttribute="centerY" id="6HY-dS-gtz"/>
+                <constraint firstItem="Yct-k5-ejz" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="HzZ-DR-4C3"/>
+                <constraint firstItem="Bwp-h3-rVZ" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" id="QVC-Sk-lt7"/>
+                <constraint firstItem="5R4-nQ-Hsa" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="Rmz-ts-Fqw"/>
+                <constraint firstAttribute="bottom" secondItem="Yct-k5-ejz" secondAttribute="bottom" id="V39-td-0nw"/>
                 <constraint firstItem="lq0-Aa-wQ1" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="XsE-rP-pSf"/>
+                <constraint firstItem="Yct-k5-ejz" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="YOG-e2-igc"/>
+                <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="Yct-k5-ejz" secondAttribute="trailing" id="b4B-an-WPM"/>
+                <constraint firstItem="5R4-nQ-Hsa" firstAttribute="top" secondItem="Q5M-cg-NOt" secondAttribute="top" id="jPS-jF-PP7"/>
+                <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="Bwp-h3-rVZ" secondAttribute="trailing" id="nGu-JL-g03"/>
                 <constraint firstItem="lq0-Aa-wQ1" firstAttribute="leading" secondItem="Q5M-cg-NOt" secondAttribute="leading" id="uru-4I-YaT"/>
                 <constraint firstAttribute="bottom" secondItem="lq0-Aa-wQ1" secondAttribute="bottom" id="vhX-Kc-9GE"/>
                 <constraint firstItem="Q5M-cg-NOt" firstAttribute="trailing" secondItem="lq0-Aa-wQ1" secondAttribute="trailing" id="zFR-RP-1EQ"/>
@@ -66,6 +158,8 @@
         </view>
     </objects>
     <resources>
+        <image name="close_white_50" width="25" height="25"/>
+        <image name="ic_camera_flip_square" width="40" height="40"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

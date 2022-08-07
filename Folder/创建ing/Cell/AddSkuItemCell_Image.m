@@ -30,4 +30,11 @@
     }
     self.dic[@"title"] = text;
 }
+
+-(BOOL)textFieldShouldReturn:(UITextField *)textField{
+    
+    [textField resignFirstResponder];
+    return YES;
+}
+
 @end

@@ -210,7 +210,7 @@
     return _sku_section_array;
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)doApply:(id)sender {
     
     if (self.sku_section_array.count == 0) {
         return;

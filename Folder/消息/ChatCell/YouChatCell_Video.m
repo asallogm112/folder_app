@@ -17,7 +17,7 @@
 
 @property (weak, nonatomic) IBOutlet UIImageView *image_view;
 @property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
-@property (nonatomic, strong) ChatPacket *chat_msg;
+@property (nonatomic, strong) ChatPacket_Video *chat_msg;
 
 @end
 
@@ -36,19 +36,24 @@
     [dic setValue:self.chat_msg.image_url forKey:@"image_url_large"];
     [dic setValue:@(self.chat_msg.image_width) forKey:@"image_width"];
     [dic setValue:@(self.chat_msg.image_height) forKey:@"image_height"];
-    
+
     [dic setValue:self.chat_msg.video_url forKey:@"video_url_fhd"];
-     
+
     CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
     [VideoPlayerView showWithWeb:dic originalAnimationFrame:originalAnimationFrame];
 }
 
--(void)fill_view:(ChatPacket *)msg{
+-(void)fill_view:(ChatPacket *)pkt{
     
+    ChatPacket_Video *msg = (ChatPacket_Video *)pkt;
     _chat_msg = msg;
     
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:msg.sender_avatar] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
     
+    //todo url 要从服务器获取, 不能写死
+    if (![msg.image_url containsString:@"https://folder-app.oss-cn-shanghai.aliyuncs.com/"]) {
+        msg.image_url = [NSString stringWithFormat:@"https://folder-app.oss-cn-shanghai.aliyuncs.com/%@",msg.image_url];
+    }
     [self.image_view sd_setImageWithURL:[NSURL URLWithString:msg.image_url]];
     
     float image_width = msg.image_width;

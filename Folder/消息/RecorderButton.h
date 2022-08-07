@@ -17,7 +17,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface RecorderButton : UIButton
 
-@property (nonatomic, strong) NSString *sender_id;
 @property (nonatomic,weak) id<ChatRecorderDelegate> delegate;
 
 @end

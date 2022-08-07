@@ -177,9 +177,9 @@
         vc.title_label_text = @"商品名称";
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.completion = ^(NSString * _Nonnull input_text) {
+        vc.completion = ^(NSString * _Nonnull text) {
             
-            [self.goods_dic addEntriesFromDictionary:@{@"title":input_text}];
+            [self.goods_dic addEntriesFromDictionary:@{@"title":text}];
             [self.tableview reloadData];
         };
     }else if (indexPath.section == 2) {
@@ -227,9 +227,9 @@
         vc.keyboardType = UIKeyboardTypeDecimalPad;
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.completion = ^(NSString * _Nonnull input_text) {
+        vc.completion = ^(NSString * _Nonnull text) {
             
-            [self.goods_dic addEntriesFromDictionary:@{@"price":input_text}];
+            [self.goods_dic addEntriesFromDictionary:@{@"price":text}];
             [self.tableview reloadData];
         };
     }else if (indexPath.section == 8){
@@ -240,8 +240,8 @@
         vc.keyboardType = UIKeyboardTypeNumberPad;
         
         [self.navigationController pushViewController:vc animated:YES];
-        vc.completion = ^(NSString * _Nonnull input_text) {
-            [self.goods_dic addEntriesFromDictionary:@{@"stock":input_text}];
+        vc.completion = ^(NSString * _Nonnull text) {
+            [self.goods_dic addEntriesFromDictionary:@{@"stock":text}];
             [self.tableview reloadData];
         };
     }
@@ -279,7 +279,7 @@
     }
 }
 
-- (IBAction)apply:(UIButton *)sender {
+- (IBAction)doApply:(UIButton *)sender {
     
     //参数验证 todo
     if (self.banner_array.count == 0) {

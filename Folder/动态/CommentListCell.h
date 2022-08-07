@@ -17,7 +17,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak, nonatomic) IBOutlet UIButton *avatar_image;
 @property (weak, nonatomic) IBOutlet UILabel *tag_label;
 @property (weak, nonatomic) IBOutlet UILabel *dig_count_label;
-@property (nonatomic, strong) NSString *publisher_id;
+
+@property (nonatomic, strong) NSString *publisher_id; //判断 "作者"
 
 -(void)fill_view:(NSDictionary *)model;
 

@@ -69,7 +69,7 @@
     [self.tableview reloadData];
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)doApply:(id)sender {
     [self.view endEditing:YES];
     
     if (self.completion) {

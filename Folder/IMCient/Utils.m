@@ -12,47 +12,27 @@
 #import <CommonCrypto/CommonCryptor.h>
 #import <MJExtension.h>
 #import "UserEntity.h"
-#import "AbstractPacket.h"
+#import "BasePacket.h"
 #import <CoreText/CoreText.h>
+
+#import "UICKeyChainStore.h"
 
 @implementation Utils
 
-//UDID=UUID+timestamp
 +(NSString *)getDeviceID{
     
-    NSString *deviceID;
+    UICKeyChainStore *keychain = [UICKeyChainStore keyChainStore];
     
-    NSMutableDictionary *query = [self getQueryDictionary];
-    [query addEntriesFromDictionary:@{(id)kSecReturnData:(id)kCFBooleanTrue}];
+    NSString * deviceID = [keychain stringForKey:@"deviceID"];
     
-    CFTypeRef data = NULL;
-    int getStatus = SecItemCopyMatching((CFDictionaryRef)query, &data);
-    
-    if (getStatus == errSecSuccess) {
-        deviceID = [NSKeyedUnarchiver unarchiveObjectWithData:(__bridge NSData *) data];
-    }else{
+    if (deviceID == nil) {
         
         deviceID = [UIDevice currentDevice].identifierForVendor.UUIDString;
-        
-        NSDate *nowDate = [NSDate date];
-        int timestamp = [nowDate timeIntervalSince1970];
+        int timestamp = [[NSDate date] timeIntervalSince1970];
         deviceID = [NSString stringWithFormat:@"%@+%i",deviceID,timestamp];
-        
-        [query removeObjectForKey:(id)kSecReturnData];
-        [query setValue:[NSKeyedArchiver archivedDataWithRootObject:deviceID] forKey:(id)kSecValueData];
-        
-        SecItemAdd((CFDictionaryRef)query, (__bridge CFTypeRef)deviceID);
+        [keychain setString:deviceID forKey:@"deviceID"];
     }
     return deviceID;
-}
-
-+(NSMutableDictionary *)getQueryDictionary{
-    NSMutableDictionary *queryDictionary = [NSMutableDictionary dictionary];
-    [queryDictionary addEntriesFromDictionary:@{(id)kSecClass:(id)kSecClassKey}];
-    [queryDictionary addEntriesFromDictionary:@{(id)kSecAttrApplicationTag:@"UUID+TIMESTAMP"}];
-    [queryDictionary addEntriesFromDictionary:@{(id)kSecAttrAccessible:(id)kSecAttrAccessibleAfterFirstUnlock}];
-    [queryDictionary addEntriesFromDictionary:@{(id)kSecMatchLimitOne:(id)kSecMatchLimit}];
-    return queryDictionary;
 }
 
 +(NSString *)encrypt:(NSString *)text{
@@ -135,13 +115,13 @@
     return data;
 }
 
-+(NSData *)encodeToData:(AbstractPacket *)packet{
++(NSData *)encodeToData:(BasePacket *)packet{
     
     NSMutableDictionary *json = [packet mj_keyValues];
     [json removeObjectForKey:@"id"];
-    [json removeObjectForKey:@"image_local_url"];
-    [json removeObjectForKey:@"audio_local_url"];
-    [json removeObjectForKey:@"video_local_url"];
+//    [json removeObjectForKey:@"image_local_url"];
+//    [json removeObjectForKey:@"audio_local_url"];
+//    [json removeObjectForKey:@"video_local_url"];
     
     if ([packet isKindOfClass:[ChatPacket class]]) {
         
@@ -159,7 +139,6 @@
             [json removeObjectForKey:@"longitude"];
         }
     }
-    
     
     NSData *data = [NSJSONSerialization dataWithJSONObject:[self removeNullValues:json] options:(NSJSONWritingPrettyPrinted) error:nil];
     return data;

@@ -7,7 +7,7 @@
 //
 
 #import "LiveStreamPlayListView.h"
-#import "LiveStreamPlayListCell.h"
+#import "LiveStreamPlayList_TableCell.h"
 
 @interface LiveStreamPlayListView ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -22,7 +22,7 @@
     
     self.frame = UIScreen.mainScreen.bounds;
     
-    [self.tableview registerNib:[UINib nibWithNibName:@"LiveStreamPlayListCell" bundle:nil] forCellReuseIdentifier:@"LiveStreamPlayListCell"];
+    [self.tableview registerNib:[UINib nibWithNibName:@"LiveStreamPlayList_TableCell" bundle:nil] forCellReuseIdentifier:@"LiveStreamPlayList_TableCell"];
     
     self.tableview.estimatedRowHeight = self.frame.size.height;
     self.tableview.rowHeight = self.frame.size.height;
@@ -36,7 +36,7 @@
 
 -(void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath{
     
-    LiveStreamPlayListCell *playCell = (LiveStreamPlayListCell *)cell;
+    LiveStreamPlayList_TableCell *playCell = (LiveStreamPlayList_TableCell *)cell;
 
     if (indexPath.row == 0) {
         playCell.player = self.player;
@@ -48,21 +48,21 @@
     
     NSArray *cells = [self.tableview visibleCells];
     
-    LiveStreamPlayListCell *playCell = cells[0];
+    LiveStreamPlayList_TableCell *playCell = cells[0];
     
     [playCell soundPlaying];
 }
 
 -(void)tableView:(UITableView *)tableView didEndDisplayingCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath{
 
-    LiveStreamPlayListCell *playCell = (LiveStreamPlayListCell *)cell;
+    LiveStreamPlayList_TableCell *playCell = (LiveStreamPlayList_TableCell *)cell;
     [playCell stopPlaying];
 }
 
 -(UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath{
     
-    NSDictionary *dic = self.stream_list[indexPath.row];
-    LiveStreamPlayListCell *cell = [tableView dequeueReusableCellWithIdentifier:@"LiveStreamPlayListCell"];
+    NSMutableDictionary *dic = self.stream_list[indexPath.row];
+    LiveStreamPlayList_TableCell *cell = [tableView dequeueReusableCellWithIdentifier:@"LiveStreamPlayList_TableCell"];
     
     cell.dic = dic;
     return cell;
@@ -73,12 +73,15 @@
     [UIApplication.sharedApplication.keyWindow addSubview:self];
     
     self.player.view.frame = _originFrame;
-    
     self.backgroundColor = [UIColor colorWithWhite:0 alpha:0.2];
     
     CGSize size = _player.naturalSize;
     CGFloat width = self.frame.size.width;
     CGFloat height = width / size.width * size.height;
+    
+    if (height <= 0) {
+        height = width;
+    }
     
     [UIView animateWithDuration:0.25 animations:^{
         
@@ -88,6 +91,10 @@
 }
 
 -(IBAction)hideAnimated:(id)sender{
+    
+    if (self.completion) {
+        self.completion();
+    }
     
     UIApplication.sharedApplication.statusBarStyle = UIStatusBarStyleDefault;
     self.tableview.hidden = YES;
@@ -105,9 +112,6 @@
         
     } completion:^(BOOL finished) {
         [self removeFromSuperview];
-        if (self.completion) {
-            self.completion();
-        }
     }];
 }
 

@@ -1,0 +1,6 @@
+framework module SGPlayer_iOS {
+  umbrella header "SGPlayer-iOS-umbrella.h"
+
+  export *
+  module * { export * }
+}

@@ -22,6 +22,7 @@
 #import "UserPageController.h"
 #import "InteractiveNavigationController.h"
 #import "ShopTabController.h"
+#import "ChatSession.h"
 
 @interface SessionSettingController ()<UITableViewDataSource,UITableViewDelegate>
 
@@ -191,9 +192,9 @@
             
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.completion = ^(NSString * _Nonnull input_text) {
+            vc.completion = ^(NSString * _Nonnull text) {
                 
-                [self update_session_settings:@{@"alias":input_text}];
+                [self update_session_settings:@{@"alias":text}];
             };
             
         }else if (indexPath.row == 1){ //report
@@ -208,9 +209,12 @@
         UIAlertController *vc = [UIAlertController alertControllerWithTitle:nil message:nil preferredStyle:(UIAlertControllerStyleActionSheet)];
         
         [vc addAction:[UIAlertAction actionWithTitle:@"清空聊天记录" style:(UIAlertActionStyleDestructive) handler:^(UIAlertAction * _Nonnull action) {
-            [[NSNotificationCenter defaultCenter] postNotificationName:@"ClearCurrentSession" object:nil];
-            [DBTool clearSessionById:self.receiver_id];
-            [Toast showWithText:@"清除成功" inView:self.view];
+            [[NSNotificationCenter defaultCenter] postNotificationName:@"clearCurrentSession" object:nil];
+            ChatSession *session = [ChatSession new];
+            session.sender_id = UserEntity.sharedUser.user_id;
+            session.receiver_id = self.receiver_id;
+            [DBTool clearSession:session];
+            [Toast showWithText:@"清空成功" inView:self.view];
         }]];
         [vc addAction:[UIAlertAction actionWithTitle:@"取消" style:(UIAlertActionStyleCancel) handler:nil]];
         [self presentViewController:vc animated:YES completion:nil];

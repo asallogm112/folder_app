@@ -29,7 +29,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.tourBtn.layer.borderColor= [UIColor systemGreenColor].CGColor; 
+    self.tourBtn.layer.borderColor = [UIColor colorWithRed:60/255.0 green:130/255.0 blue:140/255.0 alpha:1].CGColor;
     
 //    [self.closeBtn setImage:[Utils drawCloseImage:CGSizeMake(16, 16)] forState:(UIControlStateNormal)];
     
@@ -46,18 +46,21 @@
     [self.navigationController pushViewController:vc animated:YES];
 }
 
-- (IBAction)protocol:(id)sender {
+- (IBAction)showProtocol:(id)sender {
     H5ViewController *vc = [[H5ViewController alloc]init];
+    vc.title = @"用户协议";
     [self.navigationController pushViewController:vc animated:YES];
 }
 
-- (IBAction)privacy:(id)sender {
+- (IBAction)showPrivacy:(id)sender {
     H5ViewController *vc = [[H5ViewController alloc]init];
+    vc.title = @"隐私政策";
     [self.navigationController pushViewController:vc animated:YES];
 }
  
 - (IBAction)carrier:(id)sender {
     H5ViewController *vc = [[H5ViewController alloc]init];
+    vc.title = @"运营商条款";
     [self.navigationController pushViewController:vc animated:YES];
 }
 

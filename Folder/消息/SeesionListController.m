@@ -1,12 +1,12 @@
 //
-//  SeesionListController.m
+//  TabSeesionListController.m
 //  NettyTest
 //
 //  Created by chen on 2019/12/31.
 //  Copyright © 2019 CJ. All rights reserved.
 //
 
-#import "SeesionListController.h"
+#import "TabSeesionListController.h"
 
 #import <MJExtension.h>
 #import "IMClient.h"
@@ -16,21 +16,22 @@
 #import <AVKit/AVKit.h>
 #import "Utils.h"
 #import "DBTool.h"
-
 #import <UserNotifications/UserNotifications.h>
 #import "GlobalSettingController.h"
 #import "SessionListCell_System.h"
+#import "ChatSession.h"
+#import "FloatingFuncView.h"
 
-@interface SeesionListController ()<IMClientDelegate,UITableViewDataSource,UITableViewDelegate>
- 
-@property (weak, nonatomic) IBOutlet UILabel *title_label;
+@interface TabSeesionListController ()<IMClientDelegate,UITableViewDataSource,UITableViewDelegate>
+
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
+@property (weak, nonatomic) IBOutlet UILabel *title_label;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator_view;
 
 @property (nonatomic, strong) NSMutableArray *sessionArray;
 @end
 
-@implementation SeesionListController
+@implementation TabSeesionListController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -43,6 +44,7 @@
     [IMClient.sharedClient addObserver:self forKeyPath:@"connectionState" options:(NSKeyValueObservingOptionNew) context:nil];
     [self update_im_state_label];
     [[IMClient sharedClient] addDelegate:self];
+    
 }
 
 //这两个方法有啥区别 ? TODO ?
@@ -63,7 +65,7 @@
 
 -(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{
     if (section == 0) { //3 个 按钮 cell
-        return 1;
+        return 0;
     }
     return self.sessionArray.count;
 }
@@ -163,7 +165,7 @@
 }
 
 #pragma mark IMClientDelegate
--(void)didReceivePacket:(AbstractPacket *)packet packetType:(PacketType)packetType{
+-(void)didReceivePacket:(BasePacket *)packet packetType:(PacketType)packetType{
         
     self.sessionArray = [DBTool allSessions];
     [self.tableview reloadData];
@@ -209,10 +211,11 @@
     [UIApplication.sharedApplication registerForRemoteNotifications];
 }
 
-- (IBAction)mark_all_read:(id)sender {
+- (IBAction)mark_all_as_read:(id)sender {
+    [self.tableview reloadData];
 }
 
-- (IBAction)setting:(id)sender {
+- (IBAction)doSettings:(id)sender {
     GlobalSettingController *vc = [[GlobalSettingController alloc]init];
     [self.navigationController pushViewController:vc animated:YES];
 }

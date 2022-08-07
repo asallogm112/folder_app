@@ -48,7 +48,7 @@
     [self.view endEditing:YES];
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)doApply:(id)sender {
     
     NSString *content = self.text_view.text;
     

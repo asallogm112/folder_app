@@ -11,7 +11,7 @@
 FOUNDATION_EXTERN const NSUInteger kChatPageSize;
 
 NS_ASSUME_NONNULL_BEGIN
-@class AbstractPacket;
+@class BasePacket;
 @class ChatPacket;
 @class ReceiptPacket;
 @class ChatSession;
@@ -19,23 +19,24 @@ NS_ASSUME_NONNULL_BEGIN
 @interface DBTool : NSObject
  
 +(void)insertMsg:(ChatPacket *)msg; 
-+(void)insertOrUpdateSession:(ChatSession *)msg;
++(void)updateSession:(ChatSession *)msg;
 
-+(void)updateMsgStatus:(AbstractPacket *)receipt;
++(void)updateMsgStatus:(ReceiptPacket *)receipt;
 +(NSMutableArray *)allSessions;
 
-+(NSArray *)msgArrayFrom_id:(int)cursor_id dui_fang_id:(NSString *)dui_fang_id;
-+(ChatSession *)latest_session:(NSString *)sender_id;
++(NSArray *)msgListFrom_id:(int)cursor_id dui_fang_id:(NSString *)dui_fang_id;
++(ChatSession *)chat_session_with:(NSString *)sender_id;
 
 +(int)all_session_unread_count;
-+(void)mark_all_as_read;
++(void)mark_all_session_as_read;
++(void)mark_session_as_read:(ChatSession *)session;
 
-+(void)clearSessionById:dui_fang_id;
-+(void)clearAllHistory;
-
-+(void)stick_to_top:(int)msg_id;
-+(void)deleteSessionById:(int)msg_id;
++(void)clearSession:(ChatSession *)session;
++(void)session_stick_to_top:(ChatSession *)session;
++(void)deleteSession:(ChatSession *)session;
 +(void)deleteAllSessions;
+
++(void)clearAllHistory;
 
 -(instancetype)init NS_UNAVAILABLE;
 +(instancetype)new  NS_UNAVAILABLE;

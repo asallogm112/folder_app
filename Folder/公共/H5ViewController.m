@@ -11,6 +11,7 @@
 
 @interface H5ViewController ()
 @property (weak, nonatomic) IBOutlet WKWebView *webview;
+@property (weak, nonatomic) IBOutlet UILabel *title_label;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator;
 
 @end
@@ -20,8 +21,10 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self.webview loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:self.url]]];
+    
+    self.title_label.text = self.title;
 }
- 
+
 - (IBAction)popVC:(id)sender {
     [self.navigationController popViewControllerAnimated:YES];
 }

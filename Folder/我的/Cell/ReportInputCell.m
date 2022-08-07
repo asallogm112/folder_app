@@ -11,6 +11,7 @@
 #import "AssetAlbumModel.h"
 #import "PhotoPickerController.h"
 #import "ImagePreview.h"
+#import "InteractiveNavigationController.h"
 
 @interface ReportInputCell ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout,UITextViewDelegate,UITextFieldDelegate>
 
@@ -71,7 +72,7 @@
         PhotoPickerController *vc = [[PhotoPickerController alloc]init];
         vc.max_select_count = 4 - self.photoArray.count;
 
-        UINavigationController *navi = [[UINavigationController alloc]initWithRootViewController:vc];
+        InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
         
         UIViewController *rootVC = UIApplication.sharedApplication.keyWindow.rootViewController;
         [rootVC presentViewController:navi animated:YES completion:nil];

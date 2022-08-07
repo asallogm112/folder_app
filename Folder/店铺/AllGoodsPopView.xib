@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -19,10 +19,10 @@
                     <rect key="frame" x="0.0" y="224" width="414" height="672"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JO2-O7-aAQ" userLabel="top_view">
-                            <rect key="frame" x="0.0" y="0.0" width="414" height="50"/>
+                            <rect key="frame" x="0.0" y="0.0" width="414" height="52"/>
                             <subviews>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TDy-Lu-boi">
-                                    <rect key="frame" x="359" y="0.0" width="55" height="50"/>
+                                    <rect key="frame" x="359" y="0.0" width="55" height="52"/>
                                     <inset key="contentEdgeInsets" minX="12" minY="0.0" maxX="12" maxY="0.0"/>
                                     <state key="normal" title="确定">
                                         <color key="titleColor" systemColor="systemRedColor"/>
@@ -32,7 +32,7 @@
                                     </connections>
                                 </button>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CYp-Wd-nmJ">
-                                    <rect key="frame" x="0.0" y="0.0" width="55" height="50"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="55" height="52"/>
                                     <inset key="contentEdgeInsets" minX="12" minY="0.0" maxX="12" maxY="0.0"/>
                                     <state key="normal" title="取消">
                                         <color key="titleColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -42,7 +42,7 @@
                                     </connections>
                                 </button>
                                 <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="4jo-iM-a2L">
-                                    <rect key="frame" x="121.5" y="9.5" width="171" height="32"/>
+                                    <rect key="frame" x="121.5" y="10.5" width="171" height="32"/>
                                     <segments>
                                         <segment title="未分类商品"/>
                                         <segment title="所有商品"/>
@@ -52,7 +52,7 @@
                                     </connections>
                                 </segmentedControl>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="g2j-OD-mH2" userLabel="line_view">
-                                    <rect key="frame" x="0.0" y="49.5" width="414" height="0.5"/>
+                                    <rect key="frame" x="0.0" y="51.5" width="414" height="0.5"/>
                                     <color key="backgroundColor" red="0.91764705882352937" green="0.91764705882352937" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="0.59999999999999998" id="yHg-yz-gl6"/>
@@ -65,7 +65,7 @@
                                 <constraint firstItem="4jo-iM-a2L" firstAttribute="centerY" secondItem="JO2-O7-aAQ" secondAttribute="centerY" id="4Wy-OX-nFE"/>
                                 <constraint firstAttribute="bottom" secondItem="g2j-OD-mH2" secondAttribute="bottom" id="5TH-qB-v2u"/>
                                 <constraint firstItem="CYp-Wd-nmJ" firstAttribute="leading" secondItem="JO2-O7-aAQ" secondAttribute="leading" id="GxX-vQ-xyL"/>
-                                <constraint firstAttribute="height" constant="50" id="J78-wz-Wdd"/>
+                                <constraint firstAttribute="height" constant="52" id="J78-wz-Wdd"/>
                                 <constraint firstAttribute="bottom" secondItem="TDy-Lu-boi" secondAttribute="bottom" id="Ua5-bQ-Kab"/>
                                 <constraint firstAttribute="trailing" secondItem="g2j-OD-mH2" secondAttribute="trailing" id="YRt-gm-YIe"/>
                                 <constraint firstItem="4jo-iM-a2L" firstAttribute="centerX" secondItem="JO2-O7-aAQ" secondAttribute="centerX" id="ddZ-TD-jWa"/>
@@ -76,7 +76,7 @@
                             </constraints>
                         </view>
                         <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="wVw-zQ-T5X">
-                            <rect key="frame" x="0.0" y="50" width="414" height="588"/>
+                            <rect key="frame" x="0.0" y="52" width="414" height="586"/>
                             <color key="backgroundColor" red="0.91764705882352937" green="0.91764705882352937" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="V5s-q0-Sse">
                                 <size key="itemSize" width="128" height="128"/>

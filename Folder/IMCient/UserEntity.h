@@ -54,6 +54,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 +(BOOL)isLogin;
 
++(BOOL)logOut;
+
 +(void)update_user_push_setting;
 
 + (instancetype)new  NS_UNAVAILABLE;

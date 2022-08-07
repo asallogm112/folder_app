@@ -34,6 +34,15 @@ target 'Folder' do
  pod 'libksygpulive_ks3/KSYGPUResource'
  pod 'libksygpulive_ks3/libksygpulive'
  
+ pod 'Protobuf'
+ pod 'SGPlayer-iOS','~>1.0.1'
+ 
+ pod 'ZLCollectionViewFlowLayout'
+ 
+ 
+ pod 'UICKeyChainStore'
+ 
+ 
  
 #  可选组件 ---- below ----
 # pod 'BaiduMapKit/Map', '6.0.0'    # 集成地图Map包

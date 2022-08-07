@@ -88,7 +88,7 @@
     self.input_field.text = @"";
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)doApply:(id)sender {
     if (self.temp_array.count == 0) {
         [Toast showWithText:@"请添加店铺标签" inView:self.view];
         return;

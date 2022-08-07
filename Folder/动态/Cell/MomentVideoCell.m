@@ -46,7 +46,7 @@
     [self.avatar_btn sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] forState:UIControlStateNormal];
 
     NSDictionary *video_dic = _dic[@"video"];
-    [self.image_view sd_setImageWithURL:[NSURL URLWithString:video_dic[@"image_url_large"]]];
+    [self.image_view sd_setImageWithURL:[NSURL URLWithString:video_dic[@"image_url_small"]]];
 
     self.name_label.text = user_dic[@"name"] ? : user_dic[@"nickname"];
 
@@ -90,8 +90,7 @@
 
 -(void)calculate_size{
     
-     
-    CGFloat max_width = UIScreen.mainScreen.bounds.size.width - 70 - 40;
+//    CGFloat max_width = UIScreen.mainScreen.bounds.size.width - 70 - 40;
     
 //    if else deprecated ->default ratio 4:3
     
@@ -120,8 +119,8 @@
 //        self.heightConst.constant = new_height;
 //    }
     
-    self.widthConst.constant = max_width;
-    self.heightConst.constant = max_width * 3 / 4;
+//    self.widthConst.constant = max_width;
+//    self.heightConst.constant = max_width * 3 / 4;
 }
 
 -(void)preview_video:(UIGestureRecognizer *)gesture{

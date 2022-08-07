@@ -5,12 +5,17 @@ ${BUILT_PRODUCTS_DIR}/AutoScrollLabel/AutoScrollLabel.framework
 ${BUILT_PRODUCTS_DIR}/CocoaAsyncSocket/CocoaAsyncSocket.framework
 ${BUILT_PRODUCTS_DIR}/FMDB/FMDB.framework
 ${BUILT_PRODUCTS_DIR}/GPUImage/GPUImage.framework
+${BUILT_PRODUCTS_DIR}/KeychainAccess/KeychainAccess.framework
 ${BUILT_PRODUCTS_DIR}/MJExtension/MJExtension.framework
 ${BUILT_PRODUCTS_DIR}/MarqueeLabel/MarqueeLabel.framework
 ${BUILT_PRODUCTS_DIR}/PGPickerView/PGPickerView.framework
+${BUILT_PRODUCTS_DIR}/Protobuf/Protobuf.framework
 ${BUILT_PRODUCTS_DIR}/SDWebImage/SDWebImage.framework
 ${BUILT_PRODUCTS_DIR}/SDWebImageWebPCoder/SDWebImageWebPCoder.framework
+${BUILT_PRODUCTS_DIR}/SGPlayer-iOS/SGPlayer_iOS.framework
 ${BUILT_PRODUCTS_DIR}/SWTableViewCell/SWTableViewCell.framework
 ${BUILT_PRODUCTS_DIR}/TXScrollLabelView/TXScrollLabelView.framework
+${BUILT_PRODUCTS_DIR}/UICKeyChainStore/UICKeyChainStore.framework
+${BUILT_PRODUCTS_DIR}/ZLCollectionViewFlowLayout/ZLCollectionViewFlowLayout.framework
 ${BUILT_PRODUCTS_DIR}/libksygpulive_ks3/libksygpulive.framework
 ${BUILT_PRODUCTS_DIR}/libwebp/libwebp.framework

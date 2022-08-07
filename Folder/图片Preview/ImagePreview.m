@@ -112,10 +112,10 @@
     
     int index = self.collectionview.contentOffset.x/self.collectionview.frame.size.width;
     self.page_control.currentPage = index;
+    
+    if (self.superCollectionview && [self.superCollectionview numberOfSections] <= 1) {
 
-    if (self.superCollectionview) {
-
-        [self.superCollectionview scrollToItemAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0] atScrollPosition:(UICollectionViewScrollPositionNone) animated:NO];
+        [self.superCollectionview scrollToItemAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0] atScrollPosition:UICollectionViewScrollPositionNone animated:NO];
         
         UICollectionViewCell *cell = [self.superCollectionview cellForItemAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0]];
         if (cell) {

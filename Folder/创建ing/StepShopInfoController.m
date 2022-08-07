@@ -1,12 +1,12 @@
 //
-//  StepShopInfoController.m
+//  CreateStepInfoController.m
 //  Folder
 //
 //  Created by chen on 2022/4/24.
 //  Copyright © 2022 CJ. All rights reserved.
 //
 
-#import "StepShopInfoController.h"
+#import "CreateStepInfoController.h"
 #import "ShopInfoInputCell.h"
 #import "OkHttp.h"
 #import "Utils.h"
@@ -14,16 +14,18 @@
 #import "AvatarSettingCell.h"
 #import "PhotoPickerController.h"
 #import "AlertActionSheet.h"
+#import "InteractiveNavigationController.h"
 #import <SDWebImage.h>
+#import "MobileCoreServices/MobileCoreServices.h"
 
-@interface StepShopInfoController ()<UITableViewDataSource, UITableViewDelegate, UINavigationControllerDelegate, UIImagePickerControllerDelegate>
+@interface CreateStepInfoController ()<UITableViewDataSource, UITableViewDelegate, UINavigationControllerDelegate, UIImagePickerControllerDelegate>
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 
 @property (nonatomic, strong) NSMutableDictionary *params_dic;
 @property (nonatomic, strong) NSArray *config_item_list;
 @end
 
-@implementation StepShopInfoController
+@implementation CreateStepInfoController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -37,7 +39,7 @@
 }
 
 -(void)fetch_data{
-    [OkHttp GET:self.config_api parameters:nil success:^(id  _Nonnull json) {
+    [OkHttp GET:self.item_list_api parameters:nil success:^(id  _Nonnull json) {
         
         self.config_item_list = json[@"data"];
         
@@ -107,9 +109,9 @@
         vc.title_label_text = dic[@"title"];
         vc.inputted_text = self.params_dic[key];
         
-        vc.completion = ^(NSString * _Nonnull input_text) {
+        vc.completion = ^(NSString * _Nonnull text) {
             
-            [self.params_dic setValue:input_text forKey:key];
+            [self.params_dic setValue:text forKey:key];
             [self.tableview reloadData];
         };
         [self.navigationController pushViewController:vc animated:YES];
@@ -125,22 +127,23 @@
         vc.media_type = PHAssetMediaTypeImage;
         vc.crop_size = CGSizeMake(300, 300);
         
-        UINavigationController *navi = [[UINavigationController alloc]initWithRootViewController:vc];
+        InteractiveNavigationController *navi = [[InteractiveNavigationController alloc] initWithRootViewController:vc];
         [self presentViewController:navi animated:YES completion:nil];
         
         vc.pickCompletion = ^(NSArray * _Nonnull photoArray) {
             
             NSString *avatar_id = self.obj_dic[param];
             
-            if (avatar_id.length == 0) {
-                avatar_id = [Utils randomStringId];
-            }
-            
-            [OkHttp uploadAssetImages:photoArray directory:@"web" image_id:avatar_id success:^(NSArray * _Nonnull imageDicArray) {
+            [OkHttp uploadAssetImages:photoArray directory:@"web" image_id:avatar_id progress:nil success:^(NSArray * _Nonnull imageDicArray) {
 
                 [OkHttp POST:@"image/upload_images" parameters:@{@"body":imageDicArray} success:^(id  _Nonnull json) {
                     
-                    [self.tableview reloadData];
+                    NSArray *image_list = json[@"data"];
+                    if (image_list.count > 0) {
+                        NSDictionary *avatar_dic = image_list[0];
+                        [self.obj_dic setValue:avatar_dic forKey:@"avatar_image"];
+                        [self.tableview reloadData];
+                    }
                     
                 } failure:^(NSError * _Nonnull error) {
                     
@@ -158,12 +161,12 @@
         vc.delegate = self;
         vc.modalPresentationStyle = UIModalPresentationFullScreen;
         vc.sourceType = UIImagePickerControllerSourceTypeCamera;
-        vc.mediaTypes = @[];
+        vc.mediaTypes = @[(id)kUTTypeImage];
         [self presentViewController:vc animated:YES completion:nil];
     }];
 }
 
-- (IBAction)do_save:(id)sender {
+- (IBAction)doApply:(id)sender {
     [self.view endEditing:YES];
     
     for (NSDictionary *dic in self.config_item_list) {

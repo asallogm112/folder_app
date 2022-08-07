@@ -1,4 +1,5 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/UploadImageEditController.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ChatSession.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/LedBoardCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/AddSkuItemHeaderCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/AudioDecoder.o
@@ -10,6 +11,8 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ShopMenuController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ShopGoodsController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/MeViewController.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/EventForwardBtn.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/LiveGoodsListView.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/SkuListPopView.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/AddSkuGridHeaderCell_4.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/VideoCache.o
@@ -20,6 +23,7 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/DetailDescribeCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/HomeNavigateSubCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/MyOrderListController.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/SearchShopCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/YouChatCell_Audio.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/CreateGoodsController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/AddSkuItemCell.o
@@ -27,6 +31,7 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/EditStickerController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/CreateStickTopCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/MeChatCell_Text.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/SearchResultController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/PublishCycleCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/PublishGoodsController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ShoppingCartController.o
@@ -38,6 +43,7 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/EditShopHeaderCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/SeesionListController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/PostMomentController.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/UploadingProgressView.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ConfirmOrderGoodsCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/AddSkuGridCell_3.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/AddSkuSpecFieldCell.o
@@ -58,6 +64,7 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/PlayerLayerView.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/FolderCollectionView.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/BannerCollectionCell.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/UITableView_Conflict.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ChatCell_Time.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/SectionFooterLineView.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/CartSectionHeaderView.o
@@ -110,6 +117,7 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/VideoDecoder.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/KeySwitchTableCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/AddSkuItemCell_Footer.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/GlobalConfig.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/VideoDetailController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ImagePreview.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/IMClient.o
@@ -171,6 +179,7 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/VideoResourceLoader.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/AddSkuItemCell_Image.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/SessionSettingController.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/MeViewController_v2.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/EditStickerCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ShopTabController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ShopInfoInputCell.o
@@ -179,9 +188,9 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/SetNoticeBoardController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/MeChatCell_Video.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/PhotoThumbCell.o
-/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/AbstractPacket.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/BasePacket.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ChatMenuPanelCell.o
-/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/LiveStreamPlayListCell.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/LiveStreamPlayList_TableCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/CommentListView.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/main.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ShopMomentsController.o
@@ -214,6 +223,7 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/TransitioningDelegate.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/LiveStreamChatPanelCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/MomentViewController.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/MeHeaderCell_v2.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ShopCategoryItemCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/YouChatCell_Video.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ImageCollectionCell.o
@@ -226,6 +236,7 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/WatchLiveStreamController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/BannerTableCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/GoodsPromoteCell.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/FloatingFuncView.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/SMSViewController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/EditPromotionCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/GoodsInfoBarCell.o
@@ -244,4 +255,5 @@
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/StepImageUploadController.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/NoticeBoardTextCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/MeChatCell_Location.o
+/Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/ImageLabelArrowCell.o
 /Users/chen/Desktop/Folder App/build/Folder.build/Debug-iphoneos/Folder.build/Objects-normal/arm64/Utils.o

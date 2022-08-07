@@ -271,7 +271,7 @@
     self.input_field_stock.text = @"";
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)doApply:(id)sender {
     
     [self.view endEditing:YES];
     

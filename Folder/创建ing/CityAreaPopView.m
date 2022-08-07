@@ -22,7 +22,7 @@
 @property (nonatomic, assign) NSInteger city_selected_index;
 @property (nonatomic, assign) NSInteger area_selected_index;
 
-@property (nonatomic, strong) NSArray *data;
+@property (nonatomic, strong) NSArray *province_list;
 
 @property (nonatomic, copy) void (^completion)(NSDictionary *info);
 
@@ -42,8 +42,8 @@
     
     [OkHttp GET:@"shop/city_list" parameters:@{} success:^(id  _Nonnull json) {
             
-        NSArray *data = json[@"data"];
-        self.data = data;
+        NSArray *province_list = json[@"data"];
+        self.province_list = province_list;
         
         [self.left_table reloadData];
         [self.middle_table reloadData];
@@ -58,19 +58,19 @@
     
     if (tableView == self.left_table) {
         
-        return self.data.count;
+        return self.province_list.count;
     }
     else if (tableView == self.middle_table) {
         
-        NSDictionary *dic = self.data[self.prov_selected_index];
-        NSArray *data = dic[@"city_list"];
+        NSDictionary *province_dic = self.province_list[self.prov_selected_index];
+        NSArray *city_list = province_dic[@"city_list"];
         
-        return data.count;
+        return city_list.count;
     }
     else{
         
-        NSDictionary *dic = self.data[self.prov_selected_index];
-        NSArray *city_list = dic[@"city_list"];
+        NSDictionary *province_dic = self.province_list[self.prov_selected_index];
+        NSArray *city_list = province_dic[@"city_list"];
         if (_city_selected_index >= city_list.count) {
             return 11;
         }
@@ -90,11 +90,11 @@
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
     }
     
-    cell.textLabel.font = [UIFont systemFontOfSize:17];
+    cell.textLabel.font = [UIFont systemFontOfSize:17]; //normal 、bold
     
     if (tableView == self.left_table) {
         
-        NSDictionary *dic = self.data[indexPath.row];
+        NSDictionary *dic = self.province_list[indexPath.row];
         
         cell.textLabel.text = dic[@"name"];
         if (indexPath.row == _prov_selected_index) {
@@ -103,12 +103,12 @@
     }
     else if (tableView == self.middle_table) {
         
-        NSDictionary *dic = self.data[_prov_selected_index];
-        NSArray *city_list = dic[@"city_list"];
+        NSDictionary *province_dic = self.province_list[_prov_selected_index];
+        NSArray *city_list = province_dic[@"city_list"];
         
-        NSDictionary *sub_dic = city_list[indexPath.row];
+        NSDictionary *city_dic = city_list[indexPath.row];
         
-        cell.textLabel.text = sub_dic[@"name"];
+        cell.textLabel.text = city_dic[@"name"];
         
         if (indexPath.row == _city_selected_index) {
             cell.textLabel.font = [UIFont boldSystemFontOfSize:17];
@@ -116,15 +116,15 @@
     }
     else{
         
-        NSDictionary *dic = self.data[_prov_selected_index];
-        NSArray *city_list = dic[@"city_list"];
+        NSDictionary *province_dic = self.province_list[_prov_selected_index];
+        NSArray *city_list = province_dic[@"city_list"];
         
         NSDictionary *city_dic = city_list[_city_selected_index];
         
         NSArray *area_list = city_dic[@"area_list"];
         
-        NSDictionary *sub_dic = area_list[indexPath.row];
-        cell.textLabel.text = sub_dic[@"name"];
+        NSDictionary *area_dic = area_list[indexPath.row];
+        cell.textLabel.text = area_dic[@"name"];
         
         if (indexPath.row == _area_selected_index) {
             cell.textLabel.font = [UIFont boldSystemFontOfSize:17];
@@ -134,8 +134,6 @@
 }
 
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
-    
-    [tableView scrollToRowAtIndexPath:indexPath atScrollPosition:(UITableViewScrollPositionMiddle) animated:YES];
 
     if (tableView == self.left_table) {
         
@@ -176,13 +174,13 @@
     if (decelerate) {
         return;
     }
-    CGPoint pt = CGPointMake(0, scrollView.contentOffset.y + scrollView.contentInset.top + 22);
+    CGPoint pt = CGPointMake(0, scrollView.contentOffset.y + scrollView.contentInset.top + 44/2);
     
     UITableView *tableview = (UITableView *)scrollView;
     NSIndexPath *indexPath = [tableview indexPathForRowAtPoint:pt];
-    [tableview scrollToRowAtIndexPath:indexPath atScrollPosition:(UITableViewScrollPositionMiddle) animated:YES];
-    
     [self tableView:tableview didSelectRowAtIndexPath:indexPath];
+    
+    [tableview scrollToRowAtIndexPath:indexPath atScrollPosition:UITableViewScrollPositionNone animated:YES];
 }
 
 -(void)showAnimated:(void (^)(NSDictionary *info))completion{
@@ -199,7 +197,11 @@
 
     [self layoutIfNeeded];
     
-    CGFloat inset = self.left_table.frame.size.height / 2 - 22;
+    if (self.province_list.count == 0) {
+        return;
+    }
+    
+    CGFloat inset = (self.left_table.frame.size.height -44 ) / 2 ;
     self.left_table.contentInset = UIEdgeInsetsMake(inset, 0, inset, 0);
     self.middle_table.contentInset = UIEdgeInsetsMake(inset, 0, inset, 0);
     self.right_table.contentInset = UIEdgeInsetsMake(inset, 0, inset, 0);
@@ -219,9 +221,9 @@
     }];
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)doApply:(id)sender {
     
-    NSDictionary *province = self.data[_prov_selected_index];
+    NSDictionary *province = self.province_list[_prov_selected_index];
     
     NSArray *city_list = province[@"city_list"];
     

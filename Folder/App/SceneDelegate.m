@@ -14,7 +14,7 @@
       
     TabBarViewController *root = [[TabBarViewController alloc]init];
       
-    InteractiveNavigationController *navi=[[InteractiveNavigationController alloc]initWithRootViewController:root];
+    InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:root];
     
     UIWindowScene *windowScene = (UIWindowScene *)scene;
     self.window = [[UIWindow alloc] initWithWindowScene:windowScene];

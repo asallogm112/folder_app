@@ -91,7 +91,7 @@
     }
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)doApply:(id)sender {
     if (self.completion) {
         NSString *title = self.input_field.text;
         self.completion(title);

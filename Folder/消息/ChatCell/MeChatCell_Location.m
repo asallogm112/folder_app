@@ -10,6 +10,7 @@
 #import <BaiduMapAPI_Map/BMKMapView.h>
 #import <SDWebImage.h>
 #import "UserEntity.h"
+#import "LocationRouteController.h"
 
 @interface MeChatCell_Location ()
 @property (weak, nonatomic) IBOutlet UILabel *title_label;
@@ -17,11 +18,11 @@
 @property (weak, nonatomic) IBOutlet UIImageView *avatar_image;
 @property (weak, nonatomic) IBOutlet BMKMapView *map_view;
    
-@property (nonatomic, strong) ChatPacket *chat_msg;
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *indicator;
 
 @property (weak, nonatomic) IBOutlet UILabel *msg_status_label;
 
+@property (nonatomic, strong) ChatPacket_Location *msg;
 @end
 
 @implementation MeChatCell_Location
@@ -36,10 +37,13 @@
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
 }
 
--(void)fill_view:(ChatPacket *)msg{
-    _chat_msg = msg;
-    self.title_label.text = msg.text;
-    self.subtitle_label.text = msg.sub_text;
+-(void)fill_view:(ChatPacket *)pkt{
+    ChatPacket_Location *msg = (ChatPacket_Location *)pkt;
+    
+    _msg = msg;
+    
+    self.title_label.text = msg.name;
+    self.subtitle_label.text = msg.address;
     
     [self.map_view setCenterCoordinate:CLLocationCoordinate2DMake(msg.latitude, msg.longitude)];
     
@@ -74,4 +78,15 @@
     }
 }
 
+-(IBAction)location_clicked:(UIButton *)sender{
+    
+    UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
+    
+    LocationRouteController *vc = [[LocationRouteController alloc]init];
+    vc.latitude = _msg.latitude;
+    vc.longitude = _msg.longitude;
+    vc.name = _msg.name;
+    vc.address = _msg.address;
+    [navi pushViewController:vc animated:YES];
+}
 @end

@@ -13,7 +13,7 @@
 #import <SDWebImage.h>
 #import "StepShopLocationController.h"
 #import "ShopCreateProgressController.h"
-#import "CreateGoodsProgressController.h"
+#import "GoodsCreateProgressController.h"
 #import "CreateShopController.h"
 #import "ShopCreateProgressController.h"
 
@@ -132,7 +132,7 @@
 
 - (IBAction)publish_goods:(id)sender {
     
-    CreateGoodsProgressController *vc = [[CreateGoodsProgressController alloc]init];
+    GoodsCreateProgressController *vc = [[GoodsCreateProgressController alloc]init];
     
     [self.navigationController pushViewController:vc animated:YES];
 }

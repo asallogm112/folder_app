@@ -285,7 +285,7 @@
     }];
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)doApply:(id)sender {
     
     NSArray *sku_spec_list = self.goods_dic[@"sku_spec_list"];
     

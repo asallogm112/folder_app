@@ -13,7 +13,7 @@
 - (void)awakeFromNib {
     [super awakeFromNib];
     
-    self.delete_btn.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.75];
+    self.delete_btn.layer.cornerRadius = self.delete_btn.frame.size.width / 2;
 }
 
 @end

@@ -26,8 +26,10 @@
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] placeholderImage:[UIImage imageNamed:@"avatar_square_90"]];
 }
  
--(void)fill_view:(ChatPacket *)msg{
+-(void)fill_view:(ChatPacket *)pkt{
     
+    ChatPacket_Text *msg = (ChatPacket_Text *)pkt;
+
     self.msgLabel.text = msg.text;
     
     self.failedBtn.hidden = YES;
@@ -61,7 +63,9 @@
     }
 }
 
-+(CGFloat)calculateHeight:(ChatPacket *)msg{
++(CGFloat)calculateHeight:(ChatPacket *)pkt{
+    
+    ChatPacket_Text *msg = (ChatPacket_Text *)pkt;
     
     CGFloat height = 5 + 10; //margin top, btm
     CGFloat screen_width = UIScreen.mainScreen.bounds.size.width;
@@ -71,7 +75,10 @@
      
     height += ceilf(size.height);
     height += 10 + 10; //label, pad-top & pad-btm
-    
+
+    if (height < 44) {
+        height = 44;
+    }
     return height;
 }
 

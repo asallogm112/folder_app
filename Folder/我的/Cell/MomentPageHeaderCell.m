@@ -25,6 +25,8 @@
 
 @property (weak, nonatomic) IBOutlet UIButton *follow_btn;
 @property (weak, nonatomic) IBOutlet UIButton *msg_btn;
+@property (weak, nonatomic) IBOutlet UILabel *name_label;
+@property (weak, nonatomic) IBOutlet UILabel *signature_label;
 
 @property(nonatomic, strong) NSDictionary *user_dic;
 
@@ -47,11 +49,14 @@
 -(void)fill_view:(NSDictionary *)user_dic{
     
     _user_dic = user_dic;
-    
-    [self.header_bg_image sd_setImageWithURL:[NSURL URLWithString:@"https://z1.muscache.cn/pictures/carson/carson-1580700791270/original/1e054f70-2ed1-49b8-a109-e56ec5c52041.jpg"]];
+//    [self.header_bg_image sd_setImageWithURL:[NSURL URLWithString:@"https://z1.muscache.cn/pictures/carson/carson-1580700791270/original/1e054f70-2ed1-49b8-a109-e56ec5c52041.jpg"]];
+    self.header_bg_image.image = [UIImage imageNamed:@"default_header_bg"];
     
     NSDictionary *avatar_dic = _user_dic[@"avatar_image"];
     [self.avatar_image sd_setImageWithURL:[NSURL URLWithString:avatar_dic[@"image_url_small"]] forState:(UIControlStateNormal)];
+    
+    self.name_label.text = user_dic[@"nickname"];
+    self.signature_label.text = user_dic[@"signature"];
     
     [self fill_follow_btn:_user_dic];
     

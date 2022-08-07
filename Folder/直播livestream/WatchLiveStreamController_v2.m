@@ -21,10 +21,17 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
+    UIApplication.sharedApplication.idleTimerDisabled = YES;
+
     KSYMoviePlayerController *player = [[KSYMoviePlayerController alloc]initWithContentURL:[self playURL]];
     self.player = player;
     
     [self.player prepareToPlay];
+}
+
+-(void)viewDidDisappear:(BOOL)animated{
+    [super viewDidDisappear:animated];
+    UIApplication.sharedApplication.idleTimerDisabled = NO;
 }
 
 -(NSURL *)playURL{

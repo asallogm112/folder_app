@@ -1,5 +1,5 @@
 //
-//  LiveStreamPlayListCell.h
+//  LiveStreamPlayList_TableCell.h
 //  Folder
 //
 //  Created by chen on 2022/6/14.
@@ -11,7 +11,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface LiveStreamPlayListCell : UITableViewCell
+@interface LiveStreamPlayList_TableCell : UITableViewCell
 
 @property (nonatomic, strong) KSYMoviePlayerController *player;
 

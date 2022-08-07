@@ -12,7 +12,7 @@
 #import <BMKLocationKit/BMKLocationManager.h>
 #import <BaiduMapAPI_Search/BMKGeocodeSearch.h>
 #import "CityAreaPopView.h"
-#import "LocationPickController.h"
+#import "LocationPickerController.h"
 #import "Toast.h"
 
 @interface ShopLocationCell_Auto ()<BMKLocationManagerDelegate, CLLocationManagerDelegate,              BMKGeoCodeSearchDelegate,UITextFieldDelegate>
@@ -40,54 +40,37 @@
     self.map_view.userTrackingMode = BMKUserTrackingModeHeading;
     self.map_view.showsUserLocation = YES;
     self.map_view.userInteractionEnabled = NO;
-    self.map_view.zoomLevel = 19;
+    self.map_view.zoomLevel = 16;
     
     self.border_view.layer.borderColor = [UIColor lightGrayColor].CGColor;
     self.border_view2.layer.borderColor = [UIColor lightGrayColor].CGColor;
 }
 
--(void)setParams_dic:(NSMutableDictionary *)dic{
-    _params_dic = dic;
+-(void)setParams_dic:(NSMutableDictionary *)params_dic{
+    _params_dic = params_dic;
     
-    self.pca_label.text = [NSString stringWithFormat:@"%@ %@ %@",dic[@"province"],dic[@"city"],dic[@"area"]];
-    self.address_field.text = dic[@"address"];
+    if (_params_dic[@"province"] && _params_dic[@"city"]) {
+        self.pca_label.text = [NSString stringWithFormat:@"%@ %@ %@",_params_dic[@"province"],_params_dic[@"city"],_params_dic[@"area"]];
+    }
     
-    double latitude = [dic[@"latitude"] doubleValue];
-    double longitude = [dic[@"longitude"] doubleValue];
+    self.address_field.text = _params_dic[@"address"];
+    
+    double latitude = [_params_dic[@"latitude"] doubleValue];
+    double longitude = [_params_dic[@"longitude"] doubleValue];
 
     if (latitude > 0 && longitude > 0) {
         [self.map_view setCenterCoordinate:CLLocationCoordinate2DMake(latitude, longitude)];
     }
 }
 
-- (IBAction)locate_myself:(id)sender {
-    
-    [self authorizationStatus];
-}
-
-- (IBAction)select_city:(id)sender {
-    [self endEditing:YES];
-    
-    [self.area_pop_view showAnimated:^(NSDictionary * _Nonnull info) {
-        
-        self.pca_label.text = [NSString stringWithFormat:@"%@ %@ %@",info[@"province"],info[@"city"],info[@"area"]];
-        [self textFieldDidEndEditing:self.address_field];
-        
-        [self.params_dic setValue:info[@"province"] forKey:@"province"];
-        [self.params_dic setValue:info[@"city"] forKey:@"city"];
-        [self.params_dic setValue:info[@"area"] forKey:@"area"];
-    }];
-}
-
--(void)textFieldDidEndEditing:(UITextField *)textField {
+-(void)textFieldDidEndEditing:(UITextField *)textField{
     
     BMKGeoCodeSearchOption *option = [[BMKGeoCodeSearchOption alloc]init];
-    
     if (textField.text.length == 0) {
         option.address = self.pca_label.text;
     }else{
-        option.address = textField.text;
         option.city = self.pca_label.text;
+        option.address = textField.text;
     }
     
     BMKGeoCodeSearch *geo = [[BMKGeoCodeSearch alloc]init];
@@ -96,6 +79,12 @@
     [geo geoCode:option];
     
     [self.params_dic setValue:textField.text forKey:@"address"];
+}
+
+-(BOOL)textFieldShouldReturn:(UITextField *)textField{
+    
+    [textField resignFirstResponder];
+    return YES;
 }
 
 -(void)authorizationStatus{
@@ -149,15 +138,14 @@
     [self.map_view updateLocationData:_userLocation];
     [self.map_view setCenterCoordinate:location.location.coordinate];
     
-    BMKGeoCodeSearch *geocoder = [[BMKGeoCodeSearch alloc]init];
-    geocoder.delegate = self;
+    BMKGeoCodeSearch *geoCoder = [[BMKGeoCodeSearch alloc]init];
+    geoCoder.delegate = self;
     BMKReverseGeoCodeSearchOption *option = [[BMKReverseGeoCodeSearchOption alloc]init];
     option.location = location.location.coordinate;
-    [geocoder reverseGeoCode:option];
+    [geoCoder reverseGeoCode:option];
     
     [self.params_dic setValue:@(location.location.coordinate.latitude) forKey:@"latitude"];
     [self.params_dic setValue:@(location.location.coordinate.longitude) forKey:@"longitude"];
-
 }
 
 -(void)BMKLocationManager:(BMKLocationManager *)manager didUpdateHeading:(CLHeading *)heading{
@@ -174,6 +162,7 @@
     [manager stopUpdatingHeading];
 }
 
+//根据 ->地址 解析 ->经纬度, 点击使用当前位置
 - (void)onGetReverseGeoCodeResult:(BMKGeoCodeSearch *)searcher result:(BMKReverseGeoCodeSearchResult *)result errorCode:(BMKSearchErrorCode)error{
     
     BMKAddressComponent *info = result.addressDetail;
@@ -188,6 +177,7 @@
     [self.params_dic setValue:self.address_field.text forKey:@"address"];
 }
 
+//用户输入地址 结束
 - (void)onGetGeoCodeResult:(BMKGeoCodeSearch *)searcher result:(BMKGeoCodeSearchResult *)result errorCode:(BMKSearchErrorCode)error{
     
     [self.map_view setCenterCoordinate:result.location];
@@ -222,17 +212,44 @@
     return _thirdManager;
 }
 
-- (IBAction)modifyGps:(id)sender {
-        
-    UINavigationController *root = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
-    UIViewController *navi = root.visibleViewController;
+- (IBAction)pickLocation:(id)sender {
     
-    LocationPickController *vc = [[LocationPickController alloc]init];
+    UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
     
+    LocationPickerController *vc = [[LocationPickerController alloc]init];
+    
+    vc.latitude = [self.params_dic[@"latitude"] doubleValue];
+    vc.longitude = [self.params_dic[@"longitude"] doubleValue];
+
     vc.completion = ^(BMKPoiInfo * _Nonnull poi) {
         
+        [self.params_dic setValue:poi.area forKey:@"area"];
+        [self.params_dic setValue:poi.name forKey:@"address"];
+        [self.params_dic setValue:@(poi.pt.latitude) forKey:@"latitude"];
+        [self.params_dic setValue:@(poi.pt.longitude) forKey:@"longitude"];
+        [self setParams_dic:self.params_dic];
     };
-    [navi.navigationController pushViewController:vc animated:YES];
+    [navi pushViewController:vc animated:YES];
 }
 
+- (IBAction)select_city:(id)sender {
+    [self endEditing:YES];
+    [self.superview endEditing:YES];
+    
+    [self.area_pop_view showAnimated:^(NSDictionary * _Nonnull info) {
+        
+        self.pca_label.text = [NSString stringWithFormat:@"%@ %@ %@",info[@"province"],info[@"city"],info[@"area"]];
+        
+        [self textFieldDidEndEditing:self.address_field];
+        
+        [self.params_dic setValue:info[@"province"] forKey:@"province"];
+        [self.params_dic setValue:info[@"city"] forKey:@"city"];
+        [self.params_dic setValue:info[@"area"] forKey:@"area"];
+    }];
+}
+
+- (IBAction)locate_myself:(id)sender {
+    [self.superview endEditing:YES];
+    [self authorizationStatus];
+}
 @end

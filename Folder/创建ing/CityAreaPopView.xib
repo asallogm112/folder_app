@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_1" orientation="portrait" appearance="light"/>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <dependencies>
-        <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -67,7 +65,7 @@
                             </constraints>
                         </view>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="HA1-Og-chF" userLabel="btm_view">
-                            <rect key="frame" x="0.0" y="436.5" width="414" height="101"/>
+                            <rect key="frame" x="0.0" y="470.5" width="414" height="67"/>
                             <subviews>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Com-sx-jzu">
                                     <rect key="frame" x="0.0" y="0.0" width="414" height="1"/>
@@ -91,7 +89,7 @@
                                         </userDefinedRuntimeAttribute>
                                     </userDefinedRuntimeAttributes>
                                     <connections>
-                                        <action selector="apply:" destination="iN0-l3-epB" eventType="touchUpInside" id="PEJ-XH-qIO"/>
+                                        <action selector="doApply:" destination="iN0-l3-epB" eventType="touchUpInside" id="PEJ-XH-qIO"/>
                                     </connections>
                                 </button>
                             </subviews>
@@ -108,10 +106,10 @@
                             </constraints>
                         </view>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0Qx-5v-pIk" userLabel="picker_view">
-                            <rect key="frame" x="0.0" y="66" width="414" height="370.5"/>
+                            <rect key="frame" x="0.0" y="66" width="414" height="404.5"/>
                             <subviews>
                                 <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="0j6-KB-b2R">
-                                    <rect key="frame" x="15" y="0.0" width="128" height="370.5"/>
+                                    <rect key="frame" x="15" y="0.0" width="128" height="404.5"/>
                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                     <connections>
                                         <outlet property="dataSource" destination="iN0-l3-epB" id="6yj-RY-2JE"/>
@@ -119,7 +117,7 @@
                                     </connections>
                                 </tableView>
                                 <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="YpZ-Zn-i8D">
-                                    <rect key="frame" x="143" y="0.0" width="128" height="370.5"/>
+                                    <rect key="frame" x="143" y="0.0" width="128" height="404.5"/>
                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                     <connections>
                                         <outlet property="dataSource" destination="iN0-l3-epB" id="o9x-7S-D24"/>
@@ -127,7 +125,7 @@
                                     </connections>
                                 </tableView>
                                 <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="gTL-ZX-JkQ">
-                                    <rect key="frame" x="271" y="0.0" width="128" height="370.5"/>
+                                    <rect key="frame" x="271" y="0.0" width="128" height="404.5"/>
                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                     <connections>
                                         <outlet property="dataSource" destination="iN0-l3-epB" id="Vi0-9v-CNE"/>
@@ -135,25 +133,25 @@
                                     </connections>
                                 </tableView>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QPa-cb-EXx" userLabel="top_line">
-                                    <rect key="frame" x="15" y="162.5" width="384" height="1"/>
+                                    <rect key="frame" x="15" y="179.5" width="384" height="1"/>
                                     <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="1" id="6Jx-sD-oBE"/>
                                     </constraints>
                                 </view>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7Hy-sl-YQ9" userLabel="btm_line">
-                                    <rect key="frame" x="15" y="206.5" width="384" height="1"/>
+                                    <rect key="frame" x="15" y="223.5" width="384" height="1"/>
                                     <color key="backgroundColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="1" id="XS3-er-PA7"/>
                                     </constraints>
                                 </view>
                                 <view userInteractionEnabled="NO" alpha="0.75" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AwS-Eg-EsQ" userLabel="mask_view">
-                                    <rect key="frame" x="0.0" y="0.0" width="414" height="162.5"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="414" height="179.5"/>
                                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </view>
                                 <view userInteractionEnabled="NO" alpha="0.69999999999999996" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="WmV-h8-Cpx" userLabel="mask_view">
-                                    <rect key="frame" x="0.0" y="207.5" width="414" height="163"/>
+                                    <rect key="frame" x="0.0" y="224.5" width="414" height="180"/>
                                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </view>
                             </subviews>

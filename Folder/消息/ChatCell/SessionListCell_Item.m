@@ -7,9 +7,10 @@
 //
 
 #import "SessionListCell_Item.h"
-#import "AbstractPacket.h"
+#import "BasePacket.h"
 #import <SDWebImage.h>
 #import "UserEntity.h"
+#import "ChatSession.h"
 
 @interface SessionListCell_Item ()<UIGestureRecognizerDelegate>{
     
@@ -21,6 +22,8 @@
     UIView *_selectedBackgroundView; //点击 cell, dark gray ->改别的颜色
     CGFloat _fontSize;
 }
+
+@property (weak, nonatomic) IBOutlet UIImageView *sticky_top_image;
 
 @end
 
@@ -37,7 +40,53 @@
     
     self.selectedBackgroundView = _selectedBackgroundView;
     
-    [self initialize];
+    [self setup];
+}
+
+-(void)setup{
+    
+    CGFloat screenWidth = UIScreen.mainScreen.bounds.size.width;
+    CGFloat height = 70;
+    _belowView = [[UIView alloc]initWithFrame:CGRectMake(screenWidth, 0, 300, height)];
+    _belowView.backgroundColor = [UIColor grayColor];
+    
+    UIButton *belowBtn = [[UIButton alloc]initWithFrame:CGRectMake(0, 0, [self btnWidth:@"置顶"], height)];
+    [belowBtn setTitle:@"置顶" forState:(UIControlStateNormal)];
+    belowBtn.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
+    [belowBtn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)];
+    [belowBtn addTarget:self action:@selector(clickAction:) forControlEvents:(UIControlEventTouchUpInside)];
+    
+    self.leftBtn = belowBtn;
+    
+    [_belowView addSubview:belowBtn];
+    [self addSubview:_belowView];
+    
+    _aboveView = [[UIView alloc]initWithFrame:CGRectMake(screenWidth, 0, 300, height)];
+    _aboveView.backgroundColor = [UIColor redColor];
+    
+    UIButton *aboveBtn = [[UIButton alloc]initWithFrame:CGRectMake(0, 0, [self btnWidth:@"删除"], height)];
+    [aboveBtn setTitle:@"删除" forState:(UIControlStateNormal)];
+    aboveBtn.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
+    [aboveBtn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)];
+    [aboveBtn addTarget:self action:@selector(clickAction:) forControlEvents:(UIControlEventTouchUpInside)];
+    
+    self.rightBtn = aboveBtn;
+    
+    [_aboveView addSubview:aboveBtn];
+    [self addSubview:_aboveView];
+    
+    UIPanGestureRecognizer *pan = [[UIPanGestureRecognizer alloc]initWithTarget:self action:@selector(handlePan:)];
+    pan.delegate = self;
+    [self addGestureRecognizer:pan];
+    
+    //for 显示按钮的时候,点击hide
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(handleTap:)];
+    tap.delegate = self;
+    [self.contentView addGestureRecognizer:tap];
+    
+    UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc]initWithTarget:self action:@selector(handleTap:)];
+    longPress.delegate = self;
+    [self.contentView addGestureRecognizer:longPress];
 }
 
 -(void)fill_view:(ChatSession *)session{
@@ -61,11 +110,11 @@
     
     if (session.sticky_on_top >= 1) { // sticky_on_top
         
-        self.backgroundColor = [UIColor colorNamed:@"bg_session_top"];
+        self.sticky_top_image.hidden = NO;
         [self.leftBtn setTitle:@"取消置顶" forState:(UIControlStateNormal)];
         self.leftBtn.frame = CGRectMake(0, 0, [self btnWidth:@"取消置顶"], 70);
     }else{
-        self.backgroundColor = [UIColor colorNamed:@"bg_fff_111"];
+        self.sticky_top_image.hidden = YES;
         [self.leftBtn setTitle:@"置顶" forState:(UIControlStateNormal)];
         self.leftBtn.frame = CGRectMake(0, 0, [self btnWidth:@"置顶"], 70);
     }
@@ -121,51 +170,6 @@
 -(void)prepareForReuse{
     [super prepareForReuse];
     [self hideAnimted:NO];
-}
-
--(void)initialize{
-    
-    CGFloat screenWidth = UIScreen.mainScreen.bounds.size.width;
-    _belowView = [[UIView alloc]initWithFrame:CGRectMake(screenWidth, 0, 300, 70)];
-    _belowView.backgroundColor = [UIColor grayColor];
-    
-    UIButton *belowBtn = [[UIButton alloc]initWithFrame:CGRectMake(0, 0, [self btnWidth:@"置顶"], 70)];
-    [belowBtn setTitle:@"置顶" forState:(UIControlStateNormal)];
-    belowBtn.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
-    [belowBtn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)];
-    [belowBtn addTarget:self action:@selector(clickAction:) forControlEvents:(UIControlEventTouchUpInside)];
-    
-    self.leftBtn = belowBtn;
-    
-    [_belowView addSubview:belowBtn];
-    [self addSubview:_belowView];
-    
-    _aboveView = [[UIView alloc]initWithFrame:CGRectMake(screenWidth, 0, 300, 70)];
-    _aboveView.backgroundColor = [UIColor redColor];
-    
-    UIButton *aboveBtn = [[UIButton alloc]initWithFrame:CGRectMake(0, 0, [self btnWidth:@"删除"], CGRectGetHeight(self.frame))];
-    [aboveBtn setTitle:@"删除" forState:(UIControlStateNormal)];
-    aboveBtn.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
-    [aboveBtn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)];
-    [aboveBtn addTarget:self action:@selector(clickAction:) forControlEvents:(UIControlEventTouchUpInside)];
-    
-    self.rightBtn = aboveBtn;
-    
-    [_aboveView addSubview:aboveBtn];
-    [self addSubview:_aboveView];
-    
-    UIPanGestureRecognizer *pan = [[UIPanGestureRecognizer alloc]initWithTarget:self action:@selector(handlePan:)];
-    pan.delegate = self;
-    [self addGestureRecognizer:pan];
-    
-    //for 显示按钮的时候,点击hide
-    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(handleTap:)];
-    tap.delegate = self;
-    [self.contentView addGestureRecognizer:tap];
-    
-    UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc]initWithTarget:self action:@selector(handleTap:)];
-    longPress.delegate = self;
-    [self.contentView addGestureRecognizer:longPress];
 }
 
 -(void)clickAction:(id)sender{

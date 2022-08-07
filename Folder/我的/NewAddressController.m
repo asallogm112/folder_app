@@ -7,7 +7,7 @@
 //
 
 #import "NewAddressController.h"
-#import "LocationPickController.h"
+#import "LocationPickerController.h"
 #import "OkHttp.h"
 
 @interface NewAddressController ()<UIScrollViewDelegate,UITextViewDelegate>
@@ -55,6 +55,33 @@
     }];
 }
 
+-(BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string{
+     
+    NSString *text = textField.text;
+    if ([@"" isEqualToString:string]) { //是删除键
+        
+        if ([text hasSuffix:@" "]) {
+            textField.text = [text stringByReplacingCharactersInRange:NSMakeRange(text.length -1, 1) withString:@""];
+        }
+        return YES;
+    }
+    if (textField == self.phone_field) {
+        if (text.length == 3) {
+            textField.text = [text stringByAppendingString:@" "];
+        }else if (text.length == 8){
+            textField.text = [text stringByAppendingString:@" "];
+        }else if (text.length >= 13) {
+            return NO;
+        }
+    }
+    return YES;
+}
+
+-(BOOL)textFieldShouldReturn:(UITextField *)textField{
+    
+    [textField resignFirstResponder];
+    return YES;
+}
 
 -(void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context{
     
@@ -68,7 +95,7 @@
 }
 
 -(void)textViewDidChange:(UITextView *)textView{
-    NSLog(@"qwq");
+    
     if (self.detail_field.text.length > 0) {
         self.placeholder.hidden = YES;
         self.clear_btn.hidden = NO;
@@ -84,7 +111,7 @@
 }
 
 - (IBAction)selectCity:(id)sender {
-    LocationPickController *vc = [[LocationPickController alloc]init];
+    LocationPickerController *vc = [[LocationPickerController alloc]init];
     vc.modalPresentationStyle = UIModalPresentationFullScreen;
     
     vc.completion = ^(BMKPoiInfo * _Nonnull poi) {
@@ -108,7 +135,7 @@
     [self presentViewController:vc animated:YES completion:nil];
 }
 
-- (IBAction)apply:(id)sender {
+- (IBAction)doApply:(id)sender {
     
     NSString *name = self.name_field.text;
     NSString *phone = self.phone_field.text;

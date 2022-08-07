@@ -18,7 +18,7 @@
 #import "Utils.h"
 #import "TextViewController.h"
 #import "OkHttp.h"
-#import "LocationPickController.h"
+#import "LocationPickerController.h"
 #import "ShopViewController.h"
 #import <MJExtension/MJExtension.h>
 
@@ -333,14 +333,14 @@
             vc.title_label_text = @"店铺名称";
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.completion = ^(NSString * _Nonnull input_text) {
+            vc.completion = ^(NSString * _Nonnull text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"name":input_text};
+                                               @"name":text};
                     [self update_shop_info:shop_dic];
                 }
-                [self.shop_dic addEntriesFromDictionary:@{@"name":input_text}];
+                [self.shop_dic addEntriesFromDictionary:@{@"name":text}];
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"电话"]){
@@ -351,14 +351,14 @@
             vc.keyboardType = UIKeyboardTypeNumberPad;
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.completion = ^(NSString * _Nonnull input_text) {
+            vc.completion = ^(NSString * _Nonnull text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"phone":input_text};
+                                               @"phone":text};
                     [self update_shop_info:shop_dic];
                 }
-                [self.shop_dic addEntriesFromDictionary:@{@"phone":input_text}];
+                [self.shop_dic addEntriesFromDictionary:@{@"phone":text}];
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"品牌"]){
@@ -368,14 +368,14 @@
             vc.title_label_text = @"店铺的品牌(可选项)";
             [self.navigationController pushViewController:vc animated:YES];
             
-            vc.completion = ^(NSString * _Nonnull input_text) {
+            vc.completion = ^(NSString * _Nonnull text) {
                 
                 if (self.shop_dic[@"shop_id"]) {
                     NSDictionary *shop_dic = @{@"shop_id":self.shop_dic[@"shop_id"],
-                                               @"brand":input_text};
+                                               @"brand":text};
                     [self update_shop_info:shop_dic];
                 }
-                [self.shop_dic addEntriesFromDictionary:@{@"brand":input_text}];
+                [self.shop_dic addEntriesFromDictionary:@{@"brand":text}];
                 [self.tableview reloadData];
             };
         }else if ([title containsString:@"标签"]){
@@ -413,7 +413,7 @@
             };
         }else if ([title containsString:@"地址"]){
             
-            LocationPickController *vc = [[LocationPickController alloc]init];
+            LocationPickerController *vc = [[LocationPickerController alloc]init];
             InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
             [self presentViewController:navi animated:YES completion:nil];
             
@@ -542,7 +542,7 @@
     }];
 }
 
--(IBAction)apply:(id)sender{
+-(IBAction)doApply:(id)sender{
     
     if (self.shop_dic[@"shop_id"]) { //to shop vc
         [self preview_shop:sender];

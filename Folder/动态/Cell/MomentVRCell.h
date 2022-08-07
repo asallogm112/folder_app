@@ -7,7 +7,6 @@
 //
 
 #import <UIKit/UIKit.h>
-#import <WebKit/WebKit.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -17,8 +16,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak, nonatomic) IBOutlet UIButton *location_btn;
 @property (weak, nonatomic) IBOutlet UIButton *comment_btn;
 @property (weak, nonatomic) IBOutlet UIButton *like_btn;
-@property (weak, nonatomic) IBOutlet WKWebView *web_view;
-@property (weak, nonatomic) IBOutlet UIButton *vr_btn;
 
 -(void)fill_view:(NSDictionary *)dic;
 

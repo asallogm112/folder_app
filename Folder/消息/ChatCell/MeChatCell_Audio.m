@@ -54,9 +54,11 @@
     self.isPlaying = !self.isPlaying;
 }
 
--(void)fill_view:(ChatPacket *)msg{
+-(void)fill_view:(ChatPacket *)pkt{
       
-    self.durationLabel.text=[NSString stringWithFormat:@"%d''",msg.duration];
+    ChatPacket_Audio *msg = (ChatPacket_Audio *)pkt;
+    
+    self.durationLabel.text = [NSString stringWithFormat:@"%d''",msg.duration];
     
     self.failedBtn.hidden = YES;
     self.indicator.hidden = YES;

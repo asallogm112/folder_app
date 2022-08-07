@@ -53,5 +53,4 @@
     //[self.view endEditing:YES]; //removed at 2021/06/07, chat vc input will bug
     return self.childViewControllers.count > 1;
 }
-
 @end

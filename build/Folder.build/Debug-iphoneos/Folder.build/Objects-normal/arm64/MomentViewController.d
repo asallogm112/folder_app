@@ -21,4 +21,6 @@ dependencies: \
   /Users/chen/Desktop/Folder\ App/Folder/我的/UserPageController.h \
   /Users/chen/Desktop/Folder\ App/Folder/店铺/ShopTabController.h \
   /Users/chen/Desktop/Folder\ App/Folder/店铺/v2/ShopViewController_v2.h \
-  /Users/chen/Desktop/Folder\ App/Folder/动态/Cell/MomentLiveStreamCell.h
+  /Users/chen/Desktop/Folder\ App/Folder/动态/Cell/MomentLiveStreamCell.h \
+  /Users/chen/Desktop/Folder\ App/Folder/动态/Cell/MomentTableView.h \
+  /Users/chen/Desktop/Folder\ App/Folder/公共/UploadingProgressView.h

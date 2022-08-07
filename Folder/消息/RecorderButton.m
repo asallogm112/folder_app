@@ -27,6 +27,7 @@
 
 @property (nonatomic, assign) double duration;
 @property (nonatomic, assign) BOOL is_drag_out;
+
 @end
 
 @implementation RecorderButton

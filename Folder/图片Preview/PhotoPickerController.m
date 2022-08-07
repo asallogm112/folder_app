@@ -19,6 +19,8 @@
 #import "ImageCropController.h"
 #import "InteractiveNavigationController.h"
 #import "AssetAlbumModel.h"
+#import "libavcodec/avcodec.h"
+#import "libavformat/avformat.h""
 
 @interface PhotoPickerController ()<UICollectionViewDataSource,UICollectionViewDelegateFlowLayout>
 
@@ -40,11 +42,11 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
       
-    if (_max_select_count == 0) {
+    if (_max_select_count <= 0) {
         self.max_select_count = 1;
     }
     
-    if (self.media_type == PHAssetMediaTypeUnknown) {
+    if (self.media_type <= PHAssetMediaTypeUnknown) {
         self.media_type = PHAssetMediaTypeImage;
     }
     
@@ -189,7 +191,7 @@
         
         self.sendBtn.enabled = YES;
         self.previewBtn.enabled = YES;
-        [self.sendBtn setBackgroundColor:[UIColor systemGreenColor]];
+        [self.sendBtn setBackgroundColor:[UIColor colorWithRed:57/255.0 green:129/255.0 blue:136/255.0 alpha:1]];
         [self.sendBtn setTitleColor:[UIColor whiteColor] forState:(UIControlStateNormal)]; //白色
         [self.previewBtn setTitleColor:[UIColor blackColor] forState:(UIControlStateNormal)];//黑色
     }else{ //count == 0
@@ -219,14 +221,14 @@
     }
 }
 
-- (IBAction)preview:(id)sender {
+- (IBAction)doPreview:(id)sender {
     
     if (self.media_type == PHAssetMediaTypeVideo) {
         return;
     }
     NSInteger index = [self.currentAlbum.photoArray indexOfObject:self.selectedAssetArray.firstObject];
     
-    UICollectionViewCell *cell = [self.collectionview cellForItemAtIndexPath:[NSIndexPath indexPathWithIndex:index]];
+    UICollectionViewCell *cell = [self.collectionview cellForItemAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0]];
     
     CGRect cellFrame =  [self.view convertRect:cell.frame fromView:self.collectionview];
         
@@ -244,6 +246,19 @@
     if (self.media_type == PHAssetMediaTypeVideo) {
         
         AssetPhotoModel *asset_model = self.selectedAssetArray.firstObject;
+        
+        
+        //----
+        AVFormatContext *fmt ;
+        avformat_open_input(&fmt, asset_model.videoURL.absoluteString.UTF8String, NULL, NULL);
+        
+        fmt->streams[0];
+        fmt->streams[1];
+
+        AVCodecContext *ctx = avcodec_alloc_context3(NULL);
+        
+        avcodec_open2(ctx, NULL, NULL);
+        //----end
         
         if (asset_model.videoURL == nil) {
              

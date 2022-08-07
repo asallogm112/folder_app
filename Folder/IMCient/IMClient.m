@@ -13,20 +13,21 @@
 #import <UIKit/UIKit.h>
 #import "UserEntity.h"
 #import "DBTool.h"
-
 #import <AFNetworking.h>
+#import "ChatSession.h"
  
 @interface IMClient()<GCDAsyncSocketDelegate>
  
 @property (nonatomic, strong) GCDAsyncSocket *socket;
 @property (nonatomic, strong) NSString *host;
 @property (nonatomic, assign) uint16_t port;
-@property (nonatomic, strong) NSMutableArray *delegates;//delegates
 @property (nonatomic, strong) NSTimer *beatTimer;//心跳定时器
 @property (nonatomic, strong) NSTimer *connectTimer;//断开之后, 重连定时器
 @property (nonatomic, strong) NSMutableData *bufferData; //todo 处理->半包,粘包
+@property (nonatomic, strong) NSMutableSet *delegates;//delegates
 
 @property (nonatomic, strong) NSMutableDictionary *failedMsgDic;
+@property (nonatomic, strong) NSMutableDictionary *msgTypesDic;
 @end
 
 @implementation IMClient
@@ -41,24 +42,29 @@
     return instance;
 }
 
-//初始化
 -(void)initialize{
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(willEnterForeground) name:UIApplicationWillEnterForegroundNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(didEnterBackground)
         name:UIApplicationDidEnterBackgroundNotification object:nil];
     
-    self.delegates = [NSMutableArray new];
     self.socket = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
     self.socket.autoDisconnectOnClosedReadStream = YES;
-    self.host = @"175.24.190.65";//eip
-    self.host = @"192.168.1.100";//company
-//    self.host = @"192.168.0.101";//家
+    self.host = @"192.168.0.101";//家
+//    self.host = @"1.15.178.239"; //app rtmp
+//    self.host = @"42.192.126.232"; //es redis im
+    self.port = 443;
+
+    self.msgTypesDic = [NSMutableDictionary new];
+    [self.msgTypesDic addEntriesFromDictionary:@{@(MsgType_Text):[ChatPacket_Text class]}];
+    [self.msgTypesDic addEntriesFromDictionary:@{@(MsgType_Image):[ChatPacket_Image class]}];
+    [self.msgTypesDic addEntriesFromDictionary:@{@(MsgType_Audio):[ChatPacket_Audio class]}];
+    [self.msgTypesDic addEntriesFromDictionary:@{@(MsgType_Video):[ChatPacket_Video class]}];
+    [self.msgTypesDic addEntriesFromDictionary:@{@(MsgType_Location):[ChatPacket_Location class]}];
+    [self.msgTypesDic addEntriesFromDictionary:@{@(MsgType_Goods):[ChatPacket_Goods class]}];
+
+    self.bufferData = [NSMutableData new];
+    self.delegates = [NSMutableSet new];
     
-    if (TARGET_IPHONE_SIMULATOR) {
-        self.host = @"127.0.0.1";
-    }
-    self.port = 5607;
-     
     [self connectToServer];
     
     [[AFNetworkReachabilityManager sharedManager] setReachabilityStatusChangeBlock:^(AFNetworkReachabilityStatus status) {
@@ -72,33 +78,20 @@
     }];
     [[AFNetworkReachabilityManager sharedManager] startMonitoring];
 }
-
--(void)willEnterForeground {
-    [self connectToServer];
-}
-
--(void)didEnterBackground {
-      
-    if (self.beatTimer) {
-        [self.beatTimer invalidate];
-        self.beatTimer = nil;
-    }
-    [self.socket disconnect]; //主动断开(same as微信),走APNs
-}
   
 #pragma mark --连接netty服务器
 -(void)connectToServer{
-    //未登录 || 已经连接 不连接netty
-    if (UserEntity.isLogin == NO || self.socket.isConnected || self.connectionState == ConnectionState_Connected){
+    //未登录 || 已经连接 -> 不连接netty
+    if (UserEntity.isLogin == NO || self.socket.isConnected || self.connectionState >= ConnectionState_Connecting){
         return;
     }
     self.connectionState = ConnectionState_Connecting;
     
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         
-        //如果是正在连接中.. isDisconnected返回NO, 为防止之前信号不好,处在连接状态, =>切换好的信号状态 ,无法连接服务器,=>手动断开
+        //如果是正在连接中.. isDisconnected返回NO, 为防止之前信号不好,处在连接状态,
+        //=>切换好的信号状态 ,无法连接服务器,=>手动断开
         [self.socket disconnect];
-
         [self.socket connectToHost:self.host onPort:self.port withTimeout:ConnectingTimeoutInterval error:NULL];
     });
 }
@@ -130,7 +123,6 @@
     self.connectionState = ConnectionState_Disconnect;
 
     [_bufferData resetBytesInRange:NSMakeRange(0, self.bufferData.length)];
-    _bufferData = nil;
 
     if (self.beatTimer) {
         [self.beatTimer invalidate];
@@ -142,68 +134,12 @@
     }
     self.connectTimer = [NSTimer scheduledTimerWithTimeInterval:HeartBeatTimeInterval target:self selector:@selector(connectToServer) userInfo:nil repeats:YES];
 }
-
-- (void)socket:(GCDAsyncSocket *)socket didReadData:(NSData *)data withTag:(long)tag{
-    
-    NSMutableArray *msgArray = [NSMutableArray new];
-    
-    [_bufferData appendData:data];
-    
-    while (self.bufferData.length > 4 * 2) { //packet_type + body_length
-          
-        NSData *packetType_data = [self.bufferData subdataWithRange:NSMakeRange(0, 4)];
-        PacketType packetType = [Utils dataToInt:packetType_data];
-        
-        NSData *body_length_byte = [_bufferData subdataWithRange:NSMakeRange(4, 4)];
-        uint32_t bodyLength = [Utils dataToInt:body_length_byte];
-        
-        if (_bufferData.length >= bodyLength + 4 * 2) {
-            
-            [self.bufferData replaceBytesInRange:NSMakeRange(0, 4 * 2) withBytes:NULL length:0];
-            
-            NSData *bodyData = [self.bufferData subdataWithRange:NSMakeRange(0, bodyLength)];
-            
-            [self.bufferData replaceBytesInRange:NSMakeRange(0, bodyLength) withBytes:NULL length:0];
-             
-            NSDictionary *json = [NSJSONSerialization JSONObjectWithData:bodyData options:NSJSONReadingMutableLeaves error:nil];
-              
-            AbstractPacket *packet = nil;
-            
-            if (packetType == PacketType_Chat) {
-                
-                packet = [ChatPacket mj_objectWithKeyValues:json];
-                packet.msg_status = MsgStatus_Received;
-                
-                [self sendMsgReceipt:(ChatPacket *)packet]; //给服务器发送回执,删除数据库 -缓存 (msg_id + sender_id + receiver_id)
-                [self insert_msg_to_db:(ChatPacket *)packet];
-            }
-            else if (packetType == PacketType_Receipt) {
-                
-                packet = [ReceiptPacket mj_objectWithKeyValues:json];
-                [DBTool updateMsgStatus:packet]; //更新本地消息 msg_status
-            }
-            if (packet) {
-                [msgArray addObject:packet];
-            }
-            
-        }else{
-            break;
-        }
-    }
-    //外部禁止call ->数据库sqlite操作 -所有sqlite全部封装在 -IMClient & DBTool里
-    for (AbstractPacket *packet in msgArray) {
-        //先操作sqlite , 后通知代理
-        [self notifyDelegates:packet packetType:packet.getPacketType];
-    }
-
-    [self.socket readDataWithTimeout:-1 tag:-1]; //继续监听TCP
-}
  
 #pragma mark -should timeout
 -(NSTimeInterval)socket:(GCDAsyncSocket *)sock shouldTimeoutReadWithTag:(long)tag elapsed:(NSTimeInterval)elapsed bytesDone:(NSUInteger)length{
     
     if (self.connectionState == ConnectionState_Connected) {
-        if (elapsed >= 2 * ConnectingTimeoutInterval) { //前前后后加起来 > 60s
+        if (elapsed >= ConnectingTimeoutInterval) { //前前后后加起来 > 60s
             [self.bufferData replaceBytesInRange:NSMakeRange(0, self.bufferData.length) withBytes:NULL length:0];
             return -1;
         }
@@ -216,12 +152,12 @@
 - (NSTimeInterval)socket:(GCDAsyncSocket *)sock shouldTimeoutWriteWithTag:(long)tag elapsed:(NSTimeInterval)elapsed bytesDone:(NSUInteger)length{
     
     if (self.connectionState == ConnectionState_Connected) {
-        if (elapsed >= 1 * ConnectingTimeoutInterval) { //前前后后加起来 > timeout
+        if (elapsed >= ConnectingTimeoutInterval) { //前前后后加起来 > timeout
             
             NSString *msg_id = [NSString stringWithFormat:@"%ld",tag];
-            AbstractPacket *packet = [self.failedMsgDic objectForKey:msg_id];
+            BasePacket *packet = [self.failedMsgDic objectForKey:msg_id];
             
-            [self notifyDelegates:packet packetType:packet.getPacketType];
+            [self notifyDelegates:packet packetType:packet.packet_type];
             return -1;
         }
         return ConnectingTimeoutInterval;
@@ -230,7 +166,7 @@
     }
 }
 
-- (void)socket:(GCDAsyncSocket *)sock didWriteDataWithTag:(long)tag{
+- (void)socket:(GCDAsyncSocket *)socket didWriteDataWithTag:(long)tag{
     
     NSString *msg_id = [NSString stringWithFormat:@"%ld",tag];
     [self.failedMsgDic removeObjectForKey:msg_id];
@@ -247,13 +183,18 @@
     [self writeDataToSocket:[HeartBeatPacket new]];
 }
 
--(void)sendMsg:(ChatPacket *)msg{
-    if (msg.getPacketType > PacketType_Login) {
+-(void)sendPacket:(BasePacket *)msg{
+    if (msg.packet_type > PacketType_Login) {
         NSString *msg_id = [NSString stringWithFormat:@"%d",msg.msg_id];
         [self.failedMsgDic setValue:msg forKey:msg_id];
     }
+    
     [self writeDataToSocket:msg];
-    [self insert_msg_to_db:msg];
+    if ([msg isKindOfClass:[ChatPacket class]]) {
+        if (msg.packet_type != PacketType_Live) { //exclude live
+            [self insert_msg_to_db:(ChatPacket *)msg];
+        }
+    }
 }
 
 #pragma mark -methods 发送-已接收-消息回执
@@ -263,18 +204,8 @@
     receipt.msg_id = msg.msg_id;
     receipt.sender_id = msg.sender_id;
     receipt.receiver_id = msg.receiver_id;
-    receipt.msg_status = msg.msg_status; //MsgStatus_Received;
+    receipt.msg_status = msg.msg_status; //MsgStatus_Received or read;
     [self writeDataToSocket:receipt];
-}
-
--(void)notifyDelegates:(AbstractPacket *)packet packetType:(PacketType)packetType{
-    
-    //外部禁止 ->操作数据库sqlite ->所有sqlite全部封装在 -IMClient里
-    for (id delegate in self.delegates) {
-        if (delegate && [delegate respondsToSelector:@selector(didReceivePacket:packetType:)]) {
-            [delegate didReceivePacket:packet packetType:packetType];
-        }
-    }
 }
 
 //业务处理 - 操作 - sqlite数据库 -缓存
@@ -288,7 +219,7 @@
         dui_fang_id = msg.sender_id;
     }
     
-    ChatSession *last_msg = [DBTool latest_session:dui_fang_id];
+    ChatSession *last_msg = [DBTool chat_session_with:dui_fang_id];
     int interval = msg.create_timestamp - last_msg.create_timestamp;
     
     if (interval > 60 * 5 || last_msg == nil) { //超过 5 分钟 或者 是第一条消息 => 插入时间cell
@@ -300,15 +231,19 @@
         [DBTool insertMsg:time_msg]; //插入时间cell
     }
     
-    ChatSession *session = [ChatSession mj_objectWithKeyValues:msg.mj_keyValues];
     [DBTool insertMsg:msg];
-    [DBTool insertOrUpdateSession:session]; //更新 or 插入 session表 ,最新一条记录
+    ChatSession *session = [ChatSession mj_objectWithKeyValues:msg.mj_keyValues];
+    [DBTool updateSession:session]; //更新 or 插入 session表 ,最新一条记录
 }
 
--(void)addDelegate:(id<IMClientDelegate>)delegate{
+-(BOOL)addDelegate:(id<IMClientDelegate>)delegate{
     [self connectToServer];
-    if ([self.delegates containsObject:delegate] == NO)//防止重复添加
+    //防止重复添加
+    if ([self.delegates containsObject:delegate] == NO){
         [self.delegates addObject:delegate];
+        return YES;
+    }
+    return NO;
 }
 
 -(void)removeDelegate:(id<IMClientDelegate>)delegate{
@@ -316,29 +251,136 @@
 }
 
 //[socket writeData:]
--(void)writeDataToSocket:(AbstractPacket *)packet{
+-(void)writeDataToSocket:(BasePacket *)packet{
     
     if (self.connectionState == ConnectionState_Disconnect) {
-        packet.msg_status = MsgStatus_Failed;
-        [DBTool updateMsgStatus:packet];
-        [self notifyDelegates:packet packetType:PacketType_Receipt]; //发送失败,更新本地 list
+        [self connectToServer];
+
+        ReceiptPacket *receipt = [ReceiptPacket mj_objectWithKeyValues:packet];
+        receipt.msg_status = MsgStatus_Failed;
+        if (packet.packet_type == PacketType_Chat) {
+            [DBTool updateMsgStatus:receipt];
+        }
+        [self notifyDelegates:receipt packetType:PacketType_Receipt]; //发送失败,更新本地 list
         return;
     }
     
-    NSMutableData *mutableData=[NSMutableData data];
-    [mutableData appendData:[Utils intToData:[packet getPacketType]]]; //packet type
-    NSData *body = [Utils encodeToData:packet];
-    [mutableData appendData:[Utils intToData:body.length]]; //body length
-    [mutableData appendData:body]; //body
+    NSMutableData *data = [NSMutableData data];
     
-    [self.socket writeData:mutableData withTimeout:ConnectingTimeoutInterval tag:packet.msg_id];
-    [self.socket readDataWithTimeout:-1 tag:-1]; // <=-1 一直监听TCP端口
+    NSUInteger length = packet.mj_JSONData.length;
+    
+    int i = 0;
+    char bytes[5] = {0};
+
+    bytes[i++] = packet.packet_type;
+    bytes[i++] = length >> 8;
+    bytes[i++] = length >> 0;
+    
+    if (packet.packet_type == PacketType_Chat ||
+        packet.packet_type == PacketType_Live ||
+        packet.packet_type == PacketType_Forward)
+    {
+        length += 1;
+        bytes[1] = length >> 8;
+        bytes[2] = length >> 0;
+        bytes[i++] = packet.msg_type;
+    }
+    [data appendBytes:bytes length:i];
+    [data appendData:packet.mj_JSONData];
+    
+    [self.socket writeData:data withTimeout:ConnectingTimeoutInterval tag:packet.msg_id];
+    [self.socket readDataWithTimeout:-1 tag:-1];
 }
 
--(NSMutableData *)bufferData{
-    if (_bufferData == nil) {
-        _bufferData = [NSMutableData data];
+- (void)socket:(GCDAsyncSocket *)socket didReadData:(NSData *)data withTag:(long)tag{
+        
+    [self.bufferData appendData:data];
+    
+    while (self.bufferData.length > 0) {
+        
+        char *ptr = (char *)_bufferData.bytes; //todo 2022-07-15
+        
+        int pkt_type = ptr[0];
+        UInt8 a = ptr[1];
+        UInt8 b = ptr[2];
+        int length = a << 8 | b;
+        
+        if (pkt_type == PacketType_Receipt) {
+            [self.bufferData replaceBytesInRange:NSMakeRange(0, 3) withBytes:NULL length:0];
+
+            NSData *data = [self.bufferData subdataWithRange:NSMakeRange(0, length)];
+            NSString *json = [[NSString alloc]initWithData:data encoding:NSUTF8StringEncoding];
+
+            ReceiptPacket *pkt = [ReceiptPacket mj_objectWithKeyValues:json];
+            [DBTool updateMsgStatus:pkt]; //更新本地消息 msg_status
+
+            [self notifyDelegates:pkt packetType:PacketType_Receipt];            
+        }
+        else if (pkt_type == PacketType_Chat ||
+                 pkt_type == PacketType_Live ||
+                 pkt_type == PacketType_Forward)
+        {
+            
+            NSLog(@"=== == receive pkt type : %d --- : ",pkt_type);
+            
+            int msg_type = ptr[3];
+            length = length - 1;
+            
+            [_bufferData replaceBytesInRange:NSMakeRange(0, 4) withBytes:NULL length:0];
+            
+            Class clazz = [self.msgTypesDic objectForKey:@(msg_type)];
+            
+            NSData *data = [self.bufferData subdataWithRange:NSMakeRange(0, length)];
+            
+            NSString *json = [[NSString alloc]initWithData:data encoding:NSUTF8StringEncoding];
+            
+            ChatPacket *pkt = [clazz mj_objectWithKeyValues:json];
+                                    
+            if (pkt_type == PacketType_Chat || pkt_type == PacketType_Forward) {
+                //给服务器发送回执,删除数据库 -缓存 (msg_id + sender_id + receiver_id)
+                pkt.msg_status = MsgStatus_Received;
+                [self sendMsgReceipt:(ChatPacket *)pkt];
+                [self insert_msg_to_db:(ChatPacket *)pkt];
+            }
+            [self notifyDelegates:pkt packetType:PacketType_Chat];
+        }else{
+            [_bufferData replaceBytesInRange:NSMakeRange(0, _bufferData.length) withBytes:NULL length:0];
+        }
+        
+        if (length <= _bufferData.length) {
+            [_bufferData replaceBytesInRange:NSMakeRange(0, length) withBytes:NULL length:0];
+        }else{
+            [_bufferData replaceBytesInRange:NSMakeRange(0, _bufferData.length) withBytes:NULL length:0];
+        }
     }
-    return _bufferData;
+    
+    [self.socket readDataWithTimeout:-1 tag:-1]; //继续监听TCP
+}
+
+-(void)notifyDelegates:(BasePacket *)packet packetType:(PacketType)packetType{
+    
+    if (packet) {
+        for (id delegate in _delegates) {
+            if (delegate && [delegate respondsToSelector:@selector(didReceivePacket:packetType:)]) {
+                [delegate didReceivePacket:packet packetType:packetType];
+            }
+        }
+    }
+}
+
+-(void)willEnterForeground {
+    [self connectToServer];
+}
+
+-(void)didEnterBackground {
+    if (self.beatTimer) {
+        [self.beatTimer invalidate];
+        self.beatTimer = nil;
+    }
+    if (self.connectTimer) {
+        [self.connectTimer invalidate];
+        self.connectTimer = nil;
+    }
+    [self.socket disconnect]; //主动断开(same as微信),走APNs
 }
 @end

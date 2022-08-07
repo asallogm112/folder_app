@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -109,19 +109,17 @@
                                 <constraint firstAttribute="height" constant="44" id="HyP-Za-Cye"/>
                                 <constraint firstAttribute="width" constant="48" id="UuA-Ro-Vei"/>
                             </constraints>
+                            <inset key="contentEdgeInsets" minX="8" minY="0.0" maxX="0.0" maxY="0.0"/>
                             <state key="normal" image="close_white_24"/>
                             <connections>
                                 <action selector="hideAnimated:" destination="iN0-l3-epB" eventType="touchUpInside" id="xSY-MM-ixX"/>
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ik2-P4-fGP" userLabel="back">
-                            <rect key="frame" x="366" y="44" width="48" height="44"/>
+                            <rect key="frame" x="365.5" y="44" width="48.5" height="40"/>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                            <constraints>
-                                <constraint firstAttribute="height" constant="44" id="8Eo-Ak-Zqo"/>
-                                <constraint firstAttribute="width" constant="48" id="ac2-Jg-To7"/>
-                            </constraints>
-                            <state key="normal" image="close_white_24"/>
+                            <inset key="contentEdgeInsets" minX="0.0" minY="0.0" maxX="8" maxY="0.0"/>
+                            <state key="normal" image="ic_volume_unmute_40"/>
                             <connections>
                                 <action selector="mute_video:" destination="iN0-l3-epB" eventType="touchUpInside" id="W7U-ea-uy7"/>
                             </connections>
@@ -166,6 +164,7 @@
     </objects>
     <resources>
         <image name="close_white_24" width="24" height="24"/>
+        <image name="ic_volume_unmute_40" width="40.5" height="40"/>
         <image name="play_icon_white" width="50" height="50"/>
     </resources>
 </document>
