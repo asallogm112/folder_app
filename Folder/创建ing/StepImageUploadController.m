@@ -166,7 +166,7 @@
         
         CGRect frame = [self.view convertRect:cell.frame fromView:collectionView];
         
-        ImagePreview *view = [ImagePreview showWithArray:image_list originalAnimationFrame:frame index:indexPath.row];
+        ImagePreview *view = [ImagePreview showWithArray:image_list originalFrame:frame index:indexPath.row];
         view.superCollectionview = self.collectionview;
         return;
     }

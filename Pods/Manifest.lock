@@ -17,21 +17,6 @@ PODS:
   - AlipaySDK-iOS (15.7.9)
   - AliyunOSSiOS (2.10.8)
   - AutoScrollLabel (0.4.3)
-  - BaiduMapKit (6.2.0):
-    - BaiduMapKit/Base (= 6.2.0)
-    - BaiduMapKit/Cloud (= 6.2.0)
-    - BaiduMapKit/Map (= 6.2.0)
-    - BaiduMapKit/Search (= 6.2.0)
-    - BaiduMapKit/Utils (= 6.2.0)
-  - BaiduMapKit/Base (6.2.0)
-  - BaiduMapKit/Cloud (6.2.0):
-    - BaiduMapKit/Base
-  - BaiduMapKit/Map (6.2.0):
-    - BaiduMapKit/Base
-  - BaiduMapKit/Search (6.2.0):
-    - BaiduMapKit/Base
-  - BaiduMapKit/Utils (6.2.0):
-    - BaiduMapKit/Base
   - BMKLocationKit (2.0.0)
   - Bugly (2.5.71)
   - CocoaAsyncSocket (7.6.5)
@@ -40,7 +25,6 @@ PODS:
   - FMDB/standard (2.7.5)
   - GPUImage (0.1.7)
   - JhtMarquee (1.0.6)
-  - KeychainAccess (4.2.2)
   - libksygpulive_ks3/base (3.0.4)
   - libksygpulive_ks3/KSYGPUResource (3.0.4)
   - libksygpulive_ks3/libksygpulive (3.0.4):
@@ -85,13 +69,11 @@ DEPENDENCIES:
   - AlipaySDK-iOS
   - AliyunOSSiOS
   - AutoScrollLabel
-  - BaiduMapKit
   - BMKLocationKit
   - Bugly
   - CocoaAsyncSocket
   - FMDB
   - JhtMarquee
-  - KeychainAccess
   - libksygpulive_ks3/KSYGPUResource
   - libksygpulive_ks3/libksygpulive
   - MarqueeLabel
@@ -99,7 +81,7 @@ DEPENDENCIES:
   - PGPickerView
   - Protobuf
   - SDWebImageWebPCoder
-  - SGPlayer-iOS (~> 1.0.1)
+  - SGPlayer-iOS
   - SWTableViewCell
   - TXScrollLabelView
   - UICKeyChainStore
@@ -112,14 +94,12 @@ SPEC REPOS:
     - AlipaySDK-iOS
     - AliyunOSSiOS
     - AutoScrollLabel
-    - BaiduMapKit
     - BMKLocationKit
     - Bugly
     - CocoaAsyncSocket
     - FMDB
     - GPUImage
     - JhtMarquee
-    - KeychainAccess
     - libksygpulive_ks3
     - libwebp
     - MarqueeLabel
@@ -140,14 +120,12 @@ SPEC CHECKSUMS:
   AlipaySDK-iOS: 94ff4c0e17c5e7d126b8207596d5033006534c25
   AliyunOSSiOS: 8db92936545593b9e5c66d680ef2ac0738946651
   AutoScrollLabel: bee53a1d4532569b49cbecaf9b80ca003bed3767
-  BaiduMapKit: 907c6d9b74f66c3ff4741fc4b568ae0b339917f8
   BMKLocationKit: 097814ef672b1e57e86e6c1968d7892fb78002bf
   Bugly: fd066c75c4a0eca1440f9b6a84bd37d51bfc85ac
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   GPUImage: 733a5f0fab92df9de1c37ba9df520a833ccb406d
   JhtMarquee: 38eb0ceb3d515092e77a88b9005e2179c7cd1b2d
-  KeychainAccess: c0c4f7f38f6fc7bbe58f5702e25f7bd2f65abf51
   libksygpulive_ks3: 6a58d948653d613d4e4c6b03cd538da27e8bbc3d
   libwebp: e90b9c01d99205d03b6bb8f2c8c415e5a4ef66f0
   MarqueeLabel: 00cc0bcd087111dca575878b3531af980559707d
@@ -163,6 +141,6 @@ SPEC CHECKSUMS:
   WechatOpenSDK: 9b15110aba1d502456d8e83677357e6437f2e751
   ZLCollectionViewFlowLayout: 134dbc8ccd32e298e742ee8ab0bc949f1fd2396f
 
-PODFILE CHECKSUM: b492a2b8539c8d1fc08f177a8bf233c6f0c17edf
+PODFILE CHECKSUM: b57337e786b713c4cf31a7ad97385987676d2a1d
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.11.3

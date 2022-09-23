@@ -35,8 +35,8 @@
         NSDictionary *image_dic = @{@"image_url_small":self.chat_msg.image_url,
                                     @"image_url_large":self.chat_msg.image_url};
 
-        CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
-        [ImagePreview showWithArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
+        CGRect originalFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
+        [ImagePreview showWithArray:@[image_dic] originalFrame:originalFrame index:0];
     }
 }
 

@@ -78,7 +78,7 @@
     
     CGRect frame = [UIApplication.sharedApplication.keyWindow convertRect:sender.frame fromView:sender.superview];
     
-    [ImagePreview showWithArray:@[dic] originalAnimationFrame:frame index:0];
+    [ImagePreview showWithArray:@[dic] originalFrame:frame index:0];
 }
 
 - (IBAction)to_shop_info_vc:(id)sender {

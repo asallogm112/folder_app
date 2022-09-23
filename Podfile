@@ -1,9 +1,10 @@
 
- platform :ios, '11.0'
-
+ source 'https://gitee.com/mirrors/CocoaPods-Specs.git'
 # source 'https://github.com/CocoaPods/Specs.git'
 
- inhibit_all_warnings!
+platform :ios, '11.0'
+
+inhibit_all_warnings!
 
 target 'Folder' do
   # Comment the next line if you don't want to use dynamic frameworks
@@ -15,8 +16,10 @@ target 'Folder' do
  pod 'MJExtension'      #json
  pod 'AFNetworking'     #, '~> 4.0'
  pod 'FMDB'             #数据库
- pod 'BaiduMapKit' #百度地图SDK
+ 
+# pod 'BaiduMapKit' #百度地图SDK
  pod 'BMKLocationKit' #baidu map 定位
+ 
  pod 'AliyunOSSiOS' #阿里云OSS
  pod 'SDWebImageWebPCoder' #webp
  pod 'AlipaySDK-iOS' #alipay
@@ -35,14 +38,14 @@ target 'Folder' do
  pod 'libksygpulive_ks3/libksygpulive'
  
  pod 'Protobuf'
- pod 'SGPlayer-iOS','~>1.0.1'
+ pod 'SGPlayer-iOS' #,'~>1.0.1'
  
  pod 'ZLCollectionViewFlowLayout'
  
- 
  pod 'UICKeyChainStore'
  
- 
+ pod 'ZLCollectionViewFlowLayout'
+
  
 #  可选组件 ---- below ----
 # pod 'BaiduMapKit/Map', '6.0.0'    # 集成地图Map包

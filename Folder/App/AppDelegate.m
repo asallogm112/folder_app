@@ -35,6 +35,7 @@
     self.window.rootViewController = navi;
     [self.window makeKeyAndVisible];
     
+    [BMKMapManager setAgreePrivacy:YES];
     [[BMKMapManager sharedInstance] start:@"ynDlE9VXVWdrxlfinffu6eB2dgMce8LY" generalDelegate:nil];
 
     [[SDImageCodersManager sharedManager] addCoder:[SDImageWebPCoder sharedCoder]];

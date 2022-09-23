@@ -13,7 +13,7 @@
 @interface ImagePreview ()<UICollectionViewDataSource,UICollectionViewDelegate,UIGestureRecognizerDelegate>
 
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
-@property (nonatomic, assign) CGRect originalAnimationFrame;
+@property (nonatomic, assign) CGRect originalFrame;
 @property (nonatomic, assign) NSInteger index; //初始 index
 
 @property (nonatomic, assign) CGRect imageBeganFrame;
@@ -25,6 +25,7 @@
 @property (nonatomic, strong) UITapGestureRecognizer *single_tap_gesture;
 
 @end
+
 @implementation ImagePreview
 
 -(void)awakeFromNib{
@@ -41,9 +42,10 @@
     layout.itemSize = CGSizeMake(size.width + 16, size.height);
     self.collectionview.collectionViewLayout = layout;
     
-    UIPanGestureRecognizer *pan = [[UIPanGestureRecognizer alloc]initWithTarget:self action:@selector(handlePan:)];
-    pan.delegate = self;
-    [self addGestureRecognizer:pan];
+    UIPanGestureRecognizer *pan_gesture = [[UIPanGestureRecognizer alloc]initWithTarget:self action:@selector(handlePan:)];
+    pan_gesture.maximumNumberOfTouches = 1;
+    pan_gesture.delegate = self;
+    [self addGestureRecognizer:pan_gesture];
     
     //点击自身, removeFromSuperview
     UITapGestureRecognizer *single_tap_gesture = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(hideAnimated)];
@@ -51,12 +53,12 @@
     self.single_tap_gesture = single_tap_gesture;
 }
 
-+(instancetype)showWithArray:(NSArray *)imageDicArray originalAnimationFrame:(CGRect)originalAnimationFrame index:(NSInteger)index{
++(instancetype)showWithArray:(NSArray *)imageDicArray originalFrame:(CGRect)originalFrame index:(NSInteger)index{
     
     ImagePreview *view = [[UINib nibWithNibName:@"ImagePreview" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
 
     view.index = index;
-    view.originalAnimationFrame = originalAnimationFrame;
+    view.originalFrame = originalFrame;
     view.imageDicArray = imageDicArray;
     [UIApplication.sharedApplication.keyWindow addSubview:view];
 
@@ -79,8 +81,8 @@
     
     ImagePreviewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"ImagePreviewCell" forIndexPath:indexPath];
      
-    if (CGRectEqualToRect(CGRectZero, self.originalAnimationFrame) == NO) {
-        cell.originalAnimationFrame = self.originalAnimationFrame;
+    if (CGRectEqualToRect(CGRectZero, self.originalFrame) == NO) {
+        cell.originalFrame = self.originalFrame;
         cell.showAnimated = self.index == indexPath.row;
     }
     cell.single_tap_gesture = self.single_tap_gesture;
@@ -119,7 +121,7 @@
         
         UICollectionViewCell *cell = [self.superCollectionview cellForItemAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0]];
         if (cell) {
-            self.originalAnimationFrame = [self convertRect:cell.frame fromView:self.superCollectionview];
+            self.originalFrame = [self convertRect:cell.frame fromView:self.superCollectionview];
         }
     }
 }
@@ -197,14 +199,14 @@
     ImagePreviewCell *cell = [self currentCell];
     [cell.scrollview setZoomScale:1.0 animated:NO]; //当前图片可能被放大
     
-    if (CGRectEqualToRect(CGRectZero, self.originalAnimationFrame)) { //没有设置 originalAnimationFrame
+    if (CGRectEqualToRect(CGRectZero, self.originalFrame)) { //没有设置 originalFrame
         [self removeFromSuperview];
     }
     else{
         
         [UIView animateWithDuration:0.2 animations:^{
             
-            cell.image_view.frame = self.originalAnimationFrame;
+            cell.image_view.frame = self.originalFrame;
 
             self.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.1];
             

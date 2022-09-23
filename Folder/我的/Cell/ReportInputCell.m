@@ -86,8 +86,8 @@
         UIViewController *vc = UIApplication.sharedApplication.keyWindow.rootViewController;
         
         ImageCollectionCell *cell = (id)[collectionView cellForItemAtIndexPath:indexPath];
-        CGRect originalAnimationFrame = [vc.view convertRect:cell.image_view.frame fromView:cell];
-        ImagePreview *view = [ImagePreview showWithArray:self.photoArray originalAnimationFrame:originalAnimationFrame index:indexPath.row];
+        CGRect originalFrame = [vc.view convertRect:cell.image_view.frame fromView:cell];
+        ImagePreview *view = [ImagePreview showWithArray:self.photoArray originalFrame:originalFrame index:indexPath.row];
         view.superCollectionview = self.collectionview;
     }
 }

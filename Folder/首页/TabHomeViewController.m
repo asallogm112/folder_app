@@ -23,6 +23,7 @@
 #import "Utils.h"
 #import "ApplyShopController.h"
 #import "SGPlayer.h"
+#import "CreateShopController.h"
 
 @interface TabHomeViewController ()<UICollectionViewDataSource,ZLCollectionViewBaseFlowLayoutDelegate>
 @property (weak, nonatomic) IBOutlet UICollectionView *collectionview;
@@ -157,6 +158,9 @@
         
         ApplyShopController *vc = [[ApplyShopController alloc]init];
         
+        [self.navigationController pushViewController:vc animated:YES];
+    }else{
+        CreateShopController *vc = [[CreateShopController alloc]init];
         [self.navigationController pushViewController:vc animated:YES];
     }
 }

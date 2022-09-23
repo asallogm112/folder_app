@@ -57,7 +57,7 @@
     layout.sectionInset = UIEdgeInsetsMake(15, 30, 0, 30);
     self.collectionview.collectionViewLayout = layout;
     
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(updatePublishBtnColor) name:UITextViewTextDidChangeNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(updatePostBtnColor) name:UITextViewTextDidChangeNotification object:nil];
     
 }
  
@@ -207,7 +207,7 @@
 
                     [self.selected_asset_array addObjectsFromArray:photoArray];
                     [self.collectionview reloadData];
-                    [self updatePublishBtnColor];
+                    [self updatePostBtnColor];
                 };
                 
                 InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:vc];
@@ -218,7 +218,7 @@
                 
                 CGRect cellFrame =  [self.view convertRect:cell.frame fromView:collectionView];
                 
-                ImagePreview *view = [ImagePreview showWithArray:self.selected_asset_array originalAnimationFrame:cellFrame index:indexPath.row];
+                ImagePreview *view = [ImagePreview showWithArray:self.selected_asset_array originalFrame:cellFrame index:indexPath.row];
                 view.superCollectionview = collectionView;
             }
         }else if (indexPath.row == self.selected_asset_array.count - 1){
@@ -228,7 +228,7 @@
             CGRect frame = [self.view convertRect:cell.frame fromView:self.collectionview];
             
             AssetPhotoModel *model = self.selected_asset_array.firstObject;
-            [VideoPlayerView showWithImage:model.bigImage videoURL:model.videoURL originalAnimationFrame:frame];
+            [VideoPlayerView showWithImage:model.bigImage videoURL:model.videoURL originalFrame:frame];
             
         }else{
             PhotoPickerController *vc = [[PhotoPickerController alloc]init];
@@ -248,7 +248,7 @@
                 
                 [self.selected_asset_array addObjectsFromArray:photoArray];
                 [self.collectionview reloadData];
-                [self updatePublishBtnColor];
+                [self updatePostBtnColor];
             };
         }
     }else if (indexPath.section == 2){ // 位置 - 置顶
@@ -272,7 +272,7 @@
         [self.selected_asset_array removeObjectAtIndex:row];
         [self.collectionview reloadData];
     }
-    [self updatePublishBtnColor];
+    [self updatePostBtnColor];
 }
 
 - (IBAction)doPublish:(id)sender {
@@ -328,7 +328,7 @@
             
         } failure:^(NSError * _Nonnull error) {
             self.isRequesting = NO;
-            [self updatePublishBtnColor];
+            [self updatePostBtnColor];
         }];
         
     }else{ //video
@@ -429,11 +429,11 @@
 
     } failure:^(NSError * _Nonnull error) {
         self.isRequesting = NO;
-        [self updatePublishBtnColor];
+        [self updatePostBtnColor];
     }];
 }
 
--(void)updatePublishBtnColor{
+-(void)updatePostBtnColor{
     
     if (self.title_field.text.length && self.selected_asset_array.count && self.isRequesting == NO) {
         self.publish_btn.enabled = YES;
@@ -481,7 +481,7 @@
     }
     [self.collectionview reloadData];
     [picker dismissViewControllerAnimated:YES completion:nil];
-    [self updatePublishBtnColor];
+    [self updatePostBtnColor];
 }
 
 - (void)imagePickerControllerDidCancel:(UIImagePickerController *)picker{

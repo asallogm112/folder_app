@@ -40,7 +40,7 @@
 -(void)commonInit{
     
     NSString *URLString = @"http://1.15.178.239/"; //aliyun
-    URLString = @"http://192.168.0.101/"; //home
+//    URLString = @"http://192.168.0.101/"; //home
     
     AFHTTPSessionManager *manager = [[AFHTTPSessionManager alloc]initWithBaseURL:[NSURL URLWithString:URLString]];
     

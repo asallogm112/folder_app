@@ -13,9 +13,9 @@ NS_ASSUME_NONNULL_BEGIN
 @interface ImagePreview : UIView
 
 //aim for super view is collection view
-@property (nonatomic, strong) UICollectionView *superCollectionview; //父 UICollectionView, 用于当前view滑动, 改变originalAnimationFrame
+@property (nonatomic, strong) UICollectionView *superCollectionview; //父 UICollectionView, 用于当前view滑动, 改变originalFrame
  
-+(instancetype)showWithArray:(NSArray *)imageDicArray originalAnimationFrame:(CGRect)originalAnimationFrame index:(NSInteger)index;
++(instancetype)showWithArray:(NSArray *)imageDicArray originalFrame:(CGRect)originalFrame index:(NSInteger)index;
 
 + (instancetype)new NS_UNAVAILABLE;
 

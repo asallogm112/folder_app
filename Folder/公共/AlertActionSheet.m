@@ -92,10 +92,6 @@
     }];
 }
 
--(void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
-    [self hideAnimted:nil];
-}
-
 -(NSMutableDictionary *)handlers{
     if (_handlers == nil) {
         _handlers = [NSMutableDictionary new];

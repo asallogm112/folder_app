@@ -55,7 +55,7 @@
 - (IBAction)previewCoverImage:(UIButton *)sender {
     
     UIViewController *vc =  UIApplication.sharedApplication.keyWindow.rootViewController;
-    CGRect originalAnimationFrame = [self convertRect:sender.frame toView:vc.view];
+    CGRect originalFrame = [self convertRect:sender.frame toView:vc.view];
     
     NSDictionary *goods_dic = _cart_dic[@"goods"];
     NSString *cover_url = goods_dic[@"cover_url"];
@@ -63,7 +63,7 @@
     NSMutableDictionary *image = @{}.mutableCopy;
     [image setValue:cover_url forKey:@"image_url_large"];
     
-    [ImagePreview showWithArray:@[image] originalAnimationFrame:originalAnimationFrame index:0];
+    [ImagePreview showWithArray:@[image] originalFrame:originalFrame index:0];
 }
 
 @end

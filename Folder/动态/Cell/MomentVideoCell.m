@@ -128,9 +128,9 @@
     
     NSDictionary *video_dic = _dic[@"video"];
     
-    CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:view.frame fromView:self];
+    CGRect originalFrame = [UIApplication.sharedApplication.keyWindow convertRect:view.frame fromView:self];
     
-    [VideoPlayerView showWithWeb:video_dic originalAnimationFrame:originalAnimationFrame];
+    [VideoPlayerView showWithWeb:video_dic originalFrame:originalFrame];
 }
 
 @end

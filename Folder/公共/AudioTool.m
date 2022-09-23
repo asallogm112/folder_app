@@ -36,7 +36,6 @@ static AudioTool *_instance;
     
     VideoResourceLoader *video_loader = [VideoResourceLoader new];
     self.video_loader = video_loader;
-    
 }
 
 //https://sf3-cdn-tos.douyinstatic.com/obj/ies-music/6944490886118017799.mp3

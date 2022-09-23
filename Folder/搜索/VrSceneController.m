@@ -15,7 +15,7 @@
 @interface VrSceneController ()<UIScrollViewDelegate>
 {
     CGPoint _prevPoint;
-    SCNNode *_cameraNode;
+    SCNNode *_scnCamera;
     
     BOOL _shouldReturn;
     SKCameraNode *_skCamera; //weak ref
@@ -47,31 +47,33 @@
     SCNNode *cameraNode = [SCNNode node];
     cameraNode.camera = camera;
     [sceneView.scene.rootNode addChildNode:cameraNode];
-    
+    _scnCamera = cameraNode;
+
     //image
     SCNSphere *sphere = [SCNSphere sphereWithRadius:60];
     sphere.segmentCount = 60;
     sphere.firstMaterial.cullMode = SCNCullModeFront;
     sphere.firstMaterial.doubleSided = NO;
     
-    SCNNode *imageNode = [SCNNode node];
-    imageNode.geometry = sphere;
+    SCNNode *mediaNode = [SCNNode node];
+    mediaNode.geometry = sphere;
+    [sceneView.scene.rootNode addChildNode:mediaNode];
     
-    if (self.player) {
-        [self setup_player:imageNode];
-    }else{
+    if (self.player)
+    {
+        sphere.firstMaterial.diffuse.contents = [self get_video_scene];
+        mediaNode.eulerAngles = SCNVector3Make(M_PI, 0, 0);
+    }
+    else if (self.image)
+    {
         sphere.firstMaterial.diffuse.contents = self.image;
     }
-    
-    [sceneView.scene.rootNode addChildNode:imageNode];
-    
-    _cameraNode = cameraNode;
 }
 
--(void)setup_player:(SCNNode *)sphereNode{
+-(SKScene *)get_video_scene{
     
-//    NSString *path = [NSBundle.mainBundle pathForResource:@"vr.mp4" ofType:nil];
-//    _player = [AVPlayer playerWithURL:[NSURL fileURLWithPath:path]];
+    NSString *path = [NSBundle.mainBundle pathForResource:@"vr.mp4" ofType:nil];
+    _player = [AVPlayer playerWithURL:[NSURL fileURLWithPath:path]];
 
     SKVideoNode *videoNode = [[SKVideoNode alloc]initWithAVPlayer:_player];
     [videoNode play];
@@ -79,8 +81,9 @@
 
     CGSize screen = UIScreen.mainScreen.bounds.size;
     CGFloat scale = UIScreen.mainScreen.scale;
-    scale = 1;
     CGSize size = CGSizeMake(screen.width * scale, screen.height * scale);
+    size = CGSizeMake(1080*2, 1920*2);
+    
     SKScene *sk_scene = [SKScene sceneWithSize:size];
     videoNode.size = sk_scene.size;
     [sk_scene addChild:videoNode];
@@ -91,8 +94,7 @@
     sk_scene.camera = camera;
     _skCamera = camera;
     
-    sphereNode.geometry.firstMaterial.diffuse.contents = sk_scene;
-    sphereNode.eulerAngles = SCNVector3Make(M_PI, 0, 0); //上下翻转画面
+    return sk_scene;
 }
 
 -(void)setup_scrollView{
@@ -130,21 +132,21 @@
     
     CGFloat deltaY = _prevPoint.y - cur.y;
     
-    SCNVector3 vector = _cameraNode.eulerAngles;
+    SCNVector3 vector = _scnCamera.eulerAngles;
     
     CGFloat ny = vector.y + (deltaX / 375) * M_PI_4; //pitch
     
     CGFloat nx = vector.x + (deltaY / 800) * M_PI_4; //yaw
     
-    if (nx > M_PI_4 *3/4) {
+    if (nx > M_PI_4 *3/4) { //最顶部
         nx = M_PI_4 *3/4;
     }
     
-    if (nx < -M_PI_4 *4/5) {
-        nx = -M_PI_4 *4/5;
+    if (nx < -M_PI_4) { //最底部
+        nx = -M_PI_4;
     }
     
-    _cameraNode.eulerAngles = SCNVector3Make(nx, ny, 0);
+    _scnCamera.eulerAngles = SCNVector3Make(nx, ny, 0);
     _prevPoint = scrollView.contentOffset;
 }
 

@@ -144,7 +144,7 @@
         
         UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
         CGRect cellFrame =  [self.view convertRect:cell.frame fromView:collectionView];
-        ImagePreview *preview_view = [ImagePreview showWithArray:self.currentAlbum.photoArray originalAnimationFrame:cellFrame index:indexPath.row];
+        ImagePreview *preview_view = [ImagePreview showWithArray:self.currentAlbum.photoArray originalFrame:cellFrame index:indexPath.row];
         preview_view.superCollectionview = self.collectionview;
 
     }else{ //video
@@ -152,7 +152,7 @@
         AssetPhotoModel *asset_model = self.currentAlbum.photoArray[indexPath.row];
         UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
         CGRect frame = [self.view convertRect:cell.frame fromView:self.collectionview];
-        [VideoPlayerView showWithAsset:asset_model originalAnimationFrame:frame];
+        [VideoPlayerView showWithAsset:asset_model originalFrame:frame];
     }
 }
 
@@ -232,7 +232,7 @@
     
     CGRect cellFrame =  [self.view convertRect:cell.frame fromView:self.collectionview];
         
-    ImagePreview *preview_view = [ImagePreview showWithArray:self.selectedAssetArray originalAnimationFrame:cellFrame index:0];
+    ImagePreview *preview_view = [ImagePreview showWithArray:self.selectedAssetArray originalFrame:cellFrame index:0];
     preview_view.superCollectionview = self.collectionview;
 
 }

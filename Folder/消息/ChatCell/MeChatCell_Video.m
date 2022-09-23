@@ -54,9 +54,9 @@
         [dic setValue:self.chat_msg.video_url forKey:@"video_url_fhd"];
     }
 
-    CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
+    CGRect originalFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
 
-    [VideoPlayerView showWithWeb:dic originalAnimationFrame:originalAnimationFrame];
+    [VideoPlayerView showWithWeb:dic originalFrame:originalFrame];
 }
 
 -(void)fill_view:(ChatPacket *)pkt{

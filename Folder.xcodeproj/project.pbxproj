@@ -2004,6 +2004,7 @@
 		743D026C2431AFDF007A0248 /* 静态资源 */ = {
 			isa = PBXGroup;
 			children = (
+				74A830A428780D730047432C /* house.jpg */,
 				743D026D2431AFDF007A0248 /* qrcode_found.wav */,
 				743D026E2431AFDF007A0248 /* audio_send_receive.caf */,
 				743D026F2431AFDF007A0248 /* audio_play_end.caf */,
@@ -2579,7 +2580,6 @@
 		74BACA26251EFFC400CB2762 /* 搜索 */ = {
 			isa = PBXGroup;
 			children = (
-				74A830A428780D730047432C /* house.jpg */,
 				74C7335824F7E9A400A96597 /* SearchViewController.h */,
 				74C7335924F7E9A400A96597 /* SearchViewController.m */,
 				74C7335A24F7E9A400A96597 /* SearchViewController.xib */,
@@ -3551,7 +3551,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20200513;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = BV9B7NJ4YA;
+				DEVELOPMENT_TEAM = 5FH3PQPM35;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -3589,7 +3589,7 @@
 					"$(PROJECT_DIR)/Folder/视频\\ 缓存\\ 播放\\ 压缩/x264",
 					"$(PROJECT_DIR)/Folder/视频\\ 缓存\\ 播放\\ 压缩/mp4v2/lib",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.chen.folder;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vango.Scrapbook;
 				PRODUCT_NAME = "文件夹";
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -3604,7 +3604,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Folder/文件夹.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20200513;
-				DEVELOPMENT_TEAM = BV9B7NJ4YA;
+				DEVELOPMENT_TEAM = 5FH3PQPM35;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -3642,7 +3642,7 @@
 					"$(PROJECT_DIR)/Folder/视频\\ 缓存\\ 播放\\ 压缩/x264",
 					"$(PROJECT_DIR)/Folder/视频\\ 缓存\\ 播放\\ 压缩/mp4v2/lib",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.chen.folder;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vango.Scrapbook;
 				PRODUCT_NAME = "文件夹";
 				TARGETED_DEVICE_FAMILY = 1;
 			};

@@ -380,9 +380,9 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
             
             NoticeBoardImageCell *cell = (id)[collectionView cellForItemAtIndexPath:indexPath];
             
-            CGRect originalAnimationFrame = [self.view convertRect:cell.image_view.frame fromView:cell];
+            CGRect originalFrame = [self.view convertRect:cell.image_view.frame fromView:cell];
             
-            [VideoPlayerView showWithWeb:mutable_dic originalAnimationFrame:originalAnimationFrame];
+            [VideoPlayerView showWithWeb:mutable_dic originalFrame:originalFrame];
             
         }else if (bulletin[@"detail_image"]) {
             
@@ -393,9 +393,9 @@ typedef NS_ENUM(NSUInteger, LabelRenderMode) {
             }
             
             NoticeBoardImageCell *cell = (id)[collectionView cellForItemAtIndexPath:indexPath];
-            CGRect originalAnimationFrame = [self.view convertRect:cell.image_view.frame fromView:cell];
+            CGRect originalFrame = [self.view convertRect:cell.image_view.frame fromView:cell];
             
-            [ImagePreview showWithArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
+            [ImagePreview showWithArray:@[image_dic] originalFrame:originalFrame index:0];
             
         }else if (bulletin[@"h5_url"]) {
             

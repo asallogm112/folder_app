@@ -29,14 +29,14 @@
 @property (weak, nonatomic) IBOutlet UIView *btm_container;
 @property (weak, nonatomic) IBOutlet UIButton *back_btn;
 @property (weak, nonatomic) IBOutlet PlayerLayerView *player_layer_view;
+@property (weak, nonatomic) IBOutlet UIView *main_view;
 
 @property (nonatomic, strong) id observer;
 @property (nonatomic, strong) AVPlayer *player;
-@property (nonatomic, assign) CGRect originalAnimationFrame;
+@property (nonatomic, assign) CGRect originalFrame;
 @property (nonatomic, strong) ProgressView *progress_view;
 @property (nonatomic, strong) VideoResourceLoader *video_loader;
 
-@property (weak, nonatomic) IBOutlet UIView *main_view;
 @property (nonatomic, assign) CGPoint gestureBeganLocation;
 
 @end
@@ -54,7 +54,7 @@
     [self addGestures];
 }
 
-+(instancetype)showWithWeb:(NSDictionary *)dic originalAnimationFrame:(CGRect)originalAnimationFrame{
++(instancetype)showWithWeb:(NSDictionary *)dic originalFrame:(CGRect)originalFrame{
    
     VideoPlayerView *view = [[UINib nibWithNibName:@"VideoPlayerView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     
@@ -94,23 +94,23 @@
     }
     
     [view initWithURL:[NSURL URLWithString:dic[@"video_url_fhd"]]];
-    [view showAnimated:originalAnimationFrame];
+    [view showAnimated:originalFrame];
     
     return view;
 }
 
-+(instancetype)showWithImage:(UIImage *)cover_image videoURL:(NSURL *)videoURL originalAnimationFrame:(CGRect)originalAnimationFrame{
-   
++(instancetype)showWithImage:(UIImage *)cover_image videoURL:(NSURL *)videoURL originalFrame:(CGRect)originalFrame{
+    
     VideoPlayerView *view = [[UINib nibWithNibName:@"VideoPlayerView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     view.cover_image.image = cover_image;
     [view layout_cover_image:cover_image.size];
     [view initWithURL:videoURL];
-    [view showAnimated:originalAnimationFrame];
+    [view showAnimated:originalFrame];
     
     return view;
 }
 
-+(instancetype)showWithAsset:(AssetPhotoModel *)model originalAnimationFrame:(CGRect)originalAnimationFrame{
++(instancetype)showWithAsset:(AssetPhotoModel *)model originalFrame:(CGRect)originalFrame{
     
     UIImage *image = model.thumbImage;
     if (model.bigImage) {
@@ -119,9 +119,9 @@
     
     if (model.videoURL) {
         
-        return [self showWithImage:image videoURL:model.videoURL originalAnimationFrame:originalAnimationFrame];
+        return [self showWithImage:image videoURL:model.videoURL originalFrame:originalFrame];
     }else{
-        VideoPlayerView *view = [self showWithImage:image videoURL:nil originalAnimationFrame:originalAnimationFrame];
+        VideoPlayerView *view = [self showWithImage:image videoURL:nil originalFrame:originalFrame];
         
         view.progress_view = [ProgressView showInView:view];
         
@@ -145,15 +145,12 @@
     if (URL == nil) {
         return;
     }
+    
+    NSString *path = [NSBundle.mainBundle pathForResource:@"vr_house.mp4" ofType:nil];
+    URL = [NSURL fileURLWithPath:path];
 
     AVPlayer *player;
     AVPlayerItem *player_item;
-    
-    NSString *path = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject;
-    
-    path = [path stringByAppendingPathComponent:@"aa.mp4"];
-    
-    URL = [NSURL fileURLWithPath:path];
     
     BOOL isFileURL = [URL isFileURL];
     
@@ -395,13 +392,13 @@
     return NO;
 }
 
--(void)showAnimated:(CGRect)originalAnimationFrame{
-    self.originalAnimationFrame = originalAnimationFrame;
+-(void)showAnimated:(CGRect)originalFrame{
+    self.originalFrame = originalFrame;
     
     CGRect layoutFrame = self.cover_image.frame;
     
-    self.cover_image.frame = self.originalAnimationFrame;
-    self.player_layer_view.frame = self.originalAnimationFrame;
+    self.cover_image.frame = self.originalFrame;
+    self.player_layer_view.frame = self.originalFrame;
     
     self.player_layer_view.alpha = 0;
     
@@ -421,8 +418,8 @@
 
         self.cover_image.alpha = 1;
         self.player_layer_view.alpha = 0;
-        self.cover_image.frame = self.originalAnimationFrame;
-        self.player_layer_view.frame = self.originalAnimationFrame;
+        self.cover_image.frame = self.originalFrame;
+        self.player_layer_view.frame = self.originalFrame;
 
         self.backgroundColor = [UIColor clearColor];
 

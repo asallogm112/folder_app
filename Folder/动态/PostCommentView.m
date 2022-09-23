@@ -7,8 +7,6 @@
 //
 
 #import "PostCommentView.h"
-#import "OkHttp.h"
-#import "UserEntity.h"
 
 @interface PostCommentView ()<UITextViewDelegate>
 
@@ -123,4 +121,11 @@
     [self.text_view becomeFirstResponder];
 }
 
++(instancetype)showAnimated{
+    
+    PostCommentView *view = [[UINib nibWithNibName:@"PostCommentView" bundle:nil]instantiateWithOwner:nil options:nil].firstObject;
+    [view showAnimated];
+    
+    return view;
+}
 @end

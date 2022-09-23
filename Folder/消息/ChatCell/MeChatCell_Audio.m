@@ -116,12 +116,12 @@
         [self.animateImage startAnimating];
     }else{
         self.isPlaying = NO;
-        if (_animateImage.animationImages && _animateImage.isAnimating) { //不能用self.
+        if (_animateImage.animationImages && _animateImage.isAnimating) { //不能用self. 可能没有
             [_animateImage stopAnimating];
         }
     }
 }
-  
+
 -(void)playerDidPlayToEndTime{
     self.isPlaying = NO;
     if (_animateImage.animationImages && _animateImage.isAnimating) {

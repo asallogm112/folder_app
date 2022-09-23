@@ -47,8 +47,8 @@
         [image_dic setValue:self.chat_msg.image_url forKey:@"image_url_large"];
     }
      
-    CGRect originalAnimationFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
-    [ImagePreview showWithArray:@[image_dic] originalAnimationFrame:originalAnimationFrame index:0];
+    CGRect originalFrame = [UIApplication.sharedApplication.keyWindow convertRect:self.image_view.frame fromView:self];
+    [ImagePreview showWithArray:@[image_dic] originalFrame:originalFrame index:0];
 }
 
 -(void)fill_view:(ChatPacket *)pkt{

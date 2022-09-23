@@ -59,7 +59,7 @@
     if (photoModel.bigImage) { //存在大图
         if (self.showAnimated) {
             self.showAnimated = NO;
-            self.image_view.frame = _originalAnimationFrame;
+            self.image_view.frame = self.originalFrame;
             [UIView animateWithDuration:0.2 animations:^{
                 [self layoutImageview:photoModel.bigImage]; 
             }];
@@ -69,7 +69,7 @@
     }else{
         if (self.showAnimated) {
             self.showAnimated = NO;
-            self.image_view.frame = self.originalAnimationFrame;
+            self.image_view.frame = self.originalFrame;
             [UIView animateWithDuration:0.2 animations:^{
                [self layoutImageview:photoModel.thumbImage];
             }];
@@ -101,7 +101,7 @@
     if (image_large) { //在缓存中
         if (self.showAnimated) {
             self.showAnimated = NO; //左右来回切换,防止动画
-            self.image_view.frame = self.originalAnimationFrame;
+            self.image_view.frame = self.originalFrame;
             
             [UIView animateWithDuration:0.2 animations:^{
                 [self layoutImageview:image_large];
@@ -118,7 +118,7 @@
             
             if (self.showAnimated) {
                 self.showAnimated = NO; //左右来回切换, 防止动画
-                self.image_view.frame = self.originalAnimationFrame;
+                self.image_view.frame = self.originalFrame;
                 [UIView animateWithDuration:0.2 animations:^{
                     [self layoutImageview:image_small];
                 }];
@@ -141,7 +141,7 @@
                 //[self webImage:image_dic];
                 if (self.showAnimated) {
                     self.showAnimated = NO; //左右来回切换,防止动画
-                    self.image_view.frame = self.originalAnimationFrame;
+                    self.image_view.frame = self.originalFrame;
                     
                     [UIView animateWithDuration:0.2 animations:^{
                         [self layoutImageview:image];
@@ -162,27 +162,28 @@
     }
     self.image_view.image = image;
     
-    CGFloat width = image.size.width;
-    CGFloat height = image.size.height;
+    CGFloat image_width = image.size.width;
+    CGFloat image_height = image.size.height;
      
-    CGFloat screenWidth = UIScreen.mainScreen.bounds.size.width;
-    CGFloat screenHeight = UIScreen.mainScreen.bounds.size.height;
+    CGFloat screen_width = UIScreen.mainScreen.bounds.size.width;
+    CGFloat screen_height = UIScreen.mainScreen.bounds.size.height;
         
-    CGFloat aspect_ratio = width / screenWidth;
-    height = height / aspect_ratio;
+    CGFloat aspect_ratio = image_width / screen_width;
+    CGFloat scaled_height = image_height / aspect_ratio;
     
     CGFloat y = 0;
-    CGFloat scrollHeight = screenHeight;
+    CGFloat content_height = 0;
     
-    if (height > screenHeight) { //图片高度大于 屏幕高度
+    if (scaled_height > screen_height) { //图片高度大于 屏幕高度
         y = 0; // 最顶端 要 y >= 0
-        scrollHeight = height;
+        content_height = scaled_height;
     }else{
-        y = (screenHeight - height)/2; //上下 预留高度的一半
+        y = (screen_height - scaled_height)/2; //上下 预留高度的一半
+        content_height = screen_height;
     }
     
-    self.image_view.frame = CGRectMake(0, y, screenWidth, height);
-    self.scrollview.contentSize = CGSizeMake(screenWidth, scrollHeight);
+    _image_view.frame = CGRectMake(0, y, screen_width, scaled_height);
+    _scrollview.contentSize = CGSizeMake(screen_width, content_height);
 }
 
 - (UIView *)viewForZoomingInScrollView:(UIScrollView *)scrollView {
@@ -208,3 +209,4 @@
 }
 
 @end
+

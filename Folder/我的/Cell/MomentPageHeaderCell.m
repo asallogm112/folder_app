@@ -71,9 +71,9 @@
     
     UIView *view = UIApplication.sharedApplication.keyWindow;
     
-    CGRect originalAnimationFrame = [view convertRect:sender.frame fromView:self.superview];
+    CGRect originalFrame = [view convertRect:sender.frame fromView:self.superview];
     
-    [ImagePreview showWithArray:@[avatar_dic] originalAnimationFrame:originalAnimationFrame index:0];
+    [ImagePreview showWithArray:@[avatar_dic] originalFrame:originalFrame index:0];
 }
 
 - (IBAction)do_follow:(UIButton *)sender {

@@ -122,7 +122,7 @@
     
     CGRect cellFrame = [vc.view convertRect:cell.frame fromView:cell.superview];
 
-    ImagePreview *preview_view = [ImagePreview showWithArray:image_list originalAnimationFrame:cellFrame index:indexPath.row];
+    ImagePreview *preview_view = [ImagePreview showWithArray:image_list originalFrame:cellFrame index:indexPath.row];
     preview_view.superCollectionview = self.collectionview;
 }
 

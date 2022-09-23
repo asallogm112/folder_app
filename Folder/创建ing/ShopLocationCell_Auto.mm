@@ -23,6 +23,7 @@
 
 @property (nonatomic, strong) BMKLocationManager *thirdManager;
 @property (nonatomic, strong) CLLocationManager *clManager;
+
 @property (nonatomic, strong) CityAreaPopView *area_pop_view;
 @property (nonatomic, strong) BMKUserLocation *userLocation;
 
@@ -165,6 +166,10 @@
 //根据 ->地址 解析 ->经纬度, 点击使用当前位置
 - (void)onGetReverseGeoCodeResult:(BMKGeoCodeSearch *)searcher result:(BMKReverseGeoCodeSearchResult *)result errorCode:(BMKSearchErrorCode)error{
     
+    if (error || result == nil) {
+        return;
+    }
+    
     BMKAddressComponent *info = result.addressDetail;
     
     self.pca_label.text = [NSString stringWithFormat:@"%@ %@ %@",info.province, info.city, info.district];
@@ -180,6 +185,9 @@
 //用户输入地址 结束
 - (void)onGetGeoCodeResult:(BMKGeoCodeSearch *)searcher result:(BMKGeoCodeSearchResult *)result errorCode:(BMKSearchErrorCode)error{
     
+    if (error || result == nil) {
+        return;
+    }
     [self.map_view setCenterCoordinate:result.location];
     [self.params_dic setValue:@(result.location.latitude) forKey:@"latitude"];
     [self.params_dic setValue:@(result.location.longitude) forKey:@"longitude"];
@@ -187,25 +195,17 @@
 
 -(BMKLocationManager *)thirdManager{
     if (_thirdManager == nil) {
-        //初始化实例
+        
         _thirdManager = [[BMKLocationManager alloc] init];
-        //设置delegate
         _thirdManager.delegate = self;
-        //设置返回位置的坐标系类型
         _thirdManager.coordinateType = BMKLocationCoordinateTypeBMK09LL;
-        //设置距离过滤参数
         _thirdManager.distanceFilter = kCLDistanceFilterNone;
-        //设置预期精度参数
         _thirdManager.desiredAccuracy = kCLLocationAccuracyBest;
-        //设置应用位置类型
         _thirdManager.activityType = CLActivityTypeAutomotiveNavigation;
-        //设置是否自动停止位置更新
         _thirdManager.pausesLocationUpdatesAutomatically = NO;
-        //设置位置获取超时时间
         _thirdManager.locationTimeout = 10;
-        //设置获取地址信息超时时间
         _thirdManager.reGeocodeTimeout = 10;
-         
+        
         [_thirdManager startUpdatingLocation];
         [_thirdManager startUpdatingHeading];
     }

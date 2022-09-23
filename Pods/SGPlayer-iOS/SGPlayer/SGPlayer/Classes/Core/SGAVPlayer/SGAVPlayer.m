@@ -98,7 +98,6 @@ static NSString * const AVMediaSelectionOptionTrackIDKey = @"MediaSelectionOptio
             break;
     }
     
-    NSLog(@"=== ==  : %@ --- : ",@"[self.avPlayer play]");
     [self.avPlayer play];
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         switch (self.state) {

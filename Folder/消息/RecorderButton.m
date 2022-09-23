@@ -69,7 +69,7 @@
     }
 }
 
--(void)updateMeters{
+-(void)update_decibel_image{
     
     [self.audioRecorder updateMeters];//更新测量值
     int power = [self.audioRecorder averagePowerForChannel:0];// 均值
@@ -103,11 +103,11 @@
     });
      
     self.duration = 0;
-    self.count_down_timer = [NSTimer scheduledTimerWithTimeInterval:0.2 target:self selector:@selector(count_down) userInfo:nil repeats:YES];
-    self.decibelTimer = [NSTimer scheduledTimerWithTimeInterval:0.4 target:self selector:@selector(updateMeters) userInfo:nil repeats:YES];
+    self.count_down_timer = [NSTimer scheduledTimerWithTimeInterval:0.2 target:self selector:@selector(count_down_30s) userInfo:nil repeats:YES];
+    self.decibelTimer = [NSTimer scheduledTimerWithTimeInterval:0.4 target:self selector:@selector(update_decibel_image) userInfo:nil repeats:YES];
 }
 
--(void)count_down{
+-(void)count_down_30s{
     
     self.duration += 0.2;
     if (self.duration >= 30) {
@@ -195,7 +195,10 @@
       
     [self.audioRecorder stop];
 
-    if (self.duration < 0.5) {
+    if (self.duration <= 0) { //touch up inside 防止调用2次
+        
+    }
+    else if (self.duration < 0.5) {
         [self.audioRecorder deleteRecording];
         self.recorderView.tipLabel.text = @"时间太短!";
         self.recorderView.voiceImage.image = [UIImage imageNamed:@"recording_cancelled"];
@@ -211,6 +214,7 @@
         if (self.delegate && [self.delegate respondsToSelector:@selector(audioRecorderDidFinishRecording:duration:)]) {
             [self.delegate audioRecorderDidFinishRecording:self.relative_url duration:ceil(self.duration)];
         }
+        self.duration = -1; //touch up inside 防止调用2次
     }
 }
 
