@@ -139,7 +139,6 @@
         cell.title_label.text = dic[@"title"];
         cell.backgroundColor = [Utils hexColor:dic[@"bg_color"]];
         cell.layer.cornerRadius = 8;
-        cell.layer.masksToBounds = YES;
     }
     
     if (dic[@"title_color"]) {

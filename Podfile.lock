@@ -17,7 +17,19 @@ PODS:
   - AlipaySDK-iOS (15.7.9)
   - AliyunOSSiOS (2.10.8)
   - AutoScrollLabel (0.4.3)
-  - BMKLocationKit (2.0.0)
+  - BaiduMapKit (6.5.3):
+    - BaiduMapKit/Base (= 6.5.3)
+    - BaiduMapKit/Map (= 6.5.3)
+    - BaiduMapKit/Search (= 6.5.3)
+    - BaiduMapKit/Utils (= 6.5.3)
+  - BaiduMapKit/Base (6.5.3)
+  - BaiduMapKit/Map (6.5.3):
+    - BaiduMapKit/Base
+  - BaiduMapKit/Search (6.5.3):
+    - BaiduMapKit/Base
+  - BaiduMapKit/Utils (6.5.3):
+    - BaiduMapKit/Base
+  - BMKLocationKit (2.0.4)
   - Bugly (2.5.71)
   - CocoaAsyncSocket (7.6.5)
   - FMDB (2.7.5):
@@ -69,6 +81,7 @@ DEPENDENCIES:
   - AlipaySDK-iOS
   - AliyunOSSiOS
   - AutoScrollLabel
+  - BaiduMapKit
   - BMKLocationKit
   - Bugly
   - CocoaAsyncSocket
@@ -89,12 +102,14 @@ DEPENDENCIES:
   - ZLCollectionViewFlowLayout
 
 SPEC REPOS:
+  https://gitee.com/mirrors/CocoaPods-Specs.git:
+    - BaiduMapKit
+    - BMKLocationKit
   trunk:
     - AFNetworking
     - AlipaySDK-iOS
     - AliyunOSSiOS
     - AutoScrollLabel
-    - BMKLocationKit
     - Bugly
     - CocoaAsyncSocket
     - FMDB
@@ -120,7 +135,8 @@ SPEC CHECKSUMS:
   AlipaySDK-iOS: 94ff4c0e17c5e7d126b8207596d5033006534c25
   AliyunOSSiOS: 8db92936545593b9e5c66d680ef2ac0738946651
   AutoScrollLabel: bee53a1d4532569b49cbecaf9b80ca003bed3767
-  BMKLocationKit: 097814ef672b1e57e86e6c1968d7892fb78002bf
+  BaiduMapKit: 54623026cd183511b1525a448094211d4fd5d646
+  BMKLocationKit: 688d8e1194980b96fc9a6585c0eb42e62fbaf780
   Bugly: fd066c75c4a0eca1440f9b6a84bd37d51bfc85ac
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
@@ -141,6 +157,6 @@ SPEC CHECKSUMS:
   WechatOpenSDK: 9b15110aba1d502456d8e83677357e6437f2e751
   ZLCollectionViewFlowLayout: 134dbc8ccd32e298e742ee8ab0bc949f1fd2396f
 
-PODFILE CHECKSUM: b57337e786b713c4cf31a7ad97385987676d2a1d
+PODFILE CHECKSUM: ca730c7438ed2bc090e9e4ee9da6e290776454f5
 
 COCOAPODS: 1.11.3

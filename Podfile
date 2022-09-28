@@ -17,7 +17,7 @@ target 'Folder' do
  pod 'AFNetworking'     #, '~> 4.0'
  pod 'FMDB'             #数据库
  
-# pod 'BaiduMapKit' #百度地图SDK
+ pod 'BaiduMapKit' #百度地图SDK
  pod 'BMKLocationKit' #baidu map 定位
  
  pod 'AliyunOSSiOS' #阿里云OSS

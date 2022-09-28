@@ -115,6 +115,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
+## BaiduMapKit
+
+Copyright (c) 2015 BaiduLBS
+
 ## Bugly
 
 Copyright (C) 2017 Tencent Bugly, Inc. All rights reserved.

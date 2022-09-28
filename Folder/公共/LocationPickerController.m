@@ -22,7 +22,7 @@
 
 @property (weak, nonatomic) IBOutlet UITableView *tableview;
 @property (nonatomic, strong) NSArray *poi_array;
-@property (nonatomic, strong) BMKLocationManager *bmkManager;
+@property (nonatomic, strong) BMKLocationManager *thirdManager;
 
 @property (nonatomic, strong) BMKPoiSearch *searchApi;
 
@@ -48,23 +48,23 @@
     [self.tableview registerNib:[UINib nibWithNibName:@"PoiListCell" bundle:nil] forCellReuseIdentifier:@"PoiListCell"];
     
     //初始化实例
-    _bmkManager = [[BMKLocationManager alloc] init];
+    _thirdManager = [[BMKLocationManager alloc] init];
     //设置delegate
-    _bmkManager.delegate = self;
+    _thirdManager.delegate = self;
     //设置返回位置的坐标系类型
-    _bmkManager.coordinateType = BMKLocationCoordinateTypeBMK09LL;
+    _thirdManager.coordinateType = BMKLocationCoordinateTypeBMK09LL;
     //设置距离过滤参数
-    _bmkManager.distanceFilter = kCLDistanceFilterNone;
+    _thirdManager.distanceFilter = kCLDistanceFilterNone;
     //设置预期精度参数
-    _bmkManager.desiredAccuracy = kCLLocationAccuracyBest;
+    _thirdManager.desiredAccuracy = kCLLocationAccuracyBest;
     //设置应用位置类型
-    _bmkManager.activityType = CLActivityTypeAutomotiveNavigation;
+    _thirdManager.activityType = CLActivityTypeAutomotiveNavigation;
     //设置是否自动停止位置更新
-    _bmkManager.pausesLocationUpdatesAutomatically = NO;
+    _thirdManager.pausesLocationUpdatesAutomatically = NO;
     //设置位置获取超时时间
-    _bmkManager.locationTimeout = 10;
+    _thirdManager.locationTimeout = 10;
     //设置获取地址信息超时时间
-    _bmkManager.reGeocodeTimeout = 10;
+    _thirdManager.reGeocodeTimeout = 10;
 
     self.map_view.userTrackingMode = BMKUserTrackingModeHeading;
     self.map_view.mapType = BMKMapTypeStandard;
@@ -101,8 +101,8 @@
     if (status == kCLAuthorizationStatusAuthorizedAlways || status == kCLAuthorizationStatusAuthorizedWhenInUse) {
         
         if (!self.latitude || !self.longitude) {
-            [self.bmkManager startUpdatingLocation];
-            [self.bmkManager startUpdatingHeading];
+            [self.thirdManager startUpdatingLocation];
+            [self.thirdManager startUpdatingHeading];
         }
     }else if (status == kCLAuthorizationStatusNotDetermined){
         
@@ -238,7 +238,7 @@
 
 - (IBAction)locate_to_myself:(id)sender {
     
-    [self.bmkManager startUpdatingLocation];
+    [self.thirdManager startUpdatingLocation];
 }
 
 - (IBAction)dismissVC:(id)sender {

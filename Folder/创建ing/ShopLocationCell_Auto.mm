@@ -19,7 +19,7 @@
 
 @property (weak, nonatomic) IBOutlet UITextField *address_field;
 @property (weak, nonatomic) IBOutlet UILabel *pca_label;
-@property (weak, nonatomic) IBOutlet BMKMapView *map_view;
+@property (weak, nonatomic) IBOutlet UIView *map_view_container;
 
 @property (nonatomic, strong) BMKLocationManager *thirdManager;
 @property (nonatomic, strong) CLLocationManager *clManager;
@@ -27,8 +27,10 @@
 @property (nonatomic, strong) CityAreaPopView *area_pop_view;
 @property (nonatomic, strong) BMKUserLocation *userLocation;
 
-@property (weak, nonatomic) IBOutlet UIView *border_view;
-@property (weak, nonatomic) IBOutlet UIView *border_view2;
+@property (nonatomic, strong) BMKMapView *map_view;
+
+@property (weak, nonatomic) IBOutlet UIView *pca_border_view;
+@property (weak, nonatomic) IBOutlet UIView *address_border_view;
 
 @end
 
@@ -38,13 +40,19 @@
     [super awakeFromNib];
     
     self.area_pop_view = [[UINib nibWithNibName:@"CityAreaPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
-    self.map_view.userTrackingMode = BMKUserTrackingModeHeading;
-    self.map_view.showsUserLocation = YES;
-    self.map_view.userInteractionEnabled = NO;
-    self.map_view.zoomLevel = 16;
     
-    self.border_view.layer.borderColor = [UIColor lightGrayColor].CGColor;
-    self.border_view2.layer.borderColor = [UIColor lightGrayColor].CGColor;
+    BMKMapView *map_view = [[BMKMapView alloc]initWithFrame:self.map_view_container.bounds];
+    map_view.userTrackingMode = BMKUserTrackingModeHeading;
+    map_view.showsUserLocation = YES;
+    map_view.userInteractionEnabled = NO;
+    map_view.zoomLevel = 16;
+    
+    self.map_view = map_view;
+    
+    [self.map_view_container addSubview:map_view];
+    
+    self.pca_border_view.layer.borderColor = [UIColor lightGrayColor].CGColor;
+    self.address_border_view.layer.borderColor = [UIColor lightGrayColor].CGColor;
 }
 
 -(void)setParams_dic:(NSMutableDictionary *)params_dic{
@@ -74,10 +82,10 @@
         option.address = textField.text;
     }
     
-    BMKGeoCodeSearch *geo = [[BMKGeoCodeSearch alloc]init];
+    BMKGeoCodeSearch *geoSearch = [[BMKGeoCodeSearch alloc]init];
     
-    geo.delegate = self;
-    [geo geoCode:option];
+    geoSearch.delegate = self;
+    [geoSearch geoCode:option];
     
     [self.params_dic setValue:textField.text forKey:@"address"];
 }
@@ -115,7 +123,8 @@
     }
 }
 
--(void)locationManager:(CLLocationManager *)manager didChangeAuthorizationStatus:(CLAuthorizationStatus)status{
+//API_AVAILABLE(ios(4.2, 14.0))
+-(void)locationManager:(CLLocationManager *)manager didChangeAuthorizationStatus:(CLAuthorizationStatus)status {
     if (status != kCLAuthorizationStatusNotDetermined) {
         [self authorizationStatus];
     }
@@ -150,7 +159,7 @@
 }
 
 -(void)BMKLocationManager:(BMKLocationManager *)manager didUpdateHeading:(CLHeading *)heading{
-    
+    //不要stopUpdatingHeading, 因为 heading 实时变化的
     if (_userLocation == nil) {
         _userLocation = [[BMKUserLocation alloc]init];
     }
@@ -212,7 +221,7 @@
     return _thirdManager;
 }
 
-- (IBAction)pickLocation:(id)sender {
+- (IBAction)pick_location:(id)sender {
     
     UINavigationController *navi = (id)UIApplication.sharedApplication.keyWindow.rootViewController;
     
@@ -251,5 +260,14 @@
 - (IBAction)locate_myself:(id)sender {
     [self.superview endEditing:YES];
     [self authorizationStatus];
+}
+
+-(void)willMoveToSuperview:(UIView *)newSuperview{
+    
+    if (newSuperview == nil) {
+        [self.map_view viewWillDisappear];
+    }else{
+        [self.map_view viewWillAppear];
+    }
 }
 @end

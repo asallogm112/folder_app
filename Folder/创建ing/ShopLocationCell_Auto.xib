@@ -126,7 +126,7 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                     </view>
-                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="syI-7V-ggQ" customClass="BMKMapView">
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="syI-7V-ggQ">
                         <rect key="frame" x="20" y="335" width="280" height="210"/>
                         <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
                         <constraints>
@@ -146,7 +146,7 @@
                             </userDefinedRuntimeAttribute>
                         </userDefinedRuntimeAttributes>
                         <connections>
-                            <action selector="pickLocation:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="fNx-RJ-UhO"/>
+                            <action selector="pick_location:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="fNx-RJ-UhO"/>
                         </connections>
                     </button>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="location_pin" translatesAutoresizingMaskIntoConstraints="NO" id="ef6-Uc-22A">
@@ -182,10 +182,10 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>
             <connections>
+                <outlet property="address_border_view" destination="2pY-Br-Cdl" id="Je8-t2-7sc"/>
                 <outlet property="address_field" destination="wT6-Xn-Bhz" id="McP-x8-qRY"/>
-                <outlet property="border_view" destination="dBD-vV-1jg" id="WsL-nX-ex2"/>
-                <outlet property="border_view2" destination="2pY-Br-Cdl" id="yxx-Cm-eck"/>
-                <outlet property="map_view" destination="syI-7V-ggQ" id="o1A-SG-wmU"/>
+                <outlet property="map_view_container" destination="syI-7V-ggQ" id="o8v-3w-Bwp"/>
+                <outlet property="pca_border_view" destination="dBD-vV-1jg" id="gdf-qr-ewF"/>
                 <outlet property="pca_label" destination="w33-Jg-bLh" id="SGV-sA-um1"/>
             </connections>
             <point key="canvasLocation" x="-42.028985507246382" y="237.05357142857142"/>

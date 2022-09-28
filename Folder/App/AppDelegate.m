@@ -17,6 +17,7 @@
 #import <UserNotifications/UserNotifications.h>
 #import <Bugly/Bugly.h>
 #import "ChatViewController.h"
+#import "BMKLocationKit/BMKLocationAuth.h"
 
 
 @interface AppDelegate ()<WXApiDelegate,UNUserNotificationCenterDelegate>
@@ -36,7 +37,11 @@
     [self.window makeKeyAndVisible];
     
     [BMKMapManager setAgreePrivacy:YES];
-    [[BMKMapManager sharedInstance] start:@"ynDlE9VXVWdrxlfinffu6eB2dgMce8LY" generalDelegate:nil];
+    [[BMKLocationAuth sharedInstance] setAgreePrivacy:YES];
+
+    //Sgo8cx2KzMXrMOGVqScXB2WqlWxC8SYc company
+    //ynDlE9VXVWdrxlfinffu6eB2dgMce8LY myself
+    [[BMKMapManager sharedInstance] start:@"Sgo8cx2KzMXrMOGVqScXB2WqlWxC8SYc" generalDelegate:nil];
 
     [[SDImageCodersManager sharedManager] addCoder:[SDImageWebPCoder sharedCoder]];
     [SDImageCacheConfig defaultCacheConfig].maxDiskAge = -1;
