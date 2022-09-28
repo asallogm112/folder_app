@@ -1,6 +1,0 @@
-version: "Apple Swift version 5.6.1 (swiftlang-5.6.0.323.66 clang-1316.0.20.12)"
-options: "6c46b31aa7513c7647e7bd89a014857a55e9eb165c64feff106f36862e5dc7ee"
-build_start_time: [1655374973, 709343910]
-build_end_time: [1655374979, 929905891]
-inputs:
-  "/Users/chen/Desktop/Folder App/Pods/MarqueeLabel/Sources/MarqueeLabel.swift": [1624263590, 611165523]

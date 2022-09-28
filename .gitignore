@@ -2,6 +2,7 @@ build/
 .DS_Store
 
 Folder.xcworkspace/xcuserdata/chen.xcuserdatad/*
+Folder.xcworkspace/xcuserdata/chen.xcuserdatad/UserInterfaceState.xcuserstate
 
 *.xcworkspace
 *.xcworkspace/*
