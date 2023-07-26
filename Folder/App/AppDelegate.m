@@ -28,21 +28,23 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     
-    TabBarViewController *root = [[TabBarViewController alloc]init];
-
-    InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:root];
-
-    self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
-    self.window.rootViewController = navi;
-    [self.window makeKeyAndVisible];
+    if (@available(iOS 13.0, *)) {
+        
+    } else {
+        TabBarViewController *root = [[TabBarViewController alloc]init];
+        InteractiveNavigationController *navi = [[InteractiveNavigationController alloc]initWithRootViewController:root];
+        self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
+        self.window.rootViewController = navi;
+        [self.window makeKeyAndVisible];
+    }
     
+    //baidu map
     [BMKMapManager setAgreePrivacy:YES];
     [[BMKLocationAuth sharedInstance] setAgreePrivacy:YES];
-
     //Sgo8cx2KzMXrMOGVqScXB2WqlWxC8SYc company
     //ynDlE9VXVWdrxlfinffu6eB2dgMce8LY myself
     [[BMKMapManager sharedInstance] start:@"Sgo8cx2KzMXrMOGVqScXB2WqlWxC8SYc" generalDelegate:nil];
-
+    
     [[SDImageCodersManager sharedManager] addCoder:[SDImageWebPCoder sharedCoder]];
     [SDImageCacheConfig defaultCacheConfig].maxDiskAge = -1;
 
@@ -50,8 +52,8 @@
     config.unexpectedTerminatingDetectionEnable = YES;
     config.blockMonitorEnable = YES;
     config.symbolicateInProcessEnable = YES;
-
     [Bugly startWithAppId:@"05c8e5f3ae" config:config];
+    
     [UNUserNotificationCenter currentNotificationCenter].delegate = self;
     
     return YES;

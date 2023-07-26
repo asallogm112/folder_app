@@ -72,7 +72,7 @@
         NSDictionary *province_dic = self.province_list[self.prov_selected_index];
         NSArray *city_list = province_dic[@"city_list"];
         if (_city_selected_index >= city_list.count) {
-            return 11;
+            return 11; //why for what
         }
         NSDictionary *city_dic = city_list[_city_selected_index];
         
@@ -201,7 +201,7 @@
         return;
     }
     
-    CGFloat inset = (self.left_table.frame.size.height -44 ) / 2 ;
+    CGFloat inset = (self.left_table.frame.size.height - 44 ) / 2 ;
     self.left_table.contentInset = UIEdgeInsetsMake(inset, 0, inset, 0);
     self.middle_table.contentInset = UIEdgeInsetsMake(inset, 0, inset, 0);
     self.right_table.contentInset = UIEdgeInsetsMake(inset, 0, inset, 0);

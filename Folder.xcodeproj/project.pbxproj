@@ -445,6 +445,7 @@
 		74DC7FFA285592760069202B /* OpenLiveStreamController_v2.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74DC7FF8285592760069202B /* OpenLiveStreamController_v2.xib */; };
 		74DCA5F725DE463D00F99071 /* VideoDetailController.m in Sources */ = {isa = PBXBuildFile; fileRef = 74DCA5F525DE463D00F99071 /* VideoDetailController.m */; };
 		74DCA5F825DE463D00F99071 /* VideoDetailController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74DCA5F625DE463D00F99071 /* VideoDetailController.xib */; };
+		74DDF29528FBDB6500E6548A /* PhoneField.m in Sources */ = {isa = PBXBuildFile; fileRef = 74DDF29428FBDB6500E6548A /* PhoneField.m */; };
 		74DFE6B825ADA9AA003A1040 /* ShopCategoryCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 74DFE6B625ADA9AA003A1040 /* ShopCategoryCell.m */; };
 		74DFE6B925ADA9AA003A1040 /* ShopCategoryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 74DFE6B725ADA9AA003A1040 /* ShopCategoryCell.xib */; };
 		74E0DDBB2704491D0053832B /* Mp4ExportX264.mm in Sources */ = {isa = PBXBuildFile; fileRef = 74E0DDBA2704491D0053832B /* Mp4ExportX264.mm */; };
@@ -1344,6 +1345,8 @@
 		74DCA5F425DE463D00F99071 /* VideoDetailController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VideoDetailController.h; sourceTree = "<group>"; };
 		74DCA5F525DE463D00F99071 /* VideoDetailController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VideoDetailController.m; sourceTree = "<group>"; };
 		74DCA5F625DE463D00F99071 /* VideoDetailController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = VideoDetailController.xib; sourceTree = "<group>"; };
+		74DDF29328FBDB6500E6548A /* PhoneField.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PhoneField.h; sourceTree = "<group>"; };
+		74DDF29428FBDB6500E6548A /* PhoneField.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PhoneField.m; sourceTree = "<group>"; };
 		74DFE6B525ADA9AA003A1040 /* ShopCategoryCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShopCategoryCell.h; sourceTree = "<group>"; };
 		74DFE6B625ADA9AA003A1040 /* ShopCategoryCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShopCategoryCell.m; sourceTree = "<group>"; };
 		74DFE6B725ADA9AA003A1040 /* ShopCategoryCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ShopCategoryCell.xib; sourceTree = "<group>"; };
@@ -2065,6 +2068,8 @@
 				7408443728717D6E0092A95B /* FloatingFuncView.xib */,
 				7408443428716A3B0092A95B /* EventForwardBtn.h */,
 				7408443528716A3B0092A95B /* EventForwardBtn.m */,
+				74DDF29328FBDB6500E6548A /* PhoneField.h */,
+				74DDF29428FBDB6500E6548A /* PhoneField.m */,
 			);
 			path = "公共";
 			sourceTree = "<group>";
@@ -3196,6 +3201,7 @@
 				743D020B2431AF74007A0248 /* RecorderButton.m in Sources */,
 				74E3832827000AAD00D7EDDE /* Mp4Boxes.cpp in Sources */,
 				743D01E02431AF67007A0248 /* MomentImageCell.m in Sources */,
+				74DDF29528FBDB6500E6548A /* PhoneField.m in Sources */,
 				749AF6452833D97100007897 /* VideoSource.m in Sources */,
 				74EB37ED26732F070045F70F /* ImageTextBoardCell.m in Sources */,
 				741CD54E2654BFA20076C7B4 /* GoodsCollectionController.m in Sources */,

@@ -14,6 +14,7 @@
 #import "CityAreaPopView.h"
 #import "LocationPickerController.h"
 #import "Toast.h"
+#import <BMKLocationKit/BMKLocationAuth.h>
 
 @interface ShopLocationCell_Auto ()<BMKLocationManagerDelegate, CLLocationManagerDelegate,              BMKGeoCodeSearchDelegate,UITextFieldDelegate>
 
@@ -41,6 +42,13 @@
     
     self.area_pop_view = [[UINib nibWithNibName:@"CityAreaPopView" bundle:nil] instantiateWithOwner:nil options:nil].firstObject;
     
+    //baidu map
+    [BMKMapManager setAgreePrivacy:YES];
+    [[BMKLocationAuth sharedInstance] setAgreePrivacy:YES];
+    //Sgo8cx2KzMXrMOGVqScXB2WqlWxC8SYc company
+    //ynDlE9VXVWdrxlfinffu6eB2dgMce8LY myself
+    [[BMKMapManager sharedInstance] start:@"Sgo8cx2KzMXrMOGVqScXB2WqlWxC8SYc" generalDelegate:nil];
+    
     BMKMapView *map_view = [[BMKMapView alloc]initWithFrame:self.map_view_container.bounds];
     map_view.userTrackingMode = BMKUserTrackingModeHeading;
     map_view.showsUserLocation = YES;
@@ -48,7 +56,6 @@
     map_view.zoomLevel = 16;
     
     self.map_view = map_view;
-    
     [self.map_view_container addSubview:map_view];
     
     self.pca_border_view.layer.borderColor = [UIColor lightGrayColor].CGColor;

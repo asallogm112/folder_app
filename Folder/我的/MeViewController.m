@@ -45,9 +45,9 @@
     //vid: v0300fg10000c2jl51j2ksv5v9sg3tfg
     //video_cover_uri: tos-cn-p-0015/cf9d10130a304b60a625d872f9ccde41
     //https://p29.douyinpic.com/img/tos-cn-p-0015/cf9d10130a304b60a625d872f9ccde41~c5_300x400.jpeg?from=4257465056_large
-//    @"https://realsee.com/lianjia/vdrj5DR6qdXDq8Oe/kRmPjrQJyQoAIAIMhATnO6DHDJ9xnKB7/?isnewimsdk=100"; //gallery
     
-//    vr = @"https://vr.realsee.cn/vr/K8xbMyPd8b73A62d/k8GnqRzSOhBx9rYyEyy2saF4yAlZfbLV/"; //realsee: door
+    //@"https://realsee.com/lianjia/vdrj5DR6qdXDq8Oe/kRmPjrQJyQoAIAIMhATnO6DHDJ9xnKB7/?isnewimsdk=100";
+    //@"https://vr.realsee.cn/vr/K8xbMyPd8b73A62d/k8GnqRzSOhBx9rYyEyy2saF4yAlZfbLV/"; //realsee: door
     
     [self.tableview registerNib:[UINib nibWithNibName:@"MeHeaderCell" bundle:nil] forCellReuseIdentifier:@"MeHeaderCell"];
     [self.tableview registerNib:[UINib nibWithNibName:@"MeImageTextCell" bundle:nil] forCellReuseIdentifier:@"MeImageTextCell"];
