@@ -43,8 +43,6 @@ target 'Folder' do
  pod 'ZLCollectionViewFlowLayout'
  
  pod 'UICKeyChainStore'
- 
- pod 'ZLCollectionViewFlowLayout'
 
  
 #  可选组件 ---- below ----
